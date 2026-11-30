@@ -553,8 +553,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         film_assets = [source, *(film_inputs / name for name in TRANSPORT_INPUTS)]
         species_options = {"inputs": film_inputs, "cells": settings["film_cells"],
                            "multiplier": settings["film_rate_multiplier"], "grid": grid, "reduced": reduced,
-                           "mobility_power": settings.get("film_mobility_power", 0),
-                           "solvent_convection": settings.get("film_solvent_convection", False)}
+                           "mobility_power": settings.get("film_mobility_power", 0)}
     node, boundary, diagnostics = build_coupled_column_functions(
         liquid,
         vapor,
@@ -806,13 +805,13 @@ def _species_film_certificate(diagnostics, grid, profile):
     rows, node_diagnostics = [], []
     for z, state in zip(grid, profile.T, strict=True):
         values = [np.asarray(value) for value in diagnostics.species_film(z, state)]
-        _, flux, fugacity, defects, _, charge, current, water, affinity, rates, scale = values
-        water_flux = state[9] + water.ravel()
+        _, flux, fugacity, defects, _, charge, current, _, affinity, rates, water_flux, neutral_factors, scale = values
         conservation = film_conservation(phase, values, scale, state[9])
         rows.append([conservation["omitted_balance_scaled"], conservation["charge_scaled"],
                      conservation["current_scaled"], max(conservation["element_flux_defect_scaled"])])
         node_diagnostics.append({"surface_co2_fugacity_pa": float(fugacity.item()),
-                                 "solute_flux_mol_m2_s": flux, "water_flux_mol_m2_s": water_flux,
+                                 "solute_flux_mol_m2_s": flux, "water_flux_mol_m2_s": water_flux.ravel(),
+                                 "neutral_thermodynamic_factors": neutral_factors.ravel(),
                                  "cell_balance_defects_mol_m2_s": defects,
                                  "element_flux_defects_mol_m2_s": conservation["element_flux_defect_mol_m2_s"],
                                  "current_over_faraday_mol_m2_s": current, "scaled_charge": charge,

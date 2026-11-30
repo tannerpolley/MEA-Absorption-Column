@@ -42,6 +42,9 @@ class FilmPhase:
         self._anchor = None
         self._states = lru_cache(maxsize=4096)(self._state)
         self.properties = ActionCallback(self.name, self, range(1 + len(self.feed_ids)))
+        self._neutral_addition_actions = lru_cache(maxsize=4096)(self._neutral_addition_action)
+        self.thermodynamic_factors = ActionCallback("neutral_thermodynamic_factors",
+                                                    NeutralThermodynamicFactors(self), (0, 1))
 
     def _state(self, inputs):
         temperature, pressure, *x = inputs
@@ -51,6 +54,15 @@ class FilmPhase:
             # The native anchor bracket only spans ±1% in density. If an
             # iterate leaves it, use the Engine's liquid-branch search.
             return self.model.state(temperature, P=pressure, x=x, phase="liquid")
+
+    def _direction(self, j):
+        dt, dp = int(j == 0), int(j == 1)
+        dx = np.zeros(len(self.feed_ids))
+        if j >= 2:
+            dx[j - 2] = 1.
+            dx[self.meah] -= self.charge @ dx
+            dx[self.water] -= dx.sum()
+        return epcsaft.PressureActionDirection(dt, dp, dx)
 
     def actions(self, inputs, observables, directions=()):
         u = tuple(np.asarray(inputs).ravel())
@@ -66,18 +78,13 @@ class FilmPhase:
         # as dependent composition coordinates. Their basis actions vanish.
         if j in (self.water + 2, self.meah + 2):
             return np.zeros(len(x) + 1)
-        state = self._states(u)
-        dt, dp = int(j == 0), int(j == 1)
-        dx = np.zeros(len(x))
-        if j >= 2:
-            dx[j - 2] = 1.
-            dx[self.meah] -= self.charge @ dx
-            dx[self.water] -= dx.sum()
+        direction = self._direction(j)
+        dx = np.asarray(direction.composition)
         # This extension agrees with the derivative on the neutral simplex.
         action = self.model.pressure_actions(
-            temperature, pressure, x=x, phase="liquid", anchor=state,
+            temperature, pressure, x=x, phase="liquid", anchor=self._states(u),
             observables=[epcsaft.PropertyObservable.LogFugacityCoefficient],
-            directions=[epcsaft.PressureActionDirection(dt, dp, dx)],
+            directions=[direction],
         )
         for item in action.results:
             if item.action is None:
@@ -86,8 +93,32 @@ class FilmPhase:
         if not action.density_action:
             raise ActionUnavailable(self.name, "molar density", directions,
                                     action.density_status.name, action.density_message)
-        return np.r_[np.array([item.action for item in action.results]) + dx / x + dp / pressure
-                     - dt / temperature, action.density_action[0]]
+        return np.r_[np.array([item.action for item in action.results]) + dx / x + direction.pressure / pressure
+                     - direction.temperature / temperature, action.density_action[0]]
+
+    def _neutral_addition_action(self, u, i, j=None):
+        temperature, pressure, *x = u
+        # Add species i while keeping every other species amount fixed.
+        dx = -np.asarray(x)
+        dx[i] += 1.
+        directions = [epcsaft.PressureActionDirection(composition=dx)]
+        if j is not None:
+            directions.append(self._direction(j))
+        action = self.model.pressure_actions(
+            temperature, pressure, x=x, phase="liquid", anchor=self._states(u),
+            observables=[epcsaft.PropertyObservable.LogFugacityCoefficient], directions=directions,
+        )
+        item = action.results[i]
+        if item.action is None:
+            raise ActionUnavailable(self.name, "log fugacity coefficient", (i, j), item.status.name, str(item.status))
+        if j is None:
+            drho = next(iter(action.density_action), None)
+        else:
+            drho = action.density_mixed_action
+        if drho is None:
+            raise ActionUnavailable(self.name, "molar density", (i, j),
+                                    action.density_status.name, action.density_message)
+        return item.action, drho
 
     def bulk(self, temperature, pressure, feed):
         """Fit-A bulk and equilibrium constants on the common molality standard."""
@@ -114,3 +145,37 @@ class FilmPhase:
         return FilmBulk(np.log(x[self.solutes] / x[self.water]), x * state.molar_densities[0],
                         common, log_constants, native_affinities,
                         fugacity * epcsaft.GAS_CONSTANT_J_PER_MOL_K * temperature)
+
+
+class NeutralThermodynamicFactors:
+    """Fixed-background d ln(f)/d ln(c) for molecular CO₂ and MEA."""
+
+    def __init__(self, phase):
+        self.phase = phase
+        self.feed_ids = phase.feed_ids
+
+    def actions(self, inputs, observables, directions=()):
+        phase = self.phase
+        u = tuple(np.asarray(inputs).ravel())
+        rho = phase._states(u).molar_density
+        x = np.asarray(u[2:4])
+        dphi, drho = np.array([phase._neutral_addition_actions(u, i) for i in range(2)]).T
+        ideal = 1. / x - 1.
+        dlog_f, dlog_c = ideal + dphi, ideal + drho / rho
+        factor = dlog_f / dlog_c
+        if not directions:
+            return factor
+        (j,) = directions
+        if j in (phase.water + 2, phase.meah + 2):
+            return np.zeros(2)
+        direction = phase._direction(j)
+        dx = np.asarray(direction.composition)[:2]
+        w = phase.actions(u, (), directions)
+        mixed_phi, mixed_rho = np.array([phase._neutral_addition_actions(u, i, j) for i in range(2)]).T
+        # The addition direction e_i - x also varies as composition moves.
+        dphi_direction = w[:2] - dx / x if j >= 2 else 0.
+        drho_direction = w[-1] if j >= 2 else 0.
+        ideal_w = -dx / x**2
+        f_w = ideal_w + mixed_phi - dphi_direction
+        c_w = ideal_w + (mixed_rho - drho_direction) / rho - (drho / rho) * (w[-1] / rho)
+        return (f_w - factor * c_w) / dlog_c

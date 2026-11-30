@@ -49,7 +49,7 @@ class FilmSolve:
         instant = ca.reshape(u[8 * (cells + 1):], source_count, -1)
         outputs = self.film(y, instant, bulk.log_ratios, case["tp"], case["diffusion"],
                             case["thickness"], bulk.concentrations[phase.solutes],
-                            bulk.native_affinities, rates)
+                            bulk.native_affinities, rates, 0.)
         residual = ca.vertcat(outputs[0], (outputs[1][0, 0] - kg * (gas_pressure - outputs[2]))
                               / self.flux_scale[0])
         self.evaluate = ca.Function("wetted_wall_residual", [u, rates, gas_pressure, kg], [residual, *outputs[1:]])
@@ -100,6 +100,7 @@ class FilmSolve:
                   "residual_inf": float(norm), "worst_residual_row": worst_row, "iterations": iteration,
                   "gas_flux_defect_mol_m2_s": float(rows[-1] * self.flux_scale[0]),
                   "surface_flux": float(values[1][0, 0]), "surface_fugacity_pa": float(values[2]),
+                  "neutral_thermodynamic_factors": values[11].full().ravel().tolist(),
                   "solver_target_met": bool(norm <= 1e-8),
                   "accepted": bool(norm <= 1e-6)}
         log.write(json.dumps(result | {"attempt_residuals": attempts}) + "\n")

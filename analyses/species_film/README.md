@@ -1,6 +1,26 @@
 # Species-resolved aqueous MEA film
 
-The water-fixed finite-volume equations and acceptance limits are in [issue #113](https://github.com/tannerpolley/MEA-Absorption-Column/issues/113). Fit A uses Engine commit `10b6a052768833e38cb6ee24ebe2098fa1dd5834`, wheel SHA-256 `dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875`, and dataset `MEA_A_196faf11`. The solute diffusion and forward kinetics are taken from [the retained input set](../rigorous_film_inputs/README.md).
+The finite-volume equations and acceptance limits are in [issue #113](https://github.com/tannerpolley/MEA-Absorption-Column/issues/113). Fit A uses Engine commit `10b6a052768833e38cb6ee24ebe2098fa1dd5834`, wheel SHA-256 `dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875`, and dataset `MEA_A_196faf11`. The solute diffusion and forward kinetics use [the retained input set](../rigorous_film_inputs/README.md).
+
+The activity-gradient law uses $D_{i,\mathrm{Fick}}/\Gamma_i$ for
+molecular CO₂ and free MEA, with
+$\Gamma_i=\partial\ln a_i/\partial\ln c_i$ evaluated at the
+current film bulk state. The pressure-closed derivative adds only species
+$i$ at fixed temperature, pressure and amounts of the other species.
+Luo et al. (2015) use $D_{\mathrm{CO_2}}$ with a concentration gradient
+in Eqs. 40 and 42 and take the MEA mutual diffusivity from Snijder
+et al. (1993). The six [#112 ionic inputs](../rigorous_film_inputs/transport/ionic_diffusivities.json)
+are tracer and mobility estimates and enter the activity-gradient law
+directly. The film thickness and flux scales retain the supplied Fickian
+CO₂ value. [Luo et al. (2015)](https://doi.org/10.1016/j.ces.2014.10.013)
+
+The film balances stationary-frame solute flux. At each face the
+convective contribution is $c_iN_{\mathrm{H_2O}}/c_{\mathrm{H_2O}}$.
+Hydrogen conservation determines the water flux from the interfacial
+water flux. The independent conservation check integrates the water
+source from the reaction rates and includes it in the elemental fluxes.
+The column uses its evaporation closure at the surface. The Dugas runs
+use the fixed gas water flow and zero interfacial water flux.
 
 Run the detailed-balance and conservation check from the project root.
 
@@ -18,16 +38,19 @@ Both preliminary feed-normalization checks are retained. With the equivalent one
 
 `scripts/check_film.py` verifies the neutral slab and ideal two-resistance
 limit. Ha coth(Ha) checks the mesh for an ideal pseudo-first-order slab.
-The [assembled reaction-off check](results/runs/reaction_off/analytic.json)
+The [assembled reaction-off check](results/runs/transport_basis/reaction_off/analytic.json)
 retains R1, R3 and R5 with a signed small gas drive and zero finite-rate
-multiplier. The fit-A bulk equilibrium-path slope is 2001.04 Pa m³/mol.
-Using it in the specified two-resistance formula gives an error of 0.0784
-of the imposed diffusive scale against the 10⁻⁶ limit. With the
-activity-gradient law, the linearized CO₂ flux is
-−D_CO₂ (c_CO₂/f_CO₂) ∂f_CO₂/∂x. The corresponding bulk resistance uses
-f_CO₂/c_CO₂ = 2180.27 Pa m³/mol. The assembled flux agrees with that
-prediction within 2.2 × 10⁻⁸ of the imposed scale. The two checks measure
-the same flux against different reference conductances. The script’s
+multiplier. At 313.15 K, 109.5 kPa, loading 0.252 and 7 molal MEA,
+the fixed-background CO₂ factor is 0.999999 and the corresponding
+independently differenced $df/dc$ is 2180.27 Pa m³/mol.
+The MEA factor is 1.18722. A derivative along the equilibrated loading
+path gives 0.917797 and 2001.04 Pa m³/mol because the perturbation includes
+re-speciation. This slope in the two-resistance formula reproduces the
+[earlier normalized difference of 0.078401](results/runs/reaction_off/analytic.json).
+Using the fixed-background derivative gives a maximum normalized
+flux error of $1.48\times10^{-8}$ against $10^{-6}$.
+See the [decision on #113](https://github.com/tannerpolley/MEA-Absorption-Column/issues/113#issuecomment-7295364134).
+The script’s
 `3c` mode evaluates the two end states
 from the retained #109 129-node baseline. It takes the liquid coefficient,
 gas coefficient and vapor fugacity from that calculation, then evaluates
@@ -110,7 +133,7 @@ pressures of 4216 and 16157 Pa. Both are on the pressure basis used for
 the gas-side comparison.
 
 
-### Slope-only fit
+### Earlier water-fixed slope-only fit
 
 The [slope-only profile](results/runs/dugas_slope/profile.json) fits each
 Dugas group against its own zero crossing. It minimizes the mean squared
@@ -133,7 +156,7 @@ temperatures. At 333.15 K the decrease is followed by a small rebound at
 0.432. At loading 0.496 and 333.15 K, even 30× underpredicts the measured
 slope by 34.8%. The holdout diagnostics do not enter the common fit.
 
-### Fast-rate verification
+### Earlier water-fixed fast-rate verification
 
 The fast-limit check requires each solve to meet the 10⁻⁶ scaled residual
 limit along with the conservation and flux checks. The 48-cell,
@@ -145,7 +168,7 @@ differences exceed the limits. Group 7 remains open.
 [Comparison](results/runs/dugas_calibration/comparison.json)
 
 
-## Simultaneous Case 3C column
+## Earlier water-fixed Case 3C column
 
 The column solves the bulk balances and every species-film cell in one
 trapezoidal collocation problem. It uses the Case 3C fit-A Engine wheel,
@@ -195,6 +218,6 @@ the lower and upper ionic mobility estimates gave 87.0941% and
 89.7957% capture. These cases measure sensitivity to the joint
 mobility changes without adjusting rates against column data.
 
-The column results await independent review. Native liquid equilibrium
+The earlier column results await independent review. Native liquid equilibrium
 used MA57. HSL, a collection of Fortran codes for large-scale
 scientific computation. https://www.hsl.rl.ac.uk/

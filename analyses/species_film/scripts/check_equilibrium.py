@@ -53,7 +53,7 @@ def main(output):
                 "temperature_K": temperature, "loading": loading, "pressure_pa": 109500.,
                 "state": state.tolist(),
                 "solute_flux_faces_mol_m2_s": values[1].full().tolist(),
-                "water_flux_faces_mol_m2_s": values[7].full().ravel().tolist(),
+                "water_flux_faces_mol_m2_s": values[10].full().ravel().tolist(),
             })
 
     maximum_native = max(np.max(np.abs(row["native_affinity"])) for row in uniform_rows)

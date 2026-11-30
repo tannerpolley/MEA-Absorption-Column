@@ -368,15 +368,13 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
 
     seed_s = perf_counter() - seed_started
     positions = ca.interpolant("film_faces_on_reference_grid", "linear", [options["grid"]], np.ravel(meshes))(z).T
-    film = species_film(phase, cells, solvent_convection=options["solvent_convection"])
+    film = species_film(phase, cells)
     log_compositions = ca.reshape(state[11:11 + 8 * (cells + 1)], 8, -1) + ca.repmat(log_ratios, 1, cells + 1)
     rates = ca.reshape(state[11 + 8 * (cells + 1):], 3, cells)
     # Measure affinities relative to the equilibrated bulk. Its exact
     # equilibrium constants cancel the base composition at the same T and P.
     args = [log_compositions, rates, log_ratios, state[[4, 6]], diffusion, thickness, c_solutes,
-            ca.DM.zeros(len(phase.stoichiometry)), multiplier * forward, positions]
-    if options["solvent_convection"]:
-        args.append(state[9])
+            ca.DM.zeros(len(phase.stoichiometry)), multiplier * forward, state[9], positions]
     outputs = film(*args)
     flux_scale = diffusion * c_solutes / thickness
     # Project the initial per-cell transport defects onto instantaneous

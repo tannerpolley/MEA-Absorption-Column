@@ -499,7 +499,7 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
         settings["nodes"] = direct_nodes
     override_keys = {"reactive_loading_anchor", "reactive_max_log_loading_step", "reactive_max_loading_steps", "end_clustering", "liquid_density_source"}
     override_keys.update({"liquid_viscosity_multiplier", "liquid_co2_diffusivity_multiplier", "liquid_co2_transfer_multiplier"})
-    override_keys.update({"film_cells", "film_rate_multiplier", "film_mobility_power", "film_solvent_convection"})
+    override_keys.update({"film_cells", "film_rate_multiplier", "film_mobility_power"})
     unknown = set(settings) - set(defaults) - override_keys - homotopy
     if unknown:
         raise ConfigurationError(f"Unknown or irrelevant conserved solver settings: {sorted(unknown)}")
@@ -507,10 +507,7 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
     resolved.update(settings)
     integer_keys = {"nodes", "quadrature_points", "max_iterations", "max_nodes", "reactive_max_loading_steps", "film_cells"}
     for key, value in resolved.items():
-        if key == "film_solvent_convection":
-            if not isinstance(value, bool):
-                raise ConfigurationError("film_solvent_convection must be boolean")
-        elif key == "film_mobility_power":
+        if key == "film_mobility_power":
             if isinstance(value, bool) or value not in (-1, 0, 1):
                 raise ConfigurationError("film_mobility_power must be -1, 0 or 1")
         elif key == "liquid_density_source":

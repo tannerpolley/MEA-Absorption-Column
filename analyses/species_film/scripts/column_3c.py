@@ -17,7 +17,6 @@ def main():
     parser.add_argument("--cells", type=int, default=24)
     parser.add_argument("--calibration", type=Path)
     parser.add_argument("--mobility-power", type=int, choices=(-1, 0, 1), default=0)
-    parser.add_argument("--solvent-convection", action="store_true")
     parser.add_argument("--reduced", action="store_true")
     parser.add_argument("--reference", type=Path, default=REFERENCE)
     parser.add_argument("--wall-limit", type=int, default=450)
@@ -38,7 +37,7 @@ def main():
         request["initialization"].setdefault("values", {})["retained_profile"] = str(reduced)
         request["numerics"]["solver_settings"].update(
             film_cells=args.cells, film_rate_multiplier=multiplier,
-            film_mobility_power=args.mobility_power, film_solvent_convection=args.solvent_convection,
+            film_mobility_power=args.mobility_power,
         )
     args.output.with_suffix(".request.json").write_text(json.dumps(request, indent=2) + "\n")
     result = run_column(request)

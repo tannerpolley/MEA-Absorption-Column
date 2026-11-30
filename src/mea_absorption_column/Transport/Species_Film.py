@@ -1,4 +1,4 @@
-"""Conservative water-fixed reactive liquid film in the #113 formulation."""
+"""Conservative reactive liquid film in the stationary interface frame."""
 import csv
 import json
 
@@ -120,7 +120,7 @@ def face_flux(concentrations, log_activities, diffusivities, charge, distances):
     return -mobility * chemical_gradient - charged_mobility * ca.repmat(field, mobility.size1(), 1)
 
 
-def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False, solvent_convection=False):
+def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     """Map film equations without a CO₂ surface boundary condition.
 
     The gas boundary equation is supplied by the caller. Bulk affinities are
@@ -154,6 +154,7 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False, 
     tp = ca.MX.sym("temperature_pressure", 2)
     diffusivities = ca.MX.sym("diffusivities", len(solutes))
     thickness = ca.MX.sym("thickness")
+    surface_water_flux = ca.MX.sym("surface_water_flux")
     reference_c = ca.MX.sym("bulk_concentrations", len(solutes))
     bulk_affinity = ca.MX.sym("bulk_affinities", nu.size1())
     forward = ca.MX.sym("forward_bulk_rate", len(FINITE))
@@ -210,22 +211,19 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False, 
     production = (nu_finite[0, :].T @ carbamate_source
                   + nu_finite[2, :].T @ hydroxide_source
                   + nu[INSTANTANEOUS, :].T @ (sources[:3, :] * rate_scale))
-    flux = face_flux(concentrations[solutes, :], offsets[solutes, :], diffusivities,
+    neutral_factors = phase.thermodynamic_factors(ca.vertcat(tp, compositions[:, -1]))
+    mobility_diffusivities = ca.vertcat(diffusivities[:2] / neutral_factors, diffusivities[2:])
+    flux = face_flux(concentrations[solutes, :], offsets[solutes, :], mobility_diffusivities,
                      charge, thickness * (positions[1:] - positions[:-1]))
     integrated_water_source = ca.horzcat(0, ca.cumsum(production[water, :] * thickness * widths, 1))
-    if solvent_convection:
-        surface_water_flux = ca.MX.sym("surface_water_flux")
-        inputs.append(surface_water_flux)
-        input_names.append("surface_water_flux")
-        # In the stationary frame every solute carrying H is blocked at
-        # the surface. Eliminate water flux using constant total H flux,
-        # with the independently integrated water source retained for checking.
-        face_c = ca.horzcat(concentrations[:, 0], (concentrations[:, 1:-1] + concentrations[:, 2:]) / 2)
-        ratio = face_c[solutes, :] / ca.repmat(face_c[water, :], len(solutes), 1)
-        hydrogen = ca.DM(ELEMENTS[1, solutes]).T
-        interior_water = (2 * surface_water_flux - hydrogen @ flux[:, 1:]) / (2 + hydrogen @ ratio[:, 1:])
-        water_at_faces = ca.horzcat(surface_water_flux, interior_water)
-        flux += ratio * ca.repmat(water_at_faces, len(solutes), 1)
+    # All solutes carrying H are blocked at the surface. Eliminate water flux
+    # using constant total H flux and check against the integrated water source.
+    face_c = ca.horzcat(concentrations[:, 0], (concentrations[:, 1:-1] + concentrations[:, 2:]) / 2)
+    ratio = face_c[solutes, :] / ca.repmat(face_c[water, :], len(solutes), 1)
+    hydrogen = ca.DM(ELEMENTS[1, solutes]).T
+    interior_water = (2 * surface_water_flux - hydrogen @ flux[:, 1:]) / (2 + hydrogen @ ratio[:, 1:])
+    water_at_faces = ca.horzcat(surface_water_flux, interior_water)
+    flux += ratio * ca.repmat(water_at_faces, len(solutes), 1)
     defects = flux[:, 1:] - flux[:, :-1] - production[solutes, :] * ca.repmat(
         thickness * widths, len(solutes), 1,
     )
@@ -240,13 +238,15 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False, 
     surface_fugacity_pa = ca.exp(log_a[0, 0]) * phase.liquid._gas_constant * tp[0]
     return ca.Function(
         "species_film",
-        [y, sources, bulk, tp, diffusivities, thickness, reference_c, bulk_affinity, forward, *inputs],
+        [y, sources, bulk, tp, diffusivities, thickness, reference_c, bulk_affinity, forward, surface_water_flux, *inputs],
         [residual, flux, surface_fugacity_pa, defects, scaled_defects, scaled_charge,
-         (charge.T @ flux), integrated_water_source, finite_affinity, finite_sources],
+         (charge.T @ flux), integrated_water_source, finite_affinity, finite_sources, water_at_faces, neutral_factors],
         ["log_ratios", "instantaneous_sources", "bulk_log_ratios", "temperature_pressure",
-         "diffusivities", "thickness", "bulk_concentrations", "bulk_affinities", "forward_bulk_rate", *input_names],
+         "diffusivities", "thickness", "bulk_concentrations", "bulk_affinities", "forward_bulk_rate",
+         "surface_water_flux", *input_names],
         ["residual", "solute_flux", "surface_co2_fugacity", "balance_defects", "scaled_balance_defects",
-         "scaled_charge", "current_over_faraday", "water_flux", "finite_affinity", "finite_rates"],
+         "scaled_charge", "current_over_faraday", "integrated_water_source", "finite_affinity", "finite_rates",
+         "water_flux", "neutral_thermodynamic_factors"],
     )
 
 

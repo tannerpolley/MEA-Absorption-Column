@@ -72,22 +72,39 @@ def reaction_off(cases, log):
     tangent = liquid.actions(feed, liquid.state_observables, (liquid.co2_input,))
     da, drho = tangent[:len(amounts)], tangent[-1]
     dc = (density * da[0] + amounts[0] * drho) / amounts.sum() - bulk.concentrations[0] * da.sum() / amounts.sum()
-    henry = bulk.fugacity_pa * tangent[len(amounts)] / dc
+    equilibrium_slope = bulk.fugacity_pa * tangent[len(amounts)] / dc
+    f_over_c = bulk.fugacity_pa / bulk.concentrations[0]
+    # Independent tangent from pressure-closed states with only molecular CO₂
+    # added or removed. No speciation equations are solved for these states.
+    x = bulk.concentrations / bulk.concentrations.sum()
+    endpoints = []
+    for sign in (-1, 1):
+        composition = x.copy()
+        composition[0] *= 1 + sign * 1e-3
+        composition /= composition.sum()
+        properties = np.asarray(phase.properties(np.r_[case["tp"], composition])).ravel()
+        endpoints.append([composition[0] * properties[-1], np.exp(properties[0])])
+    delta_c, delta_a = np.subtract(*endpoints[::-1])
+    henry = delta_a / delta_c * phase.liquid._gas_constant * case["tp"][0]
     rows = []
     for direction in (-1, 1):
         drive = direction * 1e-4 * bulk.fugacity_pa
         _, values, result = solver.solve(bulk.fugacity_pa + drive, kg, log, 30., multiplier=0.)
         expected = drive / (1 / kg + henry / kl)
         scale = kl * abs(drive) / henry
-        # In the activity-gradient law the bulk tangent conductance is kL*c/f.
-        activity_expected = drive / (1 / kg + bulk.fugacity_pa / bulk.concentrations[0] / kl)
+        equilibrium_expected = drive / (1 / kg + equilibrium_slope / kl)
+        previous_activity_expected = drive / (1 / kg + f_over_c / kl)
+        equilibrium_scale = kl * abs(drive) / equilibrium_slope
         rows.append(result | conservation(solver, values) | {
-            "drive_pa": drive, "bulk_df_dc_pa_m3_mol": henry, "bulk_f_over_c_pa_m3_mol": bulk.fugacity_pa / bulk.concentrations[0],
+            "drive_pa": drive, "fixed_background_df_dc_pa_m3_mol": henry,
+            "equilibrium_loading_df_dc_pa_m3_mol": equilibrium_slope, "bulk_f_over_c_pa_m3_mol": f_over_c,
+            "equilibrium_loading_gamma_co2": equilibrium_slope / f_over_c,
+            "equilibrium_loading_flux_mol_m2_s": equilibrium_expected,
+            "previous_equilibrium_loading_normalized_difference": (
+                abs(previous_activity_expected - equilibrium_expected) / equilibrium_scale),
             "linear_two_resistance_flux_mol_m2_s": expected, "imposed_diffusive_scale_mol_m2_s": scale,
             "normalized_error": abs(result["surface_flux"] - expected) / scale,
             "df_dc_reference_accepted": bool(abs(result["surface_flux"] - expected) / scale <= 1e-6),
-            "activity_gradient_limit_flux_mol_m2_s": activity_expected,
-            "activity_gradient_normalized_error": abs(result["surface_flux"] - activity_expected) / scale,
         })
     return rows
 
@@ -107,6 +124,17 @@ def phase_properties(cases):
         fixed = phase.actions(center, ())
         reference = phase.liquid.actions(inputs, phase.liquid.log_activities)
         actions = []
+        gamma = np.asarray(phase.thermodynamic_factors(center)).ravel()
+        gamma_actions = []
+        for j, h in ((0, 1e-2), (1, 100.), (3, 1e-5), (6, 1e-5)):
+            direction = phase._direction(j)
+            step = h * np.r_[direction.temperature, direction.pressure, direction.composition]
+            exact = phase.thermodynamic_factors.evaluate(center, (j,))
+            numerical = (phase.thermodynamic_factors.evaluate(center + step)
+                         - phase.thermodynamic_factors.evaluate(center - step)) / (2 * h)
+            difference = float(np.max(abs(exact - numerical) / np.maximum(1., abs(numerical))))
+            gamma_actions.append({"input_index": j, "step": h, "native_action": exact.tolist(),
+                                  "numerical_action": numerical.tolist(), "maximum_scaled_difference": difference})
         for left, right in ((0, 1), (1, 2), (4, 5)):
             # Equal-charge exchanges are on the exact isobaric simplex tangent.
             dx = np.zeros(len(x))
@@ -127,7 +155,8 @@ def phase_properties(cases):
                         "native_equilibrium_log_activities": reference.tolist(),
                         "molar_density_defect": float(fixed[-1] - native.molar_densities[0]),
                         "maximum_log_activity_defect": float(max(abs(fixed[:-1] - reference))),
-                        "actions": actions})
+                        "actions": actions, "neutral_thermodynamic_factors": gamma.tolist(),
+                        "neutral_thermodynamic_factor_actions": gamma_actions})
     return records
 
 
@@ -204,7 +233,7 @@ def main():
         assert max(row["two_resistance_normalized_error"] for row in record["slab"]) <= 1e-6
         assert max(row["relative_error"] for row in record["pseudo_first_order_mesh"] if row["cells"] == 96) <= .01
         assert all(row["accepted"] for row in record["reaction_off_assembled"])
-        assert max(row["activity_gradient_normalized_error"] for row in record["reaction_off_assembled"]) <= 1e-6
+        assert all(row["df_dc_reference_accepted"] for row in record["reaction_off_assembled"])
         return
     cases = FilmCases()
     if args.mode == "phase":
