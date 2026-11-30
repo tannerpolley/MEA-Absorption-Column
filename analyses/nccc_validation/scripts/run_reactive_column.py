@@ -13,7 +13,7 @@ import time
 
 import pandas as pd
 
-from mea_absorption_column.Run_Model import run_model
+from mea_absorption_column.Run_Model import HENRY_SEED_WATER_VAPORIZATION_ENTHALPY, run_model
 from mea_absorption_column.Thermodynamics.reactive_bundle import (
     BULK_VAPOR, CORRELATION_SOURCES, FIT_A, dataset_input_paths, parameter_document, reaction_system,
     reactive_property_sources,
@@ -86,7 +86,8 @@ def main():
         seed = pd.read_csv(args.initial_profile).to_numpy().T
     else:
         seed_result = run_model(data, method='scipy-bvp', data_type='mass', run=case_index,
-                                thermo_model='ideal_henry', solver_settings=settings,
+                                thermo_model='ideal_henry',
+                                solver_settings={**settings, 'water_vaporization_enthalpy': HENRY_SEED_WATER_VAPORIZATION_ENTHALPY},
                                 return_details=True, staged_beds=False)
         (args.output/'seed_result.json').write_text(json.dumps(
             {k:v for k,v in seed_result.items() if not k.startswith('_')}, indent=2, default=str)+'\n')

@@ -137,7 +137,7 @@ H^{\liq}_{\COtwo} &= -84000
 && \left(\unit{J\,mol^{-1}}\right)\\
 H^{\liq}_{\MEA} &= \int_{T_{ref}}^{T^{\liq}} C_{p,\MEA} \,\differential T^{\liq} - 58000
 && \left(\unit{J\,mol^{-1}}\right)\\
-H^{\liq}_{\HtwoO} &= \int_{T_{ref}}^{T^{\liq}} C_{p,\HtwoO} \,\differential T^{\liq} - 49990
+H^{\liq}_{\HtwoO} &= \int_{T_{ref}}^{T^{\liq}} C_{p,\HtwoO} \,\differential T^{\liq} - 43990
 && \left(\unit{J\,mol^{-1}}\right)\\
 \shortintertext{\quad\; Total enthalpy for liquid phase}
 H^{\liq}_{T} &= \sum_{i} x_iH^{\liq}_{i}
@@ -146,8 +146,8 @@ H^{\liq}_{T} &= \sum_{i} x_iH^{\liq}_{i}
 \left(\pdv{H^{\liq}_{T}}{T^{\liq}}\right)_{\boldsymbol{x}} &= x_{\MEA} C^{\liq}_{p,\MEA} + x_{\HtwoO} C^{\liq}_{p,\HtwoO}
 && \left(\unit{J\,mol^{-1}\,K^{-1}}\right)
 \end{align}
-With ideal-gas vapor enthalpies, the water offset of \qty{49.99}{kJ.mol^{-1}} sets the water vaporization enthalpy of this correlation at $T_{ref}$, against \qtyrange{42.7}{43.2}{kJ.mol^{-1}} for water transfer from ePC-SAFT at \qty{313.15}{K} and \qty{43.34}{kJ.mol^{-1}} for pure water.
-This difference causes most of the capture difference between the two property sources (\cref{sec:nine-species-results}).
+With ideal-gas vapor enthalpies, the water offset of \qty{43.99}{kJ.mol^{-1}} \cite{Akula2023} sets the water vaporization enthalpy of this correlation at $T_{ref}$, against \qtyrange{42.7}{43.2}{kJ.mol^{-1}} for water transfer from ePC-SAFT at \qty{313.15}{K} and \qty{43.34}{kJ.mol^{-1}} for pure water.
+The two property sources give nearly the same capture (\cref{sec:nine-species-results}).
 The ePC-SAFT calorics under-predict the differential \COtwo{} absorption enthalpies of Kim and Svendsen \cite{Kim2007}, which are outside the parameter-fit objective: the mean signed deviation is \qty{-2.43}{kJ.mol^{-1}} for 37 points at \qty{313.15}{K} and \qty{-9.30}{kJ.mol^{-1}} for 29 points at \qty{353.15}{K}, with 13 and 2 points within the stated \qty{2.2}{\percent} uncertainty.
 Their 20 points at \qty{393.15}{K} lie above \qty{353.15}{K}, the highest temperature of the loaded-solution data in the parameter fit, and are not compared.
 
@@ -270,7 +270,7 @@ The self term is excluded from each binary-diffusion sum.
 
 \subsection{Water vapor pressure}
 % A8: twelve-state humidity and comparison water transfer
-The twelve-state inlet humidity and the water transfer of the nine-species correlation comparison use the vapor-pressure correlation
+The twelve-state inlet humidity and the inlet humidity and water transfer of the nine-species correlation comparison use the vapor-pressure correlation
 \begin{equation}
 \ln\left(\frac{P_{\mathrm{sat},\HtwoO}}{1\,\mathrm{Pa}}\right)
 =72.55-\frac{7206.70}{T}-7.1385\ln\left(\frac{T}{1\,\mathrm K}\right)

@@ -13,7 +13,7 @@ Every film overpredicts Case 6C, Case 7C capture is not resolved with respect to
 % C3: nine-species numerical behavior and property sources
 The nine-species BVP model with conventional enhancement overpredicts all seven cases, with a mean absolute error of \num{5.86} percentage points.
 Its refined Case 3C calculation predicts \qty{92.91}{\percent} capture against \qty{89.50}{\percent} observed; mesh refinement changes capture by \num{0.005} points, and one coarse solution requires about \qty{17}{s} of BVP wall time.
-Compared with empirical density and enthalpy correlations, the ePC-SAFT properties lower capture in every case and raise the packing-temperature error; in Case 3C the capture change comes mostly from the lower ePC-SAFT water vaporization enthalpy.
+Compared with empirical density and enthalpy correlations, the ePC-SAFT properties change capture by at most \num{0.86} points and slightly lower the packing-temperature errors, so these cases do not distinguish the two property sources.
 
 % C4: thermodynamic, transport and operating insights
 The MEA--water interaction produces the largest capture response among the tested thermodynamic inputs, at most \num{0.8} points, and the liquid-side transfer coefficient the largest among the transport inputs, at most \num{0.3} points; both are much smaller than the \num{3.40}-point Case 3C error.
