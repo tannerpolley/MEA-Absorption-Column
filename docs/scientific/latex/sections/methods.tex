@@ -13,9 +13,9 @@ These inputs apply to the nine-species comparison and to the Case 3C reference u
 Capture errors and axial temperature comparisons describe different aspects of absorber performance.
 For case $k$, capture is the percentage reduction in vapor \COtwo{} flow; signed error is prediction minus observation:
 \begin{align}
- \eta_k&=100\left(1-\frac{F_{\COtwo,k}^{\vap}(H)}{F_{\COtwo,k}^{\vap}(0)}\right),\label{eq:capture}\\
- e_{\eta,k}&=\eta_k-\eta_k^{\mathrm{obs}},&
- \mathrm{MAE}_{\eta}&=\frac{1}{N_c}\sum_{k=1}^{N_c}|e_{\eta,k}|.\label{eq:capture-error}
+ \Theta_k&=100\left(1-\frac{F_{\COtwo,k}^{\vap}(H)}{F_{\COtwo,k}^{\vap}(0)}\right),\label{eq:capture}\\
+ e_{\Theta,k}&=\Theta_k-\Theta_k^{\mathrm{obs}},&
+ \mathrm{MAE}_{\Theta}&=\frac{1}{N_c}\sum_{k=1}^{N_c}|e_{\Theta,k}|.\label{eq:capture-error}
 \end{align}
 Capture is in percent, errors are in percentage points, and the mean absolute error weights the $N_c=7$ cases equally.
 Packing temperatures from Morgan et al.\ \cite{Morgan2020}, Table C2, are converted from Celsius to kelvin and from their top-to-bottom coordinate $x$ to normalized height $\zeta=1-x=z/H$.
@@ -34,7 +34,7 @@ The state and equation scales are obtained from the initial profile estimates, w
 The assembled Jacobian includes the thermodynamic, transport and nonisothermal dependencies of the column equations.
 CppAD supplies automatic derivatives of the thermodynamic calculation, which are combined with differentiated transport and energy expressions, including the bulk-fugacity/free-concentration film relation.
 Repeated identical thermodynamic states reuse their values and derivatives.
-Centered finite differences at lean and rich states confirm these derivatives to relative and absolute tolerances of \num{2e-5} and \num{2e-8}.
+Centered finite differences at lean and rich states confirm these derivatives.
 
 % E3b: twelve-state solution
 The twelve-state cell equations are solved simultaneously by IPOPT \cite{Wachter2006} through CasADi \cite{anderssonCasADiSoftwareFramework2019}, with the MA57 linear solver, an upwind conservative discretization and a scaled tolerance of \num{1e-7} within 60 iterations.
@@ -62,8 +62,7 @@ Reported solutions must satisfy the solver stopping tests, positive species conc
  \mathbf q&=\left(F_{\COtwo}^{\liq}(H),F_{\HtwoO}^{\liq}(H),T^{\liq}(H),
  F_{\COtwo}^{\vap}(0),F_{\HtwoO}^{\vap}(0),T^{\vap}(0)\right).
 \end{align}
-The norm uses six percentage-relative errors with temperatures in kelvin; pressure is enforced by the boundary equations but excluded from this norm.
-A calculation in which the reactive equilibrium cannot be solved is reported as unconverged.
+The norm uses six percentage-relative errors with temperatures in kelvin.
 Every nine-species calculation reported in \cref{sec:results} satisfies these criteria; grouped convergence diagnostics are listed in \cref{tab:run-diagnostics}, and \cref{tab:reactive-numerical-verification} presents the paired Case 3C refinement.
 Every twelve-state solution reported there meets the IPOPT stopping test at the scaled tolerance above.
 
@@ -106,5 +105,4 @@ The lower-flow condition converged from both starts to the same capture, and its
 \paragraph{Computational-cost measurement.}
 % E10: timing protocol
 Three sequential fresh-initialization Case 3C runs characterize cost at the coarse mesh and tolerance settings.
-Each run uses one thread on a shared Linux machine with an AMD Ryzen 9 5900XT processor (16 physical cores, about 31 GB RAM), CPython 3.13.13, NumPy 2.4.4 and SciPy 1.17.1.
-BVP wall and CPU times cover the solver call; total wall time adds Henry initialization, phase-profile evaluation and export, and peak resident memory includes imported libraries.
+Each run uses one thread of an AMD Ryzen 9 5900XT processor; BVP wall time covers the solver call.

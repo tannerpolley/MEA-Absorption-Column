@@ -182,7 +182,6 @@ Reaction enthalpies follow from the temperature derivatives of the five equilibr
 Flows and mixture properties at each axial position determine phase velocities, liquid holdup and effective interfacial area.
 The correlations below use the EOS phase densities together with viscosity, surface tension and diffusivity correlations on the bases in \cref{sec:properties}.
 The hydraulic calculation requires positive properties and $0<h_L<\epsilon$, where $h_L$ and $\epsilon$ are liquid holdup and bed void fraction.
-In the nine-species model a pressure-drop correlation is evaluated only to check the hydraulic operating range, and pressure is held constant in the balances.
 
 
 \paragraph{Hydraulic quantities.}
@@ -197,7 +196,8 @@ u^{\vap} &= \frac{\molarflow^{\vap}_{T}}{A \,\rho^{\vap}_{ \text{mol}}}
 
 The effective interfacial area converts packed-bed geometry and liquid wetting into available transfer area per bed volume.
 It depends on liquid density, surface tension, superficial velocity, and packing geometry.
-The adopted expression follows the form reported by Tsai~\cite{Tsai2010}; \cref{tab:transport-applicability} compares its coefficients and source range.
+The adopted expression has the form of Tsai~\cite{Tsai2010}, Eq.~6.10, whose coefficients are 1.34 and 0.116.
+The coefficients 1.42 and 0.12 used here are those Chinen et al.\ \cite{Chinen2018} fitted simultaneously with their mass-transfer and kinetic parameters (Supporting Information, Table S3); \cref{tab:transport-applicability} gives the Tsai source range.
 \begin{align}
 a_e
 &= 1.42\,a_p\left[\frac{\rho^{\liq}}{\sigma^{\liq}}\,g^{1/3}\left(\frac{u^{\liq}\epsilon}{a_p}\right)^{4/3}\right]^{0.12} && \left(\unit{m^{-1}}\right)
@@ -237,7 +237,7 @@ k^{\vap}_i &= \frac{C^{\vap}}{R\,T^{\vap}}
 \end{align}
 
 Here \(d_h=4\epsilon/a_p\) is the hydraulic diameter; \(\rho^{\liq}\) and \(\rho^{\vap}\) are phase mass densities.
-The adopted packing coefficients are \(C_L=0.203\) and \(C^{\vap}=0.35\).
+The adopted packing coefficients are \(C_L=0.203\) and \(C^{\vap}=0.35\), from the same fit (Chinen et al.\ \cite{Chinen2018}, Supporting Information, Table S3).
 
 
 The overall heat-transfer coefficient is estimated with the Chilton--Colburn analogy:
