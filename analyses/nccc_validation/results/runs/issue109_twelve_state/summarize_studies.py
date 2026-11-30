@@ -156,6 +156,16 @@ def attempt_inventory():
         for log in sorted(directory.rglob("n*.log")):
             times = TIME.search(log.read_text())
             if times is None:
+                interruption_path = log.parent / "interruption.json"
+                if interruption_path.exists():
+                    interruption = read(interruption_path)
+                    if interruption["stdout_stderr"] == log.name:
+                        inventory[str(log)] = dict(
+                            attempt_path=str(log.parent / interruption["attempt"]),
+                            exit_code=interruption["campaign_exit_code"],
+                            cpu_s=None, wall_s=None, failure=interruption["campaign_stop"],
+                            interruption=str(interruption_path),
+                        )
                 continue
             wall, user, system, rss, exit_code = times.groups()
             path = log.with_suffix("") / "attempt.json"
@@ -172,7 +182,9 @@ def attempt_inventory():
                 physical_checks=(attempt.get("physical_certification") or {}).get("scope"),
                 failure={key: failure.get(key) for key in ("kind", "phase", "message")} if failure else None,
             )
-    dump(RUN / "attempts.json", dict(attempts=inventory, cpu_hours=math.fsum(row["cpu_s"] for row in inventory.values()) / 3600))
+    cpu_hours = math.fsum(row["cpu_s"] for row in inventory.values() if row["cpu_s"] is not None) / 3600
+    dump(RUN / "attempts.json", dict(attempts=inventory, cpu_hours=cpu_hours,
+                                    untimed_attempts=sum(row["cpu_s"] is None for row in inventory.values())))
     return inventory
 
 
@@ -198,7 +210,8 @@ def main():
     attempts = attempt_inventory()
     print("Accepted 129-node film and case pairs", sum(r["runs"][-1] is not None for films in summary["films"].values() for r in films))
     print("Matched sensitivity responses", {study: sum(r["response"] is not None for r in records) for study, records in rows.items()})
-    print("Completed attempts", len(attempts), "CPU hours", math.fsum(a["cpu_s"] for a in attempts.values()) / 3600)
+    print("Retained attempts", len(attempts), "Recorded CPU hours",
+          math.fsum(a["cpu_s"] for a in attempts.values() if a["cpu_s"] is not None) / 3600)
 
 
 if __name__ == "__main__":

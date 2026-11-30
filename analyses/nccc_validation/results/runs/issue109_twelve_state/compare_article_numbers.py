@@ -143,8 +143,10 @@ def main():
         (f"{RESULTS}:192", "manifold_case_3c_reference_flow_capture", "%"),
         (f"{CONCLUSION}:9", "mae", "pp"),
         (f"{CONCLUSION}:11", "case_7c_upper_liquid_error_range", "K"),
+        (f"{CONCLUSION}:11", "case_7c_lead_mesh_change", "pp"),
         (f"{ABSTRACT}:96", "mae", "pp"),
         (f"{ABSTRACT}:97", "case_7c_upper_liquid_error_range", "K"),
+        (f"{ABSTRACT}:97", "case_7c_lead_mesh_change", "pp"),
     )
     for locator, key, unit in mappings:
         previous = [148, 585] if key == "runtime_range_129" else old[key]
@@ -209,8 +211,12 @@ def main():
         for i, (previous, current) in enumerate(zip(original["films"][film], updated["films"][film], strict=True), 14):
             append(f"{LATEX / 'tables/twelve_state_capture.tex'}:{i}", f"{current['case']}_{film}_capture_129", "%",
                    previous["capture_pct"][-1], current["capture_pct"][-1])
-        append(f"{LATEX / 'tables/twelve_state_capture.tex'}:25", f"{film}_capture_MAE_by_mesh", "pp",
-               original["mean_absolute_error_1C_to_7C_pp"][film], updated["mean_absolute_error_1C_to_7C_pp"][film])
+        for line, nodes in enumerate(original["axial_nodes"], 23):
+            old_mae = original["mean_absolute_error_1C_to_7C_pp"][film][line - 23]
+            new_mae = None
+            if nodes in updated["axial_nodes"]:
+                new_mae = updated["mean_absolute_error_1C_to_7C_pp"][film][updated["axial_nodes"].index(nodes)]
+            append(f"{LATEX / 'tables/twelve_state_capture.tex'}:{line}", f"{film}_capture_MAE_{nodes}", "pp", old_mae, new_mae)
         old_taps, new_taps = (read(directory / "tap_temperatures.json")["all_taps"] for directory in (ENHANCEMENT, RUN))
         for line, phase in ((29, "liquid"), (30, "vapor")):
             key = f"{film}_{phase}_K"

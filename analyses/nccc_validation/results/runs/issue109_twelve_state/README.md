@@ -76,3 +76,19 @@ The 0.275 loading case initially stopped during interface initialization. It eva
 At multipliers 0.95 and 1.05, the MEA–water binary law changes capture by −1.062 and +1.001 points, and the CO₂–water law by −0.539 and +0.528 points. The R4 equilibrium constant gives +0.444 and −0.430 points. R5 gives +0.648 and −0.634 points. The largest change of a capture response between 65 and 129 nodes is 0.00030 points. The largest sampled peak-temperature shifts also come from the MEA–water law, −0.251 and +0.243 K. These are one-at-a-time predictions at the declared perturbation sizes. The study does not estimate parameter uncertainty.
 
 The byte-identical parameter and reaction copies reproduce 86.83% capture at both meshes at 0.01% printing precision. The selected parameters preserve their original fit-A identities in the baseline and identify each altered coefficient and reaction in the corresponding perturbation.
+
+## Case 3C transport sensitivity
+
+At multipliers 0.9 and 1.1, viscosity changes capture by +0.666 and −0.654 points, free molecular CO₂ diffusivity by +0.577 and −0.593 points, and the liquid-side CO₂ coefficient by −1.874 and +1.439 points. The largest change across the two meshes is 0.00021 points. The sampled peak-temperature shifts are at most 0.203 K.
+
+At the 1.1 diffusivity multiplier the median manifold resistance increases by 7.9% and the kinetic resistance falls by 2.9%, evaluated on matched axial nodes. The change in liquid resistance runs through both film thickness and conductance. The lower capture predicted by the higher diffusivity comes with higher manifold resistance in this finite-rate film. The transport closures remain correlated inputs, and these discrete responses are conditional on the selected model and feed.
+
+The original 129-node transport unity run ended with campaign exit 143 (SIGTERM). The prepared attempt has no returned profile or numerical residual, and the signal sender is unidentified. Its request, empty worker log and interruption record remain in `analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/unity_1.0/`. The unchanged restart from the same accepted 65-node seed converged in 121 s and passed full physical certification. The three explicit unity multipliers reproduce 86.83% capture on both meshes at 0.01% printing precision. The fixed-state check in `tests/test_conserved_assembly.py` compares the residual vector and implied liquid CO₂ flux exactly and verifies that increasing `k_L` increases the liquid flux at that fixed state.
+
+## Numerical and runtime checks
+
+The retained comparison contains 28 baseline film and case pairs, 43 perturbation or control pairs, and the 3C design at both meshes. All 144 selected results meet the scaled numerical stopping criterion. Full physical certificates accompany 130 results, and the enhancement-specific material, energy, interface, boundary and original-bound checks accompany the other 14.
+
+The inventory contains 240 new attempts, including the original 1C feed start, the 0.275 initialization refusal and the interrupted transport control. The 239 timed attempts used 6.12 CPU-hours. The untimed attempt ran for at most about two minutes before the interruption was observed. New 129-node runs took 89–579 s wall time. The individual timings and failure records are in `attempts.json`. This campaign used the shared machine, and the separately controlled timing study is #21.
+
+The complete test suite passed 349 tests with two warnings. The final Engine integration check passed the wheel identity and package-mode checks. The matched-grid check verified that the two resolutions of each comparison used the same physical inputs, model and dependency identities.

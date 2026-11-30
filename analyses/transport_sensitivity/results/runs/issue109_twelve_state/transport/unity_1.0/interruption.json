@@ -1,0 +1,17 @@
+{
+  "attempt": "n129/attempt.json",
+  "request": "n129.request.json",
+  "stdout_stderr": "n129.log",
+  "campaign_exit_code": 143,
+  "campaign_stop": "SIGTERM",
+  "signal_sender": null,
+  "last_retained_stage": "prepared",
+  "last_retained_stage_utc": "2026-11-30T21:50:35Z",
+  "confirmed_stopped_by_utc": "2026-11-30T21:52:40Z",
+  "candidate_available": false,
+  "scaled_residual_inf": null,
+  "elapsed_s": null,
+  "cpu_s": null,
+  "retry_hypothesis": "The same 129-node equations and accepted 65-node seed can converge when the command is uninterrupted.",
+  "retry_request": "interrupted_restart/n129.request.json"
+}

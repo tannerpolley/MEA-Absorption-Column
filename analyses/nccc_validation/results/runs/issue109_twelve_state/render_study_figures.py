@@ -70,13 +70,14 @@ def render_responses(directory, study, rows):
     fig, axes = plt.subplots(1, 2, sharey=True, figsize=(6.25, 3.2), layout="constrained")
     for ax, field, title in zip(
         axes, fields,
-        ("Capture change (percentage points)", "Peak liquid temperature change (K)"), strict=True,
+        ("Capture change\n(percentage points)", "Peak liquid temperature\nchange (K)"), strict=True,
     ):
         ax.axvline(0., color="0.45", lw=.8, ls=":")
         for n, marker, face in ((65, "s", "none"), (129, "o", "#0072B2")):
             plotted = [row for row in rows if int(row["nodes"]) == n and row["quantity"] != "unity"]
             ax.plot([float(row[field]) for row in plotted], range(len(plotted)), linestyle="none",
-                    color="#0072B2", marker=marker, markerfacecolor=face, label=f"{n} nodes")
+                    color="#0072B2", marker=marker, markerfacecolor=face,
+                    markersize=6.5 if n == 65 else 5., label=f"{n} nodes")
         ax.set_yticks(range(len(plotted)), [label(row) for row in plotted])
         ax.set_xlabel(title)
         ax.xaxis.set_major_locator(MaxNLocator(5))
