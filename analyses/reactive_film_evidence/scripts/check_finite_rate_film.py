@@ -13,7 +13,7 @@ from mea_absorption_column.Properties.Thermophysical_Properties import henrys_la
 from mea_absorption_column.Properties.Transport_Properties import diffusivity, viscosity
 from mea_absorption_column.Thermodynamics.casadi_reactive import build_loading_path_function
 from mea_absorption_column.Transport.Enhancement_Factor import (
-    CO2_CONCENTRATION_DIVISOR, explicit_enhancement_expression, hatta_expression,
+    explicit_enhancement_expression, hatta_expression,
 )
 from mea_absorption_column.Transport.Reactive_Film import (
     binary_diffusivities_from_species, constrained_onsager_mobility,
@@ -74,7 +74,7 @@ def gaspar(output, z, temperature, c, d, f_bulk, f_interface):
         y = brentq(lambda y: enhancement(y) - ha * np.sqrt(y) * (ci - equilibrium(y)) / drive,
                    y_infinity, 1.)
         explicit = explicit_enhancement_expression(ha, db, mea, di, meah, di, carbamate,
-                                                   da, co2 / CO2_CONCENTRATION_DIVISOR)
+                                                   da, co2)
         ideal_film = compare(q, table, REFINEMENTS[1], 1., da, ha_unit_kl[0] / ha, ci)
         record(output, "gaspar", film=FILMS[0], z_m=z, Ha=ha,
                Ha_over_Einf=ha / enhancement(y_infinity), E_general=enhancement(y),
