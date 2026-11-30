@@ -39,3 +39,20 @@ The pinned Engine commit is `10b6a052768833e38cb6ee24ebe2098fa1dd5834` and its w
 The N₂O Henry Case 1C feed start at 17 trapezoidal nodes stopped in IPOPT restoration after 34 iterations. Its primal residual plateau was 0.048 against the 10⁻⁷ target. The unscaled liquid-water balance defect was 0.303 mol/s in cell 8, near z/H = 0.5, against 64.66 mol/s inlet liquid water. The other material rows, interface equations and original bounds did not account for that defect.
 
 To test start dependence, the same inputs were solved at 17 upwind nodes and then used to initialize the unchanged 17-node trapezoidal problem. The upwind start reproduced the archived 18-iteration solve. The trapezoidal retry converged in five iterations with scaled residual 5.25 × 10⁻⁸ and liquid-water conservation restored. This locates the failure in the feed-start path to an infeasible restoration endpoint. The retry uses the public retained-profile check. The initial attempt, upwind probe and trapezoidal retry remain under `baseline/finite_rate/1C/`.
+
+## Baseline results
+
+All 28 case and film comparisons have 65- and 129-node values. All accepted finite-rate and manifold profiles passed full physical certification. The enhancement profiles passed the available material, energy, interface, boundary and original-bound checks. The public enhancement calculation does not provide the full physical certificate.
+
+| Film | Capture MAE at 65 nodes (pp) | Capture MAE at 129 nodes (pp) | Change (pp) |
+| --- | ---: | ---: | ---: |
+| Finite rate, ePC-SAFT Henry | 3.8514 | 3.8507 | −0.0008 |
+| Finite rate, N₂O Henry | 3.9220 | 3.9202 | −0.0018 |
+| Equilibrium manifold | 4.6983 | 4.6914 | −0.0070 |
+| Enhancement reference | 6.8872 | 6.8848 | −0.0024 |
+
+For the lead film, 3C capture is 86.8256% at 129 nodes, 2.6744 points below observation and 0.00008 points above its 65-node value. Case 7C gives 70.4815%, 5.9185 points below observation and 0.00407 points above its 65-node value. Its upper four liquid temperatures are 16.83–25.12 K above the observed taps. Refinement verifies the numerical scale of these predictions. The NCCC comparisons test physical agreement on the stated wet-flow reading and fixed packing and inlet conditions.
+
+The slowest baseline solve was enhancement 5C at 129 nodes, 577 s with 58 IPOPT iterations and a final scaled residual of 1.70 × 10⁻⁹. Its constraint and Jacobian evaluations took 226 and 346 s. The 65-node solve took 137 s with 27 iterations. The larger graph and more iterations account for the runtime increase. The figures and table consume the 129-node predictions and the 65-node values remain available as a paired error check.
+
+The article comparison CSV locates the original statements in `d1e4899`. The LaTeX build used a disposable copy and its prescribed Better BibTeX projection. The same overfull box at line 106 appeared in both the base and revised builds. The revised table and figure added no warnings.

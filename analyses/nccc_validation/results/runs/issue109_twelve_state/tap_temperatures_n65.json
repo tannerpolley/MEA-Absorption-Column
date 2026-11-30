@@ -1,0 +1,566 @@
+{
+ "source_taps": "analyses/nccc_validation/results/runs/fitA_article_20261128/temperature_tap_comparison.csv",
+ "nodes": 65,
+ "all_taps": {
+  "nine_species_liquid_K": {
+   "taps": 30,
+   "rmse_K": 9.035361919120408,
+   "bias_K": 4.909043472164869,
+   "max_abs_K": 24.239522794428183
+  },
+  "finite_rate_liquid_K": {
+   "taps": 35,
+   "rmse_K": 8.335928600020388,
+   "bias_K": 4.0441686479174,
+   "max_abs_K": 25.003489344129946
+  },
+  "finite_rate_vapor_K": {
+   "taps": 35,
+   "rmse_K": 9.61308007630404,
+   "bias_K": 2.402135670206907,
+   "max_abs_K": 24.924403862071813
+  },
+  "finite_rate_epcsaft_henry_liquid_K": {
+   "taps": 35,
+   "rmse_K": 8.570085191386914,
+   "bias_K": 4.5205980427686265,
+   "max_abs_K": 25.12395712087624
+  },
+  "finite_rate_epcsaft_henry_vapor_K": {
+   "taps": 35,
+   "rmse_K": 9.81998672429674,
+   "bias_K": 2.8481113571965744,
+   "max_abs_K": 25.047334634854735
+  },
+  "manifold_liquid_K": {
+   "taps": 35,
+   "rmse_K": 8.562589883511816,
+   "bias_K": 4.690002562555345,
+   "max_abs_K": 24.754502016654385
+  },
+  "manifold_vapor_K": {
+   "taps": 35,
+   "rmse_K": 9.835941465648567,
+   "bias_K": 2.9789008040995846,
+   "max_abs_K": 24.67828690690942
+  },
+  "enhancement_liquid_K": {
+   "taps": 35,
+   "rmse_K": 9.766266965539957,
+   "bias_K": 6.399601260633124,
+   "max_abs_K": 25.061470013733924
+  },
+  "enhancement_vapor_K": {
+   "taps": 35,
+   "rmse_K": 11.044708491641789,
+   "bias_K": 4.353977988836657,
+   "max_abs_K": 25.01438915770416
+  }
+ },
+ "taps_with_nine_species_prediction": {
+  "nine_species_liquid_K": {
+   "taps": 30,
+   "rmse_K": 9.035361919120408,
+   "bias_K": 4.909043472164869,
+   "max_abs_K": 24.239522794428183
+  },
+  "finite_rate_liquid_K": {
+   "taps": 30,
+   "rmse_K": 8.875834909269834,
+   "bias_K": 4.57501207574049,
+   "max_abs_K": 25.003489344129946
+  },
+  "finite_rate_vapor_K": {
+   "taps": 30,
+   "rmse_K": 10.098623128578074,
+   "bias_K": 2.9188645950531833,
+   "max_abs_K": 24.924403862071813
+  },
+  "finite_rate_epcsaft_henry_liquid_K": {
+   "taps": 30,
+   "rmse_K": 9.093357778352853,
+   "bias_K": 5.007387210811014,
+   "max_abs_K": 25.12395712087624
+  },
+  "finite_rate_epcsaft_henry_vapor_K": {
+   "taps": 30,
+   "rmse_K": 10.292053887534252,
+   "bias_K": 3.3255515866406804,
+   "max_abs_K": 25.047334634854735
+  },
+  "manifold_liquid_K": {
+   "taps": 30,
+   "rmse_K": 9.060794860415792,
+   "bias_K": 5.139775446851106,
+   "max_abs_K": 24.754502016654385
+  },
+  "manifold_vapor_K": {
+   "taps": 30,
+   "rmse_K": 10.284633381501507,
+   "bias_K": 3.423620095898345,
+   "max_abs_K": 24.67828690690942
+  },
+  "enhancement_liquid_K": {
+   "taps": 30,
+   "rmse_K": 10.314496389879492,
+   "bias_K": 7.036759834071489,
+   "max_abs_K": 25.061470013733924
+  },
+  "enhancement_vapor_K": {
+   "taps": 30,
+   "rmse_K": 11.530909393754913,
+   "bias_K": 5.0274177212093525,
+   "max_abs_K": 25.01438915770416
+  }
+ },
+ "taps_with_nine_species_prediction_without_7C": {
+  "nine_species_liquid_K": {
+   "taps": 25,
+   "rmse_K": 6.1928259987224346,
+   "bias_K": 2.9166630451318794,
+   "max_abs_K": 12.090629897544034
+  },
+  "finite_rate_liquid_K": {
+   "taps": 25,
+   "rmse_K": 5.697526525089462,
+   "bias_K": 2.431975640819658,
+   "max_abs_K": 9.495744547615061
+  },
+  "finite_rate_vapor_K": {
+   "taps": 25,
+   "rmse_K": 7.490375485192054,
+   "bias_K": 0.8911513661733101,
+   "max_abs_K": 15.800000000000011
+  },
+  "finite_rate_epcsaft_henry_liquid_K": {
+   "taps": 25,
+   "rmse_K": 6.017825009358918,
+   "bias_K": 2.923337379870343,
+   "max_abs_K": 9.984671806446045
+  },
+  "finite_rate_epcsaft_henry_vapor_K": {
+   "taps": 25,
+   "rmse_K": 7.7395065961704335,
+   "bias_K": 1.354370755614391,
+   "max_abs_K": 15.800000000000011
+  },
+  "manifold_liquid_K": {
+   "taps": 25,
+   "rmse_K": 6.107386752883464,
+   "bias_K": 3.124572184059757,
+   "max_abs_K": 10.32178023022567
+  },
+  "manifold_vapor_K": {
+   "taps": 25,
+   "rmse_K": 7.83944203296412,
+   "bias_K": 1.5160063862278252,
+   "max_abs_K": 15.800000000000011
+  },
+  "enhancement_liquid_K": {
+   "taps": 25,
+   "rmse_K": 7.823275661962351,
+   "bias_K": 5.227644082601725,
+   "max_abs_K": 14.997373839501108
+  },
+  "enhancement_vapor_K": {
+   "taps": 25,
+   "rmse_K": 9.419190764104124,
+   "bias_K": 3.296314419499572,
+   "max_abs_K": 15.79999998515035
+  }
+ },
+ "by_case": {
+  "1C": {
+   "nine_species_liquid_K": {
+    "taps": 0,
+    "rmse_K": null,
+    "bias_K": null,
+    "max_abs_K": null
+   },
+   "finite_rate_liquid_K": {
+    "taps": 5,
+    "rmse_K": 3.7055724730177366,
+    "bias_K": 0.8591080809788536,
+    "max_abs_K": 5.991434247016514
+   },
+   "finite_rate_vapor_K": {
+    "taps": 5,
+    "rmse_K": 5.9148985887945615,
+    "bias_K": -0.6982378788707478,
+    "max_abs_K": 11.900000000000034
+   },
+   "finite_rate_epcsaft_henry_liquid_K": {
+    "taps": 5,
+    "rmse_K": 4.241413349653968,
+    "bias_K": 1.5998630345143057,
+    "max_abs_K": 7.2792147676873356
+   },
+   "finite_rate_epcsaft_henry_vapor_K": {
+    "taps": 5,
+    "rmse_K": 6.2822556071920586,
+    "bias_K": -0.016530019468063983,
+    "max_abs_K": 11.900000000000034
+   },
+   "manifold_liquid_K": {
+    "taps": 5,
+    "rmse_K": 4.542862267041442,
+    "bias_K": 1.9913652567807845,
+    "max_abs_K": 7.999823191532528
+   },
+   "manifold_vapor_K": {
+    "taps": 5,
+    "rmse_K": 6.52519033119215,
+    "bias_K": 0.31058505330702246,
+    "max_abs_K": 11.900000000000034
+   },
+   "enhancement_liquid_K": {
+    "taps": 5,
+    "rmse_K": 5.415420430064194,
+    "bias_K": 2.5766498200029333,
+    "max_abs_K": 11.522997743882229
+   },
+   "enhancement_vapor_K": {
+    "taps": 5,
+    "rmse_K": 7.491853640822017,
+    "bias_K": 0.3133395946004839,
+    "max_abs_K": 11.899999998342082
+   }
+  },
+  "2C": {
+   "nine_species_liquid_K": {
+    "taps": 5,
+    "rmse_K": 4.753644988953747,
+    "bias_K": 0.7166297785701318,
+    "max_abs_K": 8.87922362194729
+   },
+   "finite_rate_liquid_K": {
+    "taps": 5,
+    "rmse_K": 3.575277371190014,
+    "bias_K": 0.20074564174185525,
+    "max_abs_K": 5.5878210875624745
+   },
+   "finite_rate_vapor_K": {
+    "taps": 5,
+    "rmse_K": 5.728319154448877,
+    "bias_K": -1.2802462128411094,
+    "max_abs_K": 11.699999999999989
+   },
+   "finite_rate_epcsaft_henry_liquid_K": {
+    "taps": 5,
+    "rmse_K": 3.9198302149166335,
+    "bias_K": 0.9755318438946119,
+    "max_abs_K": 6.474701547173311
+   },
+   "finite_rate_epcsaft_henry_vapor_K": {
+    "taps": 5,
+    "rmse_K": 5.9491640791152545,
+    "bias_K": -0.5502900777271066,
+    "max_abs_K": 11.699999999999989
+   },
+   "manifold_liquid_K": {
+    "taps": 5,
+    "rmse_K": 4.141678686280869,
+    "bias_K": 1.4250080269289924,
+    "max_abs_K": 7.044800673248403
+   },
+   "manifold_vapor_K": {
+    "taps": 5,
+    "rmse_K": 6.129246340940023,
+    "bias_K": -0.15521953511671427,
+    "max_abs_K": 11.699999999999989
+   },
+   "enhancement_liquid_K": {
+    "taps": 5,
+    "rmse_K": 6.061083274329079,
+    "bias_K": 3.222960821064146,
+    "max_abs_K": 12.145557883342633
+   },
+   "enhancement_vapor_K": {
+    "taps": 5,
+    "rmse_K": 7.789324004438196,
+    "bias_K": 1.2089001549813703,
+    "max_abs_K": 11.699999999803538
+   }
+  },
+  "3C": {
+   "nine_species_liquid_K": {
+    "taps": 5,
+    "rmse_K": 4.690681014516511,
+    "bias_K": 1.3618233127268127,
+    "max_abs_K": 7.8525631461118905
+   },
+   "finite_rate_liquid_K": {
+    "taps": 5,
+    "rmse_K": 3.775531515808875,
+    "bias_K": 0.4251126114788576,
+    "max_abs_K": 6.181864874997245
+   },
+   "finite_rate_vapor_K": {
+    "taps": 5,
+    "rmse_K": 6.418186680865769,
+    "bias_K": -1.2445177526379099,
+    "max_abs_K": 13.399999999999977
+   },
+   "finite_rate_epcsaft_henry_liquid_K": {
+    "taps": 5,
+    "rmse_K": 3.9684954940212314,
+    "bias_K": 0.8697847577496077,
+    "max_abs_K": 6.06583616307023
+   },
+   "finite_rate_epcsaft_henry_vapor_K": {
+    "taps": 5,
+    "rmse_K": 6.5356409404496745,
+    "bias_K": -0.8258979391955676,
+    "max_abs_K": 13.399999999999977
+   },
+   "manifold_liquid_K": {
+    "taps": 5,
+    "rmse_K": 3.9559286308091224,
+    "bias_K": 0.9237399389227449,
+    "max_abs_K": 5.878423497624169
+   },
+   "manifold_vapor_K": {
+    "taps": 5,
+    "rmse_K": 6.562741399820223,
+    "bias_K": -0.8051766415414022,
+    "max_abs_K": 13.399999999999977
+   },
+   "enhancement_liquid_K": {
+    "taps": 5,
+    "rmse_K": 6.011407360023859,
+    "bias_K": 3.5541007792819186,
+    "max_abs_K": 10.701617120852234
+   },
+   "enhancement_vapor_K": {
+    "taps": 5,
+    "rmse_K": 8.152730533275973,
+    "bias_K": 1.4725663982065953,
+    "max_abs_K": 13.39999999773346
+   }
+  },
+  "4C": {
+   "nine_species_liquid_K": {
+    "taps": 5,
+    "rmse_K": 7.652693423207392,
+    "bias_K": 4.507525422736751,
+    "max_abs_K": 11.965847143382405
+   },
+   "finite_rate_liquid_K": {
+    "taps": 5,
+    "rmse_K": 7.023719393693268,
+    "bias_K": 3.8422896460567015,
+    "max_abs_K": 9.495744547615061
+   },
+   "finite_rate_vapor_K": {
+    "taps": 5,
+    "rmse_K": 9.233500842126833,
+    "bias_K": 1.9284379139143197,
+    "max_abs_K": 15.800000000000011
+   },
+   "finite_rate_epcsaft_henry_liquid_K": {
+    "taps": 5,
+    "rmse_K": 7.300307290677666,
+    "bias_K": 4.180412274538651,
+    "max_abs_K": 9.8092058953834
+   },
+   "finite_rate_epcsaft_henry_vapor_K": {
+    "taps": 5,
+    "rmse_K": 9.449244532149306,
+    "bias_K": 2.246291923161505,
+    "max_abs_K": 15.800000000000011
+   },
+   "manifold_liquid_K": {
+    "taps": 5,
+    "rmse_K": 7.168081451345531,
+    "bias_K": 4.093200729710565,
+    "max_abs_K": 9.845052865046625
+   },
+   "manifold_vapor_K": {
+    "taps": 5,
+    "rmse_K": 9.3801778763265,
+    "bias_K": 2.1300053808000143,
+    "max_abs_K": 15.800000000000011
+   },
+   "enhancement_liquid_K": {
+    "taps": 5,
+    "rmse_K": 9.460759824457083,
+    "bias_K": 6.934405039918704,
+    "max_abs_K": 14.997373839501108
+   },
+   "enhancement_vapor_K": {
+    "taps": 5,
+    "rmse_K": 11.445542758520304,
+    "bias_K": 4.576917350041834,
+    "max_abs_K": 15.79999998515035
+   }
+  },
+  "5C": {
+   "nine_species_liquid_K": {
+    "taps": 5,
+    "rmse_K": 7.857653377815006,
+    "bias_K": 4.794683262460069,
+    "max_abs_K": 12.090629897544034
+   },
+   "finite_rate_liquid_K": {
+    "taps": 5,
+    "rmse_K": 7.5860250004066625,
+    "bias_K": 4.325097498935884,
+    "max_abs_K": 9.345100814531065
+   },
+   "finite_rate_vapor_K": {
+    "taps": 5,
+    "rmse_K": 9.129735671700775,
+    "bias_K": 2.801903019114036,
+    "max_abs_K": 14.300000000000011
+   },
+   "finite_rate_epcsaft_henry_liquid_K": {
+    "taps": 5,
+    "rmse_K": 8.037029450430044,
+    "bias_K": 4.871458565530031,
+    "max_abs_K": 9.984671806446045
+   },
+   "finite_rate_epcsaft_henry_vapor_K": {
+    "taps": 5,
+    "rmse_K": 9.522965694544512,
+    "bias_K": 3.315304613200374,
+    "max_abs_K": 14.300000000000011
+   },
+   "manifold_liquid_K": {
+    "taps": 5,
+    "rmse_K": 8.160164260096195,
+    "bias_K": 5.084935854200762,
+    "max_abs_K": 10.32178023022567
+   },
+   "manifold_vapor_K": {
+    "taps": 5,
+    "rmse_K": 9.663514782982839,
+    "bias_K": 3.4865732451323765,
+    "max_abs_K": 14.300000000000011
+   },
+   "enhancement_liquid_K": {
+    "taps": 5,
+    "rmse_K": 9.351755732224092,
+    "bias_K": 6.740769418357206,
+    "max_abs_K": 14.538483165350726
+   },
+   "enhancement_vapor_K": {
+    "taps": 5,
+    "rmse_K": 10.94994138132173,
+    "bias_K": 4.796713172093132,
+    "max_abs_K": 14.299999998626788
+   }
+  },
+  "6C": {
+   "nine_species_liquid_K": {
+    "taps": 5,
+    "rmse_K": 5.181641338014682,
+    "bias_K": 3.202653449165632,
+    "max_abs_K": 6.271306374133701
+   },
+   "finite_rate_liquid_K": {
+    "taps": 5,
+    "rmse_K": 5.32835683720063,
+    "bias_K": 3.36663280588499,
+    "max_abs_K": 6.359445747716734
+   },
+   "finite_rate_vapor_K": {
+    "taps": 5,
+    "rmse_K": 6.157292643969362,
+    "bias_K": 2.2501798633172143,
+    "max_abs_K": 9.0
+   },
+   "finite_rate_epcsaft_henry_liquid_K": {
+    "taps": 5,
+    "rmse_K": 5.662926354022874,
+    "bias_K": 3.7194994576388125,
+    "max_abs_K": 6.831173653032181
+   },
+   "finite_rate_epcsaft_henry_vapor_K": {
+    "taps": 5,
+    "rmse_K": 6.435647455406944,
+    "bias_K": 2.58644525863275,
+    "max_abs_K": 9.0
+   },
+   "manifold_liquid_K": {
+    "taps": 5,
+    "rmse_K": 5.977317009257446,
+    "bias_K": 4.095976370535721,
+    "max_abs_K": 7.140614141987271
+   },
+   "manifold_vapor_K": {
+    "taps": 5,
+    "rmse_K": 6.728726967244934,
+    "bias_K": 2.9238494818648517,
+    "max_abs_K": 9.0
+   },
+   "enhancement_liquid_K": {
+    "taps": 5,
+    "rmse_K": 7.495541993579533,
+    "bias_K": 5.685984354386653,
+    "max_abs_K": 8.905527369518154
+   },
+   "enhancement_vapor_K": {
+    "taps": 5,
+    "rmse_K": 8.097130625542375,
+    "bias_K": 4.426475022174929,
+    "max_abs_K": 9.0
+   }
+  },
+  "7C": {
+   "nine_species_liquid_K": {
+    "taps": 5,
+    "rmse_K": 17.264736337537414,
+    "bias_K": 14.870945607329816,
+    "max_abs_K": 24.239522794428183
+   },
+   "finite_rate_liquid_K": {
+    "taps": 5,
+    "rmse_K": 17.617424031315934,
+    "bias_K": 15.290194250344655,
+    "max_abs_K": 25.003489344129946
+   },
+   "finite_rate_vapor_K": {
+    "taps": 5,
+    "rmse_K": 18.203420283355587,
+    "bias_K": 13.057430739452547,
+    "max_abs_K": 24.924403862071813
+   },
+   "finite_rate_epcsaft_henry_liquid_K": {
+    "taps": 5,
+    "rmse_K": 17.75003788431038,
+    "bias_K": 15.427636365514365,
+    "max_abs_K": 25.12395712087624
+   },
+   "finite_rate_epcsaft_henry_vapor_K": {
+    "taps": 5,
+    "rmse_K": 18.331896453521257,
+    "bias_K": 13.18145574177213,
+    "max_abs_K": 25.047334634854735
+   },
+   "manifold_liquid_K": {
+    "taps": 5,
+    "rmse_K": 17.495346703302033,
+    "bias_K": 15.21579176080785,
+    "max_abs_K": 24.754502016654385
+   },
+   "manifold_vapor_K": {
+    "taps": 5,
+    "rmse_K": 18.093033073820088,
+    "bias_K": 12.961688644250945,
+    "max_abs_K": 24.67828690690942
+   },
+   "enhancement_liquid_K": {
+    "taps": 5,
+    "rmse_K": 18.229503675244704,
+    "bias_K": 16.082338591420307,
+    "max_abs_K": 25.061470013733924
+   },
+   "enhancement_vapor_K": {
+    "taps": 5,
+    "rmse_K": 18.819284136996,
+    "bias_K": 13.682934229758256,
+    "max_abs_K": 25.01438915770416
+   }
+  }
+ }
+}

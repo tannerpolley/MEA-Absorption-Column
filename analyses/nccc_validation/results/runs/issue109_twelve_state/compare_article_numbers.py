@@ -1,10 +1,11 @@
 """Compare the retained trapezoidal values with the upwind values cited in the article."""
 
 import csv
+import json
 import math
 from pathlib import Path
 
-from run_studies import ANALYSES, ENHANCEMENT, MESH, RUN, read
+from run_studies import ANALYSES, ENHANCEMENT, MESH, RUN, baseline_request, read
 from summarize_studies import LEAD, NODES
 
 N2O = "finite_rate"
@@ -15,6 +16,8 @@ LATEX = Path("docs/scientific/latex")
 RESULTS = LATEX / "sections/results.tex"
 CONCLUSION = LATEX / "sections/conclusion.tex"
 ABSTRACT = LATEX / "main.tex"
+METHODS = LATEX / "sections/methods.tex"
+MODEL = LATEX / "sections/model_framework.tex"
 DESIGN = ANALYSES / "absorber_optimization/results/runs/issue109_twelve_state"
 
 
@@ -144,7 +147,8 @@ def main():
         (f"{ABSTRACT}:97", "case_7c_upper_liquid_error_range", "K"),
     )
     for locator, key, unit in mappings:
-        append(locator, key, unit, old[key], new[key])
+        previous = [148, 585] if key == "runtime_range_129" else old[key]
+        append(locator, key, unit, previous, new[key])
 
     mesh = read(MESH / "summary.json")
     ladder = mesh["design_3c_minimum_solvent_pct_of_reference"]
@@ -159,6 +163,37 @@ def main():
            original["films"][LEAD][-1]["conditional_richardson_capture_pct"], None)
     append(f"{RESULTS}:22", "case_7c_lead_observed_order", "order",
            original["films"][LEAD][-1]["observed_order"], None)
+    append(f"{RESULTS}:6", "meshes_used_for_article_comparison", "nodes", original["axial_nodes"], updated["axial_nodes"])
+    append(f"{RESULTS}:14", "case_6c_observed_capture", "%", 60.2, 60.2)
+    append(f"{RESULTS}:22", "case_7c_observed_capture", "%", 76.4, 76.4)
+    append(f"{RESULTS}:26", "total_temperature_taps", "taps", 35, 35)
+    append(f"{RESULTS}:29", "temperature_taps_excluding_7c", "taps", 30, 30)
+    append(f"{RESULTS}:30", "upper_case_7c_taps_z_over_h", "fraction", [.2, .4, .6, .8], [.2, .4, .6, .8])
+    append(f"{RESULTS}:41", "nine_species_vapor_enthalpy_comparison_temperatures", "K", [313.15, 353.15], None)
+    append(f"{RESULTS}:41", "nine_species_vapor_enthalpy_comparison_tolerance", "J/mol", 3., None)
+    append(f"{RESULTS}:190", "minimum_solvent_capture_target", "%", 90., 90.)
+    append(f"{METHODS}:40", "scaled_numerical_stopping_tolerance", "dimensionless", 1e-7, 1e-7)
+    append(f"{METHODS}:40", "solver_iteration_limit", "iterations", 60, 60)
+    append(f"{METHODS}:41", "meshes_used_for_article_comparison", "nodes", original["axial_nodes"], updated["axial_nodes"])
+    append(f"{METHODS}:43", "wall_limits_for_new_campaign_requests_by_mesh", "s",
+           [3600, 3600, 3600, 7200], [300, 450, 650, 950])
+    append(f"{METHODS}:44", "matched_mesh_nodes", "nodes", list(NODES), list(NODES))
+    append(f"{MODEL}:478", "film_quadrature", "points", 9, 9)
+    append(f"{MODEL}:484", "vapor_co2_dispersion_energy", "K", 173.44, 173.44)
+    append(f"{MODEL}:484", "vapor_co2_water_binary_coefficient", "dimensionless", .01326, .01326)
+    base = read(baseline_request("epcsaft_henry", "3C")["case"]["physical_input_file"])
+    dry_ids = (0, 2, 3)
+    wet_case_dry_mass = math.fsum(
+        base["physical_inputs"]["vapor_feed_mol_s"][i] * base["vapor_molar_masses_kg_mol"][i]
+        for i in dry_ids
+    )
+    dry_case_feed = read(RUN / "gas_basis/3C/case.json")
+    declared_dry_mass = math.fsum(
+        dry_case_feed["physical_inputs"]["vapor_feed_mol_s"][i] * dry_case_feed["vapor_molar_masses_kg_mol"][i]
+        for i in dry_ids
+    )
+    append(f"{MODEL}:483", "wet_reading_relative_to_reported_dry_mass", "%",
+           -5., 100 * (wet_case_dry_mass / declared_dry_mass - 1))
 
     for film in FILMS:
         for i, (previous, current) in enumerate(zip(original["films"][film], updated["films"][film], strict=True), 14):
