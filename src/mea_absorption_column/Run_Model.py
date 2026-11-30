@@ -20,6 +20,10 @@ from mea_absorption_column.BVP.Methods.Finite_Difference_Solve import (
 from mea_absorption_column.BVP.robust_core import make_solver_diagnostics
 from mea_absorption_column.intercooling import build_bed_stack_spec
 from mea_absorption_column.misc.Convert_Data import convert_data
+
+# Initialization only: at 43.99 kJ/mol the ideal-Henry seed exceeds the mesh-node limit for NCCC 2C-4C;
+# the earlier 49.99 kJ/mol offset converges and the reactive solve does not depend on its seed (#95).
+HENRY_SEED_WATER_VAPORIZATION_ENTHALPY = 49.99e3  # J/mol
 from mea_absorption_column.misc.Save_Run_Outputs import save_run_outputs, write_profile_csvs
 from mea_absorption_column.misc.Get_Temperature_Enthalpy import (
     get_liquid_enthalpy, get_vapor_enthalpy, get_liquid_temperature, get_vapor_temperature
@@ -284,12 +288,12 @@ def run_model(df,
         'gas_velocity_area_bounds': solver_settings_for_run.get('gas_velocity_area_bounds', (0.1, 3.0)),
     }
     solver_diagnostics["_strict_domain_guards"] = bool(model_options["strict_domain_guards"])
+    if 'water_vaporization_enthalpy' in solver_settings_for_run and thermo_model in (REACTIVE_MODEL, 'ideal_henry'):
+        if property_sources['energy_model'] != 'correlation' or thermal_state_mode != 'temperature':
+            raise ValueError('The correlation water enthalpy control requires correlation energy and temperature states')
+        model_options['water_vaporization_enthalpy'] = solver_settings_for_run['water_vaporization_enthalpy']
     if thermo_model == REACTIVE_MODEL:
         model_options.update(property_sources)
-        if 'water_vaporization_enthalpy' in solver_settings_for_run:
-            if property_sources['energy_model'] != 'correlation' or thermal_state_mode != 'temperature':
-                raise ValueError('The correlation water enthalpy control requires correlation energy and temperature states')
-            model_options['water_vaporization_enthalpy'] = solver_settings_for_run['water_vaporization_enthalpy']
         model_options['reactive_liquid'] = ReactiveLiquid(
             reactive_dataset,
             loading_anchor=solver_settings_for_run.get('reactive_loading_anchor', .25),
@@ -354,6 +358,8 @@ def run_model(df,
             "_resolved_inputs": {"parameters": inputs, "raw_input": X, "metadata": case_metadata},
             "return_internal_profile": True,
         }
+        if thermo_model == REACTIVE_MODEL:
+            seed_settings["water_vaporization_enthalpy"] = HENRY_SEED_WATER_VAPORIZATION_ENTHALPY
         henry_seed = run_model(
             df,
             method=method,

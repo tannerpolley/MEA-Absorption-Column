@@ -188,7 +188,7 @@ def heat_of_vaporization(Tl, species):
     return (A * (1 - Tr) ** (B + C * Tr + D * Tr ** 2)) / 1000
 
 
-WATER_VAPORIZATION_ENTHALPY = 49.99e3  # J/mol, empirical reference offset
+WATER_VAPORIZATION_ENTHALPY = 43.99e3  # J/mol, water at 298.15 K; IDAES MEA_solvent "dh_vap" (#95)
 
 
 def enthalpy(T, z, phase='liquid', *, water_vaporization_enthalpy=WATER_VAPORIZATION_ENTHALPY):

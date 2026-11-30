@@ -86,13 +86,12 @@ In Case 3C the nine-species model overpredicts by \num{3.40} points, whereas the
 
 
 % R4b: property-source attribution
-With the density and enthalpy correlations of \cref{sec:properties} in place of the ePC-SAFT properties, the nine-species capture mean absolute error is \num{7.08} points; the ePC-SAFT properties lower capture in every case, by \num{0.20} to \num{2.45} points.
-In Case 3C they lower capture by \num{1.30} points.
-The density alone changes Case 3C capture by \num{-0.02} points and the enthalpies alone by \num{-1.36} points.
-Lowering only the water vaporization enthalpy of the correlation calculation from \qty{49.99}{kJ.mol^{-1}} to \qty{43.99}{kJ.mol^{-1}} reproduces the enthalpy effect (\num{-1.37} points), so the capture change comes mostly from the water vaporization enthalpy.
-ePC-SAFT gives a water transfer enthalpy of \qtyrange{42.7}{43.2}{kJ.mol^{-1}} at \qty{313.15}{K}, close to the \qty{43.34}{kJ.mol^{-1}} of pure water.
-The ePC-SAFT properties also raise peak liquid temperatures by \qtyrange{0.7}{1.9}{K} and increases the packing-temperature error, because the calculated profiles already lie above most taps.
-Liquid and vapor root-mean-square errors rise from \qty{8.54}{K} and \qty{9.87}{K} with the correlations to \qty{9.24}{K} and \qty{10.51}{K} with ePC-SAFT, and the mean liquid deviation rises from \qty{+4.26}{K} to \qty{+5.54}{K}.
+With the density and enthalpy correlations of \cref{sec:properties} in place of the ePC-SAFT properties, the nine-species capture mean absolute error is \num{5.74} points, against \num{5.86} with ePC-SAFT.
+The ePC-SAFT properties change capture by less than \num{0.01} points in Cases 1C and 2C and raise it by \num{0.08} to \num{0.10} points in Cases 3C--5C, \num{0.28} points in Case 6C and \num{0.86} points in Case 7C.
+In Case 3C the density alone and the enthalpies alone each change capture by less than \num{0.03} points.
+ePC-SAFT gives a water transfer enthalpy of \qtyrange{42.7}{43.2}{kJ.mol^{-1}} at \qty{313.15}{K}, close to the \qty{43.34}{kJ.mol^{-1}} of pure water; the correlations set the water vaporization enthalpy at \qty{43.99}{kJ.mol^{-1}} at \qty{298.15}{K} (\cref{sec:properties}).
+The ePC-SAFT properties change peak liquid temperatures by at most \qty{0.34}{K} and slightly lower the packing-temperature error.
+Liquid and vapor root-mean-square errors are \qty{9.38}{K} and \qty{10.66}{K} with the correlations and \qty{9.24}{K} and \qty{10.51}{K} with ePC-SAFT, and the mean liquid deviations are \qty{+5.76}{K} and \qty{+5.54}{K}, so with either property source the calculated liquid temperatures lie above the taps on average.
 
 % R5: specific thermal observations
 The packing-temperature comparisons expose differences in predicted temperature level and axial shape (\cref{fig:generated-temperature-profiles}).
