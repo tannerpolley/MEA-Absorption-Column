@@ -293,6 +293,16 @@ def retry_finite_rate_1c():
         ladder(request, directory / "from_upwind", (17, 33, 65, 129), seed=seed)
 
 
+def retry_interface_bracket(study, label, upper):
+    directory = STUDIES[study] / study / label
+    request = read(directory / "request.json")
+    case = read(request["case"]["physical_input_file"])
+    case["initial_interface_bracket"][1] = float(upper)
+    retry = directory / f"bracket_{upper}"
+    declare(request, retry, case=case)
+    ladder(request, retry, (17, 33, 65, 129))
+
+
 def sensitivity_jobs():
     for i in range(1, 8):
         for study in ("density", "humidity", "gas_basis"):
@@ -314,8 +324,8 @@ def sensitivity_jobs():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("batch", choices=["baseline", "prepare", "sensitivity", "retry"])
-    parser.add_argument("conditions", nargs="*", help="film:case")
+    parser.add_argument("batch", choices=["baseline", "prepare", "sensitivity", "retry", "bracket"])
+    parser.add_argument("conditions", nargs="*", help="film:case for a baseline or study:label:upper for a bracket retry")
     args = parser.parse_args()
     subprocess.run(["uptime"], check=True)
     subprocess.run(["free", "-h"], check=True)
@@ -330,6 +340,8 @@ def main():
             list(pool.map(lambda job: baseline(*job), [condition.split(":") for condition in args.conditions]))
         elif args.batch == "retry":
             retry_finite_rate_1c()
+        elif args.batch == "bracket":
+            list(pool.map(lambda job: retry_interface_bracket(*job), [condition.split(":") for condition in args.conditions]))
         else:
             list(pool.map(lambda job: sensitivity(*job), jobs))
 

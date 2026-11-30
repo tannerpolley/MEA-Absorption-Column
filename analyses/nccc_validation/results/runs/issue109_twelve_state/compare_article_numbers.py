@@ -194,6 +194,16 @@ def main():
     )
     append(f"{MODEL}:483", "wet_reading_relative_to_reported_dry_mass", "%",
            -5., 100 * (wet_case_dry_mass / declared_dry_mass - 1))
+    refined_3c = updated["films"][LEAD][2]["runs"][-1]
+    append(f"{RESULTS}:156", "case_3c_hatta_range_finite_rate", "dimensionless",
+           [258, 649], refined_3c["hatta_range"])
+    append(f"{LATEX / 'tables/transport_applicability.tex'}:12", "case_3c_peak_liquid_temperature", "K",
+           349.58, refined_3c["peak_liquid_K"])
+    temperature_probes = [
+        row for row in read(RUN / "responses.json")["operating"] if row["quantity"] == "liquid_temperature"
+    ]
+    append(f"{RESULTS}:187", "case_3c_inlet_temperature_probe_capture_response", "pp",
+           [.21, -.16], [row["response"]["capture_pct"]["at_129"] if row["response"] else None for row in temperature_probes])
 
     for film in FILMS:
         for i, (previous, current) in enumerate(zip(original["films"][film], updated["films"][film], strict=True), 14):
