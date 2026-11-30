@@ -1,0 +1,15 @@
+diff --git a/src/mea_absorption_column/config/column.py b/src/mea_absorption_column/config/column.py
+index 40b8446..48e0c30 100644
+--- a/src/mea_absorption_column/config/column.py
++++ b/src/mea_absorption_column/config/column.py
+@@ -742,8 +742,8 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
+     if "design" in request:
+         if "source_homotopy_initial_step" in dict(numerics.settings):
+             raise ConfigurationError("Design does not support source homotopy")
+-        if preset != TWELVE_PRESET or model.film_model != "equilibrium_manifold" or numerics.method != "upwind":
+-            raise ConfigurationError("Design requires the twelve-state equilibrium-manifold upwind route")
++        if preset != TWELVE_PRESET or model.film_model != "equilibrium_manifold" or numerics.method not in {"upwind", "trapezoidal"}:
++            raise ConfigurationError("Design requires a twelve-state equilibrium-manifold upwind or trapezoidal method")
+         if set(design) - {"capture_target", "scale_bounds", "initial_scale", "inlet_parameters", "fd_relative_step"}:
+             raise ConfigurationError("Unknown design settings")
+         bounds = design.get("scale_bounds")
