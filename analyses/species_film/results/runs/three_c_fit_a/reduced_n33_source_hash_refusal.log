@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/Thermodynamics/solvent_inputs.py", line 83, in __init__
+    self.validate()
+    ~~~~~~~~~~~~~^^
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/Thermodynamics/solvent_inputs.py", line 253, in validate
+    if law['selection'] != function or self.verify(law['source']) != ROOT / 'src/mea_absorption_column' / file:
+                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/Thermodynamics/solvent_inputs.py", line 94, in verify
+    raise SolventRefusal(f'SHA-256 mismatch: {path}')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: SHA-256 mismatch: /home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/Properties/Thermophysical_Properties.py
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/analyses/species_film/scripts/column_3c.py", line 52, in <module>
+    main()
+    ~~~~^^
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/analyses/species_film/scripts/column_3c.py", line 44, in main
+    result = run_column(request)
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/column.py", line 1500, in run_column
+    config = resolve_column_config(config)
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/config/column.py", line 655, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/Thermodynamics/solvent_inputs.py", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: SHA-256 mismatch: /home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/Properties/Thermophysical_Properties.py

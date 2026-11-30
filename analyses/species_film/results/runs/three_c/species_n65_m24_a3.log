@@ -1,0 +1,4 @@
+{"execution": {"status": "failed", "started_at_utc": "2026-11-30T23:16:46Z", "runtime_s": 5.039666869997745}, "numerical_acceptance": "not_evaluated", "physical_acceptance": "not_evaluated"}
+Native declarations/graph construction refused: Error in Function::Function for 'coupled_column_diagnostics' [MXFunction] at .../casadi/core/function.cpp:281:
+.../casadi/core/function_internal.cpp:152: Error calling MXFunction::init for 'coupled_column_diagnostics':
+.../casadi/core/mx_function.cpp:416: coupled_column_diagnostics::init: Initialization failed since variables [z] are free. These symbols occur in the output expressions but you forgot to declare these as inputs. Set option 'allow_free' to allow free variables.

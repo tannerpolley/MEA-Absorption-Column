@@ -5,7 +5,8 @@ import sys
 
 import numpy as np
 
-from film_cases import ELEMENTS, FilmCases, FilmSolve, conservation
+from film_cases import FilmCases, FilmSolve, conservation
+from mea_absorption_column.Transport.Species_Film import ELEMENTS
 from mea_absorption_column.Transport.Species_Film import FINITE
 
 FORCED_LIMIT = 1e-6

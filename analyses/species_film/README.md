@@ -27,7 +27,8 @@ activity-gradient law, the linearized CO₂ flux is
 −D_CO₂ (c_CO₂/f_CO₂) ∂f_CO₂/∂x. The corresponding bulk resistance uses
 f_CO₂/c_CO₂ = 2180.27 Pa m³/mol. The assembled flux agrees with that
 prediction within 2.2 × 10⁻⁸ of the imposed scale. The two checks measure
-the same flux against different reference conductances. Its `3c` mode evaluates the two end states
+the same flux against different reference conductances. The script’s
+`3c` mode evaluates the two end states
 from the retained #109 129-node baseline. It takes the liquid coefficient,
 gas coefficient and vapor fugacity from that calculation, then evaluates
 the species film using the Luo CO₂ diffusivity. Its `dugas --group i` and
@@ -142,3 +143,58 @@ group-7 candidate has a lower scaled residual and its fast-rate flux
 differences exceed the limits. Group 7 remains open.
 [Fast-rate run](results/runs/fast_limit_refined/fast_7.jsonl) ·
 [Comparison](results/runs/dugas_calibration/comparison.json)
+
+
+## Simultaneous Case 3C column
+
+The column solves the bulk balances and every species-film cell in one
+trapezoidal collocation problem. It uses the Case 3C fit-A Engine wheel,
+wet inlet flows, solved-state hydraulic density, and the matched reduced
+film’s gas coefficient, liquid coefficient, interfacial area and heat
+closure. The reduced reference uses ePC-SAFT free-CO₂ Henry. Its accepted
+profile seeds the species film and sets the fixed film grading at each
+axial node. The column retains the separate evaporation and energy
+balances. The convection variant restores stationary-frame solute flux
+using the water flux inferred from hydrogen conservation. The numerical
+check independently integrates the water source from the solved
+reaction rates and verifies the elemental fluxes.
+
+From the repository root, use a new output directory.
+
+```bash
+case_runs=analyses/species_film/results/runs/three_c_replay
+fit=analyses/species_film/results/runs/dugas_slope/profile.json
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p "$case_runs"
+uv run --frozen python analyses/species_film/scripts/column_3c.py   "$case_runs/reduced_n33" --nodes 33 --reduced > "$case_runs/reduced_n33.log" 2>&1
+uv run --frozen python analyses/species_film/scripts/column_3c.py   "$case_runs/species_n33_m24" --nodes 33 --cells 24 --calibration "$fit"   > "$case_runs/species_n33_m24.log" 2>&1
+```
+
+The [3C results](results/runs/three_c_fit_a/summary.json) include the exact
+capture, five temperature taps, scaled residuals and elapsed times. The
+end-to-end species-film time includes the matched reduced solve required
+to generate its seed. The two mobility cases apply the reciprocal and
+direct [species-specific factors](../rigorous_film_inputs/transport/ionic_diffusivities.json)
+to all six ions together. The Dugas multiplier remains fixed in every
+column run.
+
+The 33-node, 24-cell prototype predicted 89.0120% capture at 1.46 times
+the reduced runtime, including the seed. The 24-to-96-cell change at
+33 nodes was 0.0710 percentage points. Refining from 96 to 192 cells
+changed capture by 0.0035 points. At 96 cells, refining from 33 to 65
+axial nodes changed capture by 0.0024 points and the largest temperature
+change at the five taps was 0.020 K. The 65-node, 96-cell prediction was
+89.0854%, against 86.8256% from the 129-node reduced film and 89.50%
+measured. It took 486.4 s with the seed, or 2.23 times the 65-node
+reduced solve.
+
+Restoring solute convection at 33 nodes and 96 cells lowered capture
+from 89.0830% to 88.9655%. The 0.1175-point change exceeds the
+0.01-point limit for neglecting this term. At the same resolution
+the lower and upper ionic mobility estimates gave 87.0941% and
+89.7957% capture. These cases measure sensitivity to the joint
+mobility changes without adjusting rates against column data.
+
+The column results await independent review. Native liquid equilibrium
+used MA57. HSL, a collection of Fortran codes for large-scale
+scientific computation. https://www.hsl.rl.ac.uk/
