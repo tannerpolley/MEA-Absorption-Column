@@ -33,3 +33,9 @@ uv run --frozen python analyses/nccc_validation/figures/twelve_state/scripts/ren
 The Case 3C design summaries in `analyses/absorber_optimization/results/runs/issue109_twelve_state/` identify the original certified #103 attempts. The 65- and 129-node values are 2.12089 and 2.12311 kg/s at 90% capture, with the capture constraint active and positive multipliers at both meshes. Their difference is +0.00222 kg/s.
 
 The pinned Engine commit is `10b6a052768833e38cb6ee24ebe2098fa1dd5834` and its wheel SHA-256 is `dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875`. The phase calculations use MA57. HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/
+
+## Starting-profile diagnosis
+
+The N₂O Henry Case 1C feed start at 17 trapezoidal nodes stopped in IPOPT restoration after 34 iterations. Its primal residual plateau was 0.048 against the 10⁻⁷ target. The unscaled liquid-water balance defect was 0.303 mol/s in cell 8, near z/H = 0.5, against 64.66 mol/s inlet liquid water. The other material rows, interface equations and original bounds did not account for that defect.
+
+To test start dependence, the same inputs were solved at 17 upwind nodes and then used to initialize the unchanged 17-node trapezoidal problem. The upwind start reproduced the archived 18-iteration solve. The trapezoidal retry converged in five iterations with scaled residual 5.25 × 10⁻⁸ and liquid-water conservation restored. This locates the failure in the feed-start path to an infeasible restoration endpoint. The retry uses the public retained-profile check. The initial attempt, upwind probe and trapezoidal retry remain under `baseline/finite_rate/1C/`.

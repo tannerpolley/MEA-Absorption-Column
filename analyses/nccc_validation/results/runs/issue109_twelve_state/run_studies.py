@@ -319,7 +319,7 @@ def main():
     args = parser.parse_args()
     subprocess.run(["uptime"], check=True)
     subprocess.run(["free", "-h"], check=True)
-    workers = 4 if os.getloadavg()[0] > 16 else 6
+    workers = 4 if os.getloadavg()[0] > 16 else 5 if args.batch == "sensitivity" else 6
     jobs = [job for job in sensitivity_jobs() if not args.conditions or job[0] in args.conditions]
     if args.batch == "prepare":
         for job in jobs:
@@ -331,9 +331,7 @@ def main():
         elif args.batch == "retry":
             retry_finite_rate_1c()
         else:
-            retry = pool.submit(retry_finite_rate_1c)
             list(pool.map(lambda job: sensitivity(*job), jobs))
-            retry.result()
 
 
 if __name__ == "__main__":
