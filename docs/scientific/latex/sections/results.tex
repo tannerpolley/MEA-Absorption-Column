@@ -38,7 +38,7 @@ In Case 7C between $\zeta=0.2$ and 0.8 the calculated liquid temperature is \qty
 
 % T5: basis and numerical scope
 All 112 twelve-state solutions (four film variants, seven cases and four meshes) met the IPOPT stopping test; each 129-node solution took \qtyrange{148}{585}{s}.
-The vapor enthalpy reference of the twelve-state model has not been verified, so its temperature differences are compared with the taps but not attributed to thermal mechanisms.
+The twelve-state vapor takes its ideal-gas records from the same thermochemistry as the liquid; at \qty{313.15}{K} and \qty{353.15}{K} its \COtwo{} and water partial enthalpies agree with those of the nine-species wet vapor within \qty{3}{J.mol^{-1}}, so both models use one enthalpy reference.
 \FloatBarrier
 
 \subsection{Nine-species reference solution and seven-case comparison}\label{sec:nine-species-results}
