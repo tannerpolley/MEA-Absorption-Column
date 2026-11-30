@@ -41,7 +41,7 @@ def construct(root, permuted=False):
         atomic_masses_kg_mol=dict(C=.012011,H=.001008,N=.014007,O=.015999),
         formulas={s: {k:v for k,v in h['species'][s]['element_formula'].items() if k!='charge'} for s in ids},
         components=dict(order=rows,rows=[[h['species'][s]['analytical_components'].get(k,0) for s in ids] for k in rows]))
-    reaction = dict(parameter_sha256=entry['sha256'],neutral_reference=ref,
+    reaction = dict(schema="absorber-engine-reactions-v1",parameter_sha256=entry['sha256'],neutral_reference=ref,
                     reactions=h['reactions']['aqueous'][::(-1 if permuted else 1)])
     directory = root/('permuted' if permuted else 'declared')
     save(directory/'reactions.json',reaction)
