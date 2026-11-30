@@ -148,7 +148,8 @@ H^{\liq}_{T} &= \sum_{i} x_iH^{\liq}_{i}
 \end{align}
 With ideal-gas vapor enthalpies, the water offset of \qty{49.99}{kJ.mol^{-1}} sets the water vaporization enthalpy of this correlation at $T_{ref}$, against \qtyrange{42.7}{43.2}{kJ.mol^{-1}} for water transfer from ePC-SAFT at \qty{313.15}{K} and \qty{43.34}{kJ.mol^{-1}} for pure water.
 This difference causes most of the capture difference between the two property sources (\cref{sec:nine-species-results}).
-The ePC-SAFT calorics under-predict the differential \COtwo{} absorption enthalpies of Kim and Svendsen \cite{Kim2007}: the mean signed deviation is \qty{-2.43}{kJ.mol^{-1}} for 37 points at \qty{313.15}{K} and \qty{-9.30}{kJ.mol^{-1}} for 29 points at \qty{353.15}{K}, with 13 and 2 points within the stated \qty{2.2}{\percent} uncertainty.
+The ePC-SAFT calorics under-predict the differential \COtwo{} absorption enthalpies of Kim and Svendsen \cite{Kim2007}, which are outside the parameter-fit objective: the mean signed deviation is \qty{-2.43}{kJ.mol^{-1}} for 37 points at \qty{313.15}{K} and \qty{-9.30}{kJ.mol^{-1}} for 29 points at \qty{353.15}{K}, with 13 and 2 points within the stated \qty{2.2}{\percent} uncertainty.
+Their 20 points at \qty{393.15}{K} lie above \qty{353.15}{K}, the highest temperature of the loaded-solution data in the parameter fit, and are not compared.
 
 
 Vapor enthalpies use the same ideal-gas heat-capacity coefficients as the vapor heat-capacity model:
