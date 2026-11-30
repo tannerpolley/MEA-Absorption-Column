@@ -260,7 +260,9 @@ def sensitivity(study, case_id, quantity, value, *, prepare=False):
             gas_flow_basis="reported_dry_mass" if study == "gas_basis" else "reported_total_wet",
         )
     elif study == "thermodynamics":
-        thermo_path = thermodynamics_copy(request["dependencies"]["thermodynamics_input"], directory, quantity, value)
+        thermo_path = thermodynamics_copy(
+            request["dependencies"]["thermodynamics_input"], directory / "inputs", quantity, value,
+        )
         case = None
     elif study == "transport":
         keys = {

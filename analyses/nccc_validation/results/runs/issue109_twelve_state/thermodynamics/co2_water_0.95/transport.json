@@ -1,6 +1,6 @@
 {
   "encoding": "issue85-proposed-stage1-json-v1",
-  "thermodynamic_input": "thermodynamics.json",
+  "thermodynamic_input": "inputs/thermodynamics.json",
   "case": {
     "repository_path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json",
     "sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be"
@@ -220,5 +220,5 @@
       "independent stationary component and charge constraints modulo total flux"
     ]
   },
-  "thermodynamic_input_sha256": "4fd2ed9f4c2fcd2960dcf9ca2652d19945d8ecb61c135b52ef5112afba73783e"
+  "thermodynamic_input_sha256": "632ed459781a33107c997d0fc938db5d3ad5ab7d3f63735ac2668191d4d226d9"
 }

@@ -2,6 +2,34 @@
 
 [Issue #109](https://github.com/tannerpolley/MEA-Absorption-Column/issues/109) adopts the #103 conservative trapezoidal balance with 129 cosine-clustered nodes and a matched 65-node refinement check. The lead film is finite rate with the ePC-SAFT free-CO₂ Henry coefficient. All comparisons use fit A and the pinned ePC-SAFT Engine 0.1.2.
 
-The planning estimate is 13 CPU-hours before retries. A full four-node ladder was budgeted at 77 + 101 + 120 + 450 s per fresh condition, using the coarse timings in #109 and upper fine-grid timings from #103. Up to 53 full ladders would cost 11.0 CPU-hours, with about 2 hours budgeted for direct enhancement starts, duplicate-input checks, and post-processing. The exact #103 lead-film, manifold 7C, corrected enhancement 7C, and minimum-solvent pairs are reused by reference. The enhancement 7C records identify revision 158b42d, which includes #94. The other reused records identify 40215db, with the retained design patch for the optimization. The #94 divisor change affects the enhancement film only. The intervening property-file change affects the correlation enthalpy unused by these twelve-state balances.
+The planning estimate is 13 CPU-hours before retries. A full four-node ladder was budgeted at 77 + 101 + 120 + 450 s per fresh condition, using the coarse timings in #109 and upper fine-grid timings from #103. The 56 full ladders would cost 11.6 CPU-hours. Six direct enhancement pairs add about one CPU-hour. The #103 lead-film, manifold 7C, corrected enhancement 7C, and minimum-solvent pairs are reused by reference. The enhancement 7C records identify revision 158b42d, which includes #94. The other reused records identify 40215db, with the retained design patch for the optimization. The #94 divisor change affects the enhancement film only. The intervening property-file change affects the correlation enthalpy unused by these twelve-state balances.
 
-The first batch started at load averages 11.34/10.55/12.03 with 15 GiB available. Each solve uses one thread and records its wall limit, request, attempt and GNU time log. Run records remain available for refused and interrupted attempts.
+The first batch started at load averages 7.37, 9.31 and 11.40 with 19 GiB available. Each solve uses one thread and records its wall limit, request, attempt and GNU time log. Run records remain available for refused and interrupted attempts.
+
+## Comparisons
+
+Case 3C operating perturbations use liquid mass flow multipliers 0.9 and 1.1 at fixed loading, lean loadings 0.225 and 0.275 mol CO₂ per mol MEA at fixed loaded mass flow, and lean inlet temperatures 313.15 and 323.15 K. The reference loading and temperature are 0.25 and 318.15 K. These values follow the published nine-species study design recorded in `docs/scientific/latex/sections/methods.tex` E7–E9. All perturbations start their own retained-profile ladder with the exact case and input identities for that condition.
+
+The MEA–water and CO₂–water liquid binary interaction laws use multipliers 0.95 and 1.05 on their full temperature dependence. The R4 and R5 branches add the natural logarithm of each multiplier to the constant term of the corresponding equilibrium log polynomial. All cases retain the twelve-state vapor parameters. The copied-parameter unity case retains byte-identical parameter and reaction contents for comparison against the original fit-A inputs.
+
+The transport comparisons multiply viscosity, free molecular CO₂ diffusivity, or the liquid-side CO₂ coefficient by 0.9 and 1.1, one at a time. Viscosity affects hydraulics and the film expressions. Diffusivity affects the coefficient and molecular mobility. The change to the liquid-side coefficient enters the film thickness and resistance. The unity case supplies all three multipliers explicitly.
+
+The density comparison changes only the density used for hydraulic volume, holdup, interfacial area and pressure drop, and consequent transport calculations. The humidity comparison uses PC-SAFT saturation at the case inlet temperature, pressure and reported dry composition. The dry-mass comparison holds that saturation and dry gas composition fixed while normalizing the dry species mass to the reported flow. Both contrasts use the same twelve-state vapor parameters inside the absorber. The NCCC report leaves the moisture basis of its gas flow unspecified.
+
+## Records and reproduction
+
+The baseline summary traces each capture, sampled temperature maximum and boundary comparison to its attempt. The computed temperature comparisons interpolate the native profiles at the five reported taps per case, from the bottom of the packing. The sensitivity responses subtract the unperturbed prediction on the same grid. Their difference from 65 to 129 nodes measures numerical resolution of the response. The seven dry-gas conditions also report dry minus wet at the same PC-SAFT saturation.
+
+To replay one solve from the repository root, use the retained `n*.request.json` with a fresh output directory and the same wall limit. Set `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1` and redirect the command output to a new log.
+
+```bash
+uv run --frozen python -c 'import json, sys; from mea_absorption_column.column import run_column; run_column(json.load(open(sys.argv[1])))' request.json
+uv run --frozen python analyses/nccc_validation/results/runs/issue109_twelve_state/summarize_studies.py
+uv run --frozen python analyses/nccc_validation/results/runs/issue109_twelve_state/case_3c_profiles.py
+uv run --frozen python analyses/nccc_validation/results/runs/issue109_twelve_state/render_study_figures.py
+uv run --frozen python analyses/nccc_validation/figures/twelve_state/scripts/render.py --table docs/scientific/latex/tables/twelve_state_capture.tex
+```
+
+The Case 3C design summaries in `analyses/absorber_optimization/results/runs/issue109_twelve_state/` identify the original certified #103 attempts. The 65- and 129-node values are 2.12089 and 2.12311 kg/s at 90% capture, with the capture constraint active and positive multipliers at both meshes. Their difference is +0.00222 kg/s.
+
+The pinned Engine commit is `10b6a052768833e38cb6ee24ebe2098fa1dd5834` and its wheel SHA-256 is `dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875`. The phase calculations use MA57. HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/

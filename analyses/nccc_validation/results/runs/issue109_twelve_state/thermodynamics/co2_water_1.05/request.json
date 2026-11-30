@@ -4,7 +4,7 @@
     "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json"
   },
   "dependencies": {
-    "thermodynamics_input": "analyses/nccc_validation/results/runs/issue109_twelve_state/thermodynamics/co2_water_1.05/thermodynamics.json",
+    "thermodynamics_input": "analyses/nccc_validation/results/runs/issue109_twelve_state/thermodynamics/co2_water_1.05/inputs/thermodynamics.json",
     "transport_input": "analyses/nccc_validation/results/runs/issue109_twelve_state/thermodynamics/co2_water_1.05/transport.json"
   },
   "numerics": {
