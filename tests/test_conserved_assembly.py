@@ -126,6 +126,33 @@ def test_enhancement_reference_builds_the_selected_casadi_closure(point):
     assert float(diagnostics(state)[-1]) >= 1.0
 
 
+def test_finite_rate_transport_multipliers_preserve_reference_and_increase_liquid_flux():
+    def evaluate(settings):
+        request = {
+            **REQUEST,
+            "model": {"film_model": "finite_rate_film", "henry_basis": "epcsaft_free_co2"},
+            "numerics": {"method": "trapezoidal", "solver_settings": settings},
+        }
+        graph = _prepare_conserved_column_in_process(resolve_column_config(request))["assembly"]
+        node = graph["node"](0., S2_NODE)
+        diagnostics = graph["diagnostics"](state=S2_NODE)
+        # At fixed bulk and interfacial loading the liquid equation gives J = integral / thickness.
+        flux = diagnostics["integral"] / (diagnostics["thickness"] * diagnostics["one_minus_theta"])
+        return np.concatenate([np.asarray(value).ravel() for value in node]), float(flux)
+
+    baseline, flux = evaluate({})
+    unity = {
+        "liquid_viscosity_multiplier": 1.,
+        "liquid_co2_diffusivity_multiplier": 1.,
+        "liquid_co2_transfer_multiplier": 1.,
+    }
+    identical, identical_flux = evaluate(unity)
+    np.testing.assert_array_equal(identical, baseline)
+    assert identical_flux == flux
+    _, increased_flux = evaluate({**unity, "liquid_co2_transfer_multiplier": 1.1})
+    assert increased_flux > flux > 0.
+
+
 def test_shared_hydraulic_and_pressure_expressions_match_numeric_and_symbolic():
     packing = [250.0, .97, .203, .35, .017, .292, .119]
     inputs = ca.MX.sym("transport_inputs", 8)
