@@ -90,7 +90,7 @@
       "selection": "surface_tension",
       "source": {
         "repository_path": "src/mea_absorption_column/Properties/Thermophysical_Properties.py",
-        "sha256": "861ab559654d572fe0fad7f628f6dfaedeec624cff1559395e08023a1c04c8f3"
+        "sha256": "413a9b64670a1f75fc9bd0fdd82528e5680aac874302f4da95712531d3e8694b"
       },
       "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
       "output_units": "N/m"
@@ -99,7 +99,7 @@
       "selection": "thermal_conductivity_expression",
       "source": {
         "repository_path": "src/mea_absorption_column/Properties/Thermophysical_Properties.py",
-        "sha256": "861ab559654d572fe0fad7f628f6dfaedeec624cff1559395e08023a1c04c8f3"
+        "sha256": "413a9b64670a1f75fc9bd0fdd82528e5680aac874302f4da95712531d3e8694b"
       },
       "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
       "output_units": "W/(m K), consumes gas species viscosities"
@@ -220,5 +220,5 @@
       "independent stationary component and charge constraints modulo total flux"
     ]
   },
-  "thermodynamic_input_sha256": "2214f28b01d3bb3a1f260796d74740325d1c07879d7a8dfece93df4ef3327561"
+  "thermodynamic_input_sha256": "d41dfc2c9941c0bf96543486bed4453f49feb4f7f1108f8418d111a3a93b498a"
 }
