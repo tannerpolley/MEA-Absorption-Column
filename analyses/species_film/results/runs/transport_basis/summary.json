@@ -1,0 +1,454 @@
+{
+  "study": "Case 3C with stationary solute flux and neutral thermodynamic factors",
+  "measured_capture_percent": 89.5,
+  "earlier_species_capture_percent_65_96": 89.08542634582048,
+  "reduced_reference_capture_percent_129": 86.82558925332377,
+  "rate_multiplier": 0.5901718256641884,
+  "temperature_tap_z_over_h": [
+    0.0,
+    0.1999999999999999,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "runs": {
+    "reduced_n33": {
+      "path": "analyses/species_film/results/runs/transport_basis/reduced_n33/attempt.json",
+      "solver_source": "1474a530b94da10b7d7a8f5d8d33e0cae20333b8",
+      "axial_nodes": 33,
+      "cells": null,
+      "film_mobility_power": null,
+      "capture_percent": 86.82523737348902,
+      "difference_vs_earlier_species_65_96_pp": -2.2601889723314628,
+      "difference_vs_reduced_129_pp": -0.0003518798347528218,
+      "error_vs_measured_pp": -2.674762626510983,
+      "liquid_temperature_K": [
+        324.07463414412894,
+        339.6241681512003,
+        344.5795057691858,
+        347.5528501724101,
+        349.3487435341882
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        339.0795048028918,
+        344.28059268885056,
+        347.36248974675266,
+        349.23814177909014
+      ],
+      "scaled_residual_inf": 1.0940918235709436e-09,
+      "iterations": 10,
+      "numerical_acceptance": "accepted",
+      "physical_acceptance": "accepted",
+      "runtime_s": 96.34652916699997,
+      "reduced_seed_runtime_s": 0.0,
+      "end_to_end_s": 96.34652916699997,
+      "solve_cost": {
+        "t_wall_callback_fun": 0.0,
+        "t_wall_nlp_f": 2.417e-05,
+        "t_wall_nlp_g": 34.182811853,
+        "t_wall_nlp_grad": 0.0,
+        "t_wall_nlp_grad_f": 2.632e-05,
+        "t_wall_nlp_jac_g": 57.27805184099999,
+        "t_wall_total": 91.500593806
+      },
+      "limited_wall_s": 360.0,
+      "threads": 1,
+      "initialization_s": {},
+      "film_conservation": null
+    },
+    "reduced_n65": {
+      "path": "analyses/species_film/results/runs/transport_basis/reduced_n65/attempt.json",
+      "solver_source": "1474a530b94da10b7d7a8f5d8d33e0cae20333b8",
+      "axial_nodes": 65,
+      "cells": null,
+      "film_mobility_power": null,
+      "capture_percent": 86.82551015406935,
+      "difference_vs_earlier_species_65_96_pp": -2.259916191751131,
+      "difference_vs_reduced_129_pp": -7.909925442106669e-05,
+      "error_vs_measured_pp": -2.674489845930651,
+      "liquid_temperature_K": [
+        324.0841638369182,
+        339.6364168459862,
+        344.5759148441243,
+        347.55154237921136,
+        349.3508858823809
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        339.0926846908524,
+        344.27646859243725,
+        347.36101029242604,
+        349.240346728188
+      ],
+      "scaled_residual_inf": 1.1808749412520543e-10,
+      "iterations": 10,
+      "numerical_acceptance": "accepted",
+      "physical_acceptance": "accepted",
+      "runtime_s": 197.32785882299868,
+      "reduced_seed_runtime_s": 0.0,
+      "end_to_end_s": 197.32785882299868,
+      "solve_cost": {
+        "t_wall_callback_fun": 0.0,
+        "t_wall_nlp_f": 2.559e-05,
+        "t_wall_nlp_g": 72.260351275,
+        "t_wall_nlp_grad": 0.0,
+        "t_wall_nlp_grad_f": 3.1400000000000004e-05,
+        "t_wall_nlp_jac_g": 118.215206862,
+        "t_wall_total": 190.524524443
+      },
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "initialization_s": {},
+      "film_conservation": null
+    },
+    "species_n33_m96": {
+      "path": "analyses/species_film/results/runs/transport_basis/species_n33_m96/attempt.json",
+      "solver_source": "6af7910b61c7639dd58dd13807cb5842585fa360",
+      "axial_nodes": 33,
+      "cells": 96,
+      "film_mobility_power": 0,
+      "capture_percent": 88.48852109638437,
+      "difference_vs_earlier_species_65_96_pp": -0.5969052494361051,
+      "difference_vs_reduced_129_pp": 1.6629318430606048,
+      "error_vs_measured_pp": -1.0114789036156253,
+      "liquid_temperature_K": [
+        324.5087345907984,
+        341.1981764126977,
+        346.2141890905208,
+        348.69752861029076,
+        349.8645215315711
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.6126982449775,
+        345.9308531916515,
+        348.55513430066173,
+        349.8000315128572
+      ],
+      "scaled_residual_inf": 2.2791372260340825e-08,
+      "iterations": 5,
+      "numerical_acceptance": "accepted",
+      "physical_acceptance": "accepted",
+      "runtime_s": 140.0404290589977,
+      "reduced_seed_runtime_s": 96.34652916699997,
+      "end_to_end_s": 236.38695822599766,
+      "solve_cost": {
+        "t_wall_callback_fun": 0.0,
+        "t_wall_nlp_f": 2.046e-05,
+        "t_wall_nlp_g": 9.081636071,
+        "t_wall_nlp_grad": 0.0,
+        "t_wall_nlp_grad_f": 0.00020035899999999997,
+        "t_wall_nlp_jac_g": 122.517276651,
+        "t_wall_total": 132.546406639
+      },
+      "limited_wall_s": 580.0,
+      "threads": 1,
+      "initialization_s": {
+        "film_initialization_s": 2.5256116009986727,
+        "preparation_s": 2.8842313479981385,
+        "reduced_runtime_s": 96.34652916699997
+      },
+      "film_conservation": {
+        "scaled_charge": 3.790061642043487e-12,
+        "scaled_current_inf": 1.1436886999877522e-16,
+        "scaled_element_flux_defect_inf": 2.561849250578329e-09,
+        "scaled_omitted_balance_inf": 2.5233721825824413e-09
+      },
+      "neutral_factors_min_max": [
+        [
+          0.9999612170434904,
+          0.9999985281362433
+        ],
+        [
+          1.0545874176582006,
+          1.1869391693732216
+        ]
+      ],
+      "cost_ratio_to_matched_reduced": 2.4535077731369226
+    },
+    "species_n65_m96": {
+      "path": "analyses/species_film/results/runs/transport_basis/species_n65_m96/attempt.json",
+      "solver_source": "6af7910b61c7639dd58dd13807cb5842585fa360",
+      "axial_nodes": 65,
+      "cells": 96,
+      "film_mobility_power": 0,
+      "capture_percent": 88.49338945365326,
+      "difference_vs_earlier_species_65_96_pp": -0.592036892167215,
+      "difference_vs_reduced_129_pp": 1.667800200329495,
+      "error_vs_measured_pp": -1.0066105463467352,
+      "liquid_temperature_K": [
+        324.5196292134405,
+        341.21631638493574,
+        346.2130026591018,
+        348.69546464772947,
+        349.86328787081675
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.63181987357467,
+        345.92921329840425,
+        348.55302019452296,
+        349.7989089480057
+      ],
+      "scaled_residual_inf": 2.2129750189347605e-08,
+      "iterations": 5,
+      "numerical_acceptance": "accepted",
+      "physical_acceptance": "accepted",
+      "runtime_s": 368.2957334160019,
+      "reduced_seed_runtime_s": 197.32785882299868,
+      "end_to_end_s": 565.6235922390006,
+      "solve_cost": {
+        "t_wall_callback_fun": 0.0,
+        "t_wall_nlp_f": 2.552e-05,
+        "t_wall_nlp_g": 24.800949461,
+        "t_wall_nlp_grad": 0.0,
+        "t_wall_nlp_grad_f": 0.0005978890000000001,
+        "t_wall_nlp_jac_g": 313.62094215800005,
+        "t_wall_total": 341.165103847
+      },
+      "limited_wall_s": 780.0,
+      "threads": 1,
+      "initialization_s": {
+        "film_initialization_s": 9.695414414996776,
+        "preparation_s": 10.325195784000243,
+        "reduced_runtime_s": 197.32785882299868
+      },
+      "film_conservation": {
+        "scaled_charge": 3.855327316086904e-12,
+        "scaled_current_inf": 1.316094397272271e-16,
+        "scaled_element_flux_defect_inf": 3.158520342568317e-09,
+        "scaled_omitted_balance_inf": 3.2832450332178134e-09
+      },
+      "neutral_factors_min_max": [
+        [
+          0.9999612468834058,
+          0.9999985281362402
+        ],
+        [
+          1.05458297796016,
+          1.1869391693644564
+        ]
+      ],
+      "cost_ratio_to_matched_reduced": 2.8664152928672877
+    },
+    "species_n33_m192": {
+      "path": "analyses/species_film/results/runs/transport_basis/species_n33_m192/attempt.json",
+      "solver_source": "6af7910b61c7639dd58dd13807cb5842585fa360",
+      "axial_nodes": 33,
+      "cells": 192,
+      "film_mobility_power": 0,
+      "capture_percent": 88.49196176393185,
+      "difference_vs_earlier_species_65_96_pp": -0.5934645818886253,
+      "difference_vs_reduced_129_pp": 1.6663725106080847,
+      "error_vs_measured_pp": -1.0080382360681455,
+      "liquid_temperature_K": [
+        324.5087636311124,
+        341.1985848848356,
+        346.2148823692616,
+        348.698243110952,
+        349.8650413822248
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.61307788919015,
+        345.931530572415,
+        348.5558558667125,
+        349.80056989008517
+      ],
+      "scaled_residual_inf": 3.580565335853984e-08,
+      "iterations": 5,
+      "numerical_acceptance": "accepted",
+      "physical_acceptance": "accepted",
+      "runtime_s": 363.0789831289985,
+      "reduced_seed_runtime_s": 96.34652916699997,
+      "end_to_end_s": 459.4255122959985,
+      "solve_cost": {
+        "t_wall_callback_fun": 0.0,
+        "t_wall_nlp_f": 2.238e-05,
+        "t_wall_nlp_g": 20.078484829,
+        "t_wall_nlp_grad": 0.0,
+        "t_wall_nlp_grad_f": 0.000512519,
+        "t_wall_nlp_jac_g": 315.15493720599994,
+        "t_wall_total": 342.435428728
+      },
+      "limited_wall_s": 780.0,
+      "threads": 1,
+      "initialization_s": {
+        "film_initialization_s": 3.760233633001917,
+        "preparation_s": 4.113868386997638,
+        "reduced_runtime_s": 96.34652916699997
+      },
+      "film_conservation": {
+        "scaled_charge": 1.934692008923352e-12,
+        "scaled_current_inf": 1.101477383260962e-16,
+        "scaled_element_flux_defect_inf": 4.88215343930751e-09,
+        "scaled_omitted_balance_inf": 4.8036071750734715e-09
+      },
+      "neutral_factors_min_max": [
+        [
+          0.9999612134768576,
+          0.9999985281362432
+        ],
+        [
+          1.0545838611554241,
+          1.1869391693727438
+        ]
+      ],
+      "cost_ratio_to_matched_reduced": 4.768469775384063
+    },
+    "species_n33_m96_ions_lower": {
+      "path": "analyses/species_film/results/runs/transport_basis/species_n33_m96_ions_lower/attempt.json",
+      "solver_source": "6af7910b61c7639dd58dd13807cb5842585fa360",
+      "axial_nodes": 33,
+      "cells": 96,
+      "film_mobility_power": -1,
+      "capture_percent": 86.05477735404254,
+      "difference_vs_earlier_species_65_96_pp": -3.0306489917779373,
+      "difference_vs_reduced_129_pp": -0.7708118992812274,
+      "error_vs_measured_pp": -3.4452226459574575,
+      "liquid_temperature_K": [
+        324.277400230761,
+        340.45886162811104,
+        345.39675701372204,
+        348.0495135921865,
+        349.4792373309393
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        339.893955685812,
+        345.11104887384056,
+        347.88878232820264,
+        349.39430900104685
+      ],
+      "scaled_residual_inf": 4.33455271521198e-08,
+      "iterations": 7,
+      "numerical_acceptance": "accepted",
+      "physical_acceptance": "accepted",
+      "runtime_s": 270.1933637149996,
+      "reduced_seed_runtime_s": 96.34652916699997,
+      "end_to_end_s": 366.53989288199955,
+      "solve_cost": {
+        "t_wall_callback_fun": 0.0,
+        "t_wall_nlp_f": 5.067000000000001e-05,
+        "t_wall_nlp_g": 31.693017390999998,
+        "t_wall_nlp_grad": 0.0,
+        "t_wall_nlp_grad_f": 0.00035252899999999997,
+        "t_wall_nlp_jac_g": 227.51616903699997,
+        "t_wall_total": 261.20147104
+      },
+      "limited_wall_s": 580.0,
+      "threads": 1,
+      "initialization_s": {
+        "film_initialization_s": 3.1590252829992096,
+        "preparation_s": 3.5436220109986607,
+        "reduced_runtime_s": 96.34652916699997
+      },
+      "film_conservation": {
+        "scaled_charge": 4.896264535273231e-13,
+        "scaled_current_inf": 5.248662926130916e-16,
+        "scaled_element_flux_defect_inf": 2.269683791930939e-08,
+        "scaled_omitted_balance_inf": 2.6030050630636813e-08
+      },
+      "neutral_factors_min_max": [
+        [
+          0.9999631078286167,
+          0.9999985281363819
+        ],
+        [
+          1.0571299043015399,
+          1.1869391697649239
+        ]
+      ],
+      "cost_ratio_to_matched_reduced": 3.8043912536451243
+    },
+    "species_n33_m96_ions_upper": {
+      "path": "analyses/species_film/results/runs/transport_basis/species_n33_m96_ions_upper/attempt.json",
+      "solver_source": "6af7910b61c7639dd58dd13807cb5842585fa360",
+      "axial_nodes": 33,
+      "cells": 96,
+      "film_mobility_power": 1,
+      "capture_percent": 89.23391380761801,
+      "difference_vs_earlier_species_65_96_pp": 0.14848746179752936,
+      "difference_vs_reduced_129_pp": 2.4083245542942393,
+      "error_vs_measured_pp": -0.2660861923819908,
+      "liquid_temperature_K": [
+        324.60473928900274,
+        341.544447998606,
+        346.58161491084667,
+        348.9601445086001,
+        350.00050811668734
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.94903734962446,
+        346.3014173447898,
+        348.8278855537055,
+        349.94515352030464
+      ],
+      "scaled_residual_inf": 1.2065970551837502e-08,
+      "iterations": 6,
+      "numerical_acceptance": "accepted",
+      "physical_acceptance": "accepted",
+      "runtime_s": 232.40203162499893,
+      "reduced_seed_runtime_s": 96.34652916699997,
+      "end_to_end_s": 328.7485607919989,
+      "solve_cost": {
+        "t_wall_callback_fun": 0.0,
+        "t_wall_nlp_f": 2.311e-05,
+        "t_wall_nlp_g": 15.006982819,
+        "t_wall_nlp_grad": 0.0,
+        "t_wall_nlp_grad_f": 0.00027258999999999996,
+        "t_wall_nlp_jac_g": 207.59876782199999,
+        "t_wall_total": 224.426008264
+      },
+      "limited_wall_s": 580.0,
+      "threads": 1,
+      "initialization_s": {
+        "film_initialization_s": 2.5676239219974377,
+        "preparation_s": 2.9236273679998703,
+        "reduced_runtime_s": 96.34652916699997
+      },
+      "film_conservation": {
+        "scaled_charge": 1.570894718071231e-15,
+        "scaled_current_inf": 6.908323473495485e-17,
+        "scaled_element_flux_defect_inf": 2.698170451685372e-09,
+        "scaled_omitted_balance_inf": 2.060633289695538e-09
+      },
+      "neutral_factors_min_max": [
+        [
+          0.9999606742480006,
+          0.9999985281361844
+        ],
+        [
+          1.0538240551886267,
+          1.186939169206177
+        ]
+      ],
+      "cost_ratio_to_matched_reduced": 3.4121474186389253
+    }
+  },
+  "refinement": {
+    "film_96_to_192": {
+      "capture_change_pp": 0.0034406675474798476,
+      "temperature_change_K": {
+        "liquid_temperature_K": 0.0007145006612176985,
+        "vapor_temperature_K": 0.0007215660507426946
+      },
+      "accepted": true
+    },
+    "axial_33_to_65": {
+      "capture_change_pp": 0.004868357268890122,
+      "temperature_change_K": {
+        "liquid_temperature_K": 0.018139972238031987,
+        "vapor_temperature_K": 0.019121628597190465
+      },
+      "accepted": true
+    }
+  },
+  "refinement_limits": {
+    "capture_pp": 0.01,
+    "temperature_K": 0.1
+  },
+  "cost_limit_ratio": 10.0
+}

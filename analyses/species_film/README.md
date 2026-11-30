@@ -13,6 +13,7 @@ et al. (1993). The six [#112 ionic inputs](../rigorous_film_inputs/transport/ion
 are tracer and mobility estimates and enter the activity-gradient law
 directly. The film thickness and flux scales retain the supplied Fickian
 CO₂ value. [Luo et al. (2015)](https://doi.org/10.1016/j.ces.2014.10.013)
+[Snijder et al. (1993)](https://doi.org/10.1021/je00011a037)
 
 The film balances stationary-frame solute flux. At each face the
 convective contribution is $c_iN_{\mathrm{H_2O}}/c_{\mathrm{H_2O}}$.
@@ -22,12 +23,64 @@ source from the reaction rates and includes it in the elemental fluxes.
 The column uses its evaporation closure at the surface. The Dugas runs
 use the fixed gas water flow and zero interfacial water flux.
 
-Run the detailed-balance and conservation check from the project root.
+## Corrected Dugas fit and numerical checks
+
+The [slope profile](results/runs/transport_basis/dugas_slope/profile.json)
+gives 0.5902× for both the constrained and unrestricted fits. Leaving
+out one training group gives 0.5137–0.6964×. The
+[frozen holdout predictions](results/runs/transport_basis/dugas_slope/comparison.json)
+at loading 0.496 differ in slope by +12.9% at 40 °C and −45.0%
+at 60 °C. The earlier water-fixed slope fit gave 0.5843× and
+0.5087–0.6877×.
+
+| Loading (mol CO₂/mol MEA) | 40 °C group multiplier | 60 °C group multiplier |
+|---|---:|---:|
+| 0.252 | 1.849× | 0.791× |
+| 0.351 | 0.550× | 0.522× |
+| 0.432 | 0.357× | 0.605× |
+| 0.496 (holdout diagnostic) | 0.347× | 30×, highest sampled |
+
+The training group multipliers fall with loading at 40 °C.
+At 60 °C the multiplier falls through loading 0.351, then rebounds
+at 0.432. At the 60 °C holdout, 30× still underpredicts the measured
+slope by 35.4%. The common multiplier uses the six training groups.
+
+The [group 7 grading probe](results/runs/transport_basis/fast7_diagnosis.json)
+reproduced the sensitivity of the carbonate balance to the smallest
+face spacing at a fixed rate factor of $4\times10^6$. Increasing the
+shortest spacing from 1.95 to 7.12 pm cut the scaled residual from
+$8.36\times10^{-7}$ to $1.93\times10^{-7}$ while changing the maximum-drive
+surface flux by $1.45\times10^{-7}$ mol m⁻² s⁻¹. Dividing the differences
+of nearly equal log activities by the original spacing amplified
+roundoff in the first cell. The corrected model uses a fixed grading
+factor of $4\times10^5$ for both finite-rate factors in the group 7
+comparison. The [maximum residual](results/runs/transport_basis/fast_comparison.json)
+is $3.98\times10^{-7}$ and the residual at the original 38,452 Pa
+failure is $3.02\times10^{-7}$, against $10^{-6}$. Across the six wet
+settings the last-decade, fast-grid, and independent equilibrium
+RMS flux differences are $1.58\times10^{-4}$, $8.82\times10^{-7}$,
+and $7.73\times10^{-5}$ mol m⁻² s⁻¹ against $1.96\times10^{-4}$.
+The [independent equilibrium meshes](results/runs/transport_basis/fast_equilibrium/equilibrium_7.jsonl)
+also meet the flux and residual limits. The
+[overgraded equilibrium attempt](results/runs/transport_basis/fast/fast_7.jsonl)
+reached $1.35\times10^{-6}$ and is retained alongside the accepted
+reference.
+
+The [forced conservation cases](results/runs/transport_basis/equilibrium/checks.json)
+give maximum scaled omitted balance, charge, current, and elemental
+defects of $8.92\times10^{-10}$, $3.02\times10^{-16}$,
+$1.77\times10^{-18}$, and $9.26\times10^{-10}$, all against $10^{-6}$.
+
+To replay the checks from the project root, use a new directory.
 
 ```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --frozen python \
-  analyses/species_film/scripts/check_equilibrium.py \
-  analyses/species_film/results/runs/fit_a_equilibrium
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+run=analyses/species_film/results/runs/transport_basis_replay
+mkdir -p "$run/equilibrium"
+timeout 85 uv run --frozen python analyses/species_film/scripts/check_film.py "$run/reaction_off" analytic >"$run/reaction_off.log" 2>&1
+timeout 100 uv run --frozen python analyses/species_film/scripts/check_equilibrium.py "$run/equilibrium" >"$run/equilibrium.log" 2>&1
+timeout 160 uv run --frozen python analyses/species_film/scripts/check_film.py "$run/fast" fast --group 7 --fast-factor 4e6 --fast-cells 24 --mesh-factor 4e5 >"$run/fast.log" 2>&1
+timeout 220 uv run --frozen python analyses/species_film/scripts/check_film.py "$run/fast_equilibrium" equilibrium --group 7 >"$run/fast_equilibrium.log" 2>&1
 ```
 
 The qualification grid uses one mole analytical MEA per Engine feed, the same basis as the fit-A equilibrium quotient study. It covers 30 wt% prepared MEA, 109.5 kPa, 313.15–350 K and 0.20–0.50 mol CO₂/mol MEA. The native reaction activity readouts supply the source-standard defects. The film preserves these defects under the activity conversion and projects them onto its finite-reaction basis. Equal-composition fluxes use the same mapped phase function for both sides of a face. In the forced cases each elemental flux is scaled by the sum of its stoichiometric inventory in the bulk solute diffusion scales. The record also gives elemental imbalances in dimensional units and relative to the interfacial CO₂ transfer.
@@ -53,7 +106,7 @@ See the [decision on #113](https://github.com/tannerpolley/MEA-Absorption-Column
 The script’s
 `3c` mode evaluates the two end states
 from the retained #109 129-node baseline. It takes the liquid coefficient,
-gas coefficient and vapor fugacity from that calculation, then evaluates
+gas coefficient, vapor fugacity and water flux from that calculation, then evaluates
 the species film using the Luo CO₂ diffusivity. Its `dugas --group i` and
 `fast --group i` modes run the finite-rate mesh ladder and compare the fast
 rates against the same transport equations with five independently imposed
@@ -168,6 +221,36 @@ differences exceed the limits. Group 7 remains open.
 [Comparison](results/runs/dugas_calibration/comparison.json)
 
 
+## Corrected Case 3C column
+
+The [corrected Case 3C results](results/runs/transport_basis/summary.json)
+retain the mesh comparisons, temperature taps, cost and conserved fluxes
+on the same fit-A and wet-inlet basis as the earlier runs.
+
+| Axial nodes / film cells | Capture (%) | Error against 89.50% measured (pp) |
+|---|---:|---:|
+| 33 / 96 | 88.4885 | −1.0115 |
+| 65 / 96 | 88.4934 | −1.0066 |
+| 33 / 192 | 88.4920 | −1.0080 |
+
+At 65 nodes and 96 cells the corrected capture is 0.5920 points
+below the earlier 89.0854% and 1.6678 points above the 129-node
+reduced reference of 86.8256%. Case 3C is a column prediction with the
+Dugas multiplier held fixed. Refining from 33 to 65 nodes changes
+capture by 0.00487 points and the largest temperature tap by 0.0191 K.
+Refining from 96 to 192 film cells changes capture by 0.00344 points
+and the largest tap by 0.00072 K. Both pass the limits of 0.01 points
+and 0.1 K. The 65-node film run took 368.3 s. Including its 197.3 s
+reduced seed gives 565.6 s, or 2.87× the matched reduced solve.
+
+The stationary-frame 65-node run gives maximum scaled omitted balance,
+charge, current and water-inclusive elemental flux defects of
+$3.28\times10^{-9}$, $3.86\times10^{-12}$, $1.32\times10^{-16}$,
+and $3.16\times10^{-9}$, against $10^{-6}$. At 33 nodes and 96
+cells the joint lower and upper ionic mobilities give 86.0548% and
+89.2339% capture. The 3.1791-point span measures sensitivity to the
+combined mobility estimates and exceeds both mesh effects.
+
 ## Earlier water-fixed Case 3C column
 
 The column solves the bulk balances and every species-film cell in one
@@ -182,15 +265,16 @@ using the water flux inferred from hydrogen conservation. The numerical
 check independently integrates the water source from the solved
 reaction rates and verifies the elemental fluxes.
 
-From the repository root, use a new output directory.
+To replay the corrected 33-node baseline from the repository root, use a
+new output directory.
 
 ```bash
 case_runs=analyses/species_film/results/runs/three_c_replay
-fit=analyses/species_film/results/runs/dugas_slope/profile.json
+fit=analyses/species_film/results/runs/transport_basis/dugas_slope/profile.json
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 mkdir -p "$case_runs"
-uv run --frozen python analyses/species_film/scripts/column_3c.py   "$case_runs/reduced_n33" --nodes 33 --reduced > "$case_runs/reduced_n33.log" 2>&1
-uv run --frozen python analyses/species_film/scripts/column_3c.py   "$case_runs/species_n33_m24" --nodes 33 --cells 24 --calibration "$fit"   > "$case_runs/species_n33_m24.log" 2>&1
+uv run --frozen python analyses/species_film/scripts/column_3c.py "$case_runs/reduced_n33" --nodes 33 --reduced >"$case_runs/reduced_n33.log" 2>&1
+uv run --frozen python analyses/species_film/scripts/column_3c.py "$case_runs/species_n33_m96" --nodes 33 --cells 96 --calibration "$fit" >"$case_runs/species_n33_m96.log" 2>&1
 ```
 
 The [3C results](results/runs/three_c_fit_a/summary.json) include the exact
@@ -218,6 +302,6 @@ the lower and upper ionic mobility estimates gave 87.0941% and
 89.7957% capture. These cases measure sensitivity to the joint
 mobility changes without adjusting rates against column data.
 
-The earlier column results await independent review. Native liquid equilibrium
+The corrected and earlier column results await independent review. Native liquid equilibrium
 used MA57. HSL, a collection of Fortran codes for large-scale
 scientific computation. https://www.hsl.rl.ac.uk/

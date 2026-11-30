@@ -205,7 +205,7 @@ def column_states(cases, log, output):
         gas = float(coefficients[7]) + u[8] / kg
         case = cases.case(temperature, pressure, x[0] / x[1], local_flow[1] / wt[2], kl)
         for cells in (24, 48, 96):
-            solver = FilmSolve(cases.phase, cells, case)
+            solver = FilmSolve(cases.phase, cells, case, surface_water_flux=u[9])
             _, values, result = solver.solve(gas, kg, log, 30.)
             records.append(result | conservation(solver, values) | {
                 "end": end, "T_K": temperature, "pressure_pa": pressure, "loading": x[0] / x[1],

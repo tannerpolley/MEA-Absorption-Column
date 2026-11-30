@@ -32,9 +32,10 @@ class FilmCases:
 
 
 class FilmSolve:
-    def __init__(self, phase, cells, case, *, equilibrium=False, finite_rate_sources=False):
+    def __init__(self, phase, cells, case, *, equilibrium=False, finite_rate_sources=False, surface_water_flux=0.):
         self.case, self.phase = case, phase
         self.cells = cells
+        self.surface_water_flux = surface_water_flux
         self.faces = film_faces(cells, case["hatta"])
         self.film = species_film(phase, self.faces, equilibrium=equilibrium, finite_rate_sources=finite_rate_sources)
         bulk = case["bulk"]
@@ -49,7 +50,7 @@ class FilmSolve:
         instant = ca.reshape(u[8 * (cells + 1):], source_count, -1)
         outputs = self.film(y, instant, bulk.log_ratios, case["tp"], case["diffusion"],
                             case["thickness"], bulk.concentrations[phase.solutes],
-                            bulk.native_affinities, rates, 0.)
+                            bulk.native_affinities, rates, surface_water_flux)
         residual = ca.vertcat(outputs[0], (outputs[1][0, 0] - kg * (gas_pressure - outputs[2]))
                               / self.flux_scale[0])
         self.evaluate = ca.Function("wetted_wall_residual", [u, rates, gas_pressure, kg], [residual, *outputs[1:]])
@@ -109,4 +110,4 @@ class FilmSolve:
 
 
 def conservation(solver, values):
-    return film_conservation(solver.phase, values, solver.flux_scale)
+    return film_conservation(solver.phase, values, solver.flux_scale, solver.surface_water_flux)
