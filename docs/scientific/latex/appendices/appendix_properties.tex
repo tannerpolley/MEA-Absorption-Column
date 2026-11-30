@@ -128,9 +128,10 @@ C^{\liq}_{p,\COtwo} &= \frac{x_{\MEA} C^{\liq}_{p,\MEA} + x_{\HtwoO} C^{\liq}_{p
 
 
 The adopted solvent coefficient vectors $(c_0,\ldots,c_4)$ are $(2.6161,0.003706,3.787\times10^{-6},0,0)$ for MEA and $(4.2107,-0.001696,2.568\times10^{-5},-1.095\times10^{-7},3.038\times10^{-10})$ for water, giving mass heat capacity numerically in \unit{kJ.kg^{-1}.K^{-1}} before molar conversion.
+The \COtwo{} term gives the loaded liquid the mass heat capacity of the CO$_2$-free solvent, since $\sum_i x_iC^{\liq}_{p,i}=(x_{\MEA}C^{\liq}_{p,\MEA}+x_{\HtwoO}C^{\liq}_{p,\HtwoO})/(1-w_{\COtwo})$.
 The additive enthalpy model uses these solvent correlations adapted from Akula \cite{Akula2023}, constant reference offsets, and a fixed \COtwo{} absorption enthalpy.
 It is separate from the EOS activity calculation; $T_{ref}=\qty{298.15}{K}$.
-The derivative below follows this correlation, including composition weights.
+The derivative below follows this correlation, including composition weights; because $H^{\liq}_{\COtwo}$ is constant, it has no \COtwo{} term, and $C^{\liq}_{p,\COtwo}$ does not enter the energy balance.
 \begin{align}
 \shortintertext{\quad\; Apparent-component enthalpies}
 H^{\liq}_{\COtwo} &= -84000

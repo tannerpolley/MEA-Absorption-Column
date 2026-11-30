@@ -68,7 +68,7 @@ The finest additional Case 3C refinement (81 to 126 nodes, tolerance \num{5e-5})
 
 % R3: separately measured cost
 The three coarse Case 3C repeats have a median BVP wall time of \qty{17.13}{s}, spanning \qtyrange{15.87}{17.33}{s}.
-Their median process CPU time is \qty{17.07}{s}, median total wall time \qty{26.44}{s} and median peak resident memory \num{225.65} MiB; each uses 21 initial and 22 final nodes and two mesh iterations.
+Their median process CPU time is \qty{17.07}{s} and median total wall time \qty{26.44}{s}; each uses 21 initial and 22 final nodes and two mesh iterations.
 
 \subsubsection*{Seven-case comparison}
 % R4: capture agreement
@@ -153,9 +153,7 @@ For the 1.1 multiplier, median perturbed/reference ratios at matched axial posit
 All transport peak-temperature changes are below \qty{0.017}{K}.
 
 % R10b: actual applicability
-The baseline calculation extends beyond the documented source ranges of two adopted transport descriptions (\cref{tab:transport-applicability}).
-Its Hatta numbers of approximately 258--649 exceed the enhancement source comparison range of 35--165 throughout the profile.
-Its peak temperature of \qty{349.58}{K} also exceeds the \qty{333}{K} upper temperature of the MEA diffusivity source.
+The baseline Hatta numbers of approximately 258--649 exceed the enhancement source comparison range of 35--165 throughout the profile (\cref{tab:transport-applicability}).
 \FloatBarrier
 
 \subsection{Operating response}\label{sec:operating-response}
@@ -168,7 +166,7 @@ Lean loadings 0.225 and 0.275 mol \COtwo{} per mol MEA give changes of \num{+2.4
 \begin{figure}[pos=htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/reactive-operating-response.pdf}
-\caption{Operating response of the coupled nine-species Case 3C model. Circles denote discrete one-at-a-time predictions; crosses denote the unperturbed baseline. The baseline has $L/G=3.73423$ (liquid mass/reported dry gas mass), loading 0.25 mol \COtwo{} per mol MEA and liquid-inlet temperature \qty{318.15}{K}. Capture is in percent and peak liquid temperature in kelvin. Liquid mass flow changes at fixed reported dry-gas flow for the mass-ratio comparison.}
+\caption{Operating response of the coupled nine-species Case 3C model. Circles denote discrete one-at-a-time predictions; crosses denote the unperturbed baseline. The baseline has $L/G=3.73$ (liquid mass/reported dry gas mass), loading 0.25 mol \COtwo{} per mol MEA and liquid-inlet temperature \qty{318.15}{K}. Capture is in percent and peak liquid temperature in kelvin. Liquid mass flow changes at fixed reported dry-gas flow for the mass-ratio comparison.}
 \label{fig:operating-response}
 \end{figure}
 
@@ -186,7 +184,7 @@ The colder and warmer liquid inlets give peak changes of \qty{-0.014}{K} and \qt
 With every bulk-phase property from ePC-SAFT, the twelve-state model with the finite-rate film reproduces capture in Cases 1C--4C within \num{2.6} percentage points, but both models overpredict Case 6C and neither reproduces the Case 7C temperature profile.
 The Case 3C errors of \num{-2.58} points (twelve-state model, finite-rate film) and \num{+3.40} points (nine-species model) far exceed the corresponding refinement changes of \num{0.11} and \num{0.005} points, so they arise from the models rather than their discretization.
 Candidate sources are the reduced vapor composition of the \COtwo{} fugacity coefficient, the enhancement and transport correlations used beyond their source ranges, and the different inputs of the two models.
-The lean-inlet temperature assumed for Cases 1C--3C is a bounded input uncertainty: in the nine-species Case 3C calculation, liquid-inlet temperatures of \qty{313.15}{K} and \qty{323.15}{K} change capture by \num{+0.21} and \num{-0.16} percentage points relative to \qty{318.15}{K} (\cref{sec:operating-response}), small against either Case 3C error.
+Sensitivity probes at \qty{313.15}{K} and \qty{323.15}{K}, either side of the \qty{318.15}{K} lean-inlet temperature assumed for Cases 1C--3C, change the nine-species Case 3C capture by \num{+0.21} and \num{-0.16} percentage points (\cref{sec:operating-response}), small against either Case 3C error.
 
 % R15: solvent-flow optimum
 Constrained optimization of the twelve-state model with exact first derivatives finds the minimum solvent flow that gives \qty{90}{\percent} capture in Case 3C with the equilibrium-manifold film.
