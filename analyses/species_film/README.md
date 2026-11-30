@@ -16,8 +16,18 @@ Both preliminary feed-normalization checks are retained. With the equivalent one
 
 ## Standalone verification and Dugas comparison
 
-`scripts/check_film.py` verifies the neutral slab, two-resistance limit, and
-Ha coth(Ha) on the film mesh. Its `3c` mode evaluates the two end states
+`scripts/check_film.py` verifies the neutral slab and ideal two-resistance
+limit. Ha coth(Ha) checks the mesh for an ideal pseudo-first-order slab.
+The [assembled reaction-off check](results/runs/reaction_off/analytic.json)
+retains R1, R3 and R5 with a signed small gas drive and zero finite-rate
+multiplier. The fit-A bulk equilibrium-path slope is 2001.04 Pa m³/mol.
+Using it in the specified two-resistance formula gives an error of 0.0784
+of the imposed diffusive scale against the 10⁻⁶ limit. With the
+activity-gradient law, the linearized CO₂ flux is
+−D_CO₂ (c_CO₂/f_CO₂) ∂f_CO₂/∂x. The corresponding bulk resistance uses
+f_CO₂/c_CO₂ = 2180.27 Pa m³/mol. The assembled flux agrees with that
+prediction within 2.2 × 10⁻⁸ of the imposed scale. The two checks measure
+the same flux against different reference conductances. Its `3c` mode evaluates the two end states
 from the retained #109 129-node baseline. It takes the liquid coefficient,
 gas coefficient and vapor fugacity from that calculation, then evaluates
 the species film using the Luo CO₂ diffusivity. Its `dugas --group i` and
@@ -52,16 +62,18 @@ products are frozen at each matched bulk state. A unique conversion of
 the literature fit to activities at its source conditions remains
 unresolved because the retained kinetics cover ranges of conditions
 and lack row-specific source thermodynamic states. The multiplier is
-conditional on this mapping, the specified liquid thickness, and the
-Luo and ionic diffusivities.
+conditional on the fit-A VLE and CO₂ activity, Luo D_CO₂, the named ionic
+mobility variant, the activity-basis mapping, and the liquid thickness.
 
 `scripts/calibrate_dugas.py` runs the loss profile with the six training
 groups and conditionally estimates the common multiplier. Positive
 multipliers are sampled on a logarithmic scale, including refinement
-around the minimum. The profile interval uses the 36 RMS-standardized
-residuals under an independent, common-variance error model. The
-leave-one-training-group-out estimates assess sensitivity to the choice
-of group. Both optima are reevaluated at fixed multiplier on the training
+around the minimum. The raw-flux profile interval is conditional on the
+fit-A equilibrium offset. Its independent, common-variance error model
+treats the 36 RMS-standardized residuals as independent. The residuals
+are correlated within loading–temperature groups, so the interval is
+too narrow. The leave-one-training-group-out estimates assess
+sensitivity to the choice of group. Both optima are reevaluated at fixed multiplier on the training
 and held-out pressure settings. The primary fit uses the loaded MD
 anchors for protonated MEA and carbamate. The ion sensitivities keep the
 bounded multiplier fixed across both global scale changes and the
@@ -85,11 +97,49 @@ retain the signed fluxes and calculated wet outlet pressures.
 The bounded solution hits ⅓. The unrestricted sampled-profile minimum
 is 0.322, and its conditional 95% interval is 0.176–0.564. The
 holdout normalized RMSE is 1.035 and 1.032 at the two optima. The
-unadjusted value is 1.154 and the reduced-film value is 1.223. In
-dimensional units the bounded holdout RMSE is 0.001544 mol/(m² s),
+unadjusted value is 1.154 and the reduced-film value is 1.223. The reduced
+film uses a correlation D_CO₂ 2.6–4.8 times Luo's D_CO₂ and Luo kinetics.
+The species-resolved film uses Putta I for the two carbamate channels.
+The comparison reflects these input differences as well as the film
+equations. In dimensional units the bounded holdout RMSE is 0.001544 mol/(m² s),
 compared with 0.001513 for unadjusted rates and 0.001605 for the
 reduced film. At loading 0.496, fit-A equilibrium fugacities are 1473
 and 7289 Pa at 313.15 and 333.15 K. Dugas reports equilibrium partial
 pressures of 4216 and 16157 Pa. Both are on the pressure basis used for
 the gas-side comparison. These flux predictions await independent
 review.
+
+
+### Slope-only fit
+
+The [slope-only profile](results/runs/dugas_slope/profile.json) fits each
+Dugas group against its own zero crossing. It minimizes the mean squared
+relative slope error over the six training groups. The bounded and
+unrestricted optima are both 0.5843×. Omitting one training group at a
+time gives 0.5087–0.6877×, the stated uncertainty range. The column uses
+the common 0.5843× multiplier with the loaded MD mobility variant.
+The [holdout slopes](results/runs/dugas_slope/comparison.json) at loading
+0.496 differ by +13.1% at 313.15 K and −44.5% at 333.15 K.
+
+| Loading (mol CO₂/mol MEA) | 313.15 K | 333.15 K |
+|---|---:|---:|
+| 0.252 | 1.846× | 0.785× |
+| 0.351 | 0.548× | 0.515× |
+| 0.432 | 0.355× | 0.580× |
+| 0.496 (holdout diagnostic) | 0.341× | 30×, highest sampled |
+
+From loading 0.252 to 0.432, the group-optimal multiplier falls at both
+temperatures. At 333.15 K the decrease is followed by a small rebound at
+0.432. At loading 0.496 and 333.15 K, even 30× underpredicts the measured
+slope by 34.8%. The holdout diagnostics do not enter the common fit.
+
+### Fast-rate verification
+
+The fast-limit check requires each solve to meet the 10⁻⁶ scaled residual
+limit along with the conservation and flux checks. The 48-cell,
+4 × 10⁶ rate-factor solve for group 7 at 38,452 Pa returns a scaled residual
+of 1.820 × 10⁻⁶. Its flux comparisons meet the group limits. The admissible
+group-7 candidate has a lower scaled residual and its fast-rate flux
+differences exceed the limits. Group 7 remains open.
+[Fast-rate run](results/runs/fast_limit_refined/fast_7.jsonl) ·
+[Comparison](results/runs/dugas_calibration/comparison.json)

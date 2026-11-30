@@ -130,7 +130,8 @@ def compare(grid, fast_directories, equilibrium_directory, calibration):
                                     "element_flux_defect_scaled")
                     }
                 gas_defect = max(abs(s.get("gas_flux_defect_mol_m2_s", 0.)) for s in solves)
-                admissible = (max(conservation.values(), default=max_scaled_residual) <= 1e-6
+                admissible = (max_scaled_residual <= 1e-6
+                              and max(conservation.values(), default=0.) <= 1e-6
                               and gas_defect <= limit)
                 candidates.append((not admissible, max(deviations + equilibrium_grid), path, deviations,
                                    max_scaled_residual, conservation, records, gas_defect,

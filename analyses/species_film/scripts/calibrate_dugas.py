@@ -101,11 +101,66 @@ def profile_summary(output):
     print(json.dumps({key: val for key, val in summary.items() if key != "profile"}))
 
 
+def slope_error(stats):
+    return stats["predicted_slope_mol_m2_s_pa"] / stats["measured_slope_mol_m2_s_pa"] - 1.
+
+
+def slope_profile(source, output):
+    samples = {}
+    for i in TRAIN + HOLDOUT:
+        directory = source if i in TRAIN else output
+        samples[i] = {row["multiplier"]: statistics(row) for row in
+                      read_lines(directory / f"profile_{i}.jsonl") if row["all_solves_accepted"]}
+    rates = sorted(set.intersection(*(set(samples[i]) for i in TRAIN)))
+    x = np.log(rates)
+    slopes = PchipInterpolator(x, [[slope_error(samples[i][m]) for i in TRAIN] for m in rates], axis=0)
+
+    def optimum(indices, lower, upper):
+        # Relative slope error squared preserves equal weight per group.
+        # Within each profile interval it is a polynomial of degree six.
+        error = np.stack([sum(np.polymul(slopes.c[:, k, i], slopes.c[:, k, i]) for i in indices)
+                          for k in range(len(x) - 1)], axis=1) / len(indices)
+        return float(np.exp(stationary_minimum(PPoly(error, x), lower, upper)))
+
+    groups = list(range(len(TRAIN)))
+    bounded = optimum(groups, *np.log(BOUNDS))
+    free = optimum(groups, x[0], x[-1])
+    jackknife = {i: optimum([k for k in groups if k != j], *np.log(BOUNDS))
+                 for j, i in enumerate(TRAIN)}
+    best = {}
+    for i, records in samples.items():
+        rate = sorted(records)
+        curve = PchipInterpolator(np.log(rate), [slope_error(records[m]) for m in rate])
+        roots = curve.roots(extrapolate=False)
+        closest = float(np.exp(min(roots, key=abs))) if len(roots) else min(rate, key=lambda m: abs(slope_error(records[m])))
+        best[i] = {k: records[rate[0]][k] for k in ("temperature_K", "loading")} | {
+            "multiplier": closest, "matched_slope_within_profile": bool(len(roots))}
+    summary = {
+        "bounded_multiplier": bounded, "unrestricted_multiplier": free,
+        "unrestricted_profile_range": [rates[0], rates[-1]],
+        "leave_one_training_group_out_multipliers": jackknife,
+        "leave_one_training_group_out_range": [min(jackknife.values()), max(jackknife.values())],
+        "group_best_multipliers": best,
+        "train_groups": TRAIN, "holdout_groups": HOLDOUT,
+        "relative_slope_error_at_profile_samples": {
+            i: {m: slope_error(stats) for m, stats in records.items()} for i, records in samples.items()},
+    }
+    (output / "profile.json").write_text(json.dumps(summary, indent=2) + "\n")
+
+
+def slope_scores(output):
+    profiles = [read_lines(output / f"bounded_{i}.jsonl")[-1] for i in range(8)]
+    scores = {i: statistics(row) for i, row in enumerate(profiles)}
+    for stats in scores.values():
+        stats["relative_slope_error"] = slope_error(stats)
+    (output / "comparison.json").write_text(json.dumps(scores, indent=2) + "\n")
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
-    parser.add_argument("mode", choices=("profile", "summarize", "predict", "evaluate"))
+    parser.add_argument("mode", choices=("profile", "summarize", "predict", "evaluate", "slope-profile", "slope-scores"))
     parser.add_argument("--group", type=int)
+    parser.add_argument("--source", type=Path)
     parser.add_argument("--multipliers", type=float, nargs="+")
     parser.add_argument("--cells", type=int, default=24)
     parser.add_argument("--ions", type=float, default=1.)
@@ -116,6 +171,12 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     if args.mode == "summarize":
         profile_summary(args.output)
+        return
+    if args.mode == "slope-profile":
+        slope_profile(args.source, args.output)
+        return
+    if args.mode == "slope-scores":
+        slope_scores(args.output)
         return
     cases = FilmCases()
     rows = settings()[6 * args.group:6 * (args.group + 1)]

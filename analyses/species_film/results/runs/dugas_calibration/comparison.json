@@ -1145,27 +1145,22 @@
       "unadjusted_48_to_96": 7.592029162488036e-07,
       "fitted_mesh_and_pressure_24_to_48": 1.5792379342306577e-06,
       "fitted_48_to_96": 8.507871433962582e-07,
-      "fast_last_decade": 0.0001602743943526107,
-      "fast_grid_difference": 1.1669593463061947e-06,
+      "fast_last_decade": 0.0006548497243156503,
+      "fast_grid_difference": 1.0049697583947547e-06,
       "fast_grid_cells": [
-        24,
-        48
+        48,
+        96
       ],
-      "fast_equilibrium_difference": 7.005949051558961e-05,
-      "fast_multiplier": 4000000.0,
-      "fast_run": "analyses/species_film/results/runs/fast_limit_refined/fast_7.jsonl",
-      "fast_maximum_scaled_residual": 1.8200664245290586e-06,
+      "fast_equilibrium_difference": 0.0004433009727550004,
+      "fast_multiplier": 100000.0,
+      "fast_run": "analyses/species_film/results/runs/fast_limit/fast_7.jsonl",
+      "fast_maximum_scaled_residual": 4.84151669192758e-07,
       "equilibrium_mesh_differences": [],
-      "equilibrium_run": "analyses/species_film/results/runs/fast_limit_refined/fast_7.jsonl",
-      "fast_scaled_conservation": {
-        "omitted_balance_scaled": 4.795421764327299e-07,
-        "charge_scaled": 2.902677009791862e-14,
-        "current_scaled": 1.2120458745560107e-16,
-        "element_flux_defect_scaled": 7.338006142728552e-07
-      },
-      "fast_maximum_gas_flux_defect": 1.8466399069605455e-10,
+      "equilibrium_run": "analyses/species_film/results/runs/fast_limit/fast_7.jsonl",
+      "fast_scaled_conservation": {},
+      "fast_maximum_gas_flux_defect": 1.959341196233755e-11,
       "grid_accepted": true,
-      "fast_limit_accepted": true
+      "fast_limit_accepted": false
     }
   ]
 }

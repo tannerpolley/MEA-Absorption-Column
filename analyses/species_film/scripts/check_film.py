@@ -54,8 +54,42 @@ def neutral_slabs():
         slab.append({"drive": drive, "neutral_flux_normalized_error": float(np.max(abs(flux - drive)) / abs(drive)),
                      "two_resistance_flux": predicted, "analytic_two_resistance_flux": expected,
                      "two_resistance_normalized_error": abs(predicted - expected) / abs(drive / henry)})
-    return {"slab": slab, "pseudo_first_order": records,
+    return {"slab": slab, "pseudo_first_order_mesh": records,
             "neutral_limit": EPS100, "two_resistance_limit": 1e-6, "pseudo_first_order_limit": .01}
+
+
+def reaction_off(cases, log):
+    kl, kg = 1e-4, 2e-6
+    case = cases.case(313.15, 109500., .252, 7., kl)
+    case["hatta"] = 0.
+    solver = FilmSolve(cases.phase, 24, case)
+    phase = cases.phase
+    bulk = case["bulk"]
+    feed = np.r_[case["tp"], .252, 1., 1 / (7. * phase.liquid.molar_masses[phase.water])]
+    liquid = phase.liquid
+    state = np.asarray(liquid(feed)).ravel()
+    amounts, density = state[:len(phase.feed_ids)], state[liquid.output_index["molar-density"]]
+    tangent = liquid.actions(feed, liquid.state_observables, (liquid.co2_input,))
+    da, drho = tangent[:len(amounts)], tangent[-1]
+    dc = (density * da[0] + amounts[0] * drho) / amounts.sum() - bulk.concentrations[0] * da.sum() / amounts.sum()
+    henry = bulk.fugacity_pa * tangent[len(amounts)] / dc
+    rows = []
+    for direction in (-1, 1):
+        drive = direction * 1e-4 * bulk.fugacity_pa
+        _, values, result = solver.solve(bulk.fugacity_pa + drive, kg, log, 30., multiplier=0.)
+        expected = drive / (1 / kg + henry / kl)
+        scale = kl * abs(drive) / henry
+        # In the activity-gradient law the bulk tangent conductance is kL*c/f.
+        activity_expected = drive / (1 / kg + bulk.fugacity_pa / bulk.concentrations[0] / kl)
+        rows.append(result | conservation(solver, values) | {
+            "drive_pa": drive, "bulk_df_dc_pa_m3_mol": henry, "bulk_f_over_c_pa_m3_mol": bulk.fugacity_pa / bulk.concentrations[0],
+            "linear_two_resistance_flux_mol_m2_s": expected, "imposed_diffusive_scale_mol_m2_s": scale,
+            "normalized_error": abs(result["surface_flux"] - expected) / scale,
+            "df_dc_reference_accepted": bool(abs(result["surface_flux"] - expected) / scale <= 1e-6),
+            "activity_gradient_limit_flux_mol_m2_s": activity_expected,
+            "activity_gradient_normalized_error": abs(result["surface_flux"] - activity_expected) / scale,
+        })
+    return rows
 
 
 def phase_properties(cases):
@@ -163,10 +197,14 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     if args.mode == "analytic":
         record = neutral_slabs()
+        with (args.output / "reaction_off_solves.jsonl").open("w") as log:
+            record["reaction_off_assembled"] = reaction_off(FilmCases(), log)
         (args.output / "analytic.json").write_text(json.dumps(record, indent=2) + "\n")
         assert max(row["neutral_flux_normalized_error"] for row in record["slab"]) <= EPS100
         assert max(row["two_resistance_normalized_error"] for row in record["slab"]) <= 1e-6
-        assert max(row["relative_error"] for row in record["pseudo_first_order"] if row["cells"] == 96) <= .01
+        assert max(row["relative_error"] for row in record["pseudo_first_order_mesh"] if row["cells"] == 96) <= .01
+        assert all(row["accepted"] for row in record["reaction_off_assembled"])
+        assert max(row["activity_gradient_normalized_error"] for row in record["reaction_off_assembled"]) <= 1e-6
         return
     cases = FilmCases()
     if args.mode == "phase":

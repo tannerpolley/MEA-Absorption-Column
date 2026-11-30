@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/analyses/species_film/scripts/check_film.py", line 240, in <module>
+    main()
+    ~~~~^^
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/analyses/species_film/scripts/check_film.py", line 200, in main
+    record["reaction_off_assembled"] = reaction_off(FilmCases(), log)
+                                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/analyses/species_film/scripts/check_film.py", line 72, in reaction_off
+    tangent = np.asarray(liquid.jacobian()(feed, state))[:, liquid.co2_input]
+                         ^^^^^^^^^^^^^^^
+AttributeError: 'EnginePhase' object has no attribute 'jacobian'
