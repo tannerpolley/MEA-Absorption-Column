@@ -54,3 +54,42 @@ unresolved because the retained kinetics cover ranges of conditions
 and lack row-specific source thermodynamic states. The multiplier is
 conditional on this mapping, the specified liquid thickness, and the
 Luo and ionic diffusivities.
+
+`scripts/calibrate_dugas.py` runs the loss profile with the six training
+groups and conditionally estimates the common multiplier. Positive
+multipliers are sampled on a logarithmic scale, including refinement
+around the minimum. The profile interval uses the 36 RMS-standardized
+residuals under an independent, common-variance error model. The
+leave-one-training-group-out estimates assess sensitivity to the choice
+of group. Both optima are reevaluated at fixed multiplier on the training
+and held-out pressure settings. The primary fit uses the loaded MD
+anchors for protonated MEA and carbamate. The ion sensitivities keep the
+bounded multiplier fixed across both global scale changes and the
+corrected dilute conductivity references for that ion pair.
+
+`scripts/compare_dugas.py` evaluates the existing reduced finite-rate
+equation with ePC-SAFT Henry on the matched fit-A bulk basis, then
+computes the grouped slopes, zero crossings, flux errors and numerical
+acceptance values. The fitted 24-to-48 comparison also increases
+pressure samples, while the 48-to-96 comparison uses the same pressure
+samples. Every slope and zero crossing uses a separate linear fit
+against the same six measured wet inlet pressures. The calibration
+and held-out comparisons are conditional predictions. The slab,
+conservation, and mesh checks are numerical verification.
+
+The [calibration profile](results/runs/dugas_calibration/profile.json)
+and [comparison](results/runs/dugas_calibration/comparison.json) retain
+the fit and numerical checks. The [row predictions](results/runs/dugas_calibration/predictions.csv)
+retain the signed fluxes and calculated wet outlet pressures.
+
+The bounded solution hits ⅓. The unrestricted sampled-profile minimum
+is 0.322, and its conditional 95% interval is 0.176–0.564. The
+holdout normalized RMSE is 1.035 and 1.032 at the two optima. The
+unadjusted value is 1.154 and the reduced-film value is 1.223. In
+dimensional units the bounded holdout RMSE is 0.001544 mol/(m² s),
+compared with 0.001513 for unadjusted rates and 0.001605 for the
+reduced film. At loading 0.496, fit-A equilibrium fugacities are 1473
+and 7289 Pa at 313.15 and 333.15 K. Dugas reports equilibrium partial
+pressures of 4216 and 16157 Pa. Both are on the pressure basis used for
+the gas-side comparison. These flux predictions await independent
+review.
