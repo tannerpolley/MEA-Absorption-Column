@@ -1,6 +1,8 @@
 """Conservative reactive-column balances, independent of interface closure."""
 from __future__ import annotations
 
+from time import perf_counter
+
 import casadi as ca
 import numpy as np
 
@@ -136,7 +138,7 @@ def build_coupled_column_functions(
     co2_model="reactive_film", film_thickness_multiplier=1., inlet=None,
     henry_basis=None, finite_rate_multiplier=1., mea_diffusivity_anchors=False,
     liquid_viscosity_multiplier=1., liquid_co2_diffusivity_multiplier=1.,
-    liquid_co2_transfer_multiplier=1., **column_inputs,
+    liquid_co2_transfer_multiplier=1., species_film_options=None, **column_inputs,
 ):
     """Twelve-state native node, inlet residuals and physical diagnostics.
 
@@ -174,7 +176,8 @@ def build_coupled_column_functions(
     if isinstance(quadrature_points, bool) or int(quadrature_points) != quadrature_points or quadrature_points < 2:
         raise ValueError("Film quadrature requires an integer point count >= 2")
     finite_rate = co2_model == "finite_rate_film"
-    if co2_model not in ("reactive_film", "enhancement_reference", "finite_rate_film"):
+    resolved_film = co2_model == "species_film"
+    if co2_model not in ("reactive_film", "enhancement_reference", "finite_rate_film", "species_film"):
         raise ValueError(f"Unsupported CO2 model: {co2_model}")
     if finite_rate and henry_basis not in ("n2o_analogy", "epcsaft_free_co2"):
         raise ValueError("Finite-rate film requires a declared Henry basis")
@@ -190,14 +193,15 @@ def build_coupled_column_functions(
     balance, bulk_boundary = build_column_balance_functions(
         liquid, vapor, inlet=inlet, liquid_viscosity_multiplier=liquid_viscosity_multiplier, **column_inputs,
     )
-    loading_path = build_loading_path_function(liquid) if co2_model != "enhancement_reference" else None
+    loading_path = build_loading_path_function(liquid) if not resolved_film and co2_model != "enhancement_reference" else None
     roles = liquid.roles
     lf, vf = liquid.feed_index, vapor.feed_index
     lp = [lf[s] for s in (roles["co2"], *roles["amines"], roles["water"])]
     vp = [vf[s] for s in (roles["co2"], roles["water"], *roles["inert_gases"])]
     n, li, vi = len(liquid.component_ids), liquid.output_index, vapor.output_index
     vapor_caloric = build_caloric_flow_function(vapor, partial_enthalpy_indices=tuple(vp[:2]))
-    state, z = ca.MX.sym("coupled", 12), ca.MX.sym("z")
+    count = 19 + 11 * species_film_options["cells"] if resolved_film else 12
+    state, z = ca.MX.sym("coupled", count), ca.MX.sym("z")
     fl, fv = column_inputs["liquid_feed_mol_s"], column_inputs["vapor_feed_mol_s"]
     inlet_args = [] if inlet is None else [inlet]
     if inlet is not None:
@@ -243,7 +247,14 @@ def build_coupled_column_functions(
         heat = heat_transfer_expression(state[6], kg[0],
             thermal_conductivity(state[5], y[vp], species_viscosities), cp, v[vi["molar-density"]], dv[0])
     conductances, film_values, film_names = [], [], []
-    if loading_path is not None:
+    if resolved_film:
+        species_outputs, interface_fugacity, thickness, seed, seed_s, species_owners = _species_film_node(
+            species_film_options, liquid, state, z, liquid_inputs, liquid_flow, l, kg[0],
+            v[vi[f"fugacity:{roles['co2']}"]], kl,
+        )
+        loading_thickness = thickness
+        integral = thickness * species_outputs[1][0, 0]
+    elif loading_path is not None:
         species_d = species_diffusivities(state[4])
         if finite_rate:
             # The common-property correlations supply no liquid water coefficient.
@@ -266,7 +277,8 @@ def build_coupled_column_functions(
         integral = thickness * enhancement * kl * (interface_co2_concentration - bulk_concentrations[0])
         film_values, film_names = [enhancement], ["enhancement_factor"]
     co2_fugacity = li[f"fugacity:{roles['co2']}"]
-    interface_fugacity, loading_thickness = at_loading[co2_fugacity], thickness
+    if not resolved_film:
+        interface_fugacity, loading_thickness = at_loading[co2_fugacity], thickness
     if finite_rate:
         co2_index = liquid.component_ids.index(roles["co2"])
         bulk_free_co2 = l[li["molar-density"]] * l[co2_index] / ca.sum1(l[:n])
@@ -288,14 +300,96 @@ def build_coupled_column_functions(
         interface_co2_fugacity_pa=interface_fugacity, liquid_water_fugacity_pa=l[li[f"fugacity:{roles['water']}"]],
         gas_coefficients_mol_m2_s_pa=kg, heat_coefficient_w_m2_k=heat,
         vapor_temperature_k=state[5], liquid_temperature_k=state[4], transfer_enthalpies_j_mol=partial_h[:2])
+    if resolved_film:
+        film_residual = ca.vertcat((state[8] - species_outputs[1][0, 0]) / species_outputs[-1][0], species_outputs[0])
+        interface = ca.vertcat(film_residual[0], interface[1:], film_residual[1:])
     node = ca.Function("coupled_column", [z, state, *inlet_args], [conserved, sources, ca.vertcat(holdup, interface)])
-    diagnostics = ca.Function("coupled_column_diagnostics", [state, *inlet_args],
+    position_args = [z] if resolved_film else []
+    diagnostics = ca.Function("coupled_column_diagnostics", [*position_args, state, *inlet_args],
         [ca.vertcat(*conductances), integral, thickness, kg, heat, cp, partial_h, interface_fugacity] + film_values,
-        ["state"] + (["inlet"] if inlet_args else []), ["conductances", "integral", "thickness", "gas_coefficients", "heat_coefficient",
+        (["z"] if resolved_film else []) + ["state"] + (["inlet"] if inlet_args else []), ["conductances", "integral", "thickness", "gas_coefficients", "heat_coefficient",
                     "vapor_cp", "vapor_partial_enthalpies", "interface_fugacity"]
         + film_names)
     for function in (node, diagnostics):
         function._thermodynamic_callbacks = (balance, loading_path, vapor_caloric, liquid, vapor)
-    bottom, top = ca.MX.sym("bottom", 12), ca.MX.sym("top", 12)
+    if resolved_film:
+        diagnostics.species_film = ca.Function("column_species_film", [z, state], species_outputs)
+        diagnostics.species_seed = seed
+        diagnostics.species_seed_s = seed_s
+        diagnostics.species_phase = species_owners[0]
+        node._thermodynamic_callbacks += species_owners
+        diagnostics._thermodynamic_callbacks += species_owners
+    bottom, top = ca.MX.sym("bottom", count), ca.MX.sym("top", count)
     boundary = ca.Function("coupled_inlets", [bottom, top, *inlet_args], [bulk_boundary(bottom[:8], top[:8], *inlet_args)])
     return node, boundary, diagnostics
+
+
+def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg, gas_fugacity, kl):
+    from ..Thermodynamics.film_phase import FilmPhase
+    from ..Transport.Species_Film import INSTANTANEOUS, FilmTransport, film_faces, species_film
+
+    phase = FilmPhase(liquid)
+    transport = FilmTransport(options["inputs"], phase)
+    cells, multiplier = options["cells"], options["multiplier"]
+    amounts = bulk[:len(liquid.component_ids)]
+    concentrations = bulk[liquid.output_index["molar-density"]] * amounts / ca.sum1(amounts)
+    c_solutes = concentrations[phase.solutes]
+    log_ratios = ca.log(amounts[phase.solutes] / amounts[phase.water])
+    diffusion, thickness, forward, hatta = transport.coefficients(
+        state[4], feed, concentrations, kl, sensitivity_power=options["mobility_power"],
+    )
+    hatta *= np.sqrt(multiplier)
+    reference = ca.Function("film_reference", [state], [log_ratios, hatta, liquid_inputs,
+                            gas_fugacity - state[8] / kg, diffusion * c_solutes / thickness])
+    seed_started = perf_counter()
+    seed = np.zeros((state.numel(), len(options["grid"])))
+    seed[:11] = options["reduced"][:11]
+    meshes = []
+    for i, u in enumerate(seed.T):
+        ratios, ha, inputs, surface_f, _ = reference(u)
+        faces = film_faces(cells, float(ha))
+        meshes.append(faces)
+        points = np.r_[0., (faces[1:] + faces[:-1]) / 2]
+        # Seed on the electroneutral loading path of the matched reduced film.
+        # Add its gas-side free CO₂ fugacity excess over the short kinetic layer.
+        path = np.asarray(inputs).ravel()
+        bulk_co2_flow = path[liquid.co2_input]
+        knots = np.array([0., .5, 1.])
+        x_path = []
+        for fraction in knots:
+            path[liquid.co2_input] = bulk_co2_flow * np.exp(options["reduced"][11, i] * fraction)
+            _, solution = liquid.solve(tuple(path))
+            x_path.append(np.asarray(solution.phase_mole_fractions(0)))
+        interface_f = float(liquid(path)[liquid.output_index["fugacity:carbon-dioxide"]])
+        x = np.array([np.interp(1 - points, knots, row) for row in np.array(x_path).T])
+        guesses = np.log(x[phase.solutes] / x[phase.water])
+        guesses[0] += np.log(float(surface_f) / interface_f) * np.exp(-float(ha) * points)
+        seed[11:11 + 8 * (cells + 1), i] = (guesses - np.asarray(ratios)).ravel(order="F")
+
+    seed_s = perf_counter() - seed_started
+    positions = ca.interpolant("film_faces_on_reference_grid", "linear", [options["grid"]], np.ravel(meshes))(z).T
+    film = species_film(phase, cells, solvent_convection=options["solvent_convection"])
+    log_compositions = ca.reshape(state[11:11 + 8 * (cells + 1)], 8, -1) + ca.repmat(log_ratios, 1, cells + 1)
+    rates = ca.reshape(state[11 + 8 * (cells + 1):], 3, cells)
+    # Measure affinities relative to the equilibrated bulk. Its exact
+    # equilibrium constants cancel the base composition at the same T and P.
+    args = [log_compositions, rates, log_ratios, state[[4, 6]], diffusion, thickness, c_solutes,
+            ca.DM.zeros(len(phase.stoichiometry)), multiplier * forward, positions]
+    if options["solvent_convection"]:
+        args.append(state[9])
+    outputs = film(*args)
+    flux_scale = diffusion * c_solutes / thickness
+    # Project the initial per-cell transport defects onto instantaneous
+    # stoichiometry in the same scaled rows used by the film.
+    source_start = 11 + 8 * (cells + 1)
+    source_fit = ca.Function("film_source_fit", [z, state], [outputs[4], flux_scale])
+    stoichiometry = phase.stoichiometry[INSTANTANEOUS][:, phase.solutes].T
+    seed_started = perf_counter()
+    for i, u in enumerate(seed.T):
+        residual, scale = source_fit(options["grid"][i], u)
+        scale = np.asarray(scale)
+        action = -stoichiometry * (scale.max() / scale)
+        correction = np.linalg.lstsq(action, -np.asarray(residual) / np.diff(meshes[i]), rcond=None)[0]
+        seed[source_start:, i] = correction.ravel(order="F")
+    seed_s += perf_counter() - seed_started
+    return [*outputs, flux_scale], outputs[2], thickness, seed, seed_s, (phase, film)

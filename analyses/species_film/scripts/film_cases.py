@@ -1,5 +1,4 @@
 """Inputs and standalone solution of the #113 film equations."""
-import csv
 import json
 from pathlib import Path
 from time import monotonic
@@ -8,10 +7,9 @@ import casadi as ca
 import numpy as np
 from scipy.sparse.linalg import spsolve
 
-from mea_absorption_column.Properties.Transport_Properties import viscosity
 from mea_absorption_column.Thermodynamics.film_phase import FilmPhase
 from mea_absorption_column.Thermodynamics.reactive_bundle import engine_liquid
-from mea_absorption_column.Transport.Species_Film import film_faces, species_film
+from mea_absorption_column.Transport.Species_Film import FilmTransport, film_conservation, film_faces, species_film
 
 ROOT = Path(__file__).resolve().parents[3]
 INPUTS = ROOT / "analyses/rigorous_film_inputs"
@@ -21,52 +19,14 @@ DATASET = ROOT / "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11
 class FilmCases:
     def __init__(self):
         self.phase = FilmPhase(engine_liquid(DATASET, DATASET / "ideal-gas-thermochemistry.json"))
-        self.luo = json.loads((INPUTS / "diffusivity_correlations.json").read_text())["correlations"]
-        self.ions = json.loads((INPUTS / "transport/ionic_diffusivities.json").read_text())["ions"]
-        with (INPUTS / "rate_coefficients.csv").open() as csv_file:
-            self.rates = [row for row in csv.DictReader(csv_file)
-                          if (row["citekey"] == "Putta2016" and row["basis"] == "true concentration")
-                          or (row["reaction"] == "OH" and row["E_over_R_K"] == "5090.9")]
+        self.transport = FilmTransport(INPUTS, self.phase)
 
     def case(self, temperature, pressure, loading, mea_molal, kl, ionic_factor=1., *, ionic_variant="md"):
         feed = np.array([loading, 1., (1 / mea_molal) / self.phase.liquid.molar_masses[2]])
         bulk = self.phase.bulk(temperature, pressure, feed)
-        x = feed / feed.sum()
-        mass = feed * self.phase.liquid.molar_masses[:3]
-        eta, eta_water = viscosity(temperature, x, mass[1], mass[2])
-        # Conserved water inventory sets the bulk volume, including reacted water.
-        analytical_mea_kmol_m3 = feed[1] / (feed[2] / (
-            np.array(self.phase.liquid.components["water"]) @ bulk.concentrations)) / 1000
-        co2_water, co2_mea, mea_mea, mea_water = self.luo
-        co2 = co2_water["A_m2_per_s"] * np.exp(-co2_water["B_K"] / temperature)
-        co2 *= (eta_water / eta)**co2_mea["n"]
-        mea = np.exp(mea_water["A"] - mea_water["B_K"] / temperature
-                     - mea_water["C_m3_per_kmol"] * analytical_mea_kmol_m3)
-        mea *= (eta_water / eta)**mea_mea["n"]
-        mobilities = {}
-        for row in self.ions:
-            reference_t = row["reference_T_K"]
-            if ionic_variant == "corrected_dilute" and "corrected_dilute_fit" in row:
-                source = row["corrected_dilute_fit"]
-                reference_t = source["assumed_T_K"]
-                ref_d = source["D_m2_s"]
-                _, eta_ref = viscosity(reference_t, [loading, 1.], .30, .70)
-            elif "MD_anchors" in row:
-                anchors = row["MD_anchors"]
-                ref_d = np.interp(loading, [a["loading"] for a in anchors], [a["D_m2_s"] for a in anchors])
-                eta_ref, _ = viscosity(reference_t, [loading, 1.], .30, .70)
-            else:
-                ref_d = row["reference_D_m2_s"]
-                _, eta_ref = viscosity(reference_t, [loading, 1.], .30, .70)
-            mobilities[row["ion"]] = ionic_factor * ref_d * (temperature / reference_t) * eta_ref / eta
-        diffusion = np.array([co2, mea, *(mobilities[ion] for ion in
-                             ("MEAH+", "MEACOO-", "HCO3-", "CO3-2", "H3O+", "OH-"))])
-        c_co2, c_mea, c_water, *_, c_oh = bulk.concentrations
-        kinetic = np.array([float(row["A"]) * np.exp(-float(row["E_over_R_K"]) / temperature)
-                            for row in self.rates])
-        forward = c_co2 * kinetic * [c_mea**2 * 1e-6, c_mea * c_water * 1e-6, c_oh * 1e-3]
-        thickness = co2 / kl
-        hatta = thickness * np.sqrt(forward.sum() / (c_co2 * co2))
+        diffusion, thickness, forward, hatta = self.transport.coefficients(
+            temperature, feed, bulk.concentrations, kl, ionic_factor, ionic_variant=ionic_variant,
+        )
         return {"bulk": bulk, "tp": [temperature, pressure], "diffusion": diffusion,
                 "thickness": thickness, "hatta": hatta, "forward": forward}
 
@@ -147,32 +107,5 @@ class FilmSolve:
         return u, values, result
 
 
-# Element inventories in the fit-A species order (C, H, N, O).
-ELEMENTS = np.array([
-    [1, 2, 0, 2, 3, 1, 1, 0, 0],
-    [0, 7, 2, 8, 6, 1, 0, 3, 1],
-    [0, 1, 0, 1, 1, 0, 0, 0, 0],
-    [2, 1, 1, 1, 3, 3, 3, 1, 1],
-])
 def conservation(solver, values):
-    phase = solver.phase
-    flux = np.array(values[1])
-    flux_scale = solver.flux_scale
-    elemental = ELEMENTS @ np.insert(flux, phase.water, np.asarray(values[7]).ravel(), axis=0)
-    element_defect = elemental - elemental[:, :1]
-    element_scale = ELEMENTS[:, phase.solutes] @ flux_scale
-    gas_transfer_scale = abs(flux[0, 0]) * np.maximum(1, ELEMENTS[:, 0])
-    omitted = phase.solutes.index(phase.meah)
-    scaled_transfer = (np.max(np.abs(element_defect), axis=1) / gas_transfer_scale
-                       if np.all(gas_transfer_scale > 0) else None)
-    return {
-        "omitted_balance_scaled": float(np.max(np.abs(values[4].full()[omitted]))),
-        "omitted_balance_mol_m2_s": float(np.max(np.abs(values[3].full()[omitted]))),
-        "charge_scaled": float(np.max(np.abs(values[5].full()))),
-        "current_scaled": float(np.max(np.abs(values[6].full())) /
-                                (np.abs(phase.charge[phase.solutes]) @ flux_scale)),
-        "current_over_faraday_mol_m2_s": float(np.max(np.abs(values[6].full()))),
-        "element_flux_defect_mol_m2_s": np.max(np.abs(element_defect), axis=1).tolist(),
-        "element_flux_defect_scaled": (np.max(np.abs(element_defect), axis=1) / element_scale).tolist(),
-        "element_flux_defect_over_surface_transfer": None if scaled_transfer is None else scaled_transfer.tolist(),
-    }
+    return film_conservation(solver.phase, values, solver.flux_scale)

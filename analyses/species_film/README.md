@@ -106,8 +106,7 @@ compared with 0.001513 for unadjusted rates and 0.001605 for the
 reduced film. At loading 0.496, fit-A equilibrium fugacities are 1473
 and 7289 Pa at 313.15 and 333.15 K. Dugas reports equilibrium partial
 pressures of 4216 and 16157 Pa. Both are on the pressure basis used for
-the gas-side comparison. These flux predictions await independent
-review.
+the gas-side comparison.
 
 
 ### Slope-only fit

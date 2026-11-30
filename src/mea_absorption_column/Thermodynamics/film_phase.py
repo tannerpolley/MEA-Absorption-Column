@@ -26,6 +26,11 @@ class FilmPhase:
         self.model = liquid.model
         self.name = "film_liquid"
         self.feed_ids = liquid.component_ids
+        if self.feed_ids != (
+            "carbon-dioxide", "monoethanolamine", "water", "protonated-monoethanolamine",
+            "carbamate-anion", "bicarbonate-anion", "carbonate-anion", "hydronium-cation", "hydroxide-anion",
+        ):
+            raise ValueError("Species film requires the fit-A MEA species order")
         self.water = self.feed_ids.index("water")
         self.meah = self.feed_ids.index("protonated-monoethanolamine")
         self.charge = np.array(liquid.charges)
@@ -50,13 +55,18 @@ class FilmPhase:
     def actions(self, inputs, observables, directions=()):
         u = tuple(np.asarray(inputs).ravel())
         temperature, pressure, *x = u
-        state = self._states(u)
         if not directions:
+            state = self._states(u)
             # EOS density standard, a = f / (RT * 1 mol/m³).
             log_a = np.log(np.array(x) * pressure / (epcsaft.GAS_CONSTANT_J_PER_MOL_K * temperature))
             return np.r_[log_a + state.log_fugacity_coefficient, state.molar_density]
 
         (j,) = directions
+        # The extended chart uses water and the singly charged cation
+        # as dependent composition coordinates. Their basis actions vanish.
+        if j in (self.water + 2, self.meah + 2):
+            return np.zeros(len(x) + 1)
+        state = self._states(u)
         dt, dp = int(j == 0), int(j == 1)
         dx = np.zeros(len(x))
         if j >= 2:

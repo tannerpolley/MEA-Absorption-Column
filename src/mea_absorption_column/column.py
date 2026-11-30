@@ -527,6 +527,34 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
     if config.design:
         inlet_values = np.r_[liquid_feed, vapor_feed, liquid_temperature, vapor_temperature, pressure]
         inlet = ca.MX.sym("inlets", inlet_values.size)
+    grid = _column_grid(float(height), settings["nodes"], settings.get("end_clustering"))
+    species_options, reference, film_assets = None, None, []
+    if config.model.film_model == "species_film":
+        from .Transport.Species_Film import TRANSPORT_INPUTS
+
+        source = Path(config.initialization.as_dict()["values"]["retained_profile"])
+        reference = json.loads(source.read_text())
+        old_config, old_inputs = reference["config"], reference["resolved_inputs"]
+        old_dependencies = {k: v for k, v in old_config["dependencies"].items() if k != "mobility_law"}
+        selected_dependencies = {k: v for k, v in config.as_dict()["dependencies"].items() if k != "mobility_law"}
+        if (reference["numerical_acceptance"] != "accepted" or reference["physical_acceptance"] != "accepted"
+                or old_config["model"]["film_model"] != "finite_rate_film"
+                or old_config["numerics"]["method"] != config.numerics.method
+                or reference["engine"]["actual_sha256"] != config.engine.sha256
+                or reference["engine"]["expected_commit"] != config.engine.commit
+                or old_dependencies != selected_dependencies
+                or any(old_inputs[k] != _safe(resolved_inputs[k]) for k in ("case_id", "parameters", "raw_input", "conserved_policy"))):
+            raise ConfigurationError("Species film seed must be a matched, accepted reduced-film profile")
+        old_grid = np.asarray(reference["native_profile"]["grid"])
+        reduced = np.asarray(reference["native_profile"]["state_matrix"])
+        if not np.array_equal(old_grid, grid) or reduced.shape != (12, len(grid)) or not np.isfinite(reduced).all():
+            raise ConfigurationError("Species film requires a reduced seed on the same axial grid")
+        film_inputs = _ROOT / "analyses/rigorous_film_inputs"
+        film_assets = [source, *(film_inputs / name for name in TRANSPORT_INPUTS)]
+        species_options = {"inputs": film_inputs, "cells": settings["film_cells"],
+                           "multiplier": settings["film_rate_multiplier"], "grid": grid, "reduced": reduced,
+                           "mobility_power": settings.get("film_mobility_power", 0),
+                           "solvent_convection": settings.get("film_solvent_convection", False)}
     node, boundary, diagnostics = build_coupled_column_functions(
         liquid,
         vapor,
@@ -538,10 +566,12 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         liquid_viscosity_multiplier=settings.get("liquid_viscosity_multiplier", 1.),
         liquid_co2_diffusivity_multiplier=settings.get("liquid_co2_diffusivity_multiplier", 1.),
         liquid_co2_transfer_multiplier=settings.get("liquid_co2_transfer_multiplier", 1.),
+        species_film_options=species_options,
         co2_model={
             "equilibrium_manifold": "reactive_film",
             "enhancement_reference": "enhancement_reference",
             "finite_rate_film": "finite_rate_film",
+            "species_film": "species_film",
         }[config.model.film_model],
         henry_basis=config.model.henry_basis,
         finite_rate_multiplier=finite_rate_multiplier,
@@ -570,9 +600,10 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         "state_count": int(node.size1_in(1)),
         "boundary_count": int(boundary.size1_out(0)),
         "height_m": float(height),
-        "coordinate": _column_grid(float(height), settings["nodes"], settings.get("end_clustering")),
+        "coordinate": grid,
+        "film_reference": reference,
         "diffusion_model": diffusion,
-        "asset_paths": list(solvent.hashes) if mathematical else [str(dataset), str(liquid_reference_path), str(neutral_parameters), str(neutral_reference_path)],
+        "asset_paths": list(solvent.hashes) if mathematical else [str(dataset), str(liquid_reference_path), str(neutral_parameters), str(neutral_reference_path), *map(str, film_assets)],
     }
 
 
@@ -636,7 +667,7 @@ def _prepare_conserved_column_in_process(config: ColumnConfig) -> dict[str, Any]
             "a1_equilibrium_values": "analytic_mathematical" if mathematical else "required_on_evaluation",
             "a2_equilibrium_actions": (
                 "analytic_mathematical_first_and_second" if mathematical else "required_on_outer_derivative"
-                if config.model.film_model != "enhancement_reference"
+                if config.model.film_model not in ("enhancement_reference", "species_film")
                 else "not_required_by_selected_film"
             ),
             "caloric_actions": "analytic_mathematical_first_and_second" if mathematical else "required_on_outer_derivative",
@@ -706,11 +737,16 @@ def _equilibrium_physical_certification(
     drift -= drift[:, :1]
     charges = []
     liquid = assembly["liquid"]
-    for state in profile.T:
-        for fraction in np.linspace(0.0, 1.0, quadrature_points):
-            inputs = np.r_[state[4], state[6], np.asarray(liquid.flow(state[0] * np.exp(fraction * state[11]), state[1], liquid_feed)).ravel()]
-            amounts = np.asarray(liquid(inputs)).ravel()[:len(liquid.component_ids)] / sum(inputs[2:])
-            charges.append(float(amounts @ np.asarray(liquid.charges)))
+    film = None
+    if assembly.get("film_reference") is not None:
+        film = _species_film_certificate(assembly["diagnostics"], result["grid"], profile)
+        charges = film["scaled_charge"]
+    else:
+        for state in profile.T:
+            for fraction in np.linspace(0.0, 1.0, quadrature_points):
+                inputs = np.r_[state[4], state[6], np.asarray(liquid.flow(state[0] * np.exp(fraction * state[11]), state[1], liquid_feed)).ravel()]
+                amounts = np.asarray(liquid(inputs)).ravel()[:len(liquid.component_ids)] / sum(inputs[2:])
+                charges.append(float(amounts @ np.asarray(liquid.charges)))
     boundary = np.asarray(assembly["boundary"](profile[:, 0], profile[:, -1])).ravel()
     residuals = {
         "material": drift[:2], "energy": drift[2], "charge": np.asarray(charges),
@@ -739,25 +775,51 @@ def _equilibrium_physical_certification(
     }
     accepted = bool(
         all(math.isfinite(value) and value <= tolerance for value in scaled.values())
-        and bounds["accepted"] and capture["accepted"]
+        and bounds["accepted"] and capture["accepted"] and (film is None or film["accepted"])
     )
     return {
         "accepted": accepted, "original_residuals": residuals, "scaled_residual_inf": scaled,
         "criteria": {name: tolerance for name in scaled}, "original_bounds": bounds,
-        "capture": capture,
+        "capture": capture | {"percent": 100 * (1 - outlet / inlet)},
+        **({"species_film": film} if film is not None else {}),
         "scope": (
             "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, "
             "original bounds, and CO2 capture direction; between-node accuracy still requires refinement"
+            if film is None else "Native-grid conservation, interface, boundary, bounds, capture direction, and film conservation"
         ),
         "residual_units": {
             "material": "mol/s", "energy": "W",
-            "charge": "elementary charge mol per apparent feed mol",
-            "interface": "holdup fraction; mol/m/s; mol/m2/s; mol/m2/s; W/m2",
+            "charge": "elementary charge mol per apparent feed mol" if film is None else "bulk-scaled ionic equivalents",
+            "interface": ("holdup fraction; mol/m/s; mol/m2/s; mol/m2/s; W/m2" if film is None else
+                          "holdup fraction; scaled CO2 continuity; mol/m2/s; mol/m2/s; W/m2; scaled film residuals"),
             "boundary": "four mol/s; two K; Pa",
         },
         "conserved": conserved, "sources": np.column_stack([value[1] for value in evaluated]),
         "reason": "physical criteria accepted" if accepted else "one or more physical criteria failed",
     }
+
+
+def _species_film_certificate(diagnostics, grid, profile):
+    from .Transport.Species_Film import film_conservation
+
+    phase = diagnostics.species_phase
+    rows, node_diagnostics = [], []
+    for z, state in zip(grid, profile.T, strict=True):
+        values = [np.asarray(value) for value in diagnostics.species_film(z, state)]
+        _, flux, fugacity, defects, _, charge, current, water, affinity, rates, scale = values
+        water_flux = state[9] + water.ravel()
+        conservation = film_conservation(phase, values, scale, state[9])
+        rows.append([conservation["omitted_balance_scaled"], conservation["charge_scaled"],
+                     conservation["current_scaled"], max(conservation["element_flux_defect_scaled"])])
+        node_diagnostics.append({"surface_co2_fugacity_pa": float(fugacity.item()),
+                                 "solute_flux_mol_m2_s": flux, "water_flux_mol_m2_s": water_flux,
+                                 "cell_balance_defects_mol_m2_s": defects,
+                                 "element_flux_defects_mol_m2_s": conservation["element_flux_defect_mol_m2_s"],
+                                 "current_over_faraday_mol_m2_s": current, "scaled_charge": charge,
+                                 "finite_affinity": affinity, "finite_rates_mol_m3_s": rates, "flux_scales_mol_m2_s": scale})
+    names = ("scaled_omitted_balance_inf", "scaled_charge", "scaled_current_inf", "scaled_element_flux_defect_inf")
+    checks = dict(zip(names, np.asarray(rows).T, strict=True))
+    return {**checks, "acceptance_limit": 1e-6, "accepted": bool(np.max(rows) <= 1e-6), "nodes": node_diagnostics}
 
 
 def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
@@ -994,7 +1056,9 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
         "policy": policy,
         "unsupported": "feed-seed, packing, and temperature domain mismatches",
     })
+    preparation_started = time.perf_counter()
     prepared = _prepare_conserved_column_in_process(config)
+    preparation_s = time.perf_counter() - preparation_started
     assembly, inputs = prepared["assembly"], prepared["resolved_inputs"]
     checkpoint.update(resolved_inputs=inputs, engine=prepared["engine"], assets=prepared["assets"],
                       capabilities=prepared["capabilities"], layout=prepared["layout"])
@@ -1048,10 +1112,27 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
         instrument(liquid, 'check_domain', 'liquid_domain')
         instrument(vapor, 'check_domain', 'vapor_domain')
         checkpoint['mathematical_calls'], checkpoint['native_calls'] = checkpoint['native_calls'], {}
-    initial, lower, upper = _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, checkpoint)
-    state_scale, balance_scale, algebraic_scale, boundary_scale = (checkpoint['scaling'][k] for k in
+    source = assembly.get("film_reference")
+    if source is None:
+        initial, lower, upper = _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, checkpoint)
+    else:
+        initial = diagnostics.species_seed
+        extra = initial.shape[0] - 11
+        lower, upper = _conserved_state_bounds(policy)
+        lower, upper = np.r_[lower[:11], np.full(extra, -np.inf)], np.r_[upper[:11], np.full(extra, np.inf)]
+        scaling = {**source["scaling"], **{key: np.asarray(source["scaling"][key])
+                   for key in ("balance_scale", "boundary_scale")}}
+        scaling["state_scale"] = np.r_[scaling["state_scale"][:11], np.ones(extra)]
+        scaling["algebraic_scale"] = np.r_[np.asarray(scaling["algebraic_scale"])[[0]], 1.,
+                                            scaling["algebraic_scale"][2:], np.ones(extra - 1)]
+        instrument(diagnostics.species_phase, "actions", "film_actions")
+        checkpoint.update(stage="global_solve", scaling=scaling, initial_profile=initial,
+                          initialization={"accepted": True, "reduced_attempt_id": source["attempt_id"],
+                                          "reduced_runtime_s": source["execution"]["runtime_s"],
+                                          "preparation_s": preparation_s,
+                                          "film_initialization_s": diagnostics.species_seed_s})
+    state_scale, balance_scale, algebraic_scale, boundary_scale = (np.asarray(checkpoint['scaling'][k]) for k in
         ('state_scale','balance_scale','algebraic_scale','boundary_scale'))
-    algebraic = checkpoint['initialization']['algebraic_residual']
     height = assembly['height_m']
     grid = assembly['coordinate']
     homotopy_step = settings.get('source_homotopy_initial_step')
@@ -1095,6 +1176,7 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
     if homotopy_step is None:
         result = solve(initial)
     else:
+        algebraic = checkpoint["initialization"]["algebraic_residual"]
         zero_inf = max(np.max(abs(algebraic / algebraic_scale)),
                        np.max(abs(np.asarray(boundary(initial[:, 0], initial[:, -1])).ravel() / boundary_scale)))
         zero_bound, zero_failed = float(np.max(np.maximum(np.maximum(lower[:, None] - initial, initial - upper[:, None]), 0.) / state_scale[:, None])), sum(counts["failed"] for counts in checkpoint["native_calls"].values())
@@ -1179,6 +1261,10 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
         native = phase._accepted[1] if phase._accepted else None
         result.setdefault("engine_cost", {})[phase.kind] = dict(phase.stats, cache=cache()._asdict(), linear_solver=getattr(native, "linear_solver", None))
     result_record = {key: value for key, value in prepared.items() if key != "assembly"}
+    if source is not None:
+        result["film_pressure_state_cache"] = diagnostics.species_phase._states.cache_info()._asdict()
+        native = liquid._accepted[1] if liquid._accepted else None
+        result["engine_liquid_linear_solver"] = getattr(native, "linear_solver", None)
     if config.model.film_model == "finite_rate_film" and result["profile"] is not None:
         names = diagnostics.name_out()[8:13]
         result_record["finite_rate_film"] = [
@@ -1313,7 +1399,9 @@ def _run_conserved_preparation(config: ColumnConfig, *, worker_args=None) -> dic
         "limitations": [
             "exploratory numerical attempt only; no solution-verification, validation, or scientific-promotion claim",
             (
-                "species mobilities are case-estimated and use the declared harmonic-mean closure"
+                "diagonal ionic mobilities are estimated from the retained #112 input table"
+                if config.model.film_model == "species_film"
+                else "species mobilities are case-estimated and use the declared harmonic-mean closure"
                 if config.model.film_model != "enhancement_reference"
                 else "the enhancement reference retains its declared empirical kinetics and diffusivity basis"
             ),
