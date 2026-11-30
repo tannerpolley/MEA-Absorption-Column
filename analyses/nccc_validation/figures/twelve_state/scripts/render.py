@@ -14,7 +14,7 @@ from matplotlib.lines import Line2D
 
 FIGURE = Path(__file__).resolve().parents[1]
 REPO = FIGURE.parents[3]
-RUNS = FIGURE.parents[1] / "results/runs/chapter3_mea_20261128/twelve_state"
+RUNS = FIGURE.parents[1] / "results/runs/issue94_twelve_state"
 OUTPUT = FIGURE / "output"
 STEM = "twelve-state-capture-temperatures"
 NODES = 129

@@ -5,7 +5,6 @@ from scipy.optimize import least_squares
 from mea_absorption_column.BVP.robust_core import record_domain_guard
 from .domain_guards import DomainGuardError, require_positive
 
-CO2_CONCENTRATION_DIVISOR = 1.04542981654115
 LUO_MEA_KINETICS = ((0., 0.), {"monoethanolamine": (2.003e4, 4742.), "water": (4.147, 3110.)})
 
 
@@ -32,20 +31,17 @@ def enhancement_reference_expression(temperature_k, concentrations, liquid_coeff
     hatta = ca.sqrt(k2 * c[1] * d[0]) / kl
     r_plus = d[1] * c[1] / (2. * d[2] * c[3])
     r_minus = d[1] * c[1] / (2. * d[2] * c[4])
-    e_hat = d[1] * c[1] / (2. * d[0] * (c[0] / CO2_CONCENTRATION_DIVISOR))
+    e_hat = d[1] * c[1] / (2. * d[0] * c[0])
     raw = 1. + (hatta - 1.) / (1. + hatta * (r_plus + r_minus + 2.) / e_hat)
     raw = raw.attachAssert(ca.logic_and(raw > 0., raw < ca.inf), "Enhancement reference must be finite positive")
     return ca.fmin(ca.fmax(raw, 1.), 1e4)
 
 def enhancement_factor(Tl, Cl_true, y_CO2, P,
                        H_CO2_mix, kl_CO2, kv_CO2,
-                       Dl_CO2, Dl_MEA, Dl_ion, E_type='explicit', diagnostics=None, eta_psi=1.0,
-                       co2_concentration_divisor=CO2_CONCENTRATION_DIVISOR):
+                       Dl_CO2, Dl_MEA, Dl_ion, E_type='explicit', diagnostics=None, eta_psi=1.0):
     enable_enhancement_factor = True
 
     Cl_CO2_true, Cl_MEA_true, Cl_H2O_true, Cl_MEAH_true, Cl_MEACOO_true, Cl_HCO3_true = Cl_true[:6]
-    require_positive("enhancement_factor", diagnostics, co2_concentration_divisor=co2_concentration_divisor)
-    Cl_CO2_true = Cl_CO2_true / co2_concentration_divisor
     Dl_MEAH = Dl_ion
     Dl_MEACOO = Dl_ion
     require_positive(

@@ -28,7 +28,6 @@ from ..Transport.Transfer_Coefficients import (
 from ..Transport.Enhancement_Factor import (
     hatta_expression, explicit_enhancement_expression, bounded_enhancement_expression,
     film_resistance_expression,
-    CO2_CONCENTRATION_DIVISOR,
 )
 from ..Transport.Flux import molar_flux, enthalpy_flux
 
@@ -92,7 +91,7 @@ class ReactiveColumnJacobian:
         _, ha = hatta_expression(tl, concentrations[1], concentrations[2], dl, kl)
         enhancement = explicit_enhancement_expression(
             ha, dmea, concentrations[1], dion, concentrations[3], dion, concentrations[4],
-            dl, concentrations[0]/CO2_CONCENTRATION_DIVISOR, maximum=ca.fmax)
+            dl, concentrations[0], maximum=ca.fmax)
         enhancement = bounded_enhancement_expression(enhancement, ca.fmin, ca.fmax)
         _, psi_h = film_resistance_expression(enhancement, kl, kv,
                                               native[10]/concentrations[0], options.get('eta_psi', 1.))
