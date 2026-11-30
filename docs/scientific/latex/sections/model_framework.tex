@@ -262,10 +262,6 @@ Ha &= \frac{\sqrt{k_2 C^{\liq}_{\MEA,true} D^{\liq}_{\COtwo}}}{k^{\liq}_{\COtwo}
 && \text{dimensionless}
 \end{align}
 Here $k_2$ is the pseudo-second-order rate coefficient and $Ha$ compares the rate of reaction in the liquid film to diffusion through that film.
-The enhancement calculation uses an effective dissolved-\COtwo{} concentration
-$\widetilde C^{\liq}_{\COtwo}=C^{\liq}_{\COtwo,true}/s_{\COtwo}$, with the fixed dimensionless divisor
-$s_{\COtwo}=1.0454$ (full precision in \cref{sec:selected-reactive-inputs}).
-This empirical correction applies only within the enhancement calculation, not to species balances or EOS fugacity.
 The dimensionless resistance terms are
 \begin{align}
 R_+ &= \frac{D^{\liq}_{\MEA} C^{\liq}_{\MEA,true}}
@@ -275,7 +271,7 @@ R_- &= \frac{D^{\liq}_{\MEA} C^{\liq}_{\MEA,true}}
 {2D^{\liq}_{\MEACOO} C^{\liq}_{\MEACOO,true}}
 && \text{dimensionless}\\
 \widehat{E} &= \frac{D^{\liq}_{\MEA} C^{\liq}_{\MEA,true}}
-{2D^{\liq}_{\COtwo} \widetilde C^{\liq}_{\COtwo}}
+{2D^{\liq}_{\COtwo} C^{\liq}_{\COtwo,true}}
 && \text{dimensionless}
 \end{align}
 which gives the explicit enhancement factor
@@ -283,6 +279,9 @@ which gives the explicit enhancement factor
 E &= 1+\frac{Ha-1}{1 + Ha(R_+ + R_- + 2)/\widehat{E}}
 && \text{dimensionless}.
 \end{align}
+The \COtwo{} concentration in $\widehat{E}$ is the bulk free value $C^{\liq}_{\COtwo,true}$ because $E$ is the equilibrium limit of the implicit Gaspar and Fosb\o l model.
+At equilibrium the interfacial and bulk \COtwo{} concentrations coincide and the implicit equations reduce to the indeterminate form $0/0$, so Allan et al.\ \cite{allanJacobianbasedModelDiagnostics2025a} define the explicit factor as the limit of the implicit one as the \COtwo{} partial pressure approaches equilibrium with the bulk liquid (their Eq.~57).
+The limit is exact at equilibrium and close to the implicit factor near a pinch; elsewhere in the column it is an approximation, which Allan et al.\ found to overestimate the enhancement factor and capture.
 Numerical evaluation bounds the denominators away from zero and restricts $E$ to $1\leq E\leq10^4$; the raw holdup correlation is bounded at \(10^{-12}\epsilon\).
 
 The conventional two-film approximation relates interfacial fugacity to free molecular concentration with the bulk activity coefficient held fixed across the liquid film:
