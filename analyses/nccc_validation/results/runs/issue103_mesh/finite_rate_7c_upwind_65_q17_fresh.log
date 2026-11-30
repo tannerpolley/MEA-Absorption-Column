@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/analyses/nccc_validation/results/runs/issue103_mesh/run_probe.py", line 57, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/analyses/nccc_validation/results/runs/issue103_mesh/run_probe.py", line 49, in main
+    attempt = run_column(request)
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/src/mea_absorption_column/column.py", line 1400, in run_column
+    config = resolve_column_config(config)
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/src/mea_absorption_column/config/column.py", line 781, in resolve_column_config
+    raise SolventRefusal('Numerical quadrature/density selection disagrees with declared inputs')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Numerical quadrature/density selection disagrees with declared inputs
+Command exited with non-zero status 1
+elapsed_s=0.82 user_s=0.69 system_s=0.11 peak_rss_kib=162996 exit=1

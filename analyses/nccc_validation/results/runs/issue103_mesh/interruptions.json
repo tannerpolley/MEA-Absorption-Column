@@ -1,0 +1,29 @@
+{
+  "manifold_3c_design_upwind_257": {
+    "wall_s": 1625,
+    "cpu_s": 1601.225,
+    "exit_code": 143,
+    "execution_status": "interrupted",
+    "worker_checkpoint": "analyses/nccc_validation/results/runs/issue103_mesh/manifold_3c_design_upwind_257/worker_checkpoint.json",
+    "last_checkpoint_stage": "global_solve",
+    "timing_basis": "Wall from attempt start to scope exit. CPU from scope accounting minus preceding timed solves in the scope."
+  },
+  "manifold_3c_design_trapezoidal_257": {
+    "wall_s": 406,
+    "cpu_s": 399.103,
+    "exit_code": 143,
+    "execution_status": "interrupted",
+    "worker_checkpoint": "analyses/nccc_validation/results/runs/issue103_mesh/manifold_3c_design_trapezoidal_257/worker_checkpoint.json",
+    "last_checkpoint_stage": "global_solve",
+    "timing_basis": "Wall from attempt start to scope exit. CPU from scope accounting minus preceding timed solves in the scope."
+  },
+  "finite_rate_5c_trapezoidal_129": {
+    "wall_s": 81,
+    "cpu_s": 76.37700000000007,
+    "exit_code": 143,
+    "execution_status": "interrupted",
+    "worker_checkpoint": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_5c_trapezoidal_129/worker_checkpoint.json",
+    "last_checkpoint_stage": "global_solve",
+    "timing_basis": "Wall from attempt start to scope exit. CPU from scope accounting minus preceding timed solves in the scope."
+  }
+}

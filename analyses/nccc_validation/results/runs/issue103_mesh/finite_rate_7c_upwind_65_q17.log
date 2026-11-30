@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/src/mea_absorption_column/Thermodynamics/solvent_inputs.py", line 58, in __init__
+    raise SolventRefusal('Transport thermodynamic input path disagrees')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Transport thermodynamic input path disagrees
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/analyses/nccc_validation/results/runs/issue103_mesh/run_probe.py", line 57, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/analyses/nccc_validation/results/runs/issue103_mesh/run_probe.py", line 49, in main
+    attempt = run_column(request)
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/src/mea_absorption_column/column.py", line 1400, in run_column
+    config = resolve_column_config(config)
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/src/mea_absorption_column/config/column.py", line 647, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.tmp_local/issue103-fit-a/src/mea_absorption_column/Thermodynamics/solvent_inputs.py", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: Transport thermodynamic input path disagrees
+Command exited with non-zero status 1
+elapsed_s=0.79 user_s=0.66 system_s=0.10 peak_rss_kib=148332 exit=1
