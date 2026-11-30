@@ -1,0 +1,37 @@
+{
+  "preset": "twelve_state_conserved",
+  "case": {
+    "physical_input_file": "analyses/nccc_validation/results/runs/issue109_twelve_state/humidity/3C/case.json",
+    "vapor_composition_mode": "dry_saturated",
+    "gas_flow_basis": "reported_total_wet"
+  },
+  "dependencies": {
+    "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+    "transport_input": "analyses/nccc_validation/results/runs/issue109_twelve_state/humidity/3C/transport.json"
+  },
+  "numerics": {
+    "method": "trapezoidal",
+    "solver_settings": {
+      "nodes": 65,
+      "quadrature_points": 9,
+      "tolerance": 1e-07,
+      "max_iterations": 60,
+      "liquid_density_source": "solved_state",
+      "end_clustering": 1.0
+    }
+  },
+  "initialization": {
+    "values": {
+      "retained_profile": "analyses/nccc_validation/results/runs/issue109_twelve_state/humidity/3C/n33/attempt.json"
+    }
+  },
+  "execution": {
+    "output_dir": "analyses/nccc_validation/results/runs/issue109_twelve_state/humidity/3C/n65",
+    "threads": 1,
+    "wall_limit_s": 650
+  },
+  "model": {
+    "film_model": "finite_rate_film",
+    "henry_basis": "epcsaft_free_co2"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "preset": "twelve_state_conserved",
+  "case": {
+    "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json"
+  },
+  "dependencies": {
+    "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+    "transport_input": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/viscosity_0.9/transport.json"
+  },
+  "numerics": {
+    "method": "trapezoidal",
+    "solver_settings": {
+      "nodes": 33,
+      "quadrature_points": 9,
+      "tolerance": 1e-07,
+      "max_iterations": 60,
+      "liquid_density_source": "solved_state",
+      "end_clustering": 1.0,
+      "liquid_viscosity_multiplier": 0.9
+    }
+  },
+  "initialization": {
+    "values": {
+      "retained_profile": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/viscosity_0.9/n17/attempt.json"
+    }
+  },
+  "execution": {
+    "output_dir": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/viscosity_0.9/n33",
+    "threads": 1,
+    "wall_limit_s": 450
+  },
+  "model": {
+    "film_model": "finite_rate_film",
+    "henry_basis": "epcsaft_free_co2"
+  }
+}

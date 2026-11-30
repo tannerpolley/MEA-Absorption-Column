@@ -1,5 +1,6 @@
 """Render the twelve-state capture and liquid temperatures from retained runs."""
 
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ from matplotlib.lines import Line2D
 
 FIGURE = Path(__file__).resolve().parents[1]
 REPO = FIGURE.parents[3]
-RUNS = FIGURE.parents[1] / "results/runs/issue94_twelve_state"
+RUNS = FIGURE.parents[1] / "results/runs/issue109_twelve_state"
 OUTPUT = FIGURE / "output"
 STEM = "twelve-state-capture-temperatures"
 NODES = 129
@@ -113,9 +114,8 @@ def render(rows, summary, mesh_index):
                       if row["film"] == "finite_rate" and row["predicted_capture_pct"]}
     for case in TEMPERATURE_CASES:
         point = capture_points[case]
-        label = "7C*" if case == "7C" else case
         capture.annotate(
-            label, (float(point["observed_capture_pct"]), float(point["predicted_capture_pct"])),
+            case, (float(point["observed_capture_pct"]), float(point["predicted_capture_pct"])),
             xytext=(5, -8), textcoords="offset points", fontsize=8, va="top",
         )
 
@@ -148,7 +148,50 @@ def render(rows, summary, mesh_index):
     plt.close(fig)
 
 
+def capture_table(summary, tap_statistics, target):
+    films = tuple(FILMS)
+    cases = {film: {r["case"]: r for r in summary["films"][film]} for film in films}
+    source = RUNS.relative_to(REPO)
+    lines = [
+        f"% Source: {source}/summary.json and tap_temperatures.json.",
+        r"\begin{table}[pos=htbp]",
+        r"\centering",
+        r"\small",
+        r"\caption{Twelve-state capture and packing-temperature comparison for NCCC Cases 1C--7C.",
+        r"The conservative trapezoidal axial balances use cosine-clustered nodes.",
+        r"Capture and temperature predictions use 129 nodes.",
+        r"Capture mean absolute errors (MAE) cover all seven cases at each mesh.",
+        r"Temperature root-mean-square errors (RMSE) cover 35 packing taps from Morgan et al.\ \cite{Morgan2020}.",
+        r"The two finite-rate columns differ in their interfacial Henry coefficient.}",
+        r"\label{tab:twelve-state-capture}",
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l S[table-format=2.1] *{4}{S[table-format=2.2]}@{}}",
+        r"\toprule",
+        r" & & \multicolumn{2}{c}{Finite-rate film} & & \\",
+        r"\cmidrule(lr){3-4}",
+        r"Case & {Observed} & {ePC-SAFT Henry} & {\NtwoO{} analogy} & {Manifold} & {Enhancement} \\",
+        r"\midrule",
+        r"\multicolumn{6}{@{}l}{\emph{Capture (\%), 129 nodes}} \\",
+    ]
+    for case in CASES:
+        observed = cases[films[0]][case]["measured_capture_pct"]
+        predictions = [f"{cases[film][case]['capture_pct'][-1]:.2f}" for film in films]
+        lines.append(" & ".join([case, f"{observed:.1f}", *predictions]) + r" \\")
+    lines.extend([r"\addlinespace", r"\multicolumn{6}{@{}l}{\emph{Capture MAE (percentage points)}} \\"])
+    for i, nodes in enumerate(summary["axial_nodes"]):
+        errors = [f"{summary['mean_absolute_error_1C_to_7C_pp'][film][i]:.2f}" for film in films]
+        lines.append(" & ".join([f"{nodes} nodes", "", *errors]) + r" \\")
+    lines.extend([r"\addlinespace", r"\multicolumn{6}{@{}l}{\emph{Packing-temperature RMSE (K), 129 nodes}} \\"])
+    for phase in ("liquid", "vapor"):
+        errors = [f"{tap_statistics['all_taps'][f'{film}_{phase}_K']['rmse_K']:.2f}" for film in films]
+        lines.append(" & ".join([phase.capitalize(), "", *errors]) + r" \\")
+    lines.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}"])
+    target.write_text("\n".join(lines) + "\n")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--table", type=Path, help="Write the LaTeX capture and temperature table")
+    args = parser.parse_args()
     summary = json.loads((RUNS / "summary.json").read_text())
     mesh_index = summary["axial_nodes"].index(NODES)
     rows = list(capture_and_temperature(summary, mesh_index))
@@ -160,6 +203,8 @@ def main():
         writer.writerows(rows)
     with snapshot.open(newline="") as stream:
         render(list(csv.DictReader(stream)), summary, mesh_index)
+    if args.table:
+        capture_table(summary, json.loads((RUNS / "tap_temperatures.json").read_text()), args.table)
 
 
 if __name__ == "__main__":

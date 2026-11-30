@@ -1,0 +1,30 @@
+{
+  "request": "analyses/nccc_validation/results/runs/issue109_twelve_state/operating/loading_0.275/n17.request.json",
+  "evaluations": [
+    {
+      "log_loading": 0.0,
+      "conductance_minus_diffusivity_times_tangent": 7.175249872942405e-07,
+      "co2_flux_residual_mol_m2_s": -0.03669575011230552
+    },
+    {
+      "log_loading": 0.3,
+      "conductance_minus_diffusivity_times_tangent": 1.124590646590209e-06,
+      "co2_flux_residual_mol_m2_s": -0.022331354769683825
+    },
+    {
+      "log_loading": 0.5,
+      "conductance_minus_diffusivity_times_tangent": 1.5523638900523706e-06,
+      "co2_flux_residual_mol_m2_s": -0.008487870116905823
+    },
+    {
+      "log_loading": 0.7,
+      "conductance_minus_diffusivity_times_tangent": 1.5402314742934494e-06,
+      "co2_flux_residual_mol_m2_s": 0.013826058618193889
+    },
+    {
+      "log_loading": 0.9,
+      "conductance_minus_diffusivity_times_tangent": -2.8557907804609065e-07,
+      "co2_flux_residual_mol_m2_s": null
+    }
+  ]
+}

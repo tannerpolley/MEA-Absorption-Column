@@ -498,6 +498,7 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
             raise ConfigurationError("nodes must be supplied either directly or in solver_settings")
         settings["nodes"] = direct_nodes
     override_keys = {"reactive_loading_anchor", "reactive_max_log_loading_step", "reactive_max_loading_steps", "end_clustering", "liquid_density_source"}
+    override_keys.update({"liquid_viscosity_multiplier", "liquid_co2_diffusivity_multiplier", "liquid_co2_transfer_multiplier"})
     unknown = set(settings) - set(defaults) - override_keys - homotopy
     if unknown:
         raise ConfigurationError(f"Unknown or irrelevant conserved solver settings: {sorted(unknown)}")

@@ -1,0 +1,925 @@
+{
+  "transport": [
+    {
+      "case": "3C",
+      "quantity": "viscosity",
+      "value": 0.9,
+      "runs": [
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/viscosity_0.9/n65/attempt.json",
+          "nodes": 65,
+          "iterations": 3,
+          "seconds": 82.30380757199964,
+          "scaled_residual_inf": 1.430552130751459e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.20689658402680106,
+          "capture_pct": 87.49146669606286,
+          "peak_liquid_K": 350.0277801470375,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.1625134567964976e-14,
+            "energy": 8.221060894859516e-13,
+            "interface": 9.859564623278715e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            118.78391678461755,
+            568.2912544185051
+          ]
+        },
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/viscosity_0.9/n129/attempt.json",
+          "nodes": 129,
+          "iterations": 2,
+          "seconds": 117.16563311899881,
+          "scaled_residual_inf": 8.773346062331362e-08,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.2068967569082216,
+          "capture_pct": 87.49145624401497,
+          "peak_liquid_K": 350.01590753890576,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.1623097718424625e-14,
+            "energy": 3.2223622614672566e-11,
+            "interface": 1.1694806880507914e-08,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            118.7935577589263,
+            568.0563790821681
+          ]
+        }
+      ],
+      "reference_runs": [
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_65/attempt.json",
+          "nodes": 65,
+          "iterations": 4,
+          "seconds": 116.63578493499881,
+          "scaled_residual_inf": 8.594139785745426e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.21791179503207878,
+          "capture_pct": 86.8255101537762,
+          "peak_liquid_K": 349.9578177558559,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.096622525601569e-14,
+            "energy": 9.395498165553732e-13,
+            "interface": 3.601941973142876e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            120.29173164634672,
+            570.1585633503938
+          ]
+        },
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_129/attempt.json",
+          "nodes": 129,
+          "iterations": 4,
+          "seconds": 197.97458211500089,
+          "scaled_residual_inf": 1.574725005283058e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.217910486691141,
+          "capture_pct": 86.82558925332377,
+          "peak_liquid_K": 349.9457512205661,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.200078542150102e-14,
+            "energy": 9.493367938111583e-13,
+            "interface": 4.371549814898676e-13,
+            "material": 5.477352242114197e-16
+          },
+          "hatta_range": [
+            120.3014169168028,
+            569.8809053252251
+          ]
+        }
+      ],
+      "response": {
+        "capture_pct": {
+          "at_65": 0.6659565422866649,
+          "at_129": 0.6658669906911996,
+          "response_change_65_to_129": -8.955159546530922e-05,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": -1.045204788852061e-05
+        },
+        "peak_liquid_K": {
+          "at_65": 0.06996239118160474,
+          "at_129": 0.07015631833968428,
+          "response_change_65_to_129": 0.0001939271580795321,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": -0.01187260813173907
+        }
+      },
+      "median_129_node_perturbed_reference_ratios": {
+        "hatta": 0.9980654582272619,
+        "gas_resistance": 0.9998782170053248,
+        "kinetic_resistance": 0.9846062790120133,
+        "manifold_resistance": 0.9376412946659946
+      }
+    },
+    {
+      "case": "3C",
+      "quantity": "viscosity",
+      "value": 1.1,
+      "runs": [
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/viscosity_1.1/n65/attempt.json",
+          "nodes": 65,
+          "iterations": 3,
+          "seconds": 81.48537050099912,
+          "scaled_residual_inf": 5.395760312048699e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.22873610199080915,
+          "capture_pct": 86.17109526953732,
+          "peak_liquid_K": 349.8879850329264,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.219390829820029e-14,
+            "energy": 9.052953961601253e-13,
+            "interface": 7.782272133906228e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            121.68839784351563,
+            571.2873319587566
+          ]
+        },
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/viscosity_1.1/n129/attempt.json",
+          "nodes": 129,
+          "iterations": 2,
+          "seconds": 116.5273821050032,
+          "scaled_residual_inf": 8.806324953553739e-08,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.22873371005490636,
+          "capture_pct": 86.1712398809626,
+          "peak_liquid_K": 349.8757702897484,
+          "peak_liquid_z_over_H": 0.9224267826248536,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.219212344096175e-14,
+            "energy": 3.138194257067505e-11,
+            "interface": 1.1376982845606904e-08,
+            "material": 1.8461603345591976e-16
+          },
+          "hatta_range": [
+            121.69812718279181,
+            570.9881889351575
+          ]
+        }
+      ],
+      "reference_runs": [
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_65/attempt.json",
+          "nodes": 65,
+          "iterations": 4,
+          "seconds": 116.63578493499881,
+          "scaled_residual_inf": 8.594139785745426e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.21791179503207878,
+          "capture_pct": 86.8255101537762,
+          "peak_liquid_K": 349.9578177558559,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.096622525601569e-14,
+            "energy": 9.395498165553732e-13,
+            "interface": 3.601941973142876e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            120.29173164634672,
+            570.1585633503938
+          ]
+        },
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_129/attempt.json",
+          "nodes": 129,
+          "iterations": 4,
+          "seconds": 197.97458211500089,
+          "scaled_residual_inf": 1.574725005283058e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.217910486691141,
+          "capture_pct": 86.82558925332377,
+          "peak_liquid_K": 349.9457512205661,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.200078542150102e-14,
+            "energy": 9.493367938111583e-13,
+            "interface": 4.371549814898676e-13,
+            "material": 5.477352242114197e-16
+          },
+          "hatta_range": [
+            120.3014169168028,
+            569.8809053252251
+          ]
+        }
+      ],
+      "response": {
+        "capture_pct": {
+          "at_65": -0.6544148842388751,
+          "at_129": -0.6543493723611675,
+          "response_change_65_to_129": 6.551187770753586e-05,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": 0.00014461142528432447
+        },
+        "peak_liquid_K": {
+          "at_65": -0.0698327229295046,
+          "at_129": -0.0699809308176782,
+          "response_change_65_to_129": -0.00014820788817360153,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": -0.012214743177992204
+        }
+      },
+      "median_129_node_perturbed_reference_ratios": {
+        "hatta": 1.0013344462877363,
+        "gas_resistance": 1.0001604488634317,
+        "kinetic_resistance": 1.0145784950260217,
+        "manifold_resistance": 1.0613060507357477
+      }
+    },
+    {
+      "case": "3C",
+      "quantity": "diffusivity",
+      "value": 0.9,
+      "runs": [
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/diffusivity_0.9/n65/attempt.json",
+          "nodes": 65,
+          "iterations": 3,
+          "seconds": 78.05515196299893,
+          "scaled_residual_inf": 8.336668241477966e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.20837059473116207,
+          "capture_pct": 87.40235110204479,
+          "peak_liquid_K": 350.02115462220814,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.034282001826484e-14,
+            "energy": 1.531661940530374e-12,
+            "interface": 5.1896788034877e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            121.53852893594706,
+            579.4753455153883
+          ]
+        },
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/diffusivity_0.9/n129/attempt.json",
+          "nodes": 129,
+          "iterations": 2,
+          "seconds": 119.72250449100102,
+          "scaled_residual_inf": 8.820757174664492e-08,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.2083686497262583,
+          "capture_pct": 87.40246869295973,
+          "peak_liquid_K": 350.00923603442953,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.066102848544989e-14,
+            "energy": 3.229213145546306e-11,
+            "interface": 1.1716218486243975e-08,
+            "material": 3.6515681614094647e-16
+          },
+          "hatta_range": [
+            121.54830347628254,
+            579.2523318586575
+          ]
+        }
+      ],
+      "reference_runs": [
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_65/attempt.json",
+          "nodes": 65,
+          "iterations": 4,
+          "seconds": 116.63578493499881,
+          "scaled_residual_inf": 8.594139785745426e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.21791179503207878,
+          "capture_pct": 86.8255101537762,
+          "peak_liquid_K": 349.9578177558559,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.096622525601569e-14,
+            "energy": 9.395498165553732e-13,
+            "interface": 3.601941973142876e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            120.29173164634672,
+            570.1585633503938
+          ]
+        },
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_129/attempt.json",
+          "nodes": 129,
+          "iterations": 4,
+          "seconds": 197.97458211500089,
+          "scaled_residual_inf": 1.574725005283058e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.217910486691141,
+          "capture_pct": 86.82558925332377,
+          "peak_liquid_K": 349.9457512205661,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.200078542150102e-14,
+            "energy": 9.493367938111583e-13,
+            "interface": 4.371549814898676e-13,
+            "material": 5.477352242114197e-16
+          },
+          "hatta_range": [
+            120.3014169168028,
+            569.8809053252251
+          ]
+        }
+      ],
+      "response": {
+        "capture_pct": {
+          "at_65": 0.5768409482685968,
+          "at_129": 0.5768794396359596,
+          "response_change_65_to_129": 3.849136736278069e-05,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": 0.0001175909149395693
+        },
+        "peak_liquid_K": {
+          "at_65": 0.06333686635224467,
+          "at_129": 0.06348481386345384,
+          "response_change_65_to_129": 0.00014794751120916771,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": -0.011918587778609435
+        }
+      },
+      "median_129_node_perturbed_reference_ratios": {
+        "hatta": 1.02017785699745,
+        "gas_resistance": 0.999143209995924,
+        "kinetic_resistance": 1.0335329816368926,
+        "manifold_resistance": 0.9197813758333607
+      }
+    },
+    {
+      "case": "3C",
+      "quantity": "diffusivity",
+      "value": 1.1,
+      "runs": [
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/diffusivity_1.1/n65/attempt.json",
+          "nodes": 65,
+          "iterations": 3,
+          "seconds": 76.99154310399899,
+          "scaled_residual_inf": 1.4520351092115147e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.22772736221923004,
+          "capture_pct": 86.23208155931661,
+          "peak_liquid_K": 349.8912846700964,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.191804025519141e-14,
+            "energy": 4.4041397651033124e-14,
+            "interface": 6.409450711795299e-13,
+            "material": 3.6515681614094647e-16
+          },
+          "hatta_range": [
+            119.3383093854936,
+            560.9928309409718
+          ]
+        },
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/diffusivity_1.1/n129/attempt.json",
+          "nodes": 129,
+          "iterations": 2,
+          "seconds": 121.2213134449994,
+          "scaled_residual_inf": 8.766452202327104e-08,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.22772698622796328,
+          "capture_pct": 86.23210429095958,
+          "peak_liquid_K": 349.87936975198306,
+          "peak_liquid_z_over_H": 0.9224267826248536,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.1081746044581956e-14,
+            "energy": 3.1284072798117194e-11,
+            "interface": 1.1349815414475929e-08,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            119.34791192173446,
+            560.6864033287455
+          ]
+        }
+      ],
+      "reference_runs": [
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_65/attempt.json",
+          "nodes": 65,
+          "iterations": 4,
+          "seconds": 116.63578493499881,
+          "scaled_residual_inf": 8.594139785745426e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.21791179503207878,
+          "capture_pct": 86.8255101537762,
+          "peak_liquid_K": 349.9578177558559,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.096622525601569e-14,
+            "energy": 9.395498165553732e-13,
+            "interface": 3.601941973142876e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            120.29173164634672,
+            570.1585633503938
+          ]
+        },
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_129/attempt.json",
+          "nodes": 129,
+          "iterations": 4,
+          "seconds": 197.97458211500089,
+          "scaled_residual_inf": 1.574725005283058e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.217910486691141,
+          "capture_pct": 86.82558925332377,
+          "peak_liquid_K": 349.9457512205661,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.200078542150102e-14,
+            "energy": 9.493367938111583e-13,
+            "interface": 4.371549814898676e-13,
+            "material": 5.477352242114197e-16
+          },
+          "hatta_range": [
+            120.3014169168028,
+            569.8809053252251
+          ]
+        }
+      ],
+      "response": {
+        "capture_pct": {
+          "at_65": -0.5934285944595814,
+          "at_129": -0.5934849623641867,
+          "response_change_65_to_129": -5.636790460528118e-05,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": 2.2731642971507426e-05
+        },
+        "peak_liquid_K": {
+          "at_65": -0.06653308575948813,
+          "at_129": -0.06638146858301752,
+          "response_change_65_to_129": 0.00015161717647060868,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": -0.011914918113347994
+        }
+      },
+      "median_129_node_perturbed_reference_ratios": {
+        "hatta": 0.9816999464302134,
+        "gas_resistance": 1.0008149828980244,
+        "kinetic_resistance": 0.9709899329084264,
+        "manifold_resistance": 1.0786554974853604
+      }
+    },
+    {
+      "case": "3C",
+      "quantity": "transfer",
+      "value": 0.9,
+      "runs": [
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/transfer_0.9/n65/attempt.json",
+          "nodes": 65,
+          "iterations": 3,
+          "seconds": 79.98014836600123,
+          "scaled_residual_inf": 1.0411805848674042e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.24891009266400638,
+          "capture_pct": 84.95141812795475,
+          "peak_liquid_K": 349.7551517114667,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.1326366671589716e-14,
+            "energy": 9.493367938111583e-13,
+            "interface": 7.979529506618221e-13,
+            "material": 1.8461603345591976e-16
+          },
+          "hatta_range": [
+            131.88316670249037,
+            608.8082640549992
+          ]
+        },
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/transfer_0.9/n129/attempt.json",
+          "nodes": 129,
+          "iterations": 2,
+          "seconds": 118.07943682399855,
+          "scaled_residual_inf": 8.804028918377029e-08,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.2489070973675692,
+          "capture_pct": 84.9515992172918,
+          "peak_liquid_K": 349.743578867294,
+          "peak_liquid_z_over_H": 0.9224267826248536,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.234361724234187e-14,
+            "energy": 3.028580111802711e-11,
+            "interface": 1.097218478106734e-08,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            131.8935670262056,
+            608.5134140983251
+          ]
+        }
+      ],
+      "reference_runs": [
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_65/attempt.json",
+          "nodes": 65,
+          "iterations": 4,
+          "seconds": 116.63578493499881,
+          "scaled_residual_inf": 8.594139785745426e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.21791179503207878,
+          "capture_pct": 86.8255101537762,
+          "peak_liquid_K": 349.9578177558559,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.096622525601569e-14,
+            "energy": 9.395498165553732e-13,
+            "interface": 3.601941973142876e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            120.29173164634672,
+            570.1585633503938
+          ]
+        },
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_129/attempt.json",
+          "nodes": 129,
+          "iterations": 4,
+          "seconds": 197.97458211500089,
+          "scaled_residual_inf": 1.574725005283058e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.217910486691141,
+          "capture_pct": 86.82558925332377,
+          "peak_liquid_K": 349.9457512205661,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.200078542150102e-14,
+            "energy": 9.493367938111583e-13,
+            "interface": 4.371549814898676e-13,
+            "material": 5.477352242114197e-16
+          },
+          "hatta_range": [
+            120.3014169168028,
+            569.8809053252251
+          ]
+        }
+      ],
+      "response": {
+        "capture_pct": {
+          "at_65": -1.8740920258214402,
+          "at_129": -1.8739900360319695,
+          "response_change_65_to_129": 0.00010198978947073556,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": 0.00018108933704752417
+        },
+        "peak_liquid_K": {
+          "at_65": -0.20266604438921831,
+          "at_129": -0.20217235327208982,
+          "response_change_65_to_129": 0.0004936911171284919,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": -0.011572844172690111
+        }
+      },
+      "median_129_node_perturbed_reference_ratios": {
+        "hatta": 1.0662755953631886,
+        "gas_resistance": 1.0023156573480714,
+        "kinetic_resistance": 1.0418052440616274,
+        "manifold_resistance": 1.172299902912019
+      }
+    },
+    {
+      "case": "3C",
+      "quantity": "transfer",
+      "value": 1.1,
+      "runs": [
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/transfer_1.1/n65/attempt.json",
+          "nodes": 65,
+          "iterations": 3,
+          "seconds": 76.34410887600097,
+          "scaled_residual_inf": 5.2796369416870574e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.19410620181225005,
+          "capture_pct": 88.26474636451825,
+          "peak_liquid_K": 350.1074343924525,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.272887233776904e-14,
+            "energy": 9.64017259694836e-13,
+            "interface": 8.857556000178691e-13,
+            "material": 3.6515681614094647e-16
+          },
+          "hatta_range": [
+            110.7822026367986,
+            534.7790813351986
+          ]
+        },
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/transfer_1.1/n129/attempt.json",
+          "nodes": 129,
+          "iterations": 2,
+          "seconds": 138.50020271099856,
+          "scaled_residual_inf": 8.741097989323127e-08,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.19410828844224873,
+          "capture_pct": 88.26462021124726,
+          "peak_liquid_K": 350.09584136590917,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.2734550581949636e-14,
+            "energy": 3.2889137068065954e-11,
+            "interface": 1.19166558581824e-08,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            110.79131841352465,
+            534.6205046241205
+          ]
+        }
+      ],
+      "reference_runs": [
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_65/attempt.json",
+          "nodes": 65,
+          "iterations": 4,
+          "seconds": 116.63578493499881,
+          "scaled_residual_inf": 8.594139785745426e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.21791179503207878,
+          "capture_pct": 86.8255101537762,
+          "peak_liquid_K": 349.9578177558559,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.096622525601569e-14,
+            "energy": 9.395498165553732e-13,
+            "interface": 3.601941973142876e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            120.29173164634672,
+            570.1585633503938
+          ]
+        },
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_129/attempt.json",
+          "nodes": 129,
+          "iterations": 4,
+          "seconds": 197.97458211500089,
+          "scaled_residual_inf": 1.574725005283058e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.217910486691141,
+          "capture_pct": 86.82558925332377,
+          "peak_liquid_K": 349.9457512205661,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.200078542150102e-14,
+            "energy": 9.493367938111583e-13,
+            "interface": 4.371549814898676e-13,
+            "material": 5.477352242114197e-16
+          },
+          "hatta_range": [
+            120.3014169168028,
+            569.8809053252251
+          ]
+        }
+      ],
+      "response": {
+        "capture_pct": {
+          "at_65": 1.4392362107420524,
+          "at_129": 1.4390309579234923,
+          "response_change_65_to_129": -0.0002052528185600977,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": -0.00012615327098330908
+        },
+        "peak_liquid_K": {
+          "at_65": 0.14961663659659052,
+          "at_129": 0.15009014534308562,
+          "response_change_65_to_129": 0.00047350874649509933,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": -0.011593026543323504
+        }
+      },
+      "median_129_node_perturbed_reference_ratios": {
+        "hatta": 0.942287781538815,
+        "gas_resistance": 0.9981569031806046,
+        "kinetic_resistance": 0.9652440463291985,
+        "manifold_resistance": 0.8659812726409557
+      }
+    },
+    {
+      "case": "3C",
+      "quantity": "unity",
+      "value": 1.0,
+      "runs": [
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/unity_1.0/n65/attempt.json",
+          "nodes": 65,
+          "iterations": 3,
+          "seconds": 81.04714326500107,
+          "scaled_residual_inf": 8.612783839135207e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.2179117950320775,
+          "capture_pct": 86.82551015377628,
+          "peak_liquid_K": 349.95781775585766,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.0962153251000885e-14,
+            "energy": 8.612539985090921e-13,
+            "interface": 7.12480924176006e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            120.29173164632667,
+            570.1585633504052
+          ]
+        },
+        {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport/unity_1.0/interrupted_restart/n129/attempt.json",
+          "nodes": 129,
+          "iterations": 2,
+          "seconds": 119.68286522899871,
+          "scaled_residual_inf": 8.792261018787121e-08,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.2179104866588827,
+          "capture_pct": 86.82558925527405,
+          "peak_liquid_K": 349.9457512231281,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.197799388247278e-14,
+            "energy": 3.1895758876603764e-11,
+            "interface": 1.1540548595983764e-08,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            120.30141691631398,
+            569.8809055673
+          ]
+        }
+      ],
+      "reference_runs": [
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_65/attempt.json",
+          "nodes": 65,
+          "iterations": 4,
+          "seconds": 116.63578493499881,
+          "scaled_residual_inf": 8.594139785745426e-11,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.21791179503207878,
+          "capture_pct": 86.8255101537762,
+          "peak_liquid_K": 349.9578177558559,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.096622525601569e-14,
+            "energy": 9.395498165553732e-13,
+            "interface": 3.601941973142876e-13,
+            "material": 3.692320669118395e-16
+          },
+          "hatta_range": [
+            120.29173164634672,
+            570.1585633503938
+          ]
+        },
+        {
+          "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_129/attempt.json",
+          "nodes": 129,
+          "iterations": 4,
+          "seconds": 197.97458211500089,
+          "scaled_residual_inf": 1.574725005283058e-10,
+          "inlet_vapor_co2_mol_s": 1.6540435157308098,
+          "outlet_vapor_co2_mol_s": 0.217910486691141,
+          "capture_pct": 86.82558925332377,
+          "peak_liquid_K": 349.9457512205661,
+          "peak_liquid_z_over_H": 0.9157348061512728,
+          "physical_acceptance": "accepted",
+          "physical_checks": "Native-grid material/energy invariants, bulk/film-quadrature charge, interface, boundary, original bounds, and CO2 capture direction; between-node accuracy still requires refinement",
+          "scaled_physical_residual_inf": {
+            "boundary": 0.0,
+            "charge": 3.200078542150102e-14,
+            "energy": 9.493367938111583e-13,
+            "interface": 4.371549814898676e-13,
+            "material": 5.477352242114197e-16
+          },
+          "hatta_range": [
+            120.3014169168028,
+            569.8809053252251
+          ]
+        }
+      ],
+      "response": {
+        "capture_pct": {
+          "at_65": 8.526512829121202e-14,
+          "at_129": 1.9502834902596078e-09,
+          "response_change_65_to_129": 1.9501982251313166e-09,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": 7.910149777501374e-05
+        },
+        "peak_liquid_K": {
+          "at_65": 1.7621459846850485e-12,
+          "at_129": 2.562046574894339e-09,
+          "response_change_65_to_129": 2.560284428909654e-09,
+          "response_exceeds_mesh_change": true,
+          "predicted_change_65_to_129": -0.012066532729534174
+        }
+      },
+      "capture_matches_reference_at_0_01_pct": [
+        true,
+        true
+      ],
+      "median_129_node_perturbed_reference_ratios": {
+        "hatta": 0.9999999999869252,
+        "gas_resistance": 1.000000000001121,
+        "kinetic_resistance": 1.0000000000111202,
+        "manifold_resistance": 1.0000000000539015
+      }
+    }
+  ]
+}

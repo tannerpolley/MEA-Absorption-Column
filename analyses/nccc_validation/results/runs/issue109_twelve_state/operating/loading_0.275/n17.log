@@ -1,0 +1,3 @@
+not_evaluated not_evaluated Error in Function::call for 'coupled_column_diagnostics' [MXFunction] at .../casadi/core/function.cpp:362:
+.../casadi/core/assertion.cpp:70: Assertion error: Finite-rate film G - D m must be positive
+elapsed_s=3.50 user_s=2.43 system_s=0.58 peak_rss_kib=221348 exit=0

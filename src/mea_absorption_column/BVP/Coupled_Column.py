@@ -23,6 +23,7 @@ from ..Transport.Transfer_Coefficients import (
 def build_column_balance_functions(
     liquid, vapor, *, liquid_feed_mol_s, vapor_feed_mol_s,
     liquid_temperature_k, vapor_temperature_k, bottom_pressure_pa, area_m2, packing, liquid_density_source="solved_state", prescribed_closures=None, inlet=None,
+    liquid_viscosity_multiplier=1.,
 ):
     """Build native balance(state, transfer) and boundary(bottom, top).
 
@@ -107,6 +108,7 @@ def build_column_balance_functions(
         apparent_mass = liquid_flow * ca.DM([liquid.molar_masses[liquid.component_ids.index(s)] for s in liquid.feed_ids])
         mass_fraction = apparent_mass / ca.sum1(apparent_mass)
         mul, _ = viscosity(state[4], apparent_x[lp], mass_fraction[lf[roles["amines"][0]]], mass_fraction[lf[roles["water"]]])
+        mul = liquid_viscosity_multiplier * mul
         muv, _ = viscosity(state[5], vapor_y[vp], mass_fraction[lf[roles["amines"][0]]], mass_fraction[lf[roles["water"]]], phase="vapor")
         sigma = surface_tension(state[4], apparent_x[lp], mass_fraction[lf[roles["amines"][0]]], mass_fraction[lf[roles["water"]]])
         _, area_per_length = interfacial_area_expression(mass_density_l, sigma, ul, area_m2, packing)
@@ -132,7 +134,9 @@ def build_column_balance_functions(
 def build_coupled_column_functions(
     liquid, vapor, *, species_diffusivities, quadrature_points=9,
     co2_model="reactive_film", film_thickness_multiplier=1., inlet=None,
-    henry_basis=None, finite_rate_multiplier=1., mea_diffusivity_anchors=False, **column_inputs,
+    henry_basis=None, finite_rate_multiplier=1., mea_diffusivity_anchors=False,
+    liquid_viscosity_multiplier=1., liquid_co2_diffusivity_multiplier=1.,
+    liquid_co2_transfer_multiplier=1., **column_inputs,
 ):
     """Twelve-state native node, inlet residuals and physical diagnostics.
 
@@ -151,11 +155,14 @@ def build_coupled_column_functions(
     co2_model="enhancement_reference" replaces only the liquid CO2 relation
     with E*k_L*(c_interface-c_bulk), using native molecular concentrations
     and the same nonlinear interface fugacity. It retains the declared
-    reference kinetics, concentration divisor, common-property diffusivities
+    reference kinetics, common-property diffusivities
     and E bounds. Its conductance diagnostic is empty; integral is thickness
     times reference flux, and an enhancement_factor output is appended.
     The positive thickness multiplier applies only to reactive_film; species
     diffusivity changes do not alter the independently defined thickness.
+    The finite-rate transport study scales viscosity in both hydraulics and
+    transport, molecular CO2 diffusivity before film assembly, and k_L after
+    its correlation. The dependent film quantities use those scaled values.
 
     A1 suffices for evaluation. Exact node derivatives also require native
     second equilibrium AND caloric actions. This builder does not imply their
@@ -175,7 +182,14 @@ def build_coupled_column_functions(
         raise ValueError("Film thickness multiplier must be finite positive")
     if co2_model != "reactive_film" and film_thickness_multiplier != 1.:
         raise ValueError("Film thickness perturbations apply only to reactive_film")
-    balance, bulk_boundary = build_column_balance_functions(liquid, vapor, inlet=inlet, **column_inputs)
+    multipliers = (liquid_viscosity_multiplier, liquid_co2_diffusivity_multiplier, liquid_co2_transfer_multiplier)
+    if any(not np.isfinite(value) or value <= 0. for value in multipliers):
+        raise ValueError("Liquid transport multipliers must be finite and positive")
+    if not finite_rate and multipliers != (1., 1., 1.):
+        raise ValueError("Liquid transport multipliers require the finite-rate film")
+    balance, bulk_boundary = build_column_balance_functions(
+        liquid, vapor, inlet=inlet, liquid_viscosity_multiplier=liquid_viscosity_multiplier, **column_inputs,
+    )
     loading_path = build_loading_path_function(liquid) if co2_model != "enhancement_reference" else None
     roles = liquid.roles
     lf, vf = liquid.feed_index, vapor.feed_index
@@ -211,12 +225,15 @@ def build_coupled_column_functions(
         mass = liquid_flow * ca.DM([liquid.molar_masses[liquid.component_ids.index(s)] for s in liquid.feed_ids])
         w = mass / ca.sum1(mass)
         mul, _ = viscosity(state[4], x[lp], w[lp[1]], w[lp[2]])
+        mul = liquid_viscosity_multiplier * mul
         muv, species_viscosities = viscosity(state[5], y[vp], w[lp[1]], w[lp[2]], phase="vapor")
         # Apparent concentration = apparent flow / actual reactive liquid volume.
         dl, dl_mea, dl_ion = diffusivity(state[4], x[lp], state[6], mul, ca.sum1(liquid_flow) / hydraulics[0])
+        dl = liquid_co2_diffusivity_multiplier * dl
         dl = dl.attachAssert(dl > 0., "Bulk liquid CO2 diffusivity must be positive")
         dv = diffusivity(state[5], y[vp], state[6], mul, l[li["molar-density"]], phase="vapor")
         kl = liquid_mass_transfer_expression(dl, mul, hydraulics[2], hydraulics[0] / area, packing)
+        kl = liquid_co2_transfer_multiplier * kl
         kg = ca.vertcat(*[gas_mass_transfer_expression(
             d, muv, hydraulics[3], hydraulics[1] / area, packing[1] - state[7], state[5], packing,
         ) for d in dv[:2]])

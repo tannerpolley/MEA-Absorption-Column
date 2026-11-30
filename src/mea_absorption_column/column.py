@@ -535,6 +535,9 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         inlet=inlet,
         **({"prescribed_closures": solvent.transport["closures"]} if mathematical else {}),
         liquid_density_source=settings.get("liquid_density_source", "solved_state"),
+        liquid_viscosity_multiplier=settings.get("liquid_viscosity_multiplier", 1.),
+        liquid_co2_diffusivity_multiplier=settings.get("liquid_co2_diffusivity_multiplier", 1.),
+        liquid_co2_transfer_multiplier=settings.get("liquid_co2_transfer_multiplier", 1.),
         co2_model={
             "equilibrium_manifold": "reactive_film",
             "enhancement_reference": "enhancement_reference",

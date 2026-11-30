@@ -1,4 +1,4 @@
-"""Regenerate optimum.json with: summarize_optimum.py ATTEMPT_JSON CASE_JSON."""
+"""Regenerate optimum.json with: summarize_optimum.py ATTEMPT_JSON CASE_JSON [OUTPUT_JSON]."""
 import hashlib
 import json
 import sys
@@ -8,7 +8,7 @@ import numpy as np
 
 
 if __name__ == "__main__":
-    attempt_path, case_path = map(Path, sys.argv[1:])
+    attempt_path, case_path, *output = map(Path, sys.argv[1:])
     attempt = json.loads(attempt_path.read_text())
     case = case_path.read_bytes()
     if hashlib.sha256(case).hexdigest() != attempt["resolved_inputs"]["source_lineage"]["physical_input_file_sha256"]:
@@ -25,6 +25,7 @@ if __name__ == "__main__":
     units = ["mol/s"] * 7 + ["K", "K", "Pa", "fraction"]
     summary = {
         "attempt_id": attempt["attempt_id"],
+        "attempt_path": str(attempt_path),
         "flow_definition": "L*(p) = s*(p) times the unscaled liquid feed total at p",
         "baseline_liquid_flow_mol_s": float(mol_flow),
         "baseline_liquid_flow_kg_s": float(mass_flow),
@@ -36,4 +37,5 @@ if __name__ == "__main__":
                                dL_mol_s_dp=float(molar_derivative[i]), dL_kg_s_dp=float(mass_derivative[i]))
                           for i, (name, unit) in enumerate(zip(names, units, strict=True))],
     }
-    attempt_path.with_name("optimum.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+    output_path = output[0] if output else attempt_path.with_name("optimum.json")
+    output_path.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
