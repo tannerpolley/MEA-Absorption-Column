@@ -8,8 +8,8 @@
 
 | Quantity | Zotero citekey | Basis and range | Status | File or source locator |
 |---|---|---|---|---|
-| Carbamate formation with MEA as base (F1) | Putta2016 | Reversible termolecular, true concentration and e-NRTL γ times true concentration. Regression 293–343 K, 1–5 M prepared MEA, loading 0–0.4, log-mean pressure difference 0.58–14.7 kPa. | converted | [Coefficients](rate_coefficients.csv) |
-| Carbamate formation with water as base (F2) | Putta2016 | Same regression range and bases as F1. Water accepts a proton in carbamate formation. | converted | [Coefficients](rate_coefficients.csv) |
+| Carbamate formation with MEA as base (F1) | Putta2016 | Reversible termolecular, true concentration and e-NRTL γ times true concentration. Fit range 293–343 K, 1–5 M prepared MEA, loading 0–0.4, log-mean pressure difference 0.58–14.7 kPa. | converted | [Coefficients](rate_coefficients.csv) |
+| Carbamate formation with water as base (F2) | Putta2016 | Same fit range and bases as F1. Water accepts a proton in carbamate formation. | converted | [Coefficients](rate_coefficients.csv) |
 | Carbamate formation, combined termolecular law | aboudheirKineticsReactiveAbsorption2003 | True concentrations, 3–9 M analytical MEA, 293–333 K and loading about 0.1–0.49. Both forward branches share the net reverse factor in the published law. | converted | [Coefficients](rate_coefficients.csv), pp. 5204–5205, Eqs. 42–44 |
 | Direct CO₂ + OH⁻ ⇌ HCO₃⁻ | Putta2016, gondalKineticsAbsorptionCarbon2015, wangComprehensiveStudyHydration2010 | Putta Eq. 15 uses true concentrations. Gondal recovers the forward infinite-dilution coefficient from alkali hydroxides (298–333 K tabulated, combined fit 273–337 K). Wang uses dilute carbonate solutions with Debye–Hückel corrections, 279.75–315.95 K. | converted | [Coefficients](rate_coefficients.csv), [Wang Table 1](wang_table1.csv) |
 | CO₂ + H₂O ⇌ H₂CO₃ | wangComprehensiveStudyHydration2010 | Dilute aqueous stopped flow, 279.75–315.95 K. Forward second order or pseudo-first order at 55.6 M water, reverse first order. | converted | [Coefficients](rate_coefficients.csv), [Wang Table 1](wang_table1.csv) |
