@@ -2,7 +2,7 @@
 \subsection{Twelve-state capture and temperature comparison}\label{sec:twelve-state-results}
 % T1: headline capture comparison
 With the finite-rate film and the ePC-SAFT Henry coefficient, the twelve-state model predicts capture in Cases 1C--7C with a mean absolute error of \num{3.55} percentage points at 129 axial nodes (\cref{tab:twelve-state-capture,fig:twelve-state}).
-The same film with the \NtwoO{}-analogy Henry coefficient gives \num{3.61} points, the equilibrium-manifold film \num{4.52} points and the enhancement-factor film \num{7.51} points.
+The same film with the \NtwoO{}-analogy Henry coefficient gives \num{3.61} points, the equilibrium-manifold film \num{4.52} points and the enhancement-factor film \num{7.37} points.
 At all four meshes both finite-rate variants have lower errors than the manifold film, which in turn has lower errors than the enhancement-factor film.
 The two Henry coefficients exchange rank between meshes and differ by at most \num{0.66} points, so this comparison does not distinguish them.
 
@@ -11,7 +11,7 @@ The two Henry coefficients exchange rank between meshes and differ by at most \n
 % T2: case-level capture
 With the ePC-SAFT Henry coefficient, capture errors in Cases 1C--4C lie between \num{-2.58} and \num{+2.45} points.
 The model overpredicts Case 5C by \num{4.60} points and Case 6C by \num{8.81} points.
-Case 6C, with \qty{60.2}{\percent} observed capture, is overpredicted by every film, by \num{3.47} to \num{21.79} points.
+Case 6C, with \qty{60.2}{\percent} observed capture, is overpredicted by every film, by \num{3.47} to \num{21.42} points.
 The \NtwoO{}-analogy coefficient gives lower capture than the ePC-SAFT coefficient in every case, by \num{1.22} to \num{5.34} points.
 It reduces the Case 6C error to \num{3.47} points but increases the Case 3C and 4C underpredictions to \num{7.28} and \num{4.94} points.
 
@@ -24,7 +24,7 @@ This continued decrease in Case 7C is why the finite-rate mean absolute errors r
 
 % T4: packing temperatures
 At the 35 packing-temperature taps, the finite-rate film with the ePC-SAFT Henry coefficient gives liquid and vapor root-mean-square errors of \qty{8.34}{K} and \qty{9.59}{K}, with mean deviations of \qty{+4.48}{K} and \qty{+2.58}{K}.
-The finite-rate and manifold films agree within \qty{0.3}{K} on these measures, and the enhancement-factor film is about \qty{1.2}{K} higher.
+The finite-rate and manifold films agree within \qty{0.3}{K} on these measures, and the enhancement-factor film gives root-mean-square errors about \qty{1.1}{K} higher.
 At $\zeta=0$ the calculated vapor temperature is the gas-feed temperature, so the vapor comparison there tests the feed specification rather than the bed.
 Case 7C dominates the temperature error: its liquid root-mean-square error is \qty{17.26}{K}, against \qty{5.61}{K} for the other 30 taps.
 In Case 7C between $\zeta=0.2$ and 0.8 the calculated liquid temperature is \qtyrange{342}{349}{K}, while the reported taps there lie between \qty{324}{K} and \qty{332}{K}; the largest deviation is \qty{24.3}{K} (\cref{fig:twelve-state}d).
