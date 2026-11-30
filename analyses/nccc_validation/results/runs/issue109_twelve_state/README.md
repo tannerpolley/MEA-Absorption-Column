@@ -1,0 +1,7 @@
+# Twelve-state absorber studies
+
+[Issue #109](https://github.com/tannerpolley/MEA-Absorption-Column/issues/109) adopts the #103 conservative trapezoidal balance with 129 cosine-clustered nodes and a matched 65-node refinement check. The lead film is finite rate with the ePC-SAFT free-CO₂ Henry coefficient. All comparisons use fit A and the pinned ePC-SAFT Engine 0.1.2.
+
+The planning estimate is 13 CPU-hours before retries. A full four-node ladder was budgeted at 77 + 101 + 120 + 450 s per fresh condition, using the coarse timings in #109 and upper fine-grid timings from #103. Up to 53 full ladders would cost 11.0 CPU-hours, with about 2 hours budgeted for direct enhancement starts, duplicate-input checks, and post-processing. The exact #103 lead-film, manifold 7C, corrected enhancement 7C, and minimum-solvent pairs are reused by reference. The enhancement 7C records identify revision 158b42d, which includes #94. The other reused records identify 40215db, with the retained design patch for the optimization. The #94 divisor change affects the enhancement film only. The intervening property-file change affects the correlation enthalpy unused by these twelve-state balances.
+
+The first batch started at load averages 11.34/10.55/12.03 with 15 GiB available. Each solve uses one thread and records its wall limit, request, attempt and GNU time log. Run records remain available for refused and interrupted attempts.
