@@ -1,0 +1,260 @@
+[
+  {
+    "gas_pressure_pa": 9446.577935457037,
+    "kg": 2.497524050413677e-05,
+    "multiplier": 1.0,
+    "cells": 24,
+    "solve_s": 1.349160166002548,
+    "wall_limit_s": 30.0,
+    "residual_inf": 4.387592713134856e-09,
+    "iterations": 8,
+    "surface_flux": 0.006238933440536981,
+    "surface_fugacity_pa": 9196.77319625941,
+    "accepted": true,
+    "omitted_balance_scaled": 2.469727641595701e-10,
+    "omitted_balance_mol_m2_s": 8.23398695146832e-12,
+    "charge_scaled": 2.9052441022636017e-16,
+    "current_scaled": 1.609843969934995e-17,
+    "current_over_faraday_mol_m2_s": 9.916373532183704e-19,
+    "element_flux_defect_mol_m2_s": [
+      4.4917958241796896e-11,
+      1.2778630478919003e-10,
+      1.8332925544060242e-11,
+      3.456505220933437e-11
+    ],
+    "element_flux_defect_scaled": [
+      2.40041613803578e-10,
+      2.2651501638377104e-10,
+      2.307938195248528e-10,
+      2.514574862713768e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      7.199621324687643e-09,
+      2.048207534302394e-08,
+      2.9384710894563316e-09,
+      2.7701090690237733e-09
+    ],
+    "end": "rich",
+    "T_K": 323.97042199593324,
+    "pressure_pa": 110900.0,
+    "loading": 0.3897371018471898,
+    "kl_m_s": 2.722476681053403e-05,
+    "hatta": 167.56602378376255,
+    "reduced_flux": 0.004066889030862787
+  },
+  {
+    "gas_pressure_pa": 9446.577935457037,
+    "kg": 2.497524050413677e-05,
+    "multiplier": 1.0,
+    "cells": 48,
+    "solve_s": 2.2596638269969844,
+    "wall_limit_s": 30.0,
+    "residual_inf": 2.962565153670151e-09,
+    "iterations": 7,
+    "surface_flux": 0.006244017677686769,
+    "surface_fugacity_pa": 9196.569625160508,
+    "accepted": true,
+    "omitted_balance_scaled": 3.171280289833729e-10,
+    "omitted_balance_mol_m2_s": 1.0572939333937381e-11,
+    "charge_scaled": 3.3185085858518457e-16,
+    "current_scaled": 2.2911582304939292e-17,
+    "current_over_faraday_mol_m2_s": 1.4113157088032745e-18,
+    "element_flux_defect_mol_m2_s": [
+      6.454408361944441e-11,
+      1.827474304883454e-10,
+      2.6234234857175695e-11,
+      4.99393582042984e-11
+    ],
+    "element_flux_defect_scaled": [
+      3.449236474659657e-10,
+      3.2393954328243e-10,
+      3.302636696171657e-10,
+      3.6330410855469553e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      1.033694761148661e-08,
+      2.926760299564817e-08,
+      4.201499132669774e-09,
+      3.998976362827941e-09
+    ],
+    "end": "rich",
+    "T_K": 323.97042199593324,
+    "pressure_pa": 110900.0,
+    "loading": 0.3897371018471898,
+    "kl_m_s": 2.722476681053403e-05,
+    "hatta": 167.56602378376255,
+    "reduced_flux": 0.004066889030862787
+  },
+  {
+    "gas_pressure_pa": 9446.577935457037,
+    "kg": 2.497524050413677e-05,
+    "multiplier": 1.0,
+    "cells": 96,
+    "solve_s": 6.831032244001108,
+    "wall_limit_s": 30.0,
+    "residual_inf": 9.393867265314934e-09,
+    "iterations": 10,
+    "surface_flux": 0.0062452816184135375,
+    "surface_fugacity_pa": 9196.519017409048,
+    "accepted": true,
+    "omitted_balance_scaled": 9.400114277605124e-10,
+    "omitted_balance_mol_m2_s": 3.133965745878882e-11,
+    "charge_scaled": 4.3813013980780465e-16,
+    "current_scaled": 1.605761670675891e-17,
+    "current_over_faraday_mol_m2_s": 9.891227241562092e-19,
+    "element_flux_defect_mol_m2_s": [
+      1.775460412370422e-10,
+      5.03606914712912e-10,
+      7.17909517309046e-11,
+      1.4025434980080576e-10
+    ],
+    "element_flux_defect_scaled": [
+      9.488062220806614e-10,
+      8.926976073481833e-10,
+      9.037787186490833e-10,
+      1.0203371320241429e-09
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      2.84288286878156e-08,
+      8.063798327814096e-08,
+      1.149523049837124e-08,
+      1.122882508510753e-08
+    ],
+    "end": "rich",
+    "T_K": 323.97042199593324,
+    "pressure_pa": 110900.0,
+    "loading": 0.3897371018471898,
+    "kl_m_s": 2.722476681053403e-05,
+    "hatta": 167.56602378376255,
+    "reduced_flux": 0.004066889030862787
+  },
+  {
+    "gas_pressure_pa": 1658.4337950234687,
+    "kg": 2.523292509751531e-05,
+    "multiplier": 1.0,
+    "cells": 24,
+    "solve_s": 1.1857037670015416,
+    "wall_limit_s": 30.0,
+    "residual_inf": 3.4752385577381258e-09,
+    "iterations": 7,
+    "surface_flux": 0.0037050080993833376,
+    "surface_fugacity_pa": 1511.6015080386612,
+    "accepted": true,
+    "omitted_balance_scaled": 1.6021029947819203e-10,
+    "omitted_balance_mol_m2_s": 3.0780289883743095e-12,
+    "charge_scaled": 3.510624258836172e-16,
+    "current_scaled": 1.148988654508796e-17,
+    "current_over_faraday_mol_m2_s": 4.09646309115861e-19,
+    "element_flux_defect_mol_m2_s": [
+      1.8562635803465177e-11,
+      5.4501573833221554e-11,
+      7.738645946871108e-12,
+      1.407486193566454e-11
+    ],
+    "element_flux_defect_scaled": [
+      1.170670758608909e-10,
+      1.0870267345486963e-10,
+      1.0889382553064871e-10,
+      1.3468204610842893e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      5.010147159072269e-09,
+      1.4710244180651808e-08,
+      2.0886987934409996e-09,
+      1.899437404469799e-09
+    ],
+    "end": "lean",
+    "T_K": 318.15,
+    "pressure_pa": 109796.92300972193,
+    "loading": 0.25,
+    "kl_m_s": 2.68904251178075e-05,
+    "hatta": 246.0185495675398,
+    "reduced_flux": 0.002698732614274107
+  },
+  {
+    "gas_pressure_pa": 1658.4337950234687,
+    "kg": 2.523292509751531e-05,
+    "multiplier": 1.0,
+    "cells": 48,
+    "solve_s": 3.63427484299973,
+    "wall_limit_s": 30.0,
+    "residual_inf": 5.846942319513157e-09,
+    "iterations": 11,
+    "surface_flux": 0.0037268858325616022,
+    "surface_fugacity_pa": 1510.7344768445532,
+    "accepted": true,
+    "omitted_balance_scaled": 8.800807379091026e-10,
+    "omitted_balance_mol_m2_s": 1.6908488606644234e-11,
+    "charge_scaled": 3.7663855893704327e-16,
+    "current_scaled": 9.310104502158375e-18,
+    "current_over_faraday_mol_m2_s": 3.3193103620527895e-19,
+    "element_flux_defect_mol_m2_s": [
+      1.2574638118961756e-10,
+      3.8002721332303884e-10,
+      5.441895510687728e-11,
+      8.778316008123399e-11
+    ],
+    "element_flux_defect_scaled": [
+      7.930318356625553e-10,
+      7.579592875653396e-10,
+      7.65752593367378e-10,
+      8.399951393943206e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      3.374033625902306e-08,
+      1.01969105144773e-07,
+      1.460172314145547e-08,
+      1.1777012232877811e-08
+    ],
+    "end": "lean",
+    "T_K": 318.15,
+    "pressure_pa": 109796.92300972193,
+    "loading": 0.25,
+    "kl_m_s": 2.68904251178075e-05,
+    "hatta": 246.0185495675398,
+    "reduced_flux": 0.002698732614274107
+  },
+  {
+    "gas_pressure_pa": 1658.4337950234687,
+    "kg": 2.523292509751531e-05,
+    "multiplier": 1.0,
+    "cells": 96,
+    "solve_s": 4.411054585001693,
+    "wall_limit_s": 30.0,
+    "residual_inf": 6.793568883931878e-09,
+    "iterations": 7,
+    "surface_flux": 0.0037323759361180147,
+    "surface_fugacity_pa": 1510.5168998679667,
+    "accepted": true,
+    "omitted_balance_scaled": 6.362110738865545e-10,
+    "omitted_balance_mol_m2_s": 1.2223160024828032e-11,
+    "charge_scaled": 5.01452210007376e-16,
+    "current_scaled": 1.2253107233143686e-17,
+    "current_over_faraday_mol_m2_s": 4.368572425464054e-19,
+    "element_flux_defect_mol_m2_s": [
+      1.27639054707529e-10,
+      3.926186314064864e-10,
+      5.591888367397581e-11,
+      8.811468308472792e-11
+    ],
+    "element_flux_defect_scaled": [
+      8.049681660763578e-10,
+      7.830727056190479e-10,
+      7.868587352965228e-10,
+      8.431674757658366e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      3.4197802389725076e-08,
+      1.0519268104992737e-07,
+      1.498211451125584e-08,
+      1.1804100738091057e-08
+    ],
+    "end": "lean",
+    "T_K": 318.15,
+    "pressure_pa": 109796.92300972193,
+    "loading": 0.25,
+    "kl_m_s": 2.68904251178075e-05,
+    "hatta": 246.0185495675398,
+    "reduced_flux": 0.002698732614274107
+  }
+]

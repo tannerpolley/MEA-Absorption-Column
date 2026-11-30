@@ -36,12 +36,14 @@ def face_flux(concentrations, log_activities, diffusivities, charge, distances):
     chemical_gradient = (log_activities[:, 1:] - log_activities[:, :-1]) / ca.repmat(
         ca.reshape(distances, 1, -1), mobility.size1(), 1,
     )
+    if charge.is_zero():
+        return -mobility * chemical_gradient
     charged_mobility = ca.repmat(charge, 1, distances.numel()) * mobility
     field = -ca.sum1(charged_mobility * chemical_gradient) / (charge.T @ charged_mobility)
     return -mobility * chemical_gradient - charged_mobility * ca.repmat(field, mobility.size1(), 1)
 
 
-def species_film(phase, faces):
+def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     """Map film equations without a CO₂ surface boundary condition.
 
     The gas boundary equation is supplied by the caller. Bulk affinities are
@@ -60,7 +62,8 @@ def species_film(phase, faces):
     reactants = ca.fmax(-nu_finite, 0)
 
     y = ca.MX.sym("log_ratios", len(solutes), cells + 1)
-    sources = ca.MX.sym("instantaneous_sources", len(INSTANTANEOUS), cells)
+    source_count = 5 if equilibrium or finite_rate_sources else len(INSTANTANEOUS)
+    sources = ca.MX.sym("instantaneous_sources", source_count, cells)
     bulk = ca.MX.sym("bulk_log_ratios", len(solutes))
     tp = ca.MX.sym("temperature_pressure", 2)
     diffusivities = ca.MX.sym("diffusivities", len(solutes))
@@ -93,12 +96,34 @@ def species_film(phase, faces):
     finite_sources = -forward_rate * ca.expm1(finite_affinity)
     flux_scale = diffusivities * reference_c / thickness
     rate_scale = ca.mmax(flux_scale) / thickness
+    carbamate_source = finite_sources[0, :] + finite_sources[1, :]
+    hydroxide_source = finite_sources[2, :]
+    additional_affinities = []
+    if equilibrium or finite_rate_sources:
+        carbamate_source = sources[3, :] * rate_scale
+        hydroxide_source = sources[4, :] * rate_scale
+        if equilibrium:
+            # Two independent directions complete the instantaneous basis.
+            additional_affinities = [finite_affinity[[0, 2], :]]
+        else:
+            # Invert the same two net rate laws near the fast-reaction limit.
+            # This avoids multiplying cancellation in ln(Q/K) by the rate
+            # factor inside the species balances.
+            total_forward = forward_rate[0, :] + forward_rate[1, :]
+            carbamate_affinity = finite_affinity[0, :] + ca.log1p(
+                forward_rate[1, :] / total_forward
+                * ca.expm1(finite_affinity[1, :] - finite_affinity[0, :]),
+            )
+            additional_affinities = [ca.vertcat(
+                carbamate_affinity - ca.log1p(-carbamate_source / total_forward),
+                finite_affinity[2, :] - ca.log1p(-hydroxide_source / forward_rate[2, :]),
+            )]
     # Use net instantaneous source coordinates to avoid subtracting the
     # large F2 and R5 terms in the dilute hydronium balance. The physical
     # R5 rate is sources[2] * rate_scale - finite_sources[1].
-    production = (nu_finite[0, :].T @ (finite_sources[0, :] + finite_sources[1, :])
-                  + nu_finite[2, :].T @ finite_sources[2, :]
-                  + nu[INSTANTANEOUS, :].T @ (sources * rate_scale))
+    production = (nu_finite[0, :].T @ carbamate_source
+                  + nu_finite[2, :].T @ hydroxide_source
+                  + nu[INSTANTANEOUS, :].T @ (sources[:3, :] * rate_scale))
     flux = face_flux(concentrations[solutes, :], offsets[solutes, :], diffusivities,
                      charge, thickness * np.diff(positions))
     defects = flux[:, 1:] - flux[:, :-1] - production[solutes, :] * ca.repmat(
@@ -109,7 +134,8 @@ def species_film(phase, faces):
     scaled_charge = charges[:-1] * ca.sum1(reference_c) / (ca.fabs(charge).T @ reference_c)
     residual = ca.vertcat(
         flux[balanced[1:], 0] / flux_scale[balanced[1:]], scaled_charge[0],
-        ca.vec(ca.vertcat(scaled_defects[balanced, :], scaled_charge[1:cells + 1], affinity[INSTANTANEOUS, :])),
+        ca.vec(ca.vertcat(scaled_defects[balanced, :], scaled_charge[1:cells + 1], affinity[INSTANTANEOUS, :],
+                           *additional_affinities)),
     )
     surface_fugacity_pa = ca.exp(log_a[0, 0]) * phase.liquid._gas_constant * tp[0]
     water_flux = ca.horzcat(0, ca.cumsum(production[water, :] * (thickness * ca.DM(widths).T), 1))

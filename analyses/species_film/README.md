@@ -13,3 +13,44 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --frozen python \
 The qualification grid uses one mole analytical MEA per Engine feed, the same basis as the fit-A equilibrium quotient study. It covers 30 wt% prepared MEA, 109.5 kPa, 313.15–350 K and 0.20–0.50 mol CO₂/mol MEA. The native reaction activity readouts supply the source-standard defects. The film preserves these defects under the activity conversion and projects them onto its finite-reaction basis. Equal-composition fluxes use the same mapped phase function for both sides of a face. In the forced cases each elemental flux is scaled by the sum of its stoichiometric inventory in the bulk solute diffusion scales. The record also gives elemental imbalances in dimensional units and relative to the interfacial CO₂ transfer.
 
 Both preliminary feed-normalization checks are retained. With the equivalent one-kilogram water normalization, opposite-signed native R1 and R2 defects added in the OH channel. The 35-state maximum was 1.432 × 10⁻¹² against that run's 1.379 × 10⁻¹² limit. The difference is 5.24 × 10⁻¹⁴ in ln(Q/K). On the one-mole MEA normalization the same 35 physical states gave 1.329 × 10⁻¹² against 1.365 × 10⁻¹².
+
+## Standalone verification and Dugas comparison
+
+`scripts/check_film.py` verifies the neutral slab, two-resistance limit, and
+Ha coth(Ha) on the film mesh. Its `3c` mode evaluates the two end states
+from the retained #109 129-node baseline. It takes the liquid coefficient,
+gas coefficient and vapor fugacity from that calculation, then evaluates
+the species film using the Luo CO₂ diffusivity. Its `dugas --group i` and
+`fast --group i` modes run the finite-rate mesh ladder and compare the fast
+rates against the same transport equations with five independently imposed
+equilibria. The inverse rate laws in fast mode express the same net
+carbamate and hydroxide rates through algebraic source variables. The
+equilibrium solve uses its own mesh. Additional near-surface grading
+resolves the remaining half-cell resistance where the reference mesh
+affects the equilibrium comparison. The run files preserve the early
+high-rate probes with their fine-mesh conditioning defects.
+
+Dugas (2009) §3.3.5 defines standard gas flow at 273.15 K and 101325 Pa.
+Section 5.3.1 gives a 0.091 m contact height and 0.003852 m² wetted area.
+Appendix C provides absolute-pressure inputs through the listed gauge
+pressure plus one atmosphere, wet gas flow and wet CO₂ partial pressures.
+The listed gas coefficient is in mol/(m² s Pa). The program interpolates
+the standalone flux as a function of gas CO₂ partial pressure, integrates
+the gas material balance with constant nitrogen and water flow, and
+predicts outlet pressure and area-average flux. It uses the reported wet
+gas CO₂ partial pressure in the gas-side driving force. The reported
+equilibrium pressure is a separate comparison.
+[Dugas dissertation](https://sites.utexas.edu/rochelle/wp-content/uploads/sites/3310/2015/02/Dugas-2009-Carbon-Dioxide-Absorption-Desorption-and-Diffusion-in-Aqueous-Piperazine-and-Monoethanolamine.pdf)
+
+The mesh basis specified in #113 uses Appendix C's reported
+`product_kl_m_s` in `D_CO2 / kl`. Dugas §5.1.1.5 derives this coefficient
+from a reactant/product diffusivity. It serves here as a thickness proxy
+and contributes to the interpretation of the effective multiplier.
+The dimensional forward rates use Putta I and Gondal 25b at the fit-A
+true bulk concentrations. The corresponding activity coefficient
+products are frozen at each matched bulk state. A unique conversion of
+the literature fit to activities at its source conditions remains
+unresolved because the retained kinetics cover ranges of conditions
+and lack row-specific source thermodynamic states. The multiplier is
+conditional on this mapping, the specified liquid thickness, and the
+Luo and ionic diffusivities.

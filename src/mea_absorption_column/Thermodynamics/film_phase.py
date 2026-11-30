@@ -40,7 +40,12 @@ class FilmPhase:
 
     def _state(self, inputs):
         temperature, pressure, *x = inputs
-        return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
+        try:
+            return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
+        except epcsaft.ConvergenceError:
+            # The native anchor bracket only spans ±1% in density. If an
+            # iterate leaves it, use the Engine's liquid-branch search.
+            return self.model.state(temperature, P=pressure, x=x, phase="liquid")
 
     def actions(self, inputs, observables, directions=()):
         u = tuple(np.asarray(inputs).ravel())

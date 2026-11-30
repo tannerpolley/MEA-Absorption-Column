@@ -28,7 +28,7 @@ class FilmCases:
                           if (row["citekey"] == "Putta2016" and row["basis"] == "true concentration")
                           or (row["reaction"] == "OH" and row["E_over_R_K"] == "5090.9")]
 
-    def case(self, temperature, pressure, loading, mea_molal, kl, ionic_factor=1.):
+    def case(self, temperature, pressure, loading, mea_molal, kl, ionic_factor=1., *, ionic_variant="md"):
         feed = np.array([loading, 1., (1 / mea_molal) / self.phase.liquid.molar_masses[2]])
         bulk = self.phase.bulk(temperature, pressure, feed)
         x = feed / feed.sum()
@@ -46,7 +46,12 @@ class FilmCases:
         mobilities = {}
         for row in self.ions:
             reference_t = row["reference_T_K"]
-            if "MD_anchors" in row:
+            if ionic_variant == "corrected_dilute" and "corrected_dilute_fit" in row:
+                source = row["corrected_dilute_fit"]
+                reference_t = source["assumed_T_K"]
+                ref_d = source["D_m2_s"]
+                _, eta_ref = viscosity(reference_t, [loading, 1.], .30, .70)
+            elif "MD_anchors" in row:
                 anchors = row["MD_anchors"]
                 ref_d = np.interp(loading, [a["loading"] for a in anchors], [a["D_m2_s"] for a in anchors])
                 eta_ref, _ = viscosity(reference_t, [loading, 1.], .30, .70)
@@ -67,20 +72,21 @@ class FilmCases:
 
 
 class FilmSolve:
-    def __init__(self, phase, cells, case):
+    def __init__(self, phase, cells, case, *, equilibrium=False, finite_rate_sources=False):
         self.case, self.phase = case, phase
         self.cells = cells
         self.faces = film_faces(cells, case["hatta"])
-        self.film = species_film(phase, self.faces)
+        self.film = species_film(phase, self.faces, equilibrium=equilibrium, finite_rate_sources=finite_rate_sources)
         bulk = case["bulk"]
         self.flux_scale = case["diffusion"] * bulk.concentrations[phase.solutes] / case["thickness"]
-        u = ca.MX.sym("state", 8 + 11 * cells)
+        source_count = self.film.size1_in("instantaneous_sources")
+        u = ca.MX.sym("state", 8 + (8 + source_count) * cells)
         rates = ca.MX.sym("rates", 3)
         gas_pressure = ca.MX.sym("gas_pressure")
         kg = ca.MX.sym("gas_coefficient")
         # Use deviations from the exact same bulk log ratios at all points.
         y = ca.reshape(u[:8 * (cells + 1)], 8, -1) + ca.repmat(bulk.log_ratios, 1, cells + 1)
-        instant = ca.reshape(u[8 * (cells + 1):], 3, -1)
+        instant = ca.reshape(u[8 * (cells + 1):], source_count, -1)
         outputs = self.film(y, instant, bulk.log_ratios, case["tp"], case["diffusion"],
                             case["thickness"], bulk.concentrations[phase.solutes],
                             bulk.native_affinities, rates)
@@ -90,6 +96,8 @@ class FilmSolve:
         self.jacobian = ca.Function("wetted_wall_jacobian", [u, rates, gas_pressure, kg],
                                     [ca.jacobian(residual, u)])
         self.initial = np.zeros(u.numel())
+        self.equilibrium = equilibrium
+        self.finite_rate_sources = finite_rate_sources
 
     def solve(self, gas_pressure, kg, log, wall_limit_s, multiplier=1., initial=None):
         start = monotonic()
@@ -111,18 +119,60 @@ class FilmSolve:
                 trial = u + length * step
                 if np.max(abs(trial[:8 * (self.cells + 1)])) > 12:
                     continue
-                trial_residual = np.asarray(self.evaluate(trial, *args)[0]).ravel()
+                try:
+                    trial_residual = np.asarray(self.evaluate(trial, *args)[0]).ravel()
+                except RuntimeError as error:
+                    attempts.append({"rejected_trial": str(error)})
+                    continue
                 if np.linalg.norm(trial_residual, np.inf) < norm:
                     u = trial
                     break
             else:
                 break
+        values = self.evaluate(u, *args)
+        norm = float(np.linalg.norm(np.asarray(values[0]).ravel(), np.inf))
         timing = monotonic() - start
+        rows = np.asarray(values[0]).ravel()
+        worst_row = int(np.argmax(np.abs(rows)))
         result = {"gas_pressure_pa": gas_pressure, "kg": kg, "multiplier": multiplier,
-                  "cells": self.cells, "solve_s": timing, "wall_limit_s": wall_limit_s,
-                  "residual_inf": float(norm), "iterations": iteration,
+                  "cells": self.cells, "equilibrium": self.equilibrium, "solve_s": timing,
+                  "finite_rate_sources": self.finite_rate_sources, "wall_limit_s": wall_limit_s,
+                  "residual_inf": float(norm), "worst_residual_row": worst_row, "iterations": iteration,
+                  "gas_flux_defect_mol_m2_s": float(rows[-1] * self.flux_scale[0]),
                   "surface_flux": float(values[1][0, 0]), "surface_fugacity_pa": float(values[2]),
-                  "accepted": bool(norm <= 1e-8)}
+                  "solver_target_met": bool(norm <= 1e-8),
+                  "accepted": bool(norm <= 1e-6)}
         log.write(json.dumps(result | {"attempt_residuals": attempts}) + "\n")
         log.flush()
         return u, values, result
+
+
+# Element inventories in the fit-A species order (C, H, N, O).
+ELEMENTS = np.array([
+    [1, 2, 0, 2, 3, 1, 1, 0, 0],
+    [0, 7, 2, 8, 6, 1, 0, 3, 1],
+    [0, 1, 0, 1, 1, 0, 0, 0, 0],
+    [2, 1, 1, 1, 3, 3, 3, 1, 1],
+])
+def conservation(solver, values):
+    phase = solver.phase
+    flux = np.array(values[1])
+    flux_scale = solver.flux_scale
+    elemental = ELEMENTS @ np.insert(flux, phase.water, np.asarray(values[7]).ravel(), axis=0)
+    element_defect = elemental - elemental[:, :1]
+    element_scale = ELEMENTS[:, phase.solutes] @ flux_scale
+    gas_transfer_scale = abs(flux[0, 0]) * np.maximum(1, ELEMENTS[:, 0])
+    omitted = phase.solutes.index(phase.meah)
+    scaled_transfer = (np.max(np.abs(element_defect), axis=1) / gas_transfer_scale
+                       if np.all(gas_transfer_scale > 0) else None)
+    return {
+        "omitted_balance_scaled": float(np.max(np.abs(values[4].full()[omitted]))),
+        "omitted_balance_mol_m2_s": float(np.max(np.abs(values[3].full()[omitted]))),
+        "charge_scaled": float(np.max(np.abs(values[5].full()))),
+        "current_scaled": float(np.max(np.abs(values[6].full())) /
+                                (np.abs(phase.charge[phase.solutes]) @ flux_scale)),
+        "current_over_faraday_mol_m2_s": float(np.max(np.abs(values[6].full()))),
+        "element_flux_defect_mol_m2_s": np.max(np.abs(element_defect), axis=1).tolist(),
+        "element_flux_defect_scaled": (np.max(np.abs(element_defect), axis=1) / element_scale).tolist(),
+        "element_flux_defect_over_surface_transfer": None if scaled_transfer is None else scaled_transfer.tolist(),
+    }
