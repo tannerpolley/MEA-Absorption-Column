@@ -1,0 +1,284 @@
+{
+  "target_basis": {
+    "MEA_mass_fraction_CO2_free": 0.3,
+    "loading_mol_CO2_per_mol_MEA": 0.3
+  },
+  "viscosity_source": {
+    "doi": "10.1021/je9702044",
+    "locator": "Weiland et al. viscosity correlation, MEA parameters",
+    "eta_313_K_Pa_s": 0.0021385002183410243,
+    "eta_333_K_Pa_s": 0.0013842827600931266,
+    "citekey": "Weiland1998"
+  },
+  "ions": [
+    {
+      "ion": "HCO3-",
+      "z": -1,
+      "source": "https://github.com/phreeqc-dev/iphreeqc/blob/ead0b9f020e1557479055aa7c2f9561092661cad/database/phreeqc.dat",
+      "locator": "CO3-2 + H+ = HCO3- / -dw",
+      "citekey": null,
+      "reference_T_K": 298.15,
+      "reference_basis": "infinite dilution in water",
+      "reference_D_m2_s": 1.18e-09,
+      "limiting_molar_conductance_S_cm2_mol": 44.31345384331381,
+      "method": "Walden, D = D_ref (T/T_ref) eta_water(T_ref)/eta_mix(T,loading)",
+      "sensitivity_factor": 2,
+      "D_313_K_m2_s": 5.157450185453551e-10,
+      "D_333_K_m2_s": 8.476555826167537e-10,
+      "DEAB_comparison": {
+        "T_K": 313,
+        "loading": 0.364,
+        "basis": "loaded aqueous DEAB, MD self-diffusion",
+        "citekey": "melnikovEffectCO2Loading2019",
+        "locator": "Table S5 p. S10",
+        "D_m2_s": 6.678e-10,
+        "reported_plus_minus_m2_s": 4.2e-12
+      }
+    },
+    {
+      "ion": "CO3-2",
+      "z": -2,
+      "source": "https://github.com/phreeqc-dev/iphreeqc/blob/ead0b9f020e1557479055aa7c2f9561092661cad/database/phreeqc.dat",
+      "locator": "CO3-2 = CO3-2 / -dw",
+      "citekey": null,
+      "reference_T_K": 298.15,
+      "reference_basis": "infinite dilution in water",
+      "reference_D_m2_s": 9.550000000000001e-10,
+      "limiting_molar_conductance_S_cm2_mol": 143.45541837411756,
+      "method": "Walden, D = D_ref (T/T_ref) eta_water(T_ref)/eta_mix(T,loading)",
+      "sensitivity_factor": 2,
+      "D_313_K_m2_s": 4.1740380738204583e-10,
+      "D_333_K_m2_s": 6.860263401686439e-10,
+      "DEAB_comparison": {
+        "T_K": 313,
+        "loading": 0.364,
+        "basis": "loaded aqueous DEAB, MD self-diffusion",
+        "citekey": "melnikovEffectCO2Loading2019",
+        "locator": "Table S5 p. S10",
+        "D_m2_s": 4.098e-10,
+        "reported_plus_minus_m2_s": 4.100000000000001e-12
+      }
+    },
+    {
+      "ion": "OH-",
+      "z": -1,
+      "source": "https://github.com/phreeqc-dev/iphreeqc/blob/ead0b9f020e1557479055aa7c2f9561092661cad/database/phreeqc.dat",
+      "locator": "H2O = OH- + H+ / -dw",
+      "citekey": null,
+      "reference_T_K": 298.15,
+      "reference_basis": "infinite dilution in water",
+      "reference_D_m2_s": 5.27e-09,
+      "limiting_molar_conductance_S_cm2_mol": 197.9083913171727,
+      "method": "Walden, D = D_ref (T/T_ref) eta_water(T_ref)/eta_mix(T,loading)",
+      "sensitivity_factor": 3,
+      "D_313_K_m2_s": 2.303369701469509e-09,
+      "D_333_K_m2_s": 3.785716034229061e-09
+    },
+    {
+      "ion": "H3O+",
+      "z": 1,
+      "source": "https://github.com/phreeqc-dev/iphreeqc/blob/ead0b9f020e1557479055aa7c2f9561092661cad/database/phreeqc.dat",
+      "locator": "H+ = H+ / -dw",
+      "citekey": null,
+      "reference_T_K": 298.15,
+      "reference_basis": "infinite dilution in water",
+      "reference_D_m2_s": 9.31e-09,
+      "limiting_molar_conductance_S_cm2_mol": 349.62564006885725,
+      "method": "Walden, D = D_ref (T/T_ref) eta_water(T_ref)/eta_mix(T,loading)",
+      "sensitivity_factor": 3,
+      "D_313_K_m2_s": 4.069140781912928e-09,
+      "D_333_K_m2_s": 6.6878588764084555e-09
+    },
+    {
+      "ion": "MEAH+",
+      "z": 1,
+      "reference_T_K": 313,
+      "reference_D_m2_s": 3.6770000000000003e-10,
+      "reference_basis": "30 wt% MEA before CO2 addition, loading 0.3, MD self-diffusion",
+      "source": "https://www.rsc.org/suppdata/c9/cp/c9cp03976g/c9cp03976g1.pdf#page=8",
+      "locator": "Table S4 p. S7",
+      "citekey": "melnikovEffectCO2Loading2019",
+      "method": "MD self-diffusion as diagonal mobility; interpolate in loading at 313 K and scale D with T/eta at fixed loading",
+      "sensitivity_factor": 3,
+      "MD_anchors": [
+        {
+          "loading": 0.1,
+          "D_m2_s": 5.469e-10,
+          "reported_plus_minus_m2_s": 1.1e-11
+        },
+        {
+          "loading": 0.3,
+          "D_m2_s": 3.6770000000000003e-10,
+          "reported_plus_minus_m2_s": 1.8e-12
+        },
+        {
+          "loading": 0.5,
+          "D_m2_s": 2.5510000000000003e-10,
+          "reported_plus_minus_m2_s": 6.2e-12
+        }
+      ],
+      "dilute_fit": {
+        "conductance_S_cm2_mol": 73.6,
+        "source": "https://doi.org/10.1021/je400358f",
+        "locator": "abstract p. 2381",
+        "citekey": null,
+        "basis": "0.1\u20130.5 M MEA, inferred from mixture conductivity, original report",
+        "correction": "https://doi.org/10.1021/je5008636",
+        "conversion_basis": "Nernst\u2013Einstein comparison assuming 298.15 K; source temperature and effect of correction unverified",
+        "assumed_T_K": 298.15,
+        "D_m2_s": 1.959856261872126e-09,
+        "Walden_D_313_K_m2_s": 8.565983933266693e-10,
+        "Walden_D_333_K_m2_s": 1.407867035171449e-09
+      },
+      "D_313_K_m2_s": 3.6770000000000003e-10,
+      "D_333_K_m2_s": 6.043353721714535e-10,
+      "corrected_dilute_fit": {
+        "conductance_S_cm2_mol": 62.2,
+        "source": "https://doi.org/10.1021/je5008636",
+        "locator": "pp. 3944\u20133945, Table 2 and correction text",
+        "citekey": "hanCorrectionEstimationCorrelation2014",
+        "basis": "0.1\u20130.5 M MEA, inferred from mixture conductivity with corrected activity coefficients",
+        "conversion_basis": "Nernst\u2013Einstein comparison assuming 298.15 K; experimental temperature unverified",
+        "assumed_T_K": 298.15,
+        "D_m2_s": 1.656291569136498e-09,
+        "Walden_D_313_K_m2_s": 7.239187508820494e-10,
+        "Walden_D_333_K_m2_s": 1.1898006737454366e-09
+      }
+    },
+    {
+      "ion": "MEACOO-",
+      "z": -1,
+      "reference_T_K": 313,
+      "reference_D_m2_s": 3.142e-10,
+      "reference_basis": "30 wt% MEA before CO2 addition, loading 0.3, MD self-diffusion",
+      "source": "https://www.rsc.org/suppdata/c9/cp/c9cp03976g/c9cp03976g1.pdf#page=8",
+      "locator": "Table S4 p. S7",
+      "citekey": "melnikovEffectCO2Loading2019",
+      "method": "MD self-diffusion as diagonal mobility; interpolate in loading at 313 K and scale D with T/eta at fixed loading",
+      "sensitivity_factor": 2,
+      "MD_anchors": [
+        {
+          "loading": 0.1,
+          "D_m2_s": 4.749e-10,
+          "reported_plus_minus_m2_s": 1.0000000000000002e-12
+        },
+        {
+          "loading": 0.3,
+          "D_m2_s": 3.142e-10,
+          "reported_plus_minus_m2_s": 6.9e-12
+        },
+        {
+          "loading": 0.5,
+          "D_m2_s": 2.2330000000000002e-10,
+          "reported_plus_minus_m2_s": 8.600000000000001e-12
+        }
+      ],
+      "dilute_fit": {
+        "conductance_S_cm2_mol": 16.4,
+        "source": "https://doi.org/10.1021/je400358f",
+        "locator": "abstract p. 2381",
+        "citekey": null,
+        "basis": "0.1\u20130.5 M MEA, inferred from mixture conductivity, original report",
+        "correction": "https://doi.org/10.1021/je5008636",
+        "conversion_basis": "Nernst\u2013Einstein comparison assuming 298.15 K; source temperature and effect of correction unverified",
+        "assumed_T_K": 298.15,
+        "D_m2_s": 4.36707101830202e-10,
+        "Walden_D_313_K_m2_s": 1.9087246807822524e-10,
+        "Walden_D_333_K_m2_s": 3.1370950240233375e-10
+      },
+      "D_313_K_m2_s": 3.142e-10,
+      "D_333_K_m2_s": 5.164051507649461e-10,
+      "corrected_dilute_fit": {
+        "conductance_S_cm2_mol": 25.8,
+        "source": "https://doi.org/10.1021/je5008636",
+        "locator": "pp. 3944\u20133945, Table 2 and correction text",
+        "citekey": "hanCorrectionEstimationCorrelation2014",
+        "basis": "0.1\u20130.5 M MEA, inferred from mixture conductivity with corrected activity coefficients",
+        "conversion_basis": "Nernst\u2013Einstein comparison assuming 298.15 K; experimental temperature unverified",
+        "assumed_T_K": 298.15,
+        "D_m2_s": 6.870148309280008e-10,
+        "Walden_D_313_K_m2_s": 3.0027498026940315e-10,
+        "Walden_D_333_K_m2_s": 4.935186074378179e-10
+      }
+    }
+  ],
+  "conductivity_check": {
+    "doi": "10.1021/acs.jced.7b01101",
+    "citekey": null,
+    "locator": "Table 4, 30 wt% MEA, zero degradation products",
+    "basis": "all CO2 assigned to equal concentrations of MEAH+ and MEACOO-, density measured 5 K above conductivity",
+    "rows": [
+      {
+        "T_K": 293.15,
+        "loading": 0.25,
+        "rho_298_15_K_kg_m3": 1065.0,
+        "pair_concentration_mol_m3": 1240.608072689149,
+        "measured_S_m": 1.7710000000000001,
+        "MD_Walden_NE_S_m": 1.9854553652952505,
+        "relative_error": 0.12109280931408817
+      },
+      {
+        "T_K": 293.15,
+        "loading": 0.35,
+        "rho_298_15_K_kg_m3": 1085.1,
+        "pair_concentration_mol_m3": 1734.071187392558,
+        "measured_S_m": 2.193,
+        "MD_Walden_NE_S_m": 2.2997283013606,
+        "relative_error": 0.048667716078705014
+      }
+    ]
+  },
+  "neutral_MD_comparison": {
+    "T_K": 313,
+    "basis": "30 wt% aqueous MEA, MD self-diffusion",
+    "citekey": "melnikovEffectCO2Loading2019",
+    "locator": "Table S4 p. S7",
+    "units": "1e-9 m2/s",
+    "loadings": [
+      0,
+      0.1,
+      0.3,
+      0.5
+    ],
+    "D": {
+      "MEA": [
+        0.9795,
+        0.8584,
+        0.6379,
+        null
+      ],
+      "CO2": [
+        2.0109,
+        1.7531,
+        1.3406,
+        1.0088
+      ],
+      "H2O": [
+        1.9811,
+        1.7844,
+        1.437,
+        1.1403
+      ]
+    },
+    "reported_plus_minus": {
+      "MEA": [
+        0.0091,
+        0.0029,
+        0.0047,
+        null
+      ],
+      "CO2": [
+        0.0266,
+        0.0049,
+        0.005,
+        0.0075
+      ],
+      "H2O": [
+        0.0006,
+        0.0039,
+        0.001,
+        0.0015
+      ]
+    }
+  }
+}
