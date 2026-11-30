@@ -4,7 +4,6 @@ import csv
 import importlib.util
 import json
 import math
-from pathlib import Path
 import re
 
 import numpy as np
@@ -101,7 +100,7 @@ def response(condition, baseline):
         return None
     changes = {}
     for name in quantities:
-        matched = [run[name] - ref[name] for run, ref in zip(condition, baseline, strict=True)]
+        matched = [float(run[name] - ref[name]) for run, ref in zip(condition, baseline, strict=True)]
         changes[name] = {
             "at_65": matched[0], "at_129": matched[1],
             "response_change_65_to_129": matched[1] - matched[0],

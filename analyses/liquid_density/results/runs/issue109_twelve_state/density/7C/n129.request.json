@@ -1,0 +1,35 @@
+{
+  "preset": "twelve_state_conserved",
+  "case": {
+    "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_7c_b0.5.json"
+  },
+  "dependencies": {
+    "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+    "transport_input": "analyses/liquid_density/results/runs/issue109_twelve_state/density/7C/transport.json"
+  },
+  "numerics": {
+    "method": "trapezoidal",
+    "solver_settings": {
+      "nodes": 129,
+      "quadrature_points": 9,
+      "tolerance": 1e-07,
+      "max_iterations": 60,
+      "liquid_density_source": "correlation",
+      "end_clustering": 1.0
+    }
+  },
+  "initialization": {
+    "values": {
+      "retained_profile": "analyses/liquid_density/results/runs/issue109_twelve_state/density/7C/n65/attempt.json"
+    }
+  },
+  "execution": {
+    "output_dir": "analyses/liquid_density/results/runs/issue109_twelve_state/density/7C/n129",
+    "threads": 1,
+    "wall_limit_s": 950
+  },
+  "model": {
+    "film_model": "finite_rate_film",
+    "henry_basis": "epcsaft_free_co2"
+  }
+}

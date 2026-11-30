@@ -7,7 +7,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
-import numpy as np
 
 from run_studies import RUN, STUDIES, read
 
@@ -58,14 +57,19 @@ def label(row):
         "liquid_flow": "Liquid flow", "loading": "Loading", "liquid_temperature": "Inlet temperature",
         "viscosity": "Viscosity", "diffusivity": "CO₂ diffusivity", "transfer": r"$k_L$",
     }[quantity]
-    unit = " K" if quantity == "liquid_temperature" else ""
+    unit = {"liquid_temperature": " K", "loading": " mol/mol"}.get(quantity, "")
     return f"{name}, {row['value']}{unit}"
 
 
 def render_responses(directory, study, rows):
+    fields = ("capture_response_pp", "peak_liquid_response_K")
+    if study == "gas_basis":
+        fields = ("capture_dry_minus_wet_pp", "peak_liquid_dry_minus_wet_K")
+        if any(not row.get(field) for row in rows for field in fields):
+            return
     fig, axes = plt.subplots(1, 2, sharey=True, figsize=(6.25, 3.2), layout="constrained")
     for ax, field, title in zip(
-        axes, ("capture_response_pp", "peak_liquid_response_K"),
+        axes, fields,
         ("Capture change (percentage points)", "Peak liquid temperature change (K)"), strict=True,
     ):
         ax.axvline(0., color="0.45", lw=.8, ls=":")

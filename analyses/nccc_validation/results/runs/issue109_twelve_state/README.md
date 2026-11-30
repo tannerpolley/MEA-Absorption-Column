@@ -56,3 +56,11 @@ For the lead film, 3C capture is 86.8256% at 129 nodes, 2.6744 points below obse
 The slowest baseline solve was enhancement 5C at 129 nodes, 577 s with 58 IPOPT iterations and a final scaled residual of 1.70 × 10⁻⁹. Its constraint and Jacobian evaluations took 226 and 346 s. The 65-node solve took 137 s with 27 iterations. The larger graph and more iterations account for the runtime increase. The figures and table consume the 129-node predictions and the 65-node values remain available as a paired error check.
 
 The article comparison CSV locates the original statements in `d1e4899`. The LaTeX build used a disposable copy and its prescribed Better BibTeX projection. The same overfull box at line 106 appeared in both the base and revised builds. The revised table and figure added no warnings.
+
+## Density, humidity and reported gas-flow basis
+
+The correlation density raises capture by 0.004–0.101 percentage points across Cases 1C–7C. The largest response change with refinement is 0.00009 points. At fixed reported wet mass, switching from the correlation to PC-SAFT inlet saturation changes capture by −0.0046 to +0.0016 points and the sampled liquid-temperature peak by at most 0.005 K.
+
+At fixed PC-SAFT saturation, the dry-mass reading increases the inlet dry species flow by about 5% and lowers capture in all seven cases by 0.048–1.831 points. The largest response changes by 0.0069 points with refinement and occurs in 7C. The 3C response is −1.284 points with a 0.00061-point refinement change. Its predicted capture decreases to 85.54% against 89.5% observed. The two readings bound a sensitivity to an unspecified experimental input and preserve the same bulk vapor property model.
+
+The density response comes from its hydraulic use. The humidity and gas-basis responses combine new inlet molar flows and a column prediction for each reading. The dry-mass figure subtracts the wet-mass prediction at the same PC-SAFT saturation. The accompanying CSV also retains the joint dry-mass and saturation difference from the correlation-humidity baseline.
