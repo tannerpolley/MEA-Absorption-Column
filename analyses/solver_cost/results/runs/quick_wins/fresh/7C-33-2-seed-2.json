@@ -1,0 +1,150 @@
+{
+  "case": "7C",
+  "nodes": 33,
+  "film": "seed",
+  "repetition": 2,
+  "retry": 2,
+  "status": "interrupted",
+  "load_accepted": false,
+  "load_samples": [
+    {
+      "source": "uptime before replay",
+      "load_average": [
+        7.85,
+        7.26,
+        5.33
+      ]
+    }
+  ],
+  "request": {
+    "preset": "twelve_state_conserved",
+    "case": {
+      "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_7c_b0.5.json"
+    },
+    "dependencies": {
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/seven_case/7C/transport.json"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "nodes": 33,
+        "quadrature_points": 9,
+        "tolerance": 1e-07,
+        "max_iterations": 60,
+        "liquid_density_source": "solved_state",
+        "end_clustering": 1.0
+      }
+    },
+    "initialization": {
+      "values": {}
+    },
+    "execution": {
+      "output_dir": "analyses/species_film/results/runs/seven_case/7C/reduced_n33",
+      "wall_limit_s": 450,
+      "threads": 1
+    },
+    "model": {
+      "film_model": "finite_rate_film",
+      "henry_basis": "epcsaft_free_co2"
+    }
+  },
+  "explanation": "Stopped the retry after detecting that the launcher inherited app.slice. Resumed under the earlier runs\u2019 agents-jobs.slice.",
+  "numerical_record": "numerical/3cb6b327535d62b4f30c93444021ca42843b5605d7102fc24b74d33605cbd2e9.json.gz",
+  "numerical_record_sha256": "3cb6b327535d62b4f30c93444021ca42843b5605d7102fc24b74d33605cbd2e9",
+  "attempt_id": "20261201T191405-43ab8faf9c9e",
+  "resolved_config": {
+    "acceptance": {
+      "boundary_residual_max": null,
+      "capture_error_max_pct": null,
+      "numerical": "conserved_original_equations",
+      "physical": "not_evaluated"
+    },
+    "case": {
+      "data_type": "mole",
+      "gas_flow_basis": "reported_total_wet",
+      "id": "corrected published 2017 7C",
+      "physical_input_file": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_7c_b0.5.json",
+      "source": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_7c_b0.5.json",
+      "vapor_composition_mode": "legacy_ratio"
+    },
+    "dependencies": {
+      "dataset": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11",
+      "input_hashes": {
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json": "d5d42e711e345db0b36da893e0129ba003f4319c7b06236298168d69452901be",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_7c_b0.5.json": "b5a176f4bdcf2c5422e1974d510b049a375a3d1b120f88fca32f03379be6391b",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/analyses/species_film/results/runs/seven_case/7C/transport.json": "7710a2c0e1a6ddd36744c67d1ab342990f7a4bca3700338941adadde37dae5a0",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/Properties/Thermophysical_Properties.py": "b308550acf09d140a6348295cdad7d7653551877c92ee7cc888d94e69af2d749",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/Properties/Transport_Properties.py": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/Transport/Hydraulic_Variables_Correlations.py": "17c650879b88b98b53250d1fc392bb155db5c2382e7e9d6806d3dc57338a16fa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/Transport/Pressure_Drop.py": "3c5e82117033a744032f7d7d64155e9175143134195fd926432f0e0e4abaa707",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/Transport/Transfer_Coefficients.py": "e0fe29fe8c98d3c4ad8013865478e3c001bf7428e35a1733d8ef2552d10f43aa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/engine-reactions.json": "74f6ce36760cef4f36dbd9ef385f025d9fca9ea469079ba42d7227cc910d7362",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/parameters.json": "c046138b97c80da7a6d8eeefed2dc7da71d4d14c3eb8f239e8491803ab3717db",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json": "a5ff7a3a5865bfb6688e8e160f854886b9a740408281a3335388ad6c3299fd55"
+      },
+      "mobility_law": "harmonic_mean_onsager_v1",
+      "references": [
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json"
+      ],
+      "thermal_reference": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json",
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/seven_case/7C/transport.json"
+    },
+    "engine": {
+      "commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "python": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/.venv/bin/python3",
+      "required": true,
+      "sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"
+    },
+    "execution": {
+      "cache_policy": "legacy_explicit",
+      "output_dir": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5/.tmp_local/issue21/quick_wins/fresh/7C-33-2-seed-2/column",
+      "process_isolation": false,
+      "resume": false,
+      "retry": false,
+      "threads": 1,
+      "wall_limit_s": 450.0
+    },
+    "initialization": {
+      "policy": "case_declared_native_inputs",
+      "values": {}
+    },
+    "model": {
+      "coordinate": "physical_height",
+      "energy_model": "native_total_enthalpy",
+      "film_model": "finite_rate_film",
+      "formulation": "twelve_state_conserved",
+      "henry_basis": "epcsaft_free_co2",
+      "layout": "twelve_conserved",
+      "pressure_model": "hydraulic_pressure_drop",
+      "thermo_model": "reactive_epcsaft"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "end_clustering": 1.0,
+        "liquid_density_source": "solved_state",
+        "max_iterations": 60,
+        "nodes": 33,
+        "quadrature_points": 9,
+        "tolerance": 1e-07
+      }
+    },
+    "preset": "twelve_state_conserved",
+    "resolved_config_sha256": "3ad61431829bb0d31ce06e7bcef3549e6fd8e76b9da4e6823104a005926a8397",
+    "schema_version": 1
+  },
+  "source_identity": {
+    "commit": "33d744a05bfe40420e72965d96c7583c3fae479d",
+    "dirty": false,
+    "dirty_patch": "",
+    "dirty_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "repository_root": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-3e64f0d1-56552c77f27b10d5",
+    "source_tree_sha256": "7488d0bbae61e73f4d8eb146f64be17fb2c074e875a5db4251e3416f8c301f46"
+  }
+}
