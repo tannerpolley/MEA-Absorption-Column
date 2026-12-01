@@ -299,7 +299,7 @@ def test_conserved_initialization_interface_bracket_is_refused_before_assembly()
         })
 
 
-def _retained_profile_context(tmp_path, mismatch=None):
+def _retained_profile_context(tmp_path, mismatch=None, *, max_iterations=20):
     accepted_path = Path("analyses/bvp_solution_methods/results/conserved_public_physical_20260915T204019Z/attempt.json")
     baseline = json.loads(accepted_path.read_text())
     source = json.loads(json.dumps(baseline))
@@ -331,7 +331,7 @@ def _retained_profile_context(tmp_path, mismatch=None):
         "preset": "twelve_state_conserved",
         "case": {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"},
         "numerics": {"method": "trapezoidal", "nodes": 3,
-                     "solver_settings": {"quadrature_points": 3, "tolerance": 1e-7, "max_iterations": 20}},
+                     "solver_settings": {"quadrature_points": 3, "tolerance": 1e-7, "max_iterations": max_iterations}},
         "initialization": {"values": {"retained_profile": str(source_path)}},
     })
     # The retained profile predates the current records; admission is checked on the declared ones.
@@ -388,8 +388,11 @@ def test_retained_profile_checkout_paths_require_identical_hashes(tmp_path):
             column_runner._retained_initial_profile(path, config, prepared, scaling, lower, upper)
 
 
-def test_retained_profile_interpolates_accepted_n2_seed_before_solver(tmp_path):
-    config, prepared, scaling, lower, upper, source, source_path = _retained_profile_context(tmp_path)
+@pytest.mark.parametrize("max_iterations", [20, 60])
+def test_retained_profile_interpolates_accepted_n2_seed_before_solver(tmp_path, max_iterations):
+    config, prepared, scaling, lower, upper, source, source_path = _retained_profile_context(
+        tmp_path, max_iterations=max_iterations,
+    )
     initial, provenance = column_runner._retained_initial_profile(
         config.initialization.as_dict()["values"]["retained_profile"],
         config, prepared, scaling, lower, upper,

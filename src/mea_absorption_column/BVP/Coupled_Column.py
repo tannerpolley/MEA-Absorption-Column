@@ -328,9 +328,10 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
     from ..Thermodynamics.film_phase import FilmPhase
     from ..Transport.Species_Film import INSTANTANEOUS, FilmTransport, film_faces, species_film
 
-    phase = FilmPhase(liquid)
-    transport = FilmTransport(options["inputs"], phase)
     cells, multiplier = options["cells"], options["multiplier"]
+    # Keep one axial sweep of cell centers, the interface, and the bulk.
+    phase = FilmPhase(liquid, pressure_state_capacity=len(options["grid"]) * (cells + 2))
+    transport = FilmTransport(options["inputs"], phase)
     amounts = bulk[:len(liquid.component_ids)]
     concentrations = bulk[liquid.output_index["molar-density"]] * amounts / ca.sum1(amounts)
     c_solutes = concentrations[phase.solutes]

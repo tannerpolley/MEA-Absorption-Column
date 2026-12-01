@@ -119,9 +119,9 @@ def worker(request_path, output):
     })
 
 
-def run(job, output, scratch):
+def run(job, output, scratch, *, workload=None, launch_load_only=False):
     repetition, case, nodes, film = job
-    request, reference = inputs(case, nodes, film)
+    request, reference = inputs(case, nodes, film) if workload is None else workload
     digest = hashlib.sha256(reference.read_bytes()).hexdigest()
     retained_capture, capture_source = reference_capture(reference)
     tag = f"{case}-{nodes}-{repetition}-{film}"
@@ -130,17 +130,21 @@ def run(job, output, scratch):
         path = output / f"{tag}-{retry}.json"
         if path.exists():
             previous = read(path)
-            if previous["load_accepted"] or previous["status"] == "machine_busy":
+            if previous["status"] in ("machine_busy", "interrupted"):
+                if launch_load_only:
+                    continue
+                return previous
+            if previous["load_accepted"] or (launch_load_only and previous["load_samples"][0]["load_average"][0] < LIMIT):
                 return previous
             continue
-        while os.getloadavg()[0] > LIMIT and time.monotonic() - started < 90:
+        while os.getloadavg()[0] >= LIMIT and time.monotonic() - started < 90:
             time.sleep(3)
         samples = [load_sample(started)]
         record = {"case": case, "nodes": nodes, "film": film, "repetition": repetition,
                   "retry": retry, "retained_attempt": str(reference), "retained_attempt_sha256": digest,
                   "retained_capture_percent": retained_capture, "retained_capture_source": capture_source,
                   "load_samples": samples}
-        if samples[-1]["load_average"][0] > LIMIT:
+        if samples[-1]["load_average"][0] >= LIMIT:
             record.update(status="machine_busy", load_accepted=False)
             write(path, record)
             return record
@@ -180,7 +184,7 @@ def run(job, output, scratch):
         write(path, record)
         print(path.name, record["status"], "load max", max(s["load_average"][0] for s in samples),
               "capture error", record.get("capture_error_pp"), flush=True)
-        if record["load_accepted"] or record["status"] == "launcher_failed":
+        if launch_load_only or record["load_accepted"] or record["status"] == "launcher_failed":
             return record
 
 
