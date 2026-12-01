@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-ab027074-c2217bb11c45df94/analyses/nccc_validation/results/runs/issue105_energy/probe.py", line 154, in <module>
+    run(args.case, args.probe, args.nodes)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-ab027074-c2217bb11c45df94/analyses/nccc_validation/results/runs/issue105_energy/probe.py", line 126, in run
+    lower, upper = _conserved_state_bounds(inputs["conserved_policy"])
+                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-ab027074-c2217bb11c45df94/src/mea_absorption_column/column.py", line 924, in _conserved_state_bounds
+    minimum, maximum = policy["temperature_bounds_k"]
+                       ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'temperature_bounds_k'
