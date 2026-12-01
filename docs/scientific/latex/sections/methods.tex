@@ -30,8 +30,9 @@ Temperature agreement is summarized by the root-mean-square error over the 35 ta
 % E11: wetted-wall data and standalone film
 The forward-rate multiplier $\kappa$ of \cref{eq:film-forward} is fitted to the wetted-wall fluxes of Dugas \cite{dugasAbsorptionDesorptionRates2009a}, Tables C.1--C.2, which are also reported in \cite{dugasCO2AbsorptionRate2011,dugasCorrectionCO2Absorption2013}.
 The 48 settings cover 7 mol MEA per kg water at \qty{313.15}{K} and \qty{333.15}{K} and loadings 0.252--0.496 mol \COtwo{} per mol MEA, with six inlet \COtwo{} partial pressures in each loading--temperature group.
-For each setting the standalone film of \cref{subsec:species-film} is solved on the fit-A bulk equilibrium state with the reported gas-side coefficient, and the reported liquid-side physical coefficient sets the film thickness in \cref{eq:film-thickness}.
-The gas material balance is integrated over the \qty{0.091}{m} contact height and \qty{0.003852}{m^2} wetted area to give the area-average flux.
+For each setting the standalone film of \cref{subsec:species-film} is solved on the ePC-SAFT bulk equilibrium state with the reported gas-side coefficient.
+The product-side liquid coefficient $k_{\mathrm L}$ reported by Dugas serves as a thickness proxy, $\delta=D_{\COtwo}^{\mathrm F}/k_{\mathrm L}$ in \cref{eq:film-thickness}.
+The gas material balance is integrated over the \qty{0.091}{m} contact height and \qty{0.003852}{m^2} wetted area to give the area-average flux, with the gas water flow fixed and zero interfacial water flux.
 
 % E12: slope-only objective and holdout
 Within each group the measured and predicted fluxes are fitted linearly against the wet inlet \COtwo{} partial pressure.
@@ -41,15 +42,15 @@ The two groups at loading 0.496 are held out, and fits that leave out one traini
 
 % E13: conditional meaning of the multiplier
 The fitted $\kappa$ is an effective rate--transport--solubility factor rather than a correction to the kinetic constants.
-It is conditional on the fit-A equilibrium and \COtwo{} activity, the Luo \COtwo{} diffusivity, the ion mobility estimates and the film thickness.
+It is conditional on the bulk activity conversion of the forward rates, as well as on the fit-A equilibrium and the activities that affect the slopes, the Luo \COtwo{} diffusivity, the ion mobility estimates and the film-thickness proxy.
 The NCCC column predictions use this value without further adjustment.
 
 \subsection{Numerical solution}
 % E3b: column solution
-The column equations, with the film equations where they apply, are solved simultaneously by IPOPT \cite{Wachter2006} through CasADi \cite{anderssonCasADiSoftwareFramework2019}.
+The column equations, with the film equations where they apply, are solved simultaneously by IPOPT \cite{Wachter2006} through CasADi \cite{anderssonCasADiSoftwareFramework2019}, with the MUMPS linear solver (version 5.4.1 in CasADi 3.7.2).
 The solves use exact first derivatives, a limited-memory Hessian approximation, a scaled tolerance of \num{1e-7} and at most 60 iterations.
 The ePC-SAFT phase and equilibrium calculations inside the column use IPOPT with the MA57 linear solver.
-The comparison films are solved on nested meshes up to 129 nodes, each mesh starting from the solution on the previous one, and their 65- and 129-node solutions are compared.
+The comparison films were evaluated at 65 and 129 nodes; continuation from a retained profile was used where recorded.
 The species-resolved film is solved on 33 and 65 nodes with 96 film cells, starting from the reduced finite-rate solution on the same mesh.
 Cases 6C and 7C are also solved on 129 nodes, and Case 3C on 33 nodes with 192 film cells.
 Every reported solution meets the IPOPT stopping test, and the species-resolved solutions also keep the scaled film balance, charge, current and elemental defects below \num{1e-6}.

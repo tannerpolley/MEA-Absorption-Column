@@ -9,20 +9,20 @@ A single multiplier therefore averages a loading-dependent discrepancy between t
 \input{tables/dugas_group_multipliers}
 
 % D2: holdout at loading 0.496
-With $\kappa$ fixed, the held-out slopes at loading 0.496 differ from the measurements by \qty{+12.9}{\percent} at \qty{313.15}{K} and \qty{-45.0}{\percent} at \qty{333.15}{K}.
-At \qty{333.15}{K} no multiplier up to the highest sampled value of 30 reproduces the measured slope.
-In the fit-A speciation, carbamate approaches saturation near loading 0.5, so additional \COtwo{} must react through the slower hydroxide route F3.
+With $\kappa$ fixed, the held-out slope at loading 0.496 and \qty{313.15}{K} differs from the measurement by \qty{+12.9}{\percent}.
+At \qty{333.15}{K} and loading 0.496, the frozen fit underpredicts the slope by \qty{45.0}{\percent}; the highest sampled multiplier, 30, still underpredicts it by \qty{35.4}{\percent}.
+One interpretation consistent with this result is that carbamate in the predicted speciation approaches saturation near loading 0.5, so additional \COtwo{} must react through the slower hydroxide reaction F3.
 Neither a gas-side limitation nor a defect in the film solution accounts for the shortfall, so the rich, hot holdout lies outside what the calibrated film represents.
 
 % D3: equilibrium-pressure limitation
-The fit-A equilibrium \COtwo{} pressures lie \qtyrange{30}{65}{\percent} below the Dugas measurements at loadings 0.43--0.50 and \qty{313.15}{K} and at loadings 0.35--0.50 and \qty{333.15}{K}.
-At loading 0.496, fit A gives \qty{1473}{Pa} against \qty{4216}{Pa} measured at \qty{313.15}{K} and \qty{7289}{Pa} against \qty{16157}{Pa} at \qty{333.15}{K}.
-The slope-only objective keeps this offset out of $\kappa$, but the column calculations inherit it wherever the solvent is rich.
+The predicted equilibrium \COtwo{} pressures lie \qtyrange{30}{65}{\percent} below the Dugas measurements at loadings 0.43--0.50 and \qty{313.15}{K} and at loadings 0.35--0.50 and \qty{333.15}{K}.
+At loading 0.496 the predicted pressure is \qty{1473}{Pa} against \qty{4216}{Pa} measured at \qty{313.15}{K} and \qty{7289}{Pa} against \qty{16157}{Pa} at \qty{333.15}{K}.
+The slope-only objective leaves this offset out of the fitted quantity, although $\kappa$ still depends on the equilibrium and the activities that set the slopes, and the column calculations use the same equilibrium.
 
 % D4: standalone verification
 Standalone checks verify the film equations.
 With the finite-rate reactions switched off, the film reproduces the two-resistance flux with a largest normalized error of \num{1.5e-8}, and an ideal pseudo-first-order slab reproduces the $\Ha\coth\Ha$ solution.
-With fast rates, its flux agrees with that of an independently equilibrated film to a root-mean-square difference of \qty{7.7e-5}{mol.m^{-2}.s^{-1}}, within the \qty{2.0e-4}{mol.m^{-2}.s^{-1}} acceptance limit.
+With fast rates, over the six wetted-wall settings at \qty{333.15}{K} and loading 0.496, its flux agrees with that of an independently equilibrated film to a root-mean-square difference of \qty{7.7e-5}{mol.m^{-2}.s^{-1}}, within the \qty{2.0e-4}{mol.m^{-2}.s^{-1}} acceptance limit.
 \FloatBarrier
 
 \subsection{Seven-case capture and temperature comparison}\label{sec:twelve-state-results}
@@ -52,15 +52,18 @@ The species-resolved film raises the liquid and vapor root-mean-square temperatu
 The reduced finite-rate and manifold films agree within \qty{0.23}{K} on these errors, and the enhancement-factor film gives errors about \qty{1.2}{K} higher.
 At $\zeta=0$ the calculated vapor temperature is the gas-feed temperature, so the vapor comparison there tests the feed specification rather than the bed.
 Case 7C dominates the temperature error: with the reduced finite-rate film its liquid error is \qty{17.75}{K}, against \qty{5.76}{K} for the other 30 taps.
-At the four upper Case 7C taps the reduced finite-rate film calculates \qtyrange{346.1}{349.5}{K} where \qtyrange{324.35}{331.35}{K} is reported, \qtyrange{16.83}{25.12}{K} too high, and the species-resolved film is \qtyrange{17.78}{25.79}{K} too high (\cref{fig:species-film}b).
-The higher species-film flux lower in the bed warms the calculated profile, and the discrepancy persists across all four films, so the film description does not explain it.
+At the four upper Case 7C taps the reduced finite-rate film calculates \qtyrange{342.6}{349.5}{K} where \qtyrange{324.35}{331.35}{K} is reported, \qtyrange{16.83}{25.12}{K} too high, and the species-resolved film is \qtyrange{17.78}{25.79}{K} too high (\cref{fig:species-film}b).
+The higher species-film flux lower in the bed warms the calculated profile.
+All tested films overpredict the four upper taps, and the cause of the discrepancy remains unresolved.
 
 % T4: numerical resolution and solution checks
-Refining the species-resolved film from 33 to 65 axial nodes changes capture by at most \num{0.022} points (Case 7C) and tap temperatures by at most \qty{0.04}{K}.
-A further refinement to 129 nodes in Cases 6C and 7C changes capture by at most \num{0.006} points, and doubling the film cells from 96 to 192 in Case 3C changes it by \num{0.003} points.
-For the reduced films, capture changes by at most \num{0.004} points between 65 and 129 nodes.
-Discretization therefore contributes negligibly to the capture and temperature errors.
-Including the reduced solutions that seed it, a species-resolved solution costs 1.15--2.53 times the reduced finite-rate path to the same mesh.
+Axial refinement changes the predicted capture and tap temperatures by much less than their discrepancies from the measurements.
+For the species-resolved film, refining from 33 to 65 nodes changes capture by at most \num{0.022} points and tap temperatures by at most \qty{0.04}{K}, and refining Cases 6C and 7C to 129 nodes changes capture by at most \num{0.006} points.
+For the reduced films, capture changes by at most \num{0.014} points between 65 and 129 nodes.
+The film mesh was refined in Case 3C only, where doubling the film cells changes capture by \num{0.003} points.
+Across the recorded 33- and 65-node runs, the ratio of summed wall times, species-resolved to reduced finite-rate, was 1.15--2.53.
+Both totals include the reduced seed and its recorded predecessor runs, and the species-film total adds the species-film run.
+The timings are from a shared machine.
 % TODO #21 cost: absolute per-solve cost of the species-resolved and reduced films.
 
 % T5: reduced comparison films
@@ -115,17 +118,18 @@ The minimum lies slightly above the reference flow because this film gives \qty{
 
 \subsection{Interpretation and limitations}
 % R14: integrated interpretation
-With one rate multiplier fitted to independent wetted-wall slopes, the species-resolved film lowers the seven-case capture error from \num{3.85} to \num{3.34} points relative to the best reduced film, without any parameter fitted to the NCCC cases.
-Its gain comes with a larger positive bias, a larger Case 6C overprediction and higher temperature errors.
+With one rate multiplier fitted to independent wetted-wall slopes and no parameter fitted to the NCCC cases, the species-resolved film lowers the seven-case mean absolute capture error from \num{3.85} to \num{3.34} points relative to the reduced finite-rate film with the ePC-SAFT Henry coefficient.
+Its mean signed error rises from \num{+0.99} to \num{+2.27} points, its Case 6C overprediction grows and its temperature agreement is poorer.
 
 % R14b: limitations
 Several limitations bear on these predictions.
-The fitted multiplier varies with loading, and the \qty{333.15}{K} holdout at loading 0.496 fails because fit-A carbamate approaches saturation there.
-The fit-A equilibrium \COtwo{} pressure is \qtyrange{30}{65}{\percent} low over rich solvent, which enlarges the calculated driving force where the solvent is rich; this is consistent with the positive capture bias, but the column results do not isolate it.
-The forward rates of Putta et al.\ were fitted up to loading 0.4 and \qty{343}{K}, and the ion mobilities are estimates whose joint range moves Case 3C capture by \num{3.18} points.
+The fitted multiplier varies with loading, and at \qty{333.15}{K} and loading 0.496 the highest sampled multiplier, 30, still underpredicts the measured slope by \qty{35.4}{\percent}.
+Over the sampled rich Dugas conditions the predicted equilibrium \COtwo{} pressure is \qtyrange{30}{65}{\percent} below the measurements.
+Where the column solvent is similarly rich, the underpredicted fugacity can raise the calculated driving force; this is consistent with the positive capture bias, but the column results do not isolate it.
+The forward rates of Putta et al.\ were fitted up to loading 0.4 and \qty{343}{K}, and the ion mobilities are estimates; with $\kappa$ fixed, the specified joint mobility perturbation moves Case 3C capture by \num{3.18} points.
 The gas-flow moisture basis changes capture by up to \num{1.83} points, and no film reproduces the Case 7C temperature profile.
 
 % R16: remaining outlook
-A refit of the rich-solvent equilibrium and measured ionic mobilities in loaded MEA would remove the two largest conditional inputs of the species-resolved film.
+Rich-solvent equilibrium measurements and ionic diffusivities measured in loaded MEA would constrain two inputs that affect the predicted capture.
 A matched comparison of ePC-SAFT and eNRTL in this column model, with fixed configuration, inlet conditions and transport assumptions and internally consistent parameterizations \cite{Akula2023a,Zhang2011}, would quantify the calibration data and effort each model requires.
 Tests with diethanolamine (DEA), methyldiethanolamine (MDEA), 2-amino-2-methyl-1-propanol (AMP), piperazine (PZ) and blends would show which component, association and ionic inputs transfer and which require solvent-specific calibration.

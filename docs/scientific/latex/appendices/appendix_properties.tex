@@ -40,9 +40,9 @@ with $a_1$ and $b$ dimensionless, $a_2$ in \unit{K^{-1}} and $a_3$ in \unit{K^{-
 
 \subsection{Density and surface tension}
 % A3: density and surface tension
-The phase-mean molar masses are \(\mathrm{MW}_T^\liq=\sum_i x_i\mathrm{MW}_i\) and \(\mathrm{MW}_T^\vap=\sum_i y_i\mathrm{MW}_i\), using apparent phase compositions.
-The comparison density correlations are taken from Morgan et al. \cite{Morgan2015}, with an ideal-gas vapor density.
-Apparent liquid mole fractions are used.
+The phase-mean liquid molar mass is \(\mathrm{MW}_T^\liq=\sum_i x_i\mathrm{MW}_i\), using the apparent liquid composition.
+The hydraulic sensitivity study replaces only the liquid density with the Morgan et al.\ correlation \cite{Morgan2015}; the vapor density comes from PC-SAFT.
+The correlation uses apparent liquid mole fractions.
 Component-volume correlations return \unit{mL\,mol^{-1}} before the factor $10^{-6}$ converts them to \unit{m^3\,mol^{-1}}; temperatures are in kelvin and molar masses in \unit{kg\,mol^{-1}}.
 \begin{align}
 \shortintertext{\quad\; Liquid Density}
@@ -57,11 +57,6 @@ V^{\liq} &= V^{\liq}_{\COtwo}x_{\COtwo} + V^{\liq}_{\MEA}x_{\MEA} + V^{\liq}_{\H
 \rho ^{\liq}_{mol} &= \frac{1}{V^{\liq}}
 && \left(\unit{mol\,m^{-3}}\right)\\
 \rho ^{\liq}_{mass} &= \rho ^{\liq}_{mol}\text{MW}^{\liq}_{T}
-&& \left(\unit{kg\,m^{-3}}\right)\\
-\shortintertext{\quad\; Vapor Density}
-\rho ^{\vap}_{mol} &= \frac{P}{RT^{\vap}}
-&& \left(\unit{mol\,m^{-3}}\right)\\
-\rho ^{\vap}_{mass} &= \rho ^{\vap}_{mol}\text{MW}^{\vap}_{T}
 && \left(\unit{kg\,m^{-3}}\right)
 \end{align}
 For the 53 loaded-solution densities of Amundsen et al.\ \cite{Amundsen2009} that are outside the parameter-fit objective, the ePC-SAFT liquid density has a mean absolute deviation of \qty{0.51}{\percent}, against \qty{3.49}{\percent} for this correlation, which lies below every one of these points.
@@ -183,11 +178,11 @@ e&=0.00716025669867574,& f&=0.0106488402285381.
 
 \subsection{Diffusivity}
 % A7: molecular and ionic diffusion
-The liquid correlations use apparent MEA concentration from the liquid molar density of the calculation.
+The liquid correlations use the apparent MEA concentration, the apparent MEA flow divided by the liquid volumetric flow $Q^{\liq}$ of \cref{subsec:transport}.
 The MEA source comparison covers \qtyrange{298}{333}{K} \cite{snijderDiffusionCoefficientsSeveral1993,Luo2015}.
 \paragraph{Liquid diffusivity.}
 \begin{align}
-C_{\MEA}^{\mathrm{app}} &= \rho_{\mathrm{mol}}^{\liq}x_{\MEA} && \left(\unit{mol\,m^{-3}}\right)\\
+C_{\MEA}^{\mathrm{app}} &= \molarflow^{\liq}_{\MEA}/Q^{\liq} && \left(\unit{mol\,m^{-3}}\right)\\
 c_{\MEA,L}^{\mathrm{app}} &= C_{\MEA}^{\mathrm{app}}\times10^{-3}
 && \left(\unit{mol\,L^{-1}}\right)\\
 D^{\liq}_{ \COtwo} &= \left(a + b c_{\MEA,L}^{\mathrm{app}} + c {c_{\MEA,L}^{\mathrm{app}}}^2\right) e^{\frac{d + e c_{\MEA,L}^{\mathrm{app}}}{T^{\liq}}}

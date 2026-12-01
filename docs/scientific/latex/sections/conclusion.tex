@@ -1,18 +1,20 @@
 \section{Conclusions}
-% C1: coupled formulation and physical evaluation
-A conserved MEA absorber model couples five-reaction liquid equilibrium among nine true species to nonisothermal cell balances with a hydraulic pressure drop, with ePC-SAFT supplying every bulk-phase thermodynamic property in those balances.
-A species-resolved reactive film supplies the liquid-side \COtwo{} flux through Nernst--Planck transport of eight solutes, finite-rate carbamate and bicarbonate formation and an equilibrium limit fixed by the ePC-SAFT reaction equilibrium.
-One forward-rate multiplier, 0.590, is fitted to independent wetted-wall slopes, and no parameter is fitted to the seven NCCC one-bed cases, so the capture and temperature comparisons are predictions.
+% C1: seven-case result
+With one forward-rate multiplier, 0.590, fitted to independent wetted-wall slopes and no parameter fitted to the seven NCCC one-bed cases, the species-resolved film lowers the mean absolute capture error from \num{3.85} to \num{3.34} percentage points relative to the reduced finite-rate film with the ePC-SAFT Henry coefficient.
+Its mean signed error rises from \num{+0.99} to \num{+2.27} points, and its temperature agreement is poorer.
+The film supplies the liquid-side \COtwo{} flux through Nernst--Planck transport of eight solutes, finite-rate carbamate and bicarbonate formation and an equilibrium limit fixed by the ePC-SAFT reaction equilibrium, in a conserved absorber model in which ePC-SAFT supplies every bulk-phase thermodynamic property.
 
 % C2: seven-case comparison
-The species-resolved film predicts capture with a mean absolute error of \num{3.34} percentage points, against \num{3.85} for the best reduced finite-rate film, \num{4.69} for the equilibrium-manifold film and \num{6.88} for the enhancement-factor film.
-Relative to that reduced film it improves the capture error in six of the seven cases but has a mean signed error of \num{+2.27} points, raises the Case 6C overprediction to \num{12.47} points and increases the packing-temperature errors to \qty{9.20}{K} for the liquid and \qty{10.40}{K} for the vapor.
-The reduced finite-rate and species-resolved films calculate Case 7C liquid temperatures \qtyrange{17}{26}{K} above the four upper taps, and the discrepancy persists across all films, so the film description does not explain it.
+The equilibrium-manifold and enhancement-factor films give mean absolute errors of \num{4.69} and \num{6.88} points.
+Relative to the reduced finite-rate film, the species-resolved film improves the capture error in six of the seven cases, raises the Case 6C overprediction to \num{12.47} points and increases the packing-temperature errors to \qty{9.20}{K} for the liquid and \qty{10.40}{K} for the vapor.
+In Case 7C the reduced finite-rate and species-resolved films calculate liquid temperatures \qtyrange{17}{26}{K} too high.
+All tested films overpredict the four upper taps, and the cause of the discrepancy remains unresolved.
 
 % C3: conditional inputs and limitations
-The fitted multiplier varies with loading, and at \qty{333.15}{K} and loading 0.496 no multiplier reproduces the measured slope because fit-A carbamate approaches saturation there.
-The fit-A equilibrium \COtwo{} pressure lies \qtyrange{30}{65}{\percent} below the wetted-wall measurements over rich solvent, and the joint ion-mobility range moves Case 3C capture by \num{3.18} points.
-These conditional inputs, rather than the axial or film discretization, limit the species-resolved predictions.
+The fitted multiplier varies with loading.
+At \qty{333.15}{K} and loading 0.496 the frozen fit underpredicts the measured slope by \qty{45.0}{\percent}, and the highest sampled multiplier, 30, still underpredicts it by \qty{35.4}{\percent}.
+Over the sampled rich wetted-wall solutions the predicted equilibrium \COtwo{} pressure lies \qtyrange{30}{65}{\percent} below the measurements, and with $\kappa$ fixed the specified joint ion-mobility perturbation moves Case 3C capture by \num{3.18} points.
+This mobility response is more than a hundred times the largest discretization effect on capture.
 
 % C4: Case 3C sensitivity and design
 In Case 3C, lean loading has the largest operating effect, \num{+4.81} and \num{-6.20} points for loadings 0.225 and 0.275, and the liquid-side transfer coefficient and the MEA--water interaction have the largest transport and thermodynamic effects, up to \num{1.87} and \num{1.06} points.
@@ -20,5 +22,5 @@ Reading the reported gas flow as dry rather than wet mass lowers capture by up t
 With the equilibrium-manifold film, the minimum Case 3C solvent flow for \qty{90}{\percent} capture is \qty{101.68}{\percent} of the reference flow.
 
 % C5: contribution and forward program
-A rich-solvent equilibrium refit and measured ionic mobilities in loaded MEA would remove the two largest conditional inputs of the species-resolved film.
+Rich-solvent equilibrium measurements and ionic diffusivities measured in loaded MEA would constrain two inputs that affect the predicted capture.
 A direct comparison of ePC-SAFT and eNRTL and tests with other amines would evaluate how thermodynamic parameter reuse contributes to solvent selection and absorber design.

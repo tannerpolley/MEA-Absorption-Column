@@ -7,7 +7,6 @@ The apparent liquid components are \COtwo, MEA and water, and the wet gas contai
 Only \COtwo{} and water transfer between phases.
 Conservative cell balances with a hydraulic pressure drop are solved simultaneously at all axial nodes (\cref{subsec:governing-equations}).
 A species-resolved reactive film supplies the liquid-side \COtwo{} flux (\cref{subsec:species-film}), and three reduced film descriptions in the same column serve as comparisons (\cref{subsec:comparison-films}).
-A boundary-value formulation with nine liquid species and a conventional enhancement factor is described separately \cite{polleyReactiveEPCSAFTModeling2026}.
 
 % M2: calculation sequence
 At each axial node, reactive equilibrium and transport calculations supply the interphase fluxes used in the column balances (\cref{fig:absorber-calculation-sequence,tab:thermodynamic-responsibility}).
@@ -72,17 +71,18 @@ The carbon and nitrogen balances use
 Mass conservation supplies the remaining independent composition constraint.
 
 % M4: activities and standard states
-Reaction equilibrium is evaluated on the molality activity basis with temperature-dependent constants.
-The source standard state uses pure water and infinite-dilution solute molality, with \(m^\circ=\qty{1}{mol\,kg^{-1}}\).
+The temperature-dependent constants of R1 and R3 use the aqueous mole-fraction convention, and those of R2, R4 and R5 use the molality convention.
+For the molality constants, the source standard state uses pure water and infinite-dilution solute molality, with \(m^\circ=\qty{1}{mol\,kg^{-1}}\).
 Here $m_i^{\mathrm{mol}}$ is solute molality in moles per kilogram of solvent and $\gamma_i^{(m)}$ is its dimensionless molality-basis activity coefficient.
 Source-basis solute activities are \(a_i^{\mathrm{src}}=\gamma_i^{(m)}m_i^{\mathrm{mol}}/m^\circ\); water uses its pure-solvent reference.
-Reaction constants and chemical potentials are converted consistently to the EOS reference convention used in the equilibrium equations above.
+The constants and chemical potentials are converted from their source conventions to the EOS reference convention used in the equilibrium equations above.
 Hereafter $K_r$ denotes the effective $K_r^{\mathrm{EOS}}(T,P)$, including its pressure-dependent reference conversion; temperature dependence is discussed at the fixed pressure of each column calculation.
 \Cref{sec:selected-reactive-inputs} distinguishes the temperature correlations from these EOS-basis constants.
 
 All five constants are fixed literature correlations on their source bases: R1--R3 from Austgen et al.\ \cite{Austgen1991}, R4 from Tong et al.\ \cite{Tong2012} and R5 from Bates and Pinching \cite{batesAcidicDissociationConstant1951}.
 None was fitted with the parameter set.
-The coefficients, source conventions and calculation domains are given in \cref{sec:selected-reactive-inputs}; their common temperature range is \qtyrange{293.15}{393.15}{K}.
+The coefficients, source conventions and calculation domains are given in \cref{sec:selected-reactive-inputs}.
+The adopted calculation range is \qtyrange{293.15}{393.15}{K}, and R4 and R5 are extrapolated above \qty{323.15}{K}.
 
 The coupled liquid EOS supplies normalized true-species mole fractions and molar density, giving
 \begin{equation}
@@ -173,10 +173,11 @@ The hydraulic calculation requires positive properties and $0<h_L<\epsilon$, whe
 
 
 \paragraph{Hydraulic quantities.}
-The superficial velocities of each phase are calculated from molar flow rate, column area, and molar density:
+The liquid volumetric flow divides the total true-species molar flow by the ePC-SAFT molar density, and the superficial velocities divide the phase volumetric flows by the column area:
 \begin{align}
-u^{\liq} &= \frac{\molarflow^{\liq}_{T}}{A \,\rho^{\liq}_{ \text{mol}}}
-&& \left(\unit{m\,s^{-1}}\right)\\
+Q^{\liq} &= \frac{\molarflow^{\liq}_{\mathrm{true},T}}{\rho^{\liq}_{\mathrm{EOS}}},\qquad
+u^{\liq} = \frac{Q^{\liq}}{A}
+&& \left(\unit{m^3\,s^{-1}},\ \unit{m\,s^{-1}}\right)\\
 u^{\vap} &= \frac{\molarflow^{\vap}_{T}}{A \,\rho^{\vap}_{ \text{mol}}}
 && \left(\unit{m\,s^{-1}}\right).
 \end{align}
@@ -247,7 +248,8 @@ The film extends from the gas--liquid surface at $x=0$ to the bulk liquid at $x=
 \end{equation}
 where $k^{\liq}_{\COtwo}$ is the liquid-side coefficient of \cref{subsec:transport} and $D_{\COtwo}^{\mathrm{F}}$ is the molecular \COtwo{} diffusivity of the film defined below.
 The film is isothermal at the bulk liquid temperature and isobaric.
-It resolves the eight solutes \COtwo, MEA, \MEAH, \MEACOO, \HCOthree, \ce{CO3^{2-}}, \ce{OH-} and \ce{H3O+} in water, each parameterized by the logarithm of its mole ratio to water, and fit-A ePC-SAFT supplies the solute activities $a_i$ at every film node.
+It resolves the eight solutes \COtwo, MEA, \MEAH, \MEACOO, \HCOthree, \ce{CO3^{2-}}, \ce{OH-} and \ce{H3O+} in water, each parameterized by the logarithm of its mole ratio to water.
+Fit A, the MEA ePC-SAFT parameterization given in \cref{sec:selected-reactive-inputs}, supplies the solute activities $a_i$ at every film node.
 At $x=\delta$ the composition equals the bulk equilibrium state of the axial node.
 
 % M20: finite-rate and instantaneous reactions
@@ -263,19 +265,20 @@ r_m=k_m^{a}\left(\prod_{i\in\mathcal R_m}a_i^{|\nu_{im}|}-\frac{1}{K_m}\prod_{i\
 \qquad m\in\{\mathrm{F1},\mathrm{F2},\mathrm{F3}\},\label{eq:film-rates}
 \end{equation}
 where $\mathcal R_m$ and $\mathcal P_m$ are the reactants and products of reaction $m$.
-The equilibrium constants are combinations of the fit-A constants of \cref{eq:reactive-r1,eq:reactive-r2,eq:reactive-r3,eq:reactive-r4,eq:reactive-r5},
+The equilibrium constants are combinations of the effective constants of \cref{eq:reactive-r1,eq:reactive-r2,eq:reactive-r3,eq:reactive-r4,eq:reactive-r5},
 \begin{equation}
 K_{\mathrm{F1}}=\frac{K_2}{K_4K_5},\qquad K_{\mathrm{F2}}=\frac{K_2}{K_4},\qquad K_{\mathrm{F3}}=\frac{K_2}{K_1},\label{eq:film-constants}
 \end{equation}
-so a film with fast reactions relaxes to the fit-A equilibrium state by construction.
+so a film with fast reactions relaxes to the ePC-SAFT reaction equilibrium by construction.
 The forward coefficients are
 \begin{equation}
 k_m^{a}=\kappa\,k_m(T^\liq)\prod_{i\in\mathcal R_m}\left(\frac{c_{i,\mathrm b}}{a_{i,\mathrm b}}\right)^{|\nu_{im}|},\label{eq:film-forward}
 \end{equation}
 where $k_m(T)$ is the concentration-basis forward coefficient of Putta et al.\ \cite{Putta2016} for F1 and F2 and of Gondal et al.\ \cite{gondalKineticsAbsorptionCarbon2015} for F3, and subscript b denotes the bulk state.
-The activity coefficients are frozen at the bulk state, so at bulk composition the forward term equals $\kappa$ times the literature rate.
+The forward coefficient uses the bulk ratios $c_{i,\mathrm b}/a_{i,\mathrm b}$.
+The rate law uses activities evaluated at each film node, and at bulk composition its forward term equals $\kappa$ times the literature expression.
 A single multiplier $\kappa$ applies to all three forward coefficients; it is fitted to wetted-wall fluxes (\cref{subsec:dugas-method}), and the activation energies are unchanged.
-Water autoprotolysis (R1), carbonate formation (R3) and \MEAH{} dissociation (R5) are treated as instantaneous: their equilibrium conditions hold at every film node, and algebraic source rates $\xi_s$ in each cell carry the corresponding transformations.
+Water autoprotolysis (R1), carbonate formation (R3) and \MEAH{} dissociation (R5) are treated as instantaneous: their equilibrium conditions are imposed at the cell centers, and algebraic source rates $\xi_s$ in each cell carry the corresponding transformations.
 \Cref{sec:film-inputs} lists the kinetic coefficients and their source ranges.
 
 % M21: Nernst--Planck transport
@@ -292,10 +295,12 @@ Electroneutrality, $\sum_iz_ic_i=0$, holds at every node, and zero current, $\su
 The convective term carries each solute with the water flux, which hydrogen conservation fixes from the interfacial water flux of the column.
 
 % M21b: diffusivities
-For molecular \COtwo{} and free MEA, $D_i=D_i^{\mathrm F}/\Gamma_i$ with thermodynamic factor $\Gamma_i=\partial\ln a_i/\partial\ln c_i$ at the bulk state, so \cref{eq:film-flux} reduces to Fick's law with the source diffusivity in the ideal limit.
+For molecular \COtwo{} and free MEA, $D_i=D_i^{\mathrm F}/\Gamma_i$, where the thermodynamic factor $\Gamma_i=\partial\ln a_i/\partial\ln c_i$ is evaluated at the bulk state by adding only neutral species $i$ at fixed $T$, $P$ and fixed amounts of the other species; \cref{eq:film-flux} then reduces to Fick's law with the source diffusivity in the ideal limit.
 $D_{\COtwo}^{\mathrm F}$ is the water diffusivity of Luo et al.\ \cite{Luo2015} scaled by the viscosity ratio $(\mu_{\HtwoO}/\mu^\liq)^{0.8}$ (their Eqs.~21--22), and $D_{\MEA}^{\mathrm F}$ is the Snijder et al.\ \cite{snijderDiffusionCoefficientsSeveral1993} correlation scaled by $(\mu_{\HtwoO}/\mu^\liq)^{0.6}$ as in Luo et al.
+
 The six ion diffusivities are tracer and mobility estimates: water-limit values from the PHREEQC database \cite{parkhurstDescriptionInputExamples2013} for \HCOthree, \ce{CO3^{2-}}, \ce{OH-} and \ce{H3O+}, and molecular-dynamics self-diffusivities in loaded MEA from Melnikov et al.\ \cite{melnikovEffectCO2Loading2019} for \MEAH{} and \MEACOO.
-Each is scaled to the film temperature and liquid viscosity by $D\propto T/\mu^\liq$, and cross-diffusion coefficients are neglected.
+Each is scaled to the film temperature and liquid viscosity by $D\propto T/\mu^\liq$.
+The transport uses diagonal kinetic mobilities $D_ic_i$, and composition coupling enters through the activity gradients.
 
 % M22: boundary conditions and coupling to the column
 At the surface, MEA and the ions do not cross the interface, and the \COtwo{} flux equals the gas-side flux,
@@ -303,10 +308,15 @@ At the surface, MEA and the ions do not cross the interface, and the \COtwo{} fl
 N_{\COtwo}(0)=j_{\COtwo}=k^{\vap}_{\COtwo}\left(f^{\vap}_{\COtwo}-f^{\mathrm s}_{\COtwo}\right),\label{eq:film-surface}
 \end{equation}
 where $f^{\mathrm s}_{\COtwo}$ is the \COtwo{} fugacity of the surface liquid.
-The film equations are discretized by a conservative finite-volume scheme with 96 cells; face fluxes use logarithmic-mean concentrations and log-activity differences between adjacent nodes.
-Cells are uniform when the bulk Hatta number $\Ha=\delta\,[\sum_mr_{m,\mathrm f}/(c_{\COtwo}D_{\COtwo}^{\mathrm F})]_{\mathrm b}^{1/2}$ is at most 6, where $r_{m,\mathrm f}$ is the forward rate; otherwise geometric grading places one sixth of the cells within $\delta/\Ha$ of the surface.
-With 96 cells each axial node carries 1075 unknowns, and the film equations of all nodes are solved simultaneously with the column equations of \cref{subsec:governing-equations}.
 The film shares the transfer coefficients, interfacial area, water transfer and energy flux of the column.
+
+% M22b: film discretization
+The film equations are discretized by a conservative finite-volume scheme with 96 cells.
+The surface node carries the flux and charge conditions, and the cell balances and the R1, R3 and R5 equilibria are imposed at the cell centers.
+Diffusion and migration across each face use logarithmic-mean concentrations and log-activity differences of the adjacent nodes, while interior convection uses arithmetic face concentrations.
+The mesh is fixed from the bulk Hatta number $\Ha=\delta\,[\sum_mr_{m,\mathrm f}/(c_{\COtwo}D_{\COtwo}^{\mathrm F})]_{\mathrm b}^{1/2}$, where $r_{m,\mathrm f}$ is the calibrated forward rate, evaluated on the matched reduced finite-rate solution that seeds the solve.
+Cells are uniform when $\Ha\le6$; otherwise geometric grading places one sixth of the cells within $\delta/\Ha$ of the surface.
+Each axial node then carries 1075 unknowns, and the film equations of all nodes are solved simultaneously with the column equations of \cref{subsec:governing-equations}.
 
 \subsection{Comparison films}\label{subsec:comparison-films}
 % M17: reduced film descriptions
@@ -316,13 +326,18 @@ The equilibrium-manifold film assumes chemical equilibrium throughout the film.
 Its flux obeys $\delta j_{\COtwo}=\int_0^{\lambda}G\,\mathrm d\lambda'$, where the conductance $G$ combines species mobilities with activity derivatives along the equilibrium loading path, and nine-point trapezoidal quadrature evaluates the integral.
 
 % M17b: reduced finite-rate and enhancement-factor films
-The reduced finite-rate film places a kinetic resistance $\theta H/k^{\liq}_{\COtwo}$, with $\theta=\tanh(\Ha)/\Ha$, in series with a manifold film of thickness $\delta(1-\theta)$, with $\delta$ evaluated from the \COtwo{} diffusivity of \cref{sec:properties} and $\Ha$ from the rate expression below.
+The reduced finite-rate film places a kinetic resistance $\theta H/k^{\liq}_{\COtwo}$, with $\theta=\tanh(\Ha)/\Ha$, in series with a manifold film of thickness $\delta(1-\theta)$, with $\delta$ evaluated from the \COtwo{} diffusivity $D_{\COtwo}$ of \cref{sec:properties}.
+Its Hatta number is evaluated at the interface endpoint of the equilibrium manifold,
+\begin{equation}
+\Ha^2=\frac{\delta^2k_1}{D_{\COtwo}}\,\frac{G}{G-D_{\COtwo}m},\label{eq:reduced-hatta}
+\end{equation}
+where $k_1=k_2C_{\MEA}$ is the pseudo-first-order coefficient of the rate expression below at the endpoint concentrations, $G$ is the endpoint conductance and $m=H^{-1}\partial f_{\COtwo}/\partial\lambda$.
 Its interfacial solubility $H$ is either the ePC-SAFT Henry coefficient $H_{\mathrm{bulk}}=f^{\liq}_{\COtwo}/C^{\liq,\mathrm{free}}_{\COtwo}$ of the bulk state or the \NtwoO{}-analogy Henry coefficient of \cref{sec:properties}.
 The enhancement-factor film gives the liquid-side flux as $E\,k^{\liq}_{\COtwo}$ times the difference between interfacial and bulk free \COtwo{} concentrations, with the interfacial state set by $\lambda$, and the gas side as in \cref{eq:film-surface}.
 
 % M10: enhancement and film approximation
 The enhancement factor uses the pseudo-second-order approximation of Gaspar and Fosb\o l \cite{Gaspar2015} with bulk free-species concentrations.
-The rate expression, shared with the reduced finite-rate film, and the Hatta number are
+The rate coefficient $k_2$, shared with the reduced finite-rate film, and the bulk Hatta number of the enhancement factor are
 \begin{align}
 k_{\MEA} &= 2.003\times10^4\exp(-4742.0/T^{\liq})
 && \left(\unit{m^6\,mol^{-2}\,s^{-1}}\right)\\
