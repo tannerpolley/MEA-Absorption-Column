@@ -11,8 +11,8 @@ A single multiplier therefore averages a loading-dependent discrepancy between t
 % D2: holdout at loading 0.496
 With $\kappa$ fixed, the held-out slope at loading 0.496 and \qty{313.15}{K} differs from the measurement by \qty{+12.9}{\percent}.
 At \qty{333.15}{K} and loading 0.496, the frozen fit underpredicts the slope by \qty{45.0}{\percent}; the highest sampled multiplier, 30, still underpredicts it by \qty{35.4}{\percent}.
-One interpretation consistent with this result is that carbamate in the predicted speciation approaches saturation near loading 0.5, so additional \COtwo{} must react through the slower hydroxide reaction F3.
-Neither a gas-side limitation nor a defect in the film solution accounts for the shortfall, so the rich, hot holdout lies outside what the calibrated film represents.
+The fast-rate check below verifies the film solution at this condition, so the shortfall belongs to the tested formulation and inputs, and this rich, hot holdout lies outside what the calibrated film represents.
+The cause of the shortfall was not isolated: carbamate approaching saturation near loading 0.5, which would leave additional \COtwo{} to react through the slower hydroxide reaction F3, is one hypothesis, and a gas-side limitation was not excluded.
 
 % D3: equilibrium-pressure limitation
 The predicted equilibrium \COtwo{} pressures lie \qtyrange{30}{65}{\percent} below the Dugas measurements at loadings 0.43--0.50 and \qty{313.15}{K} and at loadings 0.35--0.50 and \qty{333.15}{K}.
@@ -51,9 +51,11 @@ This lowers the Case 7C error from \num{-5.92} to \num{-2.74} points.
 The species-resolved film raises the liquid and vapor root-mean-square temperature errors over the 35 taps to \qty{9.20}{K} and \qty{10.40}{K}, against \qty{8.57}{K} and \qty{9.82}{K} for the reduced finite-rate film, whose mean deviations are \qty{+4.52}{K} and \qty{+2.85}{K}.
 The reduced finite-rate and manifold films agree within \qty{0.23}{K} on these errors, and the enhancement-factor film gives errors about \qty{1.2}{K} higher.
 At $\zeta=0$ the calculated vapor temperature is the gas-feed temperature, so the vapor comparison there tests the feed specification rather than the bed.
+
 Case 7C dominates the temperature error: with the reduced finite-rate film its liquid error is \qty{17.75}{K}, against \qty{5.76}{K} for the other 30 taps.
 At the four upper Case 7C taps the reduced finite-rate film calculates \qtyrange{342.6}{349.5}{K} where \qtyrange{324.35}{331.35}{K} is reported, \qtyrange{16.83}{25.12}{K} too high, and the species-resolved film is \qtyrange{17.78}{25.79}{K} too high (\cref{fig:species-film}b).
 The higher species-film flux lower in the bed warms the calculated profile.
+For \COtwo{}, the gas-side resistance is a median \qty{2.4}{\percent} of the total transfer resistance of the reduced finite-rate film in Case 6C and \qty{3.0}{\percent} in Case 7C, but coupled vapor-side water and heat transfer, with the calculated Case 7C vapor reaching \qtyrange{35}{36}{\percent} water by mole, was not tested as a cause.
 All tested films overpredict the four upper taps, and the cause of the discrepancy remains unresolved.
 
 % T4: numerical resolution and solution checks
@@ -118,6 +120,7 @@ The minimum lies slightly above the reference flow because this film gives \qty{
 % R14: integrated interpretation
 With one rate multiplier fitted to independent wetted-wall slopes and no parameter fitted to the NCCC cases, the species-resolved film lowers the seven-case mean absolute capture error from \num{3.85} to \num{3.34} points relative to the reduced finite-rate film with the ePC-SAFT Henry coefficient.
 Its mean signed error rises from \num{+0.99} to \num{+2.27} points, its Case 6C overprediction grows and its temperature agreement is poorer.
+Without Case 7C the capture difference is \num{0.07} points, and because the two films also differ in rate expressions and \COtwo{} diffusivity, the comparison evaluates complete film models rather than the resolution of species transport alone.
 
 % R14b: limitations
 Several limitations bear on these predictions.
