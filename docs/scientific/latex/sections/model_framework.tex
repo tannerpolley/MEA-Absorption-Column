@@ -5,38 +5,36 @@ The model describes steady countercurrent absorption in one packed bed.
 Vapor flows upward from $z=0$ to $z=H$, while lean solvent enters at $z=H$ and flows downward; $H$ is packed height and $A$ is column cross-sectional area.
 The apparent liquid components are \COtwo, MEA and water, and the wet gas contains \COtwo, water, nitrogen and oxygen.
 Only \COtwo{} and water transfer between phases.
-Two models of this system are evaluated.
-The nine-species model integrates the column balances at constant pressure and carries the sensitivity, operating and computational-cost studies.
-The twelve-state model (\cref{subsec:twelve-state}) solves conserved cell balances with a hydraulic pressure drop and leads the capture and temperature comparison.
+Conservative cell balances with a hydraulic pressure drop are solved simultaneously at all axial nodes (\cref{subsec:governing-equations}).
+A species-resolved reactive film supplies the liquid-side \COtwo{} flux (\cref{subsec:species-film}), and three reduced film descriptions in the same column serve as comparisons (\cref{subsec:comparison-films}).
 
 % M2: calculation sequence
-At each axial position, reactive equilibrium and transport calculations supply the fluxes used in the column balances (\cref{fig:absorber-calculation-sequence,tab:thermodynamic-responsibility}).
-ePC-SAFT supplies every bulk-phase thermodynamic property in these balances: phase and reaction equilibrium, liquid and vapor densities, phase enthalpies and heat capacities, and the \COtwo{} and water fugacities.
+At each axial node, reactive equilibrium and transport calculations supply the interphase fluxes used in the column balances (\cref{fig:absorber-calculation-sequence,tab:thermodynamic-responsibility}).
+ePC-SAFT supplies every bulk-phase thermodynamic property in these balances: phase and reaction equilibrium, liquid and vapor densities, phase enthalpies, the vapor heat capacity and the \COtwo{} and water fugacities.
 With the MEA parameter set of \cref{sec:selected-reactive-inputs}, liquid temperature, pressure and apparent composition determine bulk speciation, density, enthalpy and the liquid \COtwo{} and water fugacities.
-A wet four-species PC-SAFT vapor with published parameters supplies the water fugacity coefficient, vapor density and vapor enthalpy, and a reduced neutral vapor composition supplies the vapor \COtwo{} fugacity coefficient.
-Surface tension, viscosity, diffusivity, reaction kinetics and packing performance remain correlations, and the \NtwoO{}-analogy Henry correlation of \cref{sec:properties} only generates the starting profile.
-These quantities enter conventional enhancement and transfer resistances, and the resulting material and enthalpy sources determine the phase-flow and temperature derivatives.
+A wet four-species PC-SAFT vapor of \COtwo, water, nitrogen and oxygen supplies the vapor fugacities, density and enthalpy.
+Surface tension, viscosity, diffusivities, reaction kinetics, packing performance and pressure drop remain correlations.
+The film description converts these quantities into the interfacial \COtwo{} flux, and the resulting material and enthalpy sources enter the cell balances.
 
 \begin{figure}[pos=htbp]
 \centering
 \input{figures/tikz/model-framework-flowchart}
-\caption{Coupled nine-species absorber calculation, from reactive speciation and phase driving forces through conventional enhancement and interphase sources to the column balances; feedback updates the axial state. A reduced CO$_2$/trace-MEA/water composition supplies the vapor CO$_2$ fugacity coefficient, and the wet four-species vapor supplies the water fugacity, density and enthalpy.}
+\caption{Coupled absorber calculation at each axial node, from reactive speciation and phase fugacities through the liquid film and interphase sources to the conservative cell balances. IPOPT updates the states of all nodes simultaneously.}
 \label{fig:absorber-calculation-sequence}
 \end{figure}
 
 \begin{table}[pos=htbp]
 \centering\small
-\caption{Quantities supplied by each part of the nine-species absorber model.}
+\caption{Quantities supplied by each part of the absorber model.}
 \label{tab:thermodynamic-responsibility}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 \toprule
 Calculation & Supplied quantities & Assumption or boundary \\
 \midrule
-Reactive liquid equilibrium and ePC-SAFT & Nine-species amounts, activities, density, enthalpy, apparent partial enthalpies and heat capacity; liquid CO$_2$ and water fugacities & Five reaction constants, conserved components and electroneutrality \\
-Reduced neutral vapor EOS & CO$_2$ fugacity coefficient at total pressure & N$_2$/O$_2$ excluded from EOS composition; original wet-gas fraction used in $f^v=y_{\COtwo}\phi^vP$ \\
-Wet four-species vapor PC-SAFT & Water fugacity coefficient, density, enthalpy, partial enthalpies and heat capacity; inlet water saturation & Published pure-component parameters, zero binary corrections and ideal-gas heat capacities \\
-Enhancement-factor film & Enhancement and combined transfer resistance & $H_{\mathrm{bulk}}=f^\ell_{\COtwo}/C^{\ell,\mathrm{free}}_{\COtwo}$; bulk activity coefficient fixed across film \\
-Correlations & Surface tension, viscosity, diffusivities, heat-transfer coefficient, kinetics and packing performance & Source ranges in \cref{tab:transport-applicability} \\
+Reactive liquid equilibrium and ePC-SAFT & Amounts of the nine true species, activities, density and enthalpy; liquid \COtwo{} and water fugacities & Five reaction constants, conserved components and electroneutrality \\
+Wet four-species vapor PC-SAFT & \COtwo{} and water fugacities, density, enthalpy, partial enthalpies and heat capacity & Separate vapor parameter set with a constant \COtwo--water $k_{ij}$ \\
+Species-resolved film & Interfacial \COtwo{} flux and film speciation & Three finite-rate and three instantaneous reactions; Nernst--Planck transport at zero current; rate multiplier from wetted-wall data \\
+Correlations & Surface tension, viscosity, diffusivities, heat-transfer coefficient, kinetics, packing performance and pressure drop & Source ranges in \cref{tab:transport-applicability} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -73,23 +71,24 @@ The carbon and nitrogen balances use
 Mass conservation supplies the remaining independent composition constraint.
 
 % M4: activities and standard states
-Reaction equilibrium is evaluated on the molality activity basis with temperature-dependent constants.
-The source standard state uses pure water and infinite-dilution solute molality, with \(m^\circ=\qty{1}{mol\,kg^{-1}}\).
+The temperature-dependent constants of R1 and R3 use the aqueous mole-fraction convention, and those of R2, R4 and R5 use the molality convention.
+For the molality constants, the source standard state uses pure water and infinite-dilution solute molality, with \(m^\circ=\qty{1}{mol\,kg^{-1}}\).
 Here $m_i^{\mathrm{mol}}$ is solute molality in moles per kilogram of solvent and $\gamma_i^{(m)}$ is its dimensionless molality-basis activity coefficient.
 Source-basis solute activities are \(a_i^{\mathrm{src}}=\gamma_i^{(m)}m_i^{\mathrm{mol}}/m^\circ\); water uses its pure-solvent reference.
-Reaction constants and chemical potentials are converted consistently to the EOS reference convention used in the equilibrium equations above.
+The constants and chemical potentials are converted from their source conventions to the EOS reference convention used in the equilibrium equations above.
 Hereafter $K_r$ denotes the effective $K_r^{\mathrm{EOS}}(T,P)$, including its pressure-dependent reference conversion; temperature dependence is discussed at the fixed pressure of each column calculation.
 \Cref{sec:selected-reactive-inputs} distinguishes the temperature correlations from these EOS-basis constants.
 
 All five constants are fixed literature correlations on their source bases: R1--R3 from Austgen et al.\ \cite{Austgen1991}, R4 from Tong et al.\ \cite{Tong2012} and R5 from Bates and Pinching \cite{batesAcidicDissociationConstant1951}.
 None was fitted with the parameter set.
-The coefficients, source conventions and calculation domains are given in \cref{sec:selected-reactive-inputs}; their common temperature range is \qtyrange{293.15}{393.15}{K}.
+The coefficients, source conventions and calculation domains are given in \cref{sec:selected-reactive-inputs}.
+The adopted calculation range is \qtyrange{293.15}{393.15}{K}, and R4 and R5 are extrapolated above \qty{323.15}{K}.
 
 The coupled liquid EOS supplies normalized true-species mole fractions and molar density, giving
 \begin{equation}
 C_i^{\mathrm{true}}=\rho_{\mathrm{EOS}}^{\liq}x_i^{\mathrm{true}}.
 \end{equation}
-These free and ionic concentrations enter reaction enhancement.
+These free and ionic concentrations set the bulk boundary of the liquid film.
 The same EOS density supplies the hydraulic calculation and the apparent-MEA concentrations used for diffusivity.
 
 
@@ -143,31 +142,20 @@ The Born sum covers the bulk-solvent and ionic-shell regions, with relative perm
 The Born contribution follows Figiel et al.\ \cite{Figiel2025}, including its solvation-shell and dielectric-saturation (SSM+DS) terms.
 The remaining auxiliary definitions, derivative expressions and mixing rules follow the cited PC-SAFT and ePC-SAFT formulations \cite{Gross2001,Cameretti2005,Bulow2019,Bulow2020,Bulow2021a}; the model choices and numerical inputs are given in \cref{sec:selected-reactive-inputs}.
 
+
 % M6: actual phase driving forces
-Interphase \COtwo{} transfer uses liquid fugacity from the reactive state and a vapor fugacity coefficient evaluated on a reduced neutral composition.
-The vapor EOS excludes nitrogen and oxygen and normalizes CO$_2$, a numerical MEA trace and water:
+Interphase transfer uses \COtwo{} and water fugacities evaluated on the full phase compositions:
 \begin{align}
-S_v&=\max(y_{\COtwo},\delta_x)+\delta_x+\max(y_{\HtwoO},\delta_x),\\
-\widetilde{\mathbf y}&=\frac{1}{S_v}
-\left(\max(y_{\COtwo},\delta_x),\delta_x,\max(y_{\HtwoO},\delta_x)\right),
-\qquad\delta_x=10^{-12},\label{eq:reduced-vapor}\end{align}
-where $\mathbf y$ is the full wet-gas composition and $\delta_x$ is a numerical MEA trace.
-The coefficient evaluated at $T^\vap$, total pressure $P$ and $\widetilde{\mathbf y}$ is multiplied by the original wet-gas CO$_2$ fraction:
-\begin{align}
-f_{\COtwo}^{\vap}&=y_{\COtwo}\phi_{\COtwo}^{\vap}(T^\vap,P,\widetilde{\mathbf y})P,\\
-f_{\COtwo}^{\liq}&=x_{\COtwo}^{\mathrm{true}}\phi_{\COtwo}^{\liq}(T^\liq,P,\mathbf x^{\mathrm{true}})P.
+f_{i}^{\vap}&=y_{i}\phi_{i}^{\vap}(T^\vap,P,\mathbf y)P,&
+f_{i}^{\liq}&=x_{i}^{\mathrm{true}}\phi_{i}^{\liq}(T^\liq,P,\mathbf x^{\mathrm{true}})P,
+\qquad i\in\{\COtwo,\HtwoO\}.
 \label{eq:co2-fugacity}
 \end{align}
-Both fugacities are in pascals; the liquid fraction is the true-species mole fraction of unreacted molecular \COtwo{}, not apparent absorbed carbon.
-
-Water fugacity is evaluated on the full phase compositions:
-\begin{align}
-f^{\:\vap}_{ \HtwoO} &= y_{\HtwoO}\phi^{\vap}_{\HtwoO}(T^\vap,P,\mathbf y)P && \left(\unit{Pa} \right)\\
-f^{\:\liq}_{ \HtwoO} &= x^{\mathrm{true}}_{\HtwoO}\phi^{\liq}_{\HtwoO}(T^\liq,P,\mathbf x^{\mathrm{true}})P && \left(\unit{Pa} \right)
-\end{align}
-The liquid coefficient comes from the nine-species reactive state.
-The vapor coefficient comes from a wet four-species PC-SAFT vapor of \COtwo{}, water, nitrogen and oxygen with published pure-component parameters \cite{Gross2001,Schick2023} and zero binary corrections; the same vapor state supplies vapor density, enthalpy and heat capacity.
-The vapor--liquid fugacity difference supplies the driving force, while transfer coefficients, interfacial area and reaction enhancement determine the flux.
+Both fugacities are in pascals; the liquid \COtwo{} fraction is the true-species mole fraction of unreacted molecular \COtwo{}, not apparent absorbed carbon.
+The liquid coefficients come from the reactive state of the nine true species.
+The vapor coefficients come from a wet four-species PC-SAFT vapor of \COtwo, water, nitrogen and oxygen whose parameter set has a \COtwo{} dispersion energy of \qty{173.44}{K} and a constant \COtwo--water $k_{ij}$ of \num{0.01326}, with zero binary corrections for the other pairs.
+The same vapor state supplies vapor density, enthalpy, partial enthalpies and heat capacity.
+The vapor--liquid fugacity difference supplies the driving force, while the transfer coefficients and the film description determine the flux.
 
 % M7: parameter origin
 The liquid calculation uses the MEA parameter set of the authors' amine-thermodynamics study (\cref{sec:selected-reactive-inputs}).
@@ -177,7 +165,7 @@ Because liquid densities are in the fit objective, the density comparison of \cr
 Ideal-gas heat capacities and formation enthalpies of \COtwo{} and water \cite{chaseNISTJANAFThermochemicalTables1998,internationalassociationforthepropertiesofwaterandsteamRevisedReleaseIAPWS2018} and of MEA \cite{Zhang2011} complete the caloric description of both phases.
 Reaction enthalpies follow from the temperature derivatives of the five equilibrium constants.
 
-\subsection{Hydraulics, transfer coefficients and enhancement}\label{subsec:transport}
+\subsection{Hydraulics and transfer coefficients}\label{subsec:transport}
 % M8: hydraulic dependencies
 Flows and mixture properties at each axial position determine phase velocities, liquid holdup and effective interfacial area.
 The correlations below use the EOS phase densities together with viscosity, surface tension and diffusivity correlations on the bases in \cref{sec:properties}.
@@ -185,10 +173,11 @@ The hydraulic calculation requires positive properties and $0<h_L<\epsilon$, whe
 
 
 \paragraph{Hydraulic quantities.}
-The superficial velocities of each phase are calculated from molar flow rate, column area, and molar density:
+The liquid volumetric flow divides the total true-species molar flow by the ePC-SAFT molar density, and the superficial velocities divide the phase volumetric flows by the column area:
 \begin{align}
-u^{\liq} &= \frac{\molarflow^{\liq}_{T}}{A \,\rho^{\liq}_{ \text{mol}}}
-&& \left(\unit{m\,s^{-1}}\right)\\
+Q^{\liq} &= \frac{\molarflow^{\liq}_{\mathrm{true},T}}{\rho^{\liq}_{\mathrm{EOS}}},\qquad
+u^{\liq} = \frac{Q^{\liq}}{A}
+&& \left(\unit{m^3\,s^{-1}},\ \unit{m\,s^{-1}}\right)\\
 u^{\vap} &= \frac{\molarflow^{\vap}_{T}}{A \,\rho^{\vap}_{ \text{mol}}}
 && \left(\unit{m\,s^{-1}}\right).
 \end{align}
@@ -208,13 +197,17 @@ Here \(\rho^{\liq}\) is liquid mass density, \(a_p\) is packing specific area an
 
 Liquid holdup, the liquid volume per packed-bed volume, enters the transfer-coefficient correlations of Chinen et al.\ and Tsai~\cite{Chinen2018,Tsai2010}:
 \begin{align}
-h_{L,\mathrm{raw}} &= 11.4474\left[3.185966\,u^{\liq}\left(\frac{\mu^{\liq}}{\rho_{\mathrm{mass}}^{\liq}}\right)^{1/3}\right]^{0.6471}
-&& \text{dimensionless}\\
-h_L &= \frac{\epsilon h_{L,\mathrm{raw}}}{\epsilon+h_{L,\mathrm{raw}}},&
-h_V &= \epsilon-h_L.
+h_L &= 11.4474\left[3.185966\,u^{\liq}\left(\frac{\mu^{\liq}}{\rho_{\mathrm{mass}}^{\liq}}\right)^{1/3}\right]^{0.6471},&
+h_V &= \epsilon-h_L
+&& \text{dimensionless}.
 \end{align}
 The empirical coefficients use velocity in \unit{m\,s^{-1}}, viscosity in \unit{Pa\,s} and mass density in \unit{kg\,m^{-3}}.
-The bounded mapping is applied to the raw correlation and ensures \(0<h_L<\epsilon\) for positive inputs.
+The holdup is a nodal state, and an algebraic equation sets it equal to this correlation.
+
+\paragraph{Pressure drop.}
+% M23: hydraulic pressure gradient
+The gas pressure falls along the bed with the gradient $\Delta P'$ of the irrigated-packing pressure-drop model of Billet and Schultes \cite{Billet1999}.
+It is evaluated from the phase densities, viscosities and superficial velocities, the liquid holdup and the packing constants at each node.
 
 \paragraph{Mass and heat transfer.}
 % M9: mass and heat transfer
@@ -246,11 +239,105 @@ U_T = \left(\frac{(k^{\vap}_{\COtwo}\,P)^3\,{k_{t}^{\vap}}^{2}\,C^{\vap}_{p,T}}{
 && \left(\unit{J\,s^{-1}\,m^{-2}\,K^{-1}}\right)
 \end{align}
 
-\paragraph{Reaction enhancement.}
+\subsection{Species-resolved reactive film}\label{subsec:species-film}
+% M19: film domain and unknowns
+The species-resolved film replaces the enhancement factor with a one-dimensional reaction--diffusion calculation at each axial node.
+The film extends from the gas--liquid surface at $x=0$ to the bulk liquid at $x=\delta$, with thickness
+\begin{equation}
+\delta=\frac{D_{\COtwo}^{\mathrm{F}}}{k^{\liq}_{\COtwo}},\label{eq:film-thickness}
+\end{equation}
+where $k^{\liq}_{\COtwo}$ is the liquid-side coefficient of \cref{subsec:transport} and $D_{\COtwo}^{\mathrm{F}}$ is the molecular \COtwo{} diffusivity of the film defined below.
+The film is isothermal at the bulk liquid temperature and isobaric.
+It resolves the eight solutes \COtwo, MEA, \MEAH, \MEACOO, \HCOthree, \ce{CO3^{2-}}, \ce{OH-} and \ce{H3O+} in water, each parameterized by the logarithm of its mole ratio to water.
+Fit A, the MEA ePC-SAFT parameterization given in \cref{sec:selected-reactive-inputs}, supplies the solute activities $a_i$ at every film node.
+At $x=\delta$ the composition equals the bulk equilibrium state of the axial node.
+
+% M20: finite-rate and instantaneous reactions
+Three reactions that consume molecular \COtwo{} proceed at finite rates:
+\begin{align}
+\COtwo+2\MEA &\rightleftharpoons \MEAH+\MEACOO, \tag{F1}\label{eq:film-f1}\\
+\COtwo+\MEA+\HtwoO &\rightleftharpoons \ce{H3O+}+\MEACOO, \tag{F2}\label{eq:film-f2}\\
+\COtwo+\ce{OH-} &\rightleftharpoons \HCOthree. \tag{F3}\label{eq:film-f3}
+\end{align}
+Their volumetric rates are written in activities,
+\begin{equation}
+r_m=k_m^{a}\left(\prod_{i\in\mathcal R_m}a_i^{|\nu_{im}|}-\frac{1}{K_m}\prod_{i\in\mathcal P_m}a_i^{\nu_{im}}\right),
+\qquad m\in\{\mathrm{F1},\mathrm{F2},\mathrm{F3}\},\label{eq:film-rates}
+\end{equation}
+where $\mathcal R_m$ and $\mathcal P_m$ are the reactants and products of reaction $m$.
+The equilibrium constants are combinations of the effective constants of \cref{eq:reactive-r1,eq:reactive-r2,eq:reactive-r3,eq:reactive-r4,eq:reactive-r5},
+\begin{equation}
+K_{\mathrm{F1}}=\frac{K_2}{K_4K_5},\qquad K_{\mathrm{F2}}=\frac{K_2}{K_4},\qquad K_{\mathrm{F3}}=\frac{K_2}{K_1},\label{eq:film-constants}
+\end{equation}
+so a film with fast reactions relaxes to the ePC-SAFT reaction equilibrium by construction.
+The forward coefficients are
+\begin{equation}
+k_m^{a}=\kappa\,k_m(T^\liq)\prod_{i\in\mathcal R_m}\left(\frac{c_{i,\mathrm b}}{a_{i,\mathrm b}}\right)^{|\nu_{im}|},\label{eq:film-forward}
+\end{equation}
+where $k_m(T)$ is the concentration-basis forward coefficient of Putta et al.\ \cite{Putta2016} for F1 and F2 and of Gondal et al.\ \cite{gondalKineticsAbsorptionCarbon2015} for F3, and subscript b denotes the bulk state.
+The forward coefficient uses the bulk ratios $c_{i,\mathrm b}/a_{i,\mathrm b}$.
+The rate law uses activities evaluated at each film node, and at bulk composition its forward term equals $\kappa$ times the literature expression.
+A single multiplier $\kappa$ applies to all three forward coefficients; it is fitted to wetted-wall fluxes (\cref{subsec:dugas-method}), and the activation energies are unchanged.
+Water autoprotolysis (R1), carbonate formation (R3) and \MEAH{} dissociation (R5) are treated as instantaneous: their equilibrium conditions are imposed at the cell centers, and algebraic source rates $\xi_s$ in each cell carry the corresponding transformations.
+\Cref{sec:film-inputs} lists the kinetic coefficients and their source ranges.
+
+% M21: Nernst--Planck transport
+Solute fluxes follow a Nernst--Planck law in activity gradients, written in the stationary interface frame:
+\begin{align}
+N_i&=-D_ic_i\left(\pdv{\ln a_i}{x}+z_i\pdv{\psi}{x}\right)+\frac{c_i}{c_{\HtwoO}}N_{\HtwoO},\label{eq:film-flux}\\
+\odv{N_i}{x}&=\sum_{m}\nu_{im}r_m+\sum_{s\in\{1,3,5\}}\nu_{is}\xi_s.\label{eq:film-balance}
+\end{align}
+Here $N_i$ is the molar flux toward the bulk in \unit{mol.m^{-2}.s^{-1}}, $c_i$ the molar concentration, $z_i$ the charge number and $\psi$ the electric potential scaled by $F/(RT^\liq)$.
+Electroneutrality, $\sum_iz_ic_i=0$, holds at every node, and zero current, $\sum_iz_iN_i=0$, eliminates the potential gradient:
+\begin{equation}
+\pdv{\psi}{x}=-\frac{\sum_iz_iD_ic_i\,\partial\ln a_i/\partial x}{\sum_iz_i^2D_ic_i}.\label{eq:zero-current}
+\end{equation}
+The convective term carries each solute with the water flux, which hydrogen conservation fixes from the interfacial water flux of the column.
+
+% M21b: diffusivities
+For molecular \COtwo{} and free MEA, $D_i=D_i^{\mathrm F}/\Gamma_i$, where the thermodynamic factor $\Gamma_i=\partial\ln a_i/\partial\ln c_i$ is evaluated at the bulk state by adding only neutral species $i$ at fixed $T$, $P$ and fixed amounts of the other species; \cref{eq:film-flux} then reduces to Fick's law with the source diffusivity in the ideal limit.
+$D_{\COtwo}^{\mathrm F}$ is the water diffusivity of Luo et al.\ \cite{Luo2015} scaled by the viscosity ratio $(\mu_{\HtwoO}/\mu^\liq)^{0.8}$ (their Eqs.~21--22), and $D_{\MEA}^{\mathrm F}$ is the Snijder et al.\ \cite{snijderDiffusionCoefficientsSeveral1993} correlation scaled by $(\mu_{\HtwoO}/\mu^\liq)^{0.6}$ as in Luo et al.
+
+The six ion diffusivities are tracer and mobility estimates: water-limit values from the PHREEQC database \cite{parkhurstDescriptionInputExamples2013} for \HCOthree, \ce{CO3^{2-}}, \ce{OH-} and \ce{H3O+}, and molecular-dynamics self-diffusivities in loaded MEA from Melnikov et al.\ \cite{melnikovEffectCO2Loading2019} for \MEAH{} and \MEACOO.
+Each is scaled to the film temperature and liquid viscosity by $D\propto T/\mu^\liq$.
+The transport uses diagonal kinetic mobilities $D_ic_i$, and composition coupling enters through the activity gradients.
+
+% M22: boundary conditions and coupling to the column
+At the surface, MEA and the ions do not cross the interface, and the \COtwo{} flux equals the gas-side flux,
+\begin{equation}
+N_{\COtwo}(0)=j_{\COtwo}=k^{\vap}_{\COtwo}\left(f^{\vap}_{\COtwo}-f^{\mathrm s}_{\COtwo}\right),\label{eq:film-surface}
+\end{equation}
+where $f^{\mathrm s}_{\COtwo}$ is the \COtwo{} fugacity of the surface liquid.
+The film shares the transfer coefficients, interfacial area, water transfer and energy flux of the column.
+
+% M22b: film discretization
+The film equations are discretized by a conservative finite-volume scheme with 96 cells.
+The surface node carries the flux and charge conditions, and the cell balances and the R1, R3 and R5 equilibria are imposed at the cell centers.
+Diffusion and migration across each face use logarithmic-mean concentrations and log-activity differences of the adjacent nodes, while interior convection uses arithmetic face concentrations.
+The mesh is fixed from the bulk Hatta number $\Ha=\delta\,[\sum_mr_{m,\mathrm f}/(c_{\COtwo}D_{\COtwo}^{\mathrm F})]_{\mathrm b}^{1/2}$, where $r_{m,\mathrm f}$ is the calibrated forward rate, evaluated on the matched reduced finite-rate solution that seeds the solve.
+Cells are uniform when $\Ha\le6$; otherwise geometric grading places one sixth of the cells within $\delta/\Ha$ of the surface.
+Each axial node then carries 1075 unknowns, and the film equations of all nodes are solved simultaneously with the column equations of \cref{subsec:governing-equations}.
+
+\subsection{Comparison films}\label{subsec:comparison-films}
+% M17: reduced film descriptions
+Three reduced descriptions of the liquid film are evaluated in the same column for comparison.
+Each carries an interface log-loading $\lambda$, the logarithm of the ratio of interfacial to bulk apparent \COtwo{} loading, as a nodal state.
+The equilibrium-manifold film assumes chemical equilibrium throughout the film.
+Its flux obeys $\delta j_{\COtwo}=\int_0^{\lambda}G\,\mathrm d\lambda'$, where the conductance $G$ combines species mobilities with activity derivatives along the equilibrium loading path, and nine-point trapezoidal quadrature evaluates the integral.
+
+% M17b: reduced finite-rate and enhancement-factor films
+The reduced finite-rate film places a kinetic resistance $\theta H/k^{\liq}_{\COtwo}$, with $\theta=\tanh(\Ha)/\Ha$, in series with a manifold film of thickness $\delta(1-\theta)$, with $\delta$ evaluated from the \COtwo{} diffusivity $D_{\COtwo}$ of \cref{sec:properties}.
+Its Hatta number is evaluated at the interface endpoint of the equilibrium manifold,
+\begin{equation}
+\Ha^2=\frac{\delta^2k_1}{D_{\COtwo}}\,\frac{G}{G-D_{\COtwo}m},\label{eq:reduced-hatta}
+\end{equation}
+where $k_1=k_2C_{\MEA}$ is the pseudo-first-order coefficient of the rate expression below at the endpoint concentrations, $G$ is the endpoint conductance and $m=H^{-1}\partial f_{\COtwo}/\partial\lambda$.
+Its interfacial solubility $H$ is either the ePC-SAFT Henry coefficient $H_{\mathrm{bulk}}=f^{\liq}_{\COtwo}/C^{\liq,\mathrm{free}}_{\COtwo}$ of the bulk state or the \NtwoO{}-analogy Henry coefficient of \cref{sec:properties}.
+The enhancement-factor film gives the liquid-side flux as $E\,k^{\liq}_{\COtwo}$ times the difference between interfacial and bulk free \COtwo{} concentrations, with the interfacial state set by $\lambda$, and the gas side as in \cref{eq:film-surface}.
+
 % M10: enhancement and film approximation
-A conventional enhancement factor represents reaction-enhanced liquid-side \COtwo{} transfer as a ratio to physical absorption.
-The adopted pseudo-second-order approximation follows the form of Gaspar and Fosb\o l \cite{Gaspar2015}, using bulk free-species concentrations without solving coupled reaction--diffusion equations in the liquid film.
-The rate expression and Hatta number are
+The enhancement factor uses the pseudo-second-order approximation of Gaspar and Fosb\o l \cite{Gaspar2015} with bulk free-species concentrations.
+The rate coefficient $k_2$, shared with the reduced finite-rate film, and the bulk Hatta number of the enhancement factor are
 \begin{align}
 k_{\MEA} &= 2.003\times10^4\exp(-4742.0/T^{\liq})
 && \left(\unit{m^6\,mol^{-2}\,s^{-1}}\right)\\
@@ -282,204 +369,58 @@ E &= 1+\frac{Ha-1}{1 + Ha(R_+ + R_- + 2)/\widehat{E}}
 The \COtwo{} concentration in $\widehat{E}$ is the bulk free value $C^{\liq}_{\COtwo,true}$ because $E$ is the equilibrium limit of the implicit Gaspar and Fosb\o l model.
 At equilibrium the interfacial and bulk \COtwo{} concentrations coincide and the implicit equations reduce to the indeterminate form $0/0$, so Allan et al.\ \cite{allanJacobianbasedModelDiagnostics2025a} define the explicit factor as the limit of the implicit one as the \COtwo{} partial pressure approaches equilibrium with the bulk liquid (their Eq.~57).
 The limit is exact at equilibrium and close to the implicit factor near a pinch; elsewhere in the column it is an approximation, which Allan et al.\ found to overestimate the enhancement factor and capture.
-Numerical evaluation bounds the denominators away from zero and restricts $E$ to $1\leq E\leq10^4$; the raw holdup correlation is bounded at \(10^{-12}\epsilon\).
+Numerical evaluation restricts $E$ to $1\leq E\leq10^4$.
 
-The conventional two-film approximation relates interfacial fugacity to free molecular concentration with the bulk activity coefficient held fixed across the liquid film:
+\subsection{Conserved column balances}\label{subsec:governing-equations}
+% M12: nodal states
+At each axial node the column state is
 \begin{equation}
-H_{\mathrm{bulk}}=\frac{f^{\ell}_{\COtwo}}{C^{\ell,\mathrm{free}}_{\COtwo}},
-\qquad \Psi_H=\frac{E k^{\ell}_{\COtwo}}{E k^{\ell}_{\COtwo}+k^{v}_{\COtwo}H_{\mathrm{bulk}}}.
+\mathbf u=\left(\molarflow^{\liq}_{\COtwo},\molarflow^{\liq}_{\HtwoO},\molarflow^{\vap}_{\COtwo},\molarflow^{\vap}_{\HtwoO},T^\liq,T^\vap,P,h_L,j_{\COtwo},j_{\HtwoO},q,\lambda\right),\label{eq:state-vector}
 \end{equation}
-The coefficient $H_{\mathrm{bulk}}$, the ePC-SAFT Henry coefficient below, has units of \unit{Pa\,m^3\,mol^{-1}} and uses fugacity and free \COtwo{} concentration from the same bulk equilibrium state.
-Bulk equilibrium determines the liquid state, while enhancement approximates film chemistry.
-\Cref{tab:transport-applicability} gives the source ranges of these correlations; \cref{sec:results} compares them with the calculated states.
-
-% M11: flux construction
-\paragraph{Interphase sources.}
-The interphase molar source per unit packed length determines how $\COtwo$ and $\HtwoO$ transfer between phases along the packed height.
+where $j_i$ are interfacial molar fluxes from vapor to liquid in \unit{mol.m^{-2}.s^{-1}} and $q$ is the total interfacial energy flux in \unit{W.m^{-2}}.
+The species-resolved film replaces $\lambda$ by its film unknowns.
+MEA, nitrogen and oxygen flows are constant, and phase compositions and loading follow from the flows:
 \begin{align}
-\molarflux^{\vap}_{ \COtwo} &=  -k^{\vap}_{ \COtwo}  a_e A  \left(f^{\:\vap}_{ \COtwo} - f^{\:\liq}_{ \COtwo}\right) \Psi _{H} && \left(\unit{mol\,s^{-1}\,m^{-1}}\right) \\
-\molarflux^{\liq}_{ \COtwo} &= -\molarflux^{\vap}_{ \COtwo} && \left(\unit{mol\,s^{-1}\,m^{-1}}\right) \\
-\molarflux^{\vap}_{ \HtwoO} &= -k^{\vap}_{ \HtwoO} a_e A \left(f^{\:\vap}_{ \HtwoO} - f^{\:\liq}_{ \HtwoO}\right)  && \left(\unit{mol\,s^{-1}\,m^{-1}}\right) \\
-\molarflux^{\liq}_{ \HtwoO} &= -\molarflux^{\vap}_{ \HtwoO} && \left(\unit{mol\,s^{-1}\,m^{-1}}\right)
-\end{align}
-Here $N_i^j$ is an interphase source per unit packed length, in \unit{mol.s^{-1}.m^{-1}}.
-Positive $f_i^v-f_i^\ell$ gives a negative vapor source and an equal positive liquid source.
-The area $a_eA$ converts interfacial transfer per area into this axial source; changes in the phase state recalculate its driving force, coefficients and enhancement.
-
-
-The interphase enthalpy source contains the enthalpy carried by transferred \COtwo{} and \HtwoO{} plus sensible heat exchange between phases.
-Heat transfer is modeled with the same effective interfacial area and the overall heat-transfer coefficient $U_T$:
-\begin{align}
-q^{\vap} &= -U_T a_e A \left(T^{\vap}-T^{\liq}\right) && \left(\unit{J\,s^{-1}\,m^{-1}}\right) \\
-q^{\liq} &= -U_T a_e A \left(T^{\liq}-T^{\vap}\right) && \left(\unit{J\,s^{-1}\,m^{-1}}\right) \\
-\enthalpyflow^{\vap}_{flux} &=   \molarflux^{\vap}_{ \COtwo}H^{\vap}_{ \COtwo} + \molarflux^{\vap}_{ \HtwoO}H^{\vap}_{ \HtwoO} +  q^{\vap} && \left(\unit{J\,s^{-1}\,m^{-1}}\right) \\
-\enthalpyflow^{\liq}_{flux} &= -\left(\molarflux^{\vap}_{ \COtwo}H^{\vap}_{ \COtwo} + \molarflux^{\vap}_{ \HtwoO}H^{\vap}_{ \HtwoO}\right) +  q^{\liq} && \left(\unit{J\,s^{-1}\,m^{-1}}\right)
+x_i &= \frac{\molarflow^{\liq}_{ i}}{\molarflow^{\liq}_{ T}},&
+y_i &= \frac{\molarflow^{\vap}_{ i}}{\molarflow^{\vap}_{ T}},&
+\alpha &= \frac{x_{\COtwo}}{x_{\MEA}}.
 \end{align}
 
-Here $H^{\vap}_i$ is the partial molar enthalpy of component $i$ in the wet vapor at $T^\vap$, so transferred \COtwo{} and water carry vapor-phase enthalpy across the interface.
-The liquid-side enthalpy source is written as the negative vapor-side transferred enthalpy plus heat transfer so that interphase enthalpy transfer is conservative.
-The heat of absorption therefore appears through the difference between these vapor partial enthalpies and the liquid partial enthalpies in the temperature equation below.
-
-\subsection{Column balances and boundary conditions}\label{subsec:governing-equations}
-\subsubsection{Material balance}\label{subsubsec:material-balance}
-% M12: material conservation
-Phase component flows change through the interfacial sources with signs set by the countercurrent coordinate.
-Only \COtwo{} and \HtwoO{} transfer between phases; their component balances are
-\begin{align}
-\odv{\molarflow^{\liq}_{ \COtwo}}{z} &= -\molarflux^{\liq}_{ \COtwo} + \delta_F && \left(\unit{mol\,s^{-1}\,m^{-1}}\right)\\
-\odv{\molarflow^{\liq}_{ \HtwoO}}{z} &= -\molarflux^{\liq}_{ \HtwoO} + \delta_F && \left(\unit{mol\,s^{-1}\,m^{-1}}\right)\\
-\odv{\molarflow^{\vap}_{ \COtwo}}{z} &= \molarflux^{\vap}_{ \COtwo} + \delta_F && \left(\unit{mol\,s^{-1}\,m^{-1}}\right)\\
-\odv{\molarflow^{\vap}_{ \HtwoO}}{z} &= \molarflux^{\vap}_{ \HtwoO} + \delta_F && \left(\unit{mol\,s^{-1}\,m^{-1}}\right)\label{eq:material-balance}
-\end{align}
-The evaluated flow equations include the common numerical offset \(\delta_F=\qty{1e-10}{mol\,s^{-1}\,m^{-1}}\).
-It is retained in the temperature chain rule and cancels in the signed countercurrent component balance, \(\odv{(\molarflow_i^\vap-\molarflow_i^\liq)}{z}=0\).
-MEA, \Ntwo, and \Otwo{} are treated as non-transferring apparent components over the one-bed calculation.
-Phase compositions and loading are reconstructed from the solved flow variables:
-\begin{align}
-x_i &= \frac{\molarflow^{\liq}_{ i}}{\molarflow^{\liq}_{ T}}
-&& \text{dimensionless}\\
-y_i &= \frac{\molarflow^{\vap}_{ i}}{\molarflow^{\vap}_{ T}}
-&& \text{dimensionless}\\
-\alpha &= \frac{x_{\COtwo}}{x_{\MEA}}
-&& \text{dimensionless}
-\end{align}
-
-\subsubsection{Energy balance}\label{subsubsec:energy-balance}
-% M13: continuous energy equations
-Nonisothermal balances use the ePC-SAFT phase enthalpies and the heat-transfer expression above.
-Interphase heat and material transfer supply the enthalpy-flow derivatives:
-\begin{align}
-\odv{\enthalpyflow^{\liq}}{z} &= -\enthalpyflow^{\liq}_{flux} && \left(\unit{J\,s^{-1}\,m^{-1}}\right)\\
-\odv{\enthalpyflow^{\vap}}{z} &= \enthalpyflow^{\vap}_{flux} && \left(\unit{J\,s^{-1}\,m^{-1}}\right)\label{eq:energy-balance}
-\end{align}
-The liquid sign follows its flow opposite increasing $z$, so the continuous equations give $\odv{(\enthalpyflow^{\vap}-\enthalpyflow^{\liq})}{z}=0$.
-The liquid enthalpy flow is the enthalpy of the reacting nine-species liquid at fixed apparent \COtwo{}, MEA and water amounts, so speciation shifts with temperature and composition are included.
-The vapor enthalpy flow is that of the wet four-species vapor.
-With apparent partial molar enthalpies $H_i^j=(\partial\enthalpyflow^j/\partial\molarflow_i^j)_{T,P}$ of the phase-$j$ components, the temperature chain rule is
-\begin{align}
-\odv{\temperature^j}{z} &= \frac{\odv{\enthalpyflow^j}{z} - \sum_i H_i^j\odv{\molarflow_i^j}{z}}{\molarflow^j \left(\pdv{H^j}{\temperature^j}\right)_{P,\boldsymbol{x}^j}}
-&& \left(\unit{K\,m^{-1}}\right)
-\end{align}
-For the transferring components \(\mathcal T=\{\COtwo,\HtwoO\}\), substitution gives
-\begin{align}
-\odv{\temperature^\liq}{z}
-&=\frac{-\enthalpyflow^\liq_{flux}+\sum_{i\in\mathcal T}H_i^\liq(\molarflux_i^\liq-\delta_F)}
-{\molarflow^\liq(\partial H_T^\liq/\partial T^\liq)_{\boldsymbol{x}}}
-&&\left(\unit{K\,m^{-1}}\right),\\
-\odv{\temperature^\vap}{z}
-&=\frac{\enthalpyflow^\vap_{flux}-\sum_{i\in\mathcal T}H_i^\vap(\molarflux_i^\vap+\delta_F)}
-{\molarflow^\vap C_{p,T}^\vap}
-&&\left(\unit{K\,m^{-1}}\right).
-\end{align}
-At fixed apparent composition, the vapor derivative is the wet-gas heat capacity $C_{p,T}^{\vap}$ and the liquid derivative is the heat capacity of the reacting liquid, including the enthalpy of the speciation shift with temperature.
-The ePC-SAFT calculation supplies both enthalpies, their partial enthalpies and their temperature derivatives from the residual Helmholtz energy and the ideal-gas records.
-Numerical variation of the net enthalpy flow is measured separately in \cref{eq:energy-range}.
-
-\subsubsection{State vector and pressure}
-% M14: differential states
-The differential state comprises four transferring component flows, two phase temperatures and pressure.
-The nine-species model holds pressure constant over the bed:
-\begin{align}
-\odv{\pressure}{z} = 0
-&& \left(\unit{Pa\,m^{-1}}\right).
-\end{align}
-
-The differential state vector used for the coupled calculations and its derivative mapping are given in \cref{eq:state-vector,eq:state-derivative}:
-\begin{align}
-\mathbf{y}(z) &=
+% M13: conserved quantities and cell balances
+Seven conserved quantities, the four transferring component flows, the two phase enthalpy flows and pressure, obey
+\begin{equation}
+\odv{}{z}
 \begin{pmatrix}
-\molarflow^{\liq}_{\COtwo}(z)\\[4pt]
-\molarflow^{\liq}_{\HtwoO}(z)\\[4pt]
-\molarflow^{\vap}_{\COtwo}(z)\\[4pt]
-\molarflow^{\vap}_{\HtwoO}(z)\\[4pt]
-\temperature^{\liq}(z)\\[4pt]
-\temperature^{\vap}(z)\\[4pt]
-\pressure(z)
-\end{pmatrix}
-&& \left(
-4\times\unit{mol\,s^{-1}},
-2\times\unit{K},
-\unit{Pa}
-\right)^{\mathsf{T}}\label{eq:state-vector},\\[1em]
-\odv{\mathbf{y}}{z} &=
-\begin{pmatrix}
-\odv{\molarflow^{\liq}_{ \COtwo}}{z} \\[4pt]
-\odv{\molarflow^{\liq}_{ \HtwoO}}{z} \\[4pt]
-\odv{\molarflow^{\vap}_{ \COtwo}}{z} \\[4pt]
-\odv{\molarflow^{\vap}_{ \HtwoO}}{z} \\[4pt]
-\odv{\temperature^{\liq}}{z} \\[4pt]
-\odv{\temperature^{\vap}}{z}\\[4pt]
-\odv{\pressure}{z}
-\end{pmatrix}
-\equiv
-\mathbf{f}(z, \mathbf{y})
-&& \left(
-4\times\unit{mol\,s^{-1}\,m^{-1}},
-2\times\unit{K\,m^{-1}},
-\unit{Pa\,m^{-1}}
-\right)^{\mathsf{T}}.\label{eq:state-derivative}
-\end{align}
-The dimensional coordinate is $z\in[0,H]$.
-For normalized height $\zeta=z/H$, the solver uses $d\mathbf y/d\zeta=H\mathbf f$; figures display this normalized coordinate.
-
-\subsubsection{Boundary conditions}
-% M15: mixed boundaries
-Gas-inlet and liquid-inlet specifications define mixed boundary conditions because the phases enter at opposite ends.
-Let $a=0$ denote the vapor inlet and $b=H$ denote the liquid inlet.
-The temperature-state calculation requires seven inlet boundary conditions:
-\begin{align}
-\boldsymbol{\alpha} &= \left[\molarflow^{\vap}_{ \COtwo, a}, \molarflow^{\vap}_{ \HtwoO, a}, \temperature^{\vap}_{ a}, \pressure_{a}\right]
-&& \left(
-2\times\unit{mol\,s^{-1}},
-\unit{K},
-\unit{Pa}
-\right)^{\mathsf{T}}\label{eq:boundary-conditions}\\
-\boldsymbol{\beta} &= \left[\molarflow^{\liq}_{ \COtwo, b}, \molarflow^{\liq}_{ \HtwoO, b}, \temperature^{\liq}_{ b}\right]
-&& \left(
-2\times\unit{mol\,s^{-1}},
-\unit{K}
-\right)^{\mathsf{T}}
-\end{align}
-or equivalently, the boundary residual is
-\begin{align}
-\mathbf{r}(\mathbf{y}) &=
-\begin{pmatrix}
-\mathbf{y}_{\vap}(a)-\boldsymbol{\alpha}\\
-\mathbf{y}_{\liq}(b)-\boldsymbol{\beta}
+\molarflow^{\liq}_{\COtwo}\\ \molarflow^{\liq}_{\HtwoO}\\ \molarflow^{\vap}_{\COtwo}\\ \molarflow^{\vap}_{\HtwoO}\\ \enthalpyflow^{\liq}\\ \enthalpyflow^{\vap}\\ P
 \end{pmatrix}
 =
-\mathbf{0}
-&& \left(
-2\times\unit{mol\,s^{-1}},
-\unit{K},
-\unit{Pa},
-2\times\unit{mol\,s^{-1}},
-\unit{K}
-\right)^{\mathsf{T}}.\label{eq:boundary-residual}
+-\begin{pmatrix}
+a_eA\,j_{\COtwo}\\ a_eA\,j_{\HtwoO}\\ a_eA\,j_{\COtwo}\\ a_eA\,j_{\HtwoO}\\ a_eA\,q\\ a_eA\,q\\ \Delta P'
+\end{pmatrix},\label{eq:conserved-balances}
+\end{equation}
+where $\Delta P'$ is the pressure-drop gradient of \cref{subsec:transport}.
+The liquid enthalpy flow $\enthalpyflow^{\liq}$ is the ePC-SAFT enthalpy of the reacting liquid of nine true species at fixed apparent amounts, so speciation shifts with temperature and composition are included; $\enthalpyflow^{\vap}$ is that of the wet four-species vapor.
+On nodes $z_0<\dots<z_{N-1}$, each cell balance integrates \cref{eq:conserved-balances} with the trapezoidal rule,
+\begin{equation}
+\boldsymbol\Phi_{k+1}-\boldsymbol\Phi_k=\frac{z_{k+1}-z_k}{2}\left(\mathbf S_{k+1}+\mathbf S_k\right),\qquad k=0,\dots,N-2,\label{eq:trapezoidal-balance}
+\end{equation}
+where $\boldsymbol\Phi$ and $\mathbf S$ are the left- and right-hand vectors of \cref{eq:conserved-balances}.
+Because each phase pair shares one source, $\molarflow^{\vap}_i-\molarflow^{\liq}_i$ and $\enthalpyflow^{\vap}-\enthalpyflow^{\liq}$ are constant over every cell, so the discrete equations conserve material and energy exactly.
+
+% M14: algebraic relations
+Five algebraic relations close the nodal states: the holdup equals its correlation, the \COtwo{} flux satisfies the gas-side law of \cref{eq:film-surface} and the film equation, and the water and energy fluxes are
+\begin{align}
+j_{\HtwoO}&=k^{\vap}_{\HtwoO}\left(f^{\vap}_{\HtwoO}-f^{\liq}_{\HtwoO}\right),\\
+q&=U_T\left(T^\vap-T^\liq\right)+j_{\COtwo}\bar H^{\vap}_{\COtwo}+j_{\HtwoO}\bar H^{\vap}_{\HtwoO}.\label{eq:energy-flux}
 \end{align}
+The water flux uses the bulk liquid water fugacity, and $\bar H^{\vap}_i$ are vapor partial molar enthalpies at $T^\vap$, $P$ and $\mathbf y$, so transferred \COtwo{} and water carry vapor-phase enthalpy across the interface.
+No separate reaction heat is added: the heat of absorption appears through the difference between these vapor partial enthalpies and the enthalpy of the reacting liquid.
 
-The specified gas flows are reconstructed from reported dry inputs and water vapor saturated at the gas-inlet temperature and pressure, while liquid flows follow reported mass flow, solvent composition and lean loading.
-Saturation solves equality of the vapor water fugacity with that of pure liquid water at fixed dry-gas proportions, with both phases evaluated by the same PC-SAFT water parameters.
-MEA and inert-gas flows remain constant, and the outlet transferring flows and phase temperatures are calculated rather than imposed.
-
-\subsection{Twelve-state conserved model}\label{subsec:twelve-state}
-% M16: twelve-state states and balances
-The twelve-state model writes the same countercurrent bed as conservative cell balances solved simultaneously at all axial nodes.
-Its states at each node are four apparent component flows, the liquid and gas temperatures, pressure, liquid holdup, the \COtwo{} and water interphase fluxes, the total energy flux and the interface log-loading.
-Seven conserved balances and five algebraic relations close these states.
-Seven boundary equations specify the gas inlet at the bottom and the liquid inlet at the top.
-The phase enthalpies are the ePC-SAFT total enthalpies, the liquid density is the density of the solved reactive state, and pressure falls along the bed through a hydraulic pressure-drop correlation.
-
-% M17: twelve-state film descriptions
-Three descriptions of the liquid film are compared within this model.
-The finite-rate film combines the film conductance along the equilibrium manifold at each axial position with a kinetic resistance from a Hatta-number film solution, using the rate expression of \cref{subsec:transport}.
-Its interfacial \COtwo{} solubility is either the ePC-SAFT Henry coefficient $H_{\mathrm{bulk}}$ or the \NtwoO{}-analogy Henry coefficient of \cref{sec:properties}, which gives four film variants.
-The equilibrium-manifold film assumes chemical equilibrium throughout the film, and the enhancement-factor film uses the conventional enhancement factor of \cref{subsec:transport}.
-All three use nine-point film quadrature.
-
-% M18: twelve-state input basis
-The twelve-state inputs differ from the nine-species inputs.
-They read the reported gas mass flow as wet gas, set the inlet water content from a pure-water vapor-pressure correlation and start from the reported gas-inlet pressure.
-In Case 3C the twelve-state dry-gas flow is therefore about \qty{5}{\percent} lower than the nine-species value.
-Its gas phase uses a separate four-species PC-SAFT parameter set, with a \COtwo{} dispersion energy of \qty{173.44}{K} and a constant \COtwo--water $k_{ij}$ of \num{0.01326}, instead of the published parameters of the nine-species vapor.
-Capture differences between the two models therefore combine differences in model structure and inputs.
+% M15: boundaries and grid
+Seven boundary equations specify the liquid inlet at $z=H$ and the gas inlet at $z=0$:
+\begin{equation}
+\left(\molarflow^{\liq}_{\COtwo},\molarflow^{\liq}_{\HtwoO},T^\liq\right)_{z=H}=\text{liquid feed},\qquad
+\left(\molarflow^{\vap}_{\COtwo},\molarflow^{\vap}_{\HtwoO},T^\vap,P\right)_{z=0}=\text{gas feed}.\label{eq:boundary-conditions}
+\end{equation}
+The outlet flows, temperatures and pressure are calculated rather than imposed.
+The nodes are cosine-clustered toward both ends, $z_k=H[1-\cos(\pi k/(N-1))]/2$, and figures use the normalized height $z/H$.

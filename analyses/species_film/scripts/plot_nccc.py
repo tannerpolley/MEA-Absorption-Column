@@ -50,6 +50,7 @@ def main():
     handles.append(Line2D([], [], label="Measured taps", color="black", marker="D", ls="none", ms=4))
     fig.legend(handles=handles, loc="outside lower center", ncols=3, frameon=False)
     fig.savefig(RUN / "capture_temperature.png", dpi=200)
+    fig.savefig(RUN / "capture_temperature.pdf", metadata={"CreationDate": None})
 
 
 if __name__ == "__main__":

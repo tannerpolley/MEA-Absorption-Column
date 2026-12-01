@@ -64,11 +64,11 @@
     \def\floatpagepagefraction{1}
     \def\textpagefraction{.001}
 
-    \shorttitle{MEA Absorber with ePC-SAFT Bulk Thermodynamics}
+    \shorttitle{MEA Absorber with a Species-Resolved Reactive Film}
     \shortauthors{T. W. Polley and J. D. Hedengren}
 
     % Main title of the paper
-    \title[mode = title]{Rate-Based Modeling of an Aqueous MEA Absorber with Reactive ePC-SAFT Thermodynamics}
+    \title[mode = title]{Rate-Based Modeling of an Aqueous MEA Absorber with a Species-Resolved Reactive Film and ePC-SAFT Thermodynamics}
 
     % Article type for Editorial Manager: Original Research Article.
     \author[1]{Tanner W. Polley}[orcid=0009-0008-5957-4152]
@@ -90,17 +90,17 @@
 
     % Here goes the abstract
     \begin{abstract}
-Electrolyte perturbed-chain statistical associating fluid theory (ePC-SAFT) gives a molecular thermodynamic description of the reactive liquid that can be coupled directly to absorber performance.
-In two steady column models of aqueous monoethanolamine (MEA), ePC-SAFT supplies every bulk-phase thermodynamic property in the column balances: phase and reaction equilibrium among nine liquid species, phase densities, enthalpies and heat capacities, and the \COtwo{} and water fugacities.
-Surface tension, transport, kinetics and packing performance remain correlations, and no thermodynamic parameter is fitted to the seven National Carbon Capture Center (NCCC) cases used for comparison.
-A twelve-state conserved model with a finite-rate reactive film predicts capture with a mean absolute error of \num{3.55} percentage points at 129 axial nodes, against \num{4.52} for an equilibrium-manifold film and \num{7.37} for a conventional enhancement-factor film; the finite-rate film with an \NtwoO{}-analogy Henry coefficient gives \num{3.61} points.
-Every film overpredicts Case 6C, Case 7C capture is not resolved with respect to the axial mesh, and calculated liquid temperatures exceed the Case 7C packing temperatures by up to \qty{24}{K}.
-A nine-species boundary-value-problem (BVP) model with conventional enhancement overpredicts all seven cases, with a mean absolute error of \num{5.86} points; its refined Case 3C capture is \qty{92.91}{\percent} against \qty{89.50}{\percent} observed, mesh refinement changes it by \num{0.005} points, and one coarse solution takes about \qty{17}{s} of BVP wall time.
-In that model the tested \(\pm5\%\) thermodynamic and \(\pm10\%\) transport changes affect capture by at most \num{0.8} and \num{0.3} points, and lean loadings of 0.225 and 0.275 mol \COtwo{} per mol MEA change capture by \num{+2.41} and \num{-3.92} points relative to 0.25.
+This work asks whether resolving molecular and ionic transport in the liquid film improves capture and temperature predictions of a rate-based aqueous monoethanolamine (MEA) absorber whose bulk thermodynamics come from electrolyte perturbed-chain statistical associating fluid theory (ePC-SAFT).
+A species-resolved reactive film couples Nernst--Planck transport of eight solutes at zero current with finite-rate carbamate and bicarbonate formation whose equilibrium limit is the ePC-SAFT reaction equilibrium, and it is solved simultaneously with the conserved column balances.
+One forward-rate multiplier, 0.590, is fitted to independent wetted-wall flux slopes, and no parameter is fitted to the seven National Carbon Capture Center (NCCC) cases used for comparison.
+Against the reduced finite-rate film with the ePC-SAFT Henry coefficient, the species-resolved film lowers the mean absolute capture error from \num{3.85} to \num{3.34} percentage points, and an equilibrium-manifold film and an enhancement-factor film give \num{4.69} and \num{6.88} points.
+The improvement comes with poorer agreement elsewhere: the liquid-temperature root-mean-square error rises from \qty{8.57}{K} to \qty{9.20}{K}, Case 6C capture is overpredicted by \num{12.5} points, and the upper Case 7C packing temperatures are overpredicted by up to \qty{26}{K}.
+Over the sampled rich wetted-wall solutions the predicted equilibrium \COtwo{} pressure lies \qtyrange{30}{65}{\percent} below the measurements.
+The fitted multiplier varies with loading, and with it fixed, the specified joint perturbation of the ion mobilities moves Case 3C capture by \num{3.2} points.
     \end{abstract}
 
     \begin{keywords}
-        Post-combustion \COtwo{} capture \sep MEA absorption \sep Boundary-value problems \sep Reactive film \sep Sensitivity analysis \sep ePC-SAFT \sep Fugacity driving force
+        Post-combustion \COtwo{} capture \sep MEA absorption \sep Reactive film \sep Nernst--Planck transport \sep Wetted-wall calibration \sep ePC-SAFT \sep Sensitivity analysis
     \end{keywords}
 
     \maketitle

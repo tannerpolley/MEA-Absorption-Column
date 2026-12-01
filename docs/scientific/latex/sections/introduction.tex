@@ -42,12 +42,15 @@ This offers a route to reducing additional mixture-specific binary fitting when 
 
 % I5: scientific value of connecting thermodynamics to column response
 Column evaluation connects these thermodynamic choices to the quantities needed for absorber design: capture, axial temperature and response to operating conditions.
-Bulk speciation and fugacity profiles expose how the reactive EOS supplies the driving force, comparison of interfacial film descriptions with the same bulk thermodynamics isolates the transfer model, and separate thermodynamic and transport perturbations show how each set of inputs affects the coupled prediction.
-Comparisons with measured capture and packing temperatures then assess that connection at the process scale.
-Together with numerical refinement and measured computational cost, this provides a basis for developing predictive transfer models and testing thermodynamic parameter reuse in process calculations.
+The liquid film is where the reactive thermodynamics meets transport.
+An enhancement factor or a reduced reaction--diffusion approximation represents the film through bulk concentrations with lumped transport and kinetics, without resolving the individual ionic fluxes \cite{Gaspar2015,allanJacobianbasedModelDiagnostics2025a}.
+A rate-based ePC-SAFT absorber with conventional reaction enhancement represents the film in this way \cite{polleyReactiveEPCSAFTModeling2026}.
+A film that resolves the molecular and ionic species with finite-rate kinetics \cite{Putta2016,Luo2015} and evaluates its equilibrium limit with the same equation of state removes that approximation, but it needs ionic mobilities and kinetics on a basis consistent with the thermodynamics.
+Such a film can be compared with reduced films in the same column.
+The comparison evaluates complete film models on common bulk thermodynamics and column conditions, and measured capture and packing temperatures assess the result at the process scale.
 
 % I6: objective and reading order
-Two column models are evaluated against seven National Carbon Capture Center (NCCC) one-bed cases.
-A twelve-state conserved model compares three liquid-film descriptions, one of them with two interfacial \COtwo{} solubilities, on four axial meshes and locates the minimum Case 3C solvent flow for \qty{90}{\percent} capture.
-A nine-species boundary-value-problem (BVP) model with conventional reaction enhancement \cite{polleyReactiveEPCSAFTModeling2026}, evaluated here with ePC-SAFT bulk-phase properties, carries a paired Case 3C refinement, a property-source comparison, thermodynamic and transport sensitivity studies and discrete changes in solvent flow, lean loading and inlet temperature.
-Computational cost is measured for the coarse nine-species Case 3C calculation.
+This work places a species-resolved reactive film in a conserved MEA absorber model in which ePC-SAFT supplies every bulk-phase thermodynamic property.
+The film resolves eight solutes with Nernst--Planck transport, finite-rate carbamate and bicarbonate formation and an equilibrium limit fixed by the ePC-SAFT reaction equilibrium, and one forward-rate multiplier is fitted to independent wetted-wall fluxes.
+Its capture and temperature predictions for seven National Carbon Capture Center (NCCC) one-bed cases are compared with those of reduced finite-rate, equilibrium-manifold and enhancement-factor films in the same column.
+Case 3C studies with the reduced finite-rate film quantify operating, thermodynamic, transport and feed-basis sensitivities, and the equilibrium-manifold film locates the minimum Case 3C solvent flow for \qty{90}{\percent} capture.

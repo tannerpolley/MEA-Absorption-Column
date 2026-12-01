@@ -1,29 +1,26 @@
 \section{Conclusions}
-% C1: coupled formulation and physical evaluation
-Two column models couple five-reaction, nine-species liquid equilibrium to nonisothermal MEA absorber balances, with ePC-SAFT supplying every bulk-phase thermodynamic property in those balances.
-The liquid uses the MEA parameter set of the authors' amine-thermodynamics study.
-In the nine-species model the wet vapor uses published four-species PC-SAFT parameters, a reduced vapor composition gives the \COtwo{} fugacity coefficient, and the \NtwoO{}-analogy Henry correlation only generates the starting profile.
-Surface tension, transport, kinetics and packing performance remain correlations, and no thermodynamic parameter is fitted to the seven NCCC one-bed cases, so the capture and temperature comparisons are predictions.
+% C1: seven-case result
+With one forward-rate multiplier, 0.590, fitted to independent wetted-wall slopes and no parameter fitted to the seven NCCC one-bed cases, the species-resolved film lowers the mean absolute capture error from \num{3.85} to \num{3.34} percentage points relative to the reduced finite-rate film with the ePC-SAFT Henry coefficient.
+Its mean signed error rises from \num{+0.99} to \num{+2.27} points, and its temperature agreement is poorer.
+The film supplies the liquid-side \COtwo{} flux through Nernst--Planck transport of eight solutes, finite-rate carbamate and bicarbonate formation and an equilibrium limit fixed by the ePC-SAFT reaction equilibrium, in a conserved absorber model in which ePC-SAFT supplies every bulk-phase thermodynamic property.
 
-% C2: twelve-state film comparison
-In the twelve-state conserved model, the finite-rate film with the ePC-SAFT Henry coefficient predicts capture with a mean absolute error of \num{3.55} percentage points at 129 axial nodes, against \num{4.52} for the equilibrium-manifold film and \num{7.37} for the enhancement-factor film.
-With the \NtwoO{}-analogy Henry coefficient the finite-rate film gives \num{3.61} points, so these cases do not distinguish the two Henry coefficients.
-Every film overpredicts Case 6C, Case 7C capture is not resolved with respect to the axial mesh, and the calculated liquid temperatures exceed the Case 7C packing temperatures by up to \qty{24}{K}.
+% C2: seven-case comparison
+The equilibrium-manifold and enhancement-factor films give mean absolute errors of \num{4.69} and \num{6.88} points.
+Relative to the reduced finite-rate film, the species-resolved film improves the capture error in six of the seven cases, raises the Case 6C overprediction to \num{12.47} points and increases the packing-temperature errors to \qty{9.20}{K} for the liquid and \qty{10.40}{K} for the vapor.
+In Case 7C the reduced finite-rate and species-resolved films calculate liquid temperatures \qtyrange{17}{26}{K} too high.
+All tested films overpredict the four upper taps, and the cause of the discrepancy remains unresolved.
 
-% C3: nine-species numerical behavior and property sources
-The nine-species BVP model with conventional enhancement overpredicts all seven cases, with a mean absolute error of \num{5.86} percentage points.
-Its refined Case 3C calculation predicts \qty{92.91}{\percent} capture against \qty{89.50}{\percent} observed; mesh refinement changes capture by \num{0.005} points, and one coarse solution requires about \qty{17}{s} of BVP wall time.
-Compared with empirical density and enthalpy correlations, the ePC-SAFT properties change capture by at most \num{0.86} points and slightly lower the packing-temperature errors, so these cases do not distinguish the two property sources.
+% C3: conditional inputs and limitations
+The fitted multiplier varies with loading.
+At \qty{333.15}{K} and loading 0.496 the frozen fit underpredicts the measured slope by \qty{45.0}{\percent}, and the highest sampled multiplier, 30, still underpredicts it by \qty{35.4}{\percent}.
+Over the sampled rich wetted-wall solutions the predicted equilibrium \COtwo{} pressure lies \qtyrange{30}{65}{\percent} below the measurements, and with $\kappa$ fixed the specified joint ion-mobility perturbation moves Case 3C capture by \num{3.18} points.
+This mobility response is more than a hundred times the largest discretization effect on capture.
 
-% C4: thermodynamic, transport and operating insights
-The MEA--water interaction produces the largest capture response among the tested thermodynamic inputs, at most \num{0.8} points, and the liquid-side transfer coefficient the largest among the transport inputs, at most \num{0.3} points; both are much smaller than the \num{3.40}-point Case 3C error.
-Lean loadings of 0.225 and 0.275 mol \COtwo{} per mol MEA change capture by \num{+2.41} and \num{-3.92} points relative to 0.25, identifying solvent loading as the most influential operating variable under the tested conditions.
-The enhancement and MEA diffusivity correlations are used beyond their source ranges in these calculations.
+% C4: Case 3C sensitivity and design
+In Case 3C, lean loading has the largest operating effect, \num{+4.81} and \num{-6.20} points for loadings 0.225 and 0.275, and the liquid-side transfer coefficient and the MEA--water interaction have the largest transport and thermodynamic effects, up to \num{1.87} and \num{1.06} points.
+Reading the reported gas flow as dry rather than wet mass lowers capture by up to \num{1.83} points, comparable with the differences between films.
+With the equilibrium-manifold film, the minimum Case 3C solvent flow for \qty{90}{\percent} capture is \qty{101.68}{\percent} of the reference flow.
 
 % C5: contribution and forward program
-The minimum Case 3C solvent flow for \qty{90}{\percent} capture from the twelve-state model is not mesh-independent: its reduction below the reference flow falls from \qty{7.37}{\percent} at 17 nodes to \qty{0.35}{\percent} at 129 nodes, so at the finest mesh the reference flow is close to the minimum.
+Rich-solvent equilibrium measurements and ionic diffusivities measured in loaded MEA would constrain two inputs that affect the predicted capture.
 A direct comparison of ePC-SAFT and eNRTL and tests with other amines would evaluate how thermodynamic parameter reuse contributes to solvent selection and absorber design.
-
-\clearpage
-\nolinenumbers
-\raggedbottom

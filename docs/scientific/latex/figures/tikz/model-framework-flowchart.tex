@@ -1,25 +1,25 @@
 \begin{tikzpicture}[node distance=6mm and 9mm]
   \node[cse stage] (state) {Phase state};
   \node[cse detail,right=of state] (state-detail)
-    {Flows, apparent composition, temperatures and pressure};
+    {Flows, temperatures, pressure, holdup, interfacial fluxes and film state};
   \node[cse stage,below=12mm of state] (thermo) {Reactive liquid state};
   \node[cse detail,right=of thermo] (thermo-detail)
     {Five reactions and EOS activities give nine species, density, enthalpy and liquid CO$_2$ and water fugacities};
   \node[cse stage,below=12mm of thermo] (vapor) {Vapor state};
   \node[cse detail,right=of vapor] (vapor-detail)
-    {Reduced CO$_2$/trace-MEA/water EOS $\phi^v$ with wet-gas $y_{\mathrm{CO_2}}$; wet-gas EOS water fugacity, density and enthalpy};
+    {Wet four-species EOS CO$_2$ and water fugacities, density, enthalpy and heat capacity};
   \node[cse stage,below=12mm of vapor] (properties) {Transport properties};
   \node[cse detail,right=of properties] (properties-detail)
-    {Surface tension, viscosity, diffusivities and heat-transfer coefficient from correlations};
-  \node[cse stage,below=12mm of properties] (transport) {Interphase sources};
+    {Surface tension, viscosity, diffusivities, heat-transfer coefficient and pressure drop from correlations};
+  \node[cse stage,below=12mm of properties] (transport) {Film and interphase sources};
   \node[cse detail,right=of transport] (transport-detail)
-    {Conventional enhancement, fixed-bulk-activity film resistance, mass and heat transfer};
-  \node[cse stage,below=12mm of transport] (balances) {Column balances};
+    {Species-resolved or comparison film gives the CO$_2$ flux; gas-side water and heat transfer};
+  \node[cse stage,below=12mm of transport] (balances) {Cell balances};
   \node[cse detail,right=of balances] (balances-detail)
-    {Component-flow and temperature derivatives with mixed inlet boundaries};
-  \node[cse solver,below=12mm of balances] (solver) {Collocation update};
+    {Trapezoidal conserved balances, algebraic closures and inlet equations};
+  \node[cse solver,below=12mm of balances] (solver) {IPOPT update};
   \node[cse detail,right=of solver] (solver-detail)
-    {Update axial states and mesh using differential and boundary residuals};
+    {Update all nodal and film states simultaneously from the scaled residuals};
   \foreach \from/\to in {state/thermo,thermo/vapor,vapor/properties,properties/transport,transport/balances,balances/solver}
     \draw[cse arrow] (\from) -- (\to);
   \foreach \name in {state,thermo,vapor,properties,transport,balances,solver}
