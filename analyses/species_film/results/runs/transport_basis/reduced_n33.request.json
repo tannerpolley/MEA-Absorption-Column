@@ -1,0 +1,33 @@
+{
+  "preset": "twelve_state_conserved",
+  "case": {
+    "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json"
+  },
+  "dependencies": {
+    "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+    "transport_input": "analyses/species_film/results/runs/three_c_fit_a/transport.json"
+  },
+  "numerics": {
+    "method": "trapezoidal",
+    "solver_settings": {
+      "nodes": 33,
+      "quadrature_points": 9,
+      "tolerance": 1e-07,
+      "max_iterations": 60,
+      "liquid_density_source": "solved_state",
+      "end_clustering": 1.0
+    }
+  },
+  "initialization": {
+    "values": {}
+  },
+  "execution": {
+    "output_dir": "analyses/species_film/results/runs/transport_basis/reduced_n33",
+    "wall_limit_s": 360,
+    "threads": 1
+  },
+  "model": {
+    "film_model": "finite_rate_film",
+    "henry_basis": "epcsaft_free_co2"
+  }
+}

@@ -499,14 +499,18 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
         settings["nodes"] = direct_nodes
     override_keys = {"reactive_loading_anchor", "reactive_max_log_loading_step", "reactive_max_loading_steps", "end_clustering", "liquid_density_source"}
     override_keys.update({"liquid_viscosity_multiplier", "liquid_co2_diffusivity_multiplier", "liquid_co2_transfer_multiplier"})
+    override_keys.update({"film_cells", "film_rate_multiplier", "film_mobility_power"})
     unknown = set(settings) - set(defaults) - override_keys - homotopy
     if unknown:
         raise ConfigurationError(f"Unknown or irrelevant conserved solver settings: {sorted(unknown)}")
     resolved = dict(defaults)
     resolved.update(settings)
-    integer_keys = {"nodes", "quadrature_points", "max_iterations", "max_nodes", "reactive_max_loading_steps"}
+    integer_keys = {"nodes", "quadrature_points", "max_iterations", "max_nodes", "reactive_max_loading_steps", "film_cells"}
     for key, value in resolved.items():
-        if key == "liquid_density_source":
+        if key == "film_mobility_power":
+            if isinstance(value, bool) or value not in (-1, 0, 1):
+                raise ConfigurationError("film_mobility_power must be -1, 0 or 1")
+        elif key == "liquid_density_source":
             if value not in ("solved_state", "correlation"):
                 raise ConfigurationError("liquid_density_source must be solved_state or correlation")
         elif key in integer_keys:
@@ -667,10 +671,10 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
     case = _case(case_values)
     if preset == TWELVE_PRESET:
         film_model = model_values.get("film_model", "equilibrium_manifold")
-        if film_model not in {"equilibrium_manifold", "enhancement_reference", "finite_rate_film"}:
+        if film_model not in {"equilibrium_manifold", "enhancement_reference", "finite_rate_film", "species_film"}:
             raise ConfigurationError(
                 "twelve_state_conserved model.film_model must be "
-                "'equilibrium_manifold', 'enhancement_reference', or 'finite_rate_film'"
+                "'equilibrium_manifold', 'enhancement_reference', 'finite_rate_film', or 'species_film'"
             )
         if film_model == "enhancement_reference" and dependencies.mobility_law is not None:
             raise ConfigurationError(
@@ -690,14 +694,14 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
                 dependencies,
                 dataset=dependencies.dataset or _REACTIVE_DATASET,
                 mobility_law=(dependencies.mobility_law or "harmonic_mean_onsager_v1")
-                if film_model != "enhancement_reference" else None,
+                if film_model not in ("enhancement_reference", "species_film") else None,
                 thermal_reference=dependencies.thermal_reference or f"{_REACTIVE_DATASET}/ideal-gas-thermochemistry.json",
                 references=dependencies.references or (
                     f"{_NEUTRAL_VAPOR_DATASET}/parameters.json",
                     f"{_REACTIVE_DATASET}/ideal-gas-thermochemistry.json",
                 ),
             )
-            if film_model != "enhancement_reference" and dependencies.mobility_law != "harmonic_mean_onsager_v1":
+            if film_model not in ("enhancement_reference", "species_film") and dependencies.mobility_law != "harmonic_mean_onsager_v1":
                 raise ConfigurationError("twelve_state_conserved requires mobility_law='harmonic_mean_onsager_v1'")
             if len(dependencies.references) != 2:
                 raise ConfigurationError("twelve_state_conserved requires neutral-vapor parameter and reference assets")
@@ -782,6 +786,17 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             raise SolventRefusal('Numerical quadrature/density selection disagrees with declared inputs')
         if any(k.startswith('reactive_') for k in supplied) or set(init_payload) - {'retained_profile'}:
             raise ConfigurationError('Declared continuation/initialization policy cannot be overridden')
+    if preset == TWELVE_PRESET:
+        supplied = numerics.as_dict()["solver_settings"]
+        film_keys = {k for k in supplied if k.startswith("film_")}
+        if film_model == "species_film":
+            if (numerics.method != "trapezoidal" or design or dependencies.mobility_law
+                    or "source_homotopy_initial_step" in supplied):
+                raise ConfigurationError("Species film requires a matched native MEA trapezoidal column")
+            if not {"film_cells", "film_rate_multiplier"} <= film_keys or "retained_profile" not in init_payload:
+                raise ConfigurationError("Species film requires film cells, a frozen rate multiplier, and a matched reduced profile")
+        elif film_keys:
+            raise ConfigurationError("Species film settings require model.film_model=species_film")
     default_policy = "case_declared_native_inputs" if preset == TWELVE_PRESET else "legacy_capture_temperature_guesses"
     policy = init_values.get("policy", default_policy)
     if preset == TWELVE_PRESET:

@@ -1,0 +1,711 @@
+{
+  "study": "Fit-A MEA Case 3C, #113",
+  "measured_capture_percent": 89.5,
+  "reduced_reference_capture_percent_129_nodes": 86.82558925332377,
+  "reduced_reference": "analyses/nccc_validation/results/runs/issue109_twelve_state/summary.json",
+  "liquid_temperature_tap_z_over_h": [
+    0.0,
+    0.1999999999999999,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "reported_temperature_K": [
+    330.15,
+    333.95,
+    341.85,
+    346.85,
+    348.04999999999995
+  ],
+  "runs": {
+    "reduced_n33": {
+      "path": "analyses/species_film/results/runs/three_c_fit_a/reduced_n33/attempt.json",
+      "axial_nodes": 33,
+      "cells": null,
+      "capture_percent": 86.82523737348902,
+      "error_vs_measured_pp": -2.674762626510983,
+      "difference_vs_reduced_129_pp": -0.0003518798347528218,
+      "liquid_temperature_K": [
+        324.07463414412894,
+        339.6241681512003,
+        344.5795057691858,
+        347.5528501724101,
+        349.3487435341882
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        339.0795048028918,
+        344.28059268885056,
+        347.36248974675266,
+        349.23814177909014
+      ],
+      "scaled_residual_inf": 1.0940918235709436e-09,
+      "iterations": 10,
+      "runtime_s": 109.48173149099966,
+      "solve_s": 104.466775576,
+      "constraint_jacobian_s": 65.713511698,
+      "constraint_values_s": 38.721227922000004,
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "physical_certificate_passed": true
+    },
+    "reduced_n65": {
+      "path": "analyses/species_film/results/runs/three_c_fit_a/reduced_n65/attempt.json",
+      "axial_nodes": 65,
+      "cells": null,
+      "capture_percent": 86.82551015406935,
+      "error_vs_measured_pp": -2.674489845930651,
+      "difference_vs_reduced_129_pp": -7.909925442106669e-05,
+      "liquid_temperature_K": [
+        324.0841638369182,
+        339.6364168459862,
+        344.5759148441243,
+        347.55154237921136,
+        349.3508858823809
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        339.0926846908524,
+        344.27646859243725,
+        347.36101029242604,
+        349.240346728188
+      ],
+      "scaled_residual_inf": 1.1808749412520543e-10,
+      "iterations": 10,
+      "runtime_s": 217.8010947210023,
+      "solve_s": 210.553141759,
+      "constraint_jacobian_s": 130.055096813,
+      "constraint_values_s": 80.457745953,
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "physical_certificate_passed": true
+    },
+    "species_n33_m24": {
+      "path": "analyses/species_film/results/runs/three_c_fit_a/species_n33_m24/attempt.json",
+      "axial_nodes": 33,
+      "cells": 24,
+      "capture_percent": 89.0119692589668,
+      "error_vs_measured_pp": -0.48803074103319943,
+      "difference_vs_reduced_129_pp": 2.1863800056430307,
+      "liquid_temperature_K": [
+        324.46794331536745,
+        341.2059351667125,
+        346.25636401308304,
+        348.7354306270939,
+        349.88716921164166
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.6158369178477,
+        345.9717941677245,
+        348.5940567162879,
+        349.8238007543268
+      ],
+      "scaled_residual_inf": 5.20804536281918e-09,
+      "iterations": 5,
+      "runtime_s": 50.019337503003044,
+      "solve_s": 43.952790772,
+      "constraint_jacobian_s": 38.890356688,
+      "constraint_values_s": 4.817738864999999,
+      "limited_wall_s": 450.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_charge": 3.224650524482445e-12,
+        "scaled_current_inf": 1.7273124140751655e-17,
+        "scaled_element_flux_defect_inf": 6.687385530024481e-10,
+        "scaled_omitted_balance_inf": 6.336952222451648e-10
+      },
+      "reduced_seed_s": 109.48173149099966,
+      "preparation_s": 2.4903345559978334,
+      "film_initialization_s": 1.9564573359966744,
+      "end_to_end_with_seed_s": 159.5010689940027,
+      "cost_ratio_at_matched_nodes": 1.4568738256310374,
+      "engine_liquid_linear_solver": "ma57",
+      "pressure_state_cache": {
+        "currsize": 4096,
+        "hits": 70356,
+        "maxsize": 4096,
+        "misses": 5148
+      },
+      "film_callback_actions": {
+        "failed": 0,
+        "returned": 84942,
+        "started": 84942,
+        "wall_s": 29.561682392159128
+      }
+    },
+    "species_n33_m96": {
+      "path": "analyses/species_film/results/runs/three_c_fit_a/species_n33_m96/attempt.json",
+      "axial_nodes": 33,
+      "cells": 96,
+      "capture_percent": 89.0830093600005,
+      "error_vs_measured_pp": -0.41699063999949715,
+      "difference_vs_reduced_129_pp": 2.257420106676733,
+      "liquid_temperature_K": [
+        324.4689232269822,
+        341.21507258400374,
+        346.27131969728146,
+        348.7503719681303,
+        349.8977096631627
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.62436750426144,
+        345.98644082601106,
+        348.609184095269,
+        349.8347449717407
+      ],
+      "scaled_residual_inf": 3.2590388999724527e-08,
+      "iterations": 5,
+      "runtime_s": 116.8931299859978,
+      "solve_s": 110.063976254,
+      "constraint_jacobian_s": 100.994800232,
+      "constraint_values_s": 8.066509335,
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_charge": 3.2315851652279673e-12,
+        "scaled_current_inf": 1.7345994433687564e-17,
+        "scaled_element_flux_defect_inf": 3.6415058730397024e-09,
+        "scaled_omitted_balance_inf": 3.3222949215802207e-09
+      },
+      "reduced_seed_s": 109.48173149099966,
+      "preparation_s": 2.6767609449998417,
+      "film_initialization_s": 2.343997969001066,
+      "end_to_end_with_seed_s": 226.37486147699747,
+      "cost_ratio_at_matched_nodes": 2.0676952985129526,
+      "engine_liquid_linear_solver": "ma57",
+      "pressure_state_cache": {
+        "currsize": 4096,
+        "hits": 265188,
+        "maxsize": 4096,
+        "misses": 19404
+      },
+      "film_callback_actions": {
+        "failed": 0,
+        "returned": 320166,
+        "started": 320166,
+        "wall_s": 93.33144925521265
+      }
+    },
+    "species_n33_m192": {
+      "path": "analyses/species_film/results/runs/three_c_fit_a/species_n33_m192/attempt.json",
+      "axial_nodes": 33,
+      "cells": 192,
+      "capture_percent": 89.08654491823313,
+      "error_vs_measured_pp": -0.4134550817668696,
+      "difference_vs_reduced_129_pp": 2.2609556649093605,
+      "liquid_temperature_K": [
+        324.46897189316303,
+        341.2155282336204,
+        346.2720665691875,
+        348.7511180144988,
+        349.8982349669041
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.62479282570195,
+        345.98717221524157,
+        348.6099394873169,
+        349.8352905144053
+      ],
+      "scaled_residual_inf": 7.583158993003429e-08,
+      "iterations": 5,
+      "runtime_s": 263.2468820219983,
+      "solve_s": 243.655901956,
+      "constraint_jacobian_s": 223.665376921,
+      "constraint_values_s": 15.523945579000001,
+      "limited_wall_s": 600.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_charge": 3.181685213866966e-12,
+        "scaled_current_inf": 2.268474329479609e-17,
+        "scaled_element_flux_defect_inf": 5.521620943239516e-09,
+        "scaled_omitted_balance_inf": 6.540102927191762e-09
+      },
+      "reduced_seed_s": 109.48173149099966,
+      "preparation_s": 5.0030014229996596,
+      "film_initialization_s": 4.507999261997611,
+      "end_to_end_with_seed_s": 372.728613512998,
+      "cost_ratio_at_matched_nodes": 3.4044822678351543,
+      "engine_liquid_linear_solver": "ma57",
+      "pressure_state_cache": {
+        "currsize": 4096,
+        "hits": 422532,
+        "maxsize": 4096,
+        "misses": 140844
+      },
+      "film_callback_actions": {
+        "failed": 0,
+        "returned": 633798,
+        "started": 633798,
+        "wall_s": 221.54454157353393
+      }
+    },
+    "species_n65_m96": {
+      "path": "analyses/species_film/results/runs/three_c_fit_a/species_n65_m96/attempt.json",
+      "axial_nodes": 65,
+      "cells": 96,
+      "capture_percent": 89.08542634582048,
+      "error_vs_measured_pp": -0.4145736541795202,
+      "difference_vs_reduced_129_pp": 2.25983709249671,
+      "liquid_temperature_K": [
+        324.4798938700449,
+        341.2339834833027,
+        346.2707279724054,
+        348.7485753517387,
+        349.8965401733565
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.6442534493089,
+        345.9854120824259,
+        348.60735160649153,
+        349.83370055928884
+      ],
+      "scaled_residual_inf": 2.983643815602747e-08,
+      "iterations": 5,
+      "runtime_s": 268.6150924600006,
+      "solve_s": 251.877579695,
+      "constraint_jacobian_s": 231.350514471,
+      "constraint_values_s": 18.166922341,
+      "limited_wall_s": 540.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_charge": 3.2143486849251233e-12,
+        "scaled_current_inf": 1.8320567311637347e-17,
+        "scaled_element_flux_defect_inf": 2.9587737293793143e-09,
+        "scaled_omitted_balance_inf": 2.6444759538959933e-09
+      },
+      "reduced_seed_s": 217.8010947210023,
+      "preparation_s": 4.995349271001032,
+      "film_initialization_s": 4.657056111998827,
+      "end_to_end_with_seed_s": 486.4161871810029,
+      "cost_ratio_at_matched_nodes": 2.2333046020916,
+      "engine_liquid_linear_solver": "ma57",
+      "pressure_state_cache": {
+        "currsize": 4096,
+        "hits": 420420,
+        "maxsize": 4096,
+        "misses": 140140
+      },
+      "film_callback_actions": {
+        "failed": 0,
+        "returned": 630630,
+        "started": 630630,
+        "wall_s": 220.44448243247462
+      }
+    },
+    "species_n33_m96_convection": {
+      "path": "analyses/species_film/results/runs/three_c_fit_a/species_n33_m96_convection/attempt.json",
+      "axial_nodes": 33,
+      "cells": 96,
+      "capture_percent": 88.96552076702858,
+      "error_vs_measured_pp": -0.534479232971421,
+      "difference_vs_reduced_129_pp": 2.139931513704809,
+      "liquid_temperature_K": [
+        324.55823811556957,
+        341.3862623842859,
+        346.40419379931944,
+        348.82106659847665,
+        349.91895367111533
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.7956140085461,
+        346.12356352681047,
+        348.68465130299484,
+        349.8591912591752
+      ],
+      "scaled_residual_inf": 1.841188197418916e-08,
+      "iterations": 5,
+      "runtime_s": 126.17727651200039,
+      "solve_s": 118.967459819,
+      "constraint_jacobian_s": 110.04350571199998,
+      "constraint_values_s": 8.005648932000001,
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_charge": 3.741171319294749e-12,
+        "scaled_current_inf": 1.1452971656595012e-16,
+        "scaled_element_flux_defect_inf": 2.730195810784383e-09,
+        "scaled_omitted_balance_inf": 2.5273425899757945e-09
+      },
+      "reduced_seed_s": 109.48173149099966,
+      "preparation_s": 2.7824593010009266,
+      "film_initialization_s": 2.459003826996195,
+      "end_to_end_with_seed_s": 235.65900800300005,
+      "cost_ratio_at_matched_nodes": 2.1524961725908875,
+      "engine_liquid_linear_solver": "ma57",
+      "pressure_state_cache": {
+        "currsize": 4096,
+        "hits": 265188,
+        "maxsize": 4096,
+        "misses": 19404
+      },
+      "film_callback_actions": {
+        "failed": 0,
+        "returned": 320166,
+        "started": 320166,
+        "wall_s": 100.53724141900966
+      }
+    },
+    "species_n33_m96_ions_lower": {
+      "path": "analyses/species_film/results/runs/three_c_fit_a/species_n33_m96_ions_lower/attempt.json",
+      "axial_nodes": 33,
+      "cells": 96,
+      "capture_percent": 87.09410991611337,
+      "error_vs_measured_pp": -2.405890083886632,
+      "difference_vs_reduced_129_pp": 0.26852066278959796,
+      "liquid_temperature_K": [
+        324.3611953338867,
+        340.68586154615457,
+        345.62728773260574,
+        348.2180176808884,
+        349.5672147052639
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.11632667193896,
+        345.34368198264303,
+        348.0633173155049,
+        349.4883428833255
+      ],
+      "scaled_residual_inf": 3.5548373759977725e-08,
+      "iterations": 6,
+      "runtime_s": 145.91015965000042,
+      "solve_s": 136.977351273,
+      "constraint_jacobian_s": 125.82417184800002,
+      "constraint_values_s": 10.144884751,
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_charge": 2.7193406277481905e-13,
+        "scaled_current_inf": 3.835955040621017e-17,
+        "scaled_element_flux_defect_inf": 3.974576909378053e-09,
+        "scaled_omitted_balance_inf": 1.0460879982890568e-08
+      },
+      "reduced_seed_s": 109.48173149099966,
+      "preparation_s": 3.7647094140011177,
+      "film_initialization_s": 3.245551110998349,
+      "end_to_end_with_seed_s": 255.3918911410001,
+      "cost_ratio_at_matched_nodes": 2.332735221327729,
+      "engine_liquid_linear_solver": "ma57",
+      "pressure_state_cache": {
+        "currsize": 4096,
+        "hits": 307230,
+        "maxsize": 4096,
+        "misses": 22638
+      },
+      "film_callback_actions": {
+        "failed": 0,
+        "returned": 371910,
+        "started": 371910,
+        "wall_s": 116.73787882612669
+      }
+    },
+    "species_n33_m96_ions_upper": {
+      "path": "analyses/species_film/results/runs/three_c_fit_a/species_n33_m96_ions_upper/attempt.json",
+      "axial_nodes": 33,
+      "cells": 96,
+      "capture_percent": 89.79569613084246,
+      "error_vs_measured_pp": 0.29569613084245816,
+      "difference_vs_reduced_129_pp": 2.9701068775186883,
+      "liquid_temperature_K": [
+        324.5214312603012,
+        341.4702531719592,
+        346.56589652735215,
+        348.9708479474675,
+        350.01805959356545
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.8697207730017,
+        346.2821394512696,
+        348.8373726433122,
+        349.9624405288202
+      ],
+      "scaled_residual_inf": 1.781413688903426e-08,
+      "iterations": 6,
+      "runtime_s": 139.77404913200007,
+      "solve_s": 133.157296597,
+      "constraint_jacobian_s": 122.70226513100002,
+      "constraint_values_s": 9.424457942,
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_charge": 2.1957340556736666e-15,
+        "scaled_current_inf": 1.7342804914785075e-17,
+        "scaled_element_flux_defect_inf": 4.832463694759691e-09,
+        "scaled_omitted_balance_inf": 3.2266652436968533e-09
+      },
+      "reduced_seed_s": 109.48173149099966,
+      "preparation_s": 2.6173481000005268,
+      "film_initialization_s": 2.2977359329997853,
+      "end_to_end_with_seed_s": 249.25578062299974,
+      "cost_ratio_at_matched_nodes": 2.2766883317285744,
+      "engine_liquid_linear_solver": "ma57",
+      "pressure_state_cache": {
+        "currsize": 4096,
+        "hits": 307230,
+        "maxsize": 4096,
+        "misses": 22638
+      },
+      "film_callback_actions": {
+        "failed": 0,
+        "returned": 371910,
+        "started": 371910,
+        "wall_s": 113.28052100521018
+      }
+    }
+  },
+  "preliminary_runs_using_n2o_henry_reference_grading": {
+    "species_n65_m24_a4": {
+      "path": "analyses/species_film/results/runs/three_c/species_n65_m24_a4/attempt.json",
+      "axial_nodes": 65,
+      "cells": 24,
+      "capture_percent": 89.0142565577776,
+      "error_vs_measured_pp": -0.4857434422224003,
+      "difference_vs_reduced_129_pp": 2.18866730445383,
+      "liquid_temperature_K": [
+        324.47896750885616,
+        341.22501208092064,
+        346.2558549557357,
+        348.7336200376946,
+        349.88595999453605
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.6358888454923,
+        345.9708564948745,
+        348.5922162793405,
+        349.8227163233331
+      ],
+      "scaled_residual_inf": 6.766878611351043e-09,
+      "iterations": 6,
+      "runtime_s": 106.31931243299914,
+      "solve_s": 99.989667892,
+      "constraint_jacobian_s": 88.89299610399999,
+      "constraint_values_s": 10.625212928,
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_omitted_balance_inf": 7.737267480477615e-10,
+        "scaled_charge": 2.5474679497298383e-13,
+        "scaled_current_inf": 1.9577368869010624e-17,
+        "scaled_element_flux_defect_inf": 7.735861841003961e-10
+      },
+      "certificate_replay": "analyses/species_film/results/runs/three_c/species_n65_m24_a4/certification.json"
+    },
+    "species_n33_m48": {
+      "path": "analyses/species_film/results/runs/three_c/species_n33_m48/attempt.json",
+      "axial_nodes": 33,
+      "cells": 48,
+      "capture_percent": 89.0688047983866,
+      "error_vs_measured_pp": -0.43119520161340574,
+      "difference_vs_reduced_129_pp": 2.2432155450628244,
+      "liquid_temperature_K": [
+        324.46874292420904,
+        341.21329795045597,
+        346.26836569699356,
+        348.74739194777834,
+        349.895597894185
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.62271356344286,
+        345.9835508088022,
+        348.6061687593216,
+        349.8325527848022
+      ],
+      "scaled_residual_inf": 1.3447032051833501e-08,
+      "iterations": 6,
+      "runtime_s": 96.75541338999756,
+      "solve_s": 91.528151352,
+      "constraint_jacobian_s": 83.878585502,
+      "constraint_values_s": 7.114623515,
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_omitted_balance_inf": 1.3179569933276898e-09,
+        "scaled_charge": 1.2807583944174535e-15,
+        "scaled_current_inf": 1.7808345810685342e-17,
+        "scaled_element_flux_defect_inf": 1.3785212954489754e-09
+      },
+      "certificate_replay": "analyses/species_film/results/runs/three_c/species_n33_m48/certification.json"
+    },
+    "species_n33_m24_convection": {
+      "path": "analyses/species_film/results/runs/three_c/species_n33_m24_convection/attempt.json",
+      "axial_nodes": 33,
+      "cells": 24,
+      "capture_percent": 88.8969125830291,
+      "error_vs_measured_pp": -0.6030874169708937,
+      "difference_vs_reduced_129_pp": 2.0713233297053364,
+      "liquid_temperature_K": [
+        324.5575504300646,
+        341.37712711711026,
+        346.38900271830175,
+        348.80603117928985,
+        349.9084708584653
+      ],
+      "vapor_temperature_K": [
+        316.75,
+        340.78711992641837,
+        346.1086856373045,
+        348.6694126943917,
+        349.84829764157473
+      ],
+      "scaled_residual_inf": 4.210325379711831e-09,
+      "iterations": 6,
+      "runtime_s": 243.63790087500092,
+      "solve_s": 237.622811841,
+      "constraint_jacobian_s": 230.89963448699996,
+      "constraint_values_s": 5.443267189,
+      "limited_wall_s": 480.0,
+      "threads": 1,
+      "physical_certificate_passed": true,
+      "maximum_scaled_film_checks": {
+        "scaled_omitted_balance_inf": 4.691822221545054e-10,
+        "scaled_charge": 4.578498358163515e-13,
+        "scaled_current_inf": 1.3874389615499753e-16,
+        "scaled_element_flux_defect_inf": 5.636760868529093e-10
+      },
+      "certificate_replay": "analyses/species_film/results/runs/three_c/species_n33_m24_convection/certification.json"
+    }
+  },
+  "grid_checks": {
+    "axial_33_to_65_at_96_cells": {
+      "capture_change_pp": 0.002416985819976958,
+      "liquid_temperature_K": [
+        0.010970643062705676,
+        0.01891089929898726,
+        -0.0005917248760738403,
+        -0.0017966163916298683,
+        -0.001169489806159163
+      ],
+      "vapor_temperature_K": [
+        0.0,
+        0.019885945047462883,
+        -0.0010287435851523696,
+        -0.001832488777438357,
+        -0.0010444124518471654
+      ],
+      "capture_limit_pp": 0.01,
+      "temperature_limit_K": 0.1,
+      "accepted": true
+    },
+    "film_24_to_96_cells_at_33_nodes": {
+      "capture_change_pp": 0.07104010103370229,
+      "liquid_temperature_K": [
+        0.0009799116147632958,
+        0.0091374172912424,
+        0.0149556841984122,
+        0.014941341036433187,
+        0.010540451521023897
+      ],
+      "vapor_temperature_K": [
+        0.0,
+        0.00853058641376947,
+        0.014646658286551428,
+        0.015127378981048878,
+        0.010944217413907609
+      ],
+      "capture_limit_pp": 0.01,
+      "temperature_limit_K": 0.1,
+      "accepted": false
+    },
+    "film_96_to_192_cells_at_33_nodes": {
+      "capture_change_pp": 0.0035355582326275226,
+      "liquid_temperature_K": [
+        4.866618081678098e-05,
+        0.00045564961664013026,
+        0.000746871906017077,
+        0.0007460463684765273,
+        0.0005253037414263417
+      ],
+      "vapor_temperature_K": [
+        0.0,
+        0.0004253214405025574,
+        0.000731389230509194,
+        0.0007553920479494991,
+        0.0005455426646108208
+      ],
+      "capture_limit_pp": 0.01,
+      "temperature_limit_K": 0.1,
+      "accepted": true
+    }
+  },
+  "convection": {
+    "capture_change_pp": -0.11748859297192382,
+    "liquid_temperature_K": [
+      0.08931488858735293,
+      0.17118980028214992,
+      0.132874102037988,
+      0.07069463034633827,
+      0.021244007952645916
+    ],
+    "vapor_temperature_K": [
+      0.0,
+      0.17124650428468158,
+      0.13712270079940936,
+      0.07546720772586468,
+      0.02444628743450039
+    ],
+    "capture_limit_pp": 0.01,
+    "accepted": false
+  },
+  "ion_mobility": {
+    "factor_input": "analyses/rigorous_film_inputs/transport/ionic_diffusivities.json",
+    "sensitivity_factors": {
+      "HCO3-": 2,
+      "CO3-2": 2,
+      "OH-": 3,
+      "H3O+": 3,
+      "MEAH+": 3,
+      "MEACOO-": 2
+    },
+    "all_ions_lower": {
+      "capture_change_pp": -1.988899443887135,
+      "liquid_temperature_K": [
+        -0.10772789309550035,
+        -0.5292110378491657,
+        -0.6440319646757189,
+        -0.5323542872419011,
+        -0.330494957898793
+      ],
+      "vapor_temperature_K": [
+        0.0,
+        -0.5080408323224788,
+        -0.6427588433680285,
+        -0.5458667797640828,
+        -0.34640208841517506
+      ]
+    },
+    "all_ions_upper": {
+      "capture_change_pp": 0.7126867708419553,
+      "liquid_temperature_K": [
+        0.052508033318986236,
+        0.25518058795546494,
+        0.2945768300706959,
+        0.22047597933720908,
+        0.12034993040276731
+      ],
+      "vapor_temperature_K": [
+        0.0,
+        0.24535326874024577,
+        0.29569862525852386,
+        0.22818854804324928,
+        0.1276955570795053
+      ]
+    }
+  }
+}

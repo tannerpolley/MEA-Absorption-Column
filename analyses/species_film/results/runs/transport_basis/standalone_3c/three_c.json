@@ -1,0 +1,314 @@
+[
+  {
+    "gas_pressure_pa": 9446.577935457037,
+    "kg": 2.497524050413677e-05,
+    "multiplier": 1.0,
+    "cells": 24,
+    "equilibrium": false,
+    "solve_s": 1.8884408730009454,
+    "finite_rate_sources": false,
+    "wall_limit_s": 30.0,
+    "residual_inf": 3.577953209510643e-09,
+    "worst_residual_row": 260,
+    "iterations": 8,
+    "gas_flux_defect_mol_m2_s": 5.362030264244311e-15,
+    "surface_flux": 0.006354161568512111,
+    "surface_fugacity_pa": 9192.15950183057,
+    "neutral_thermodynamic_factors": [
+      0.9999821209087252,
+      1.0613069212053687
+    ],
+    "solver_target_met": true,
+    "accepted": true,
+    "omitted_balance_scaled": 1.0874094860318156e-10,
+    "omitted_balance_mol_m2_s": 3.625385798858294e-12,
+    "charge_scaled": 3.3482230237442297e-16,
+    "current_scaled": 6.409695395352355e-17,
+    "current_over_faraday_mol_m2_s": 3.948266723662569e-18,
+    "element_flux_defect_mol_m2_s": [
+      1.7554300027478043e-11,
+      4.93202700901918e-11,
+      6.965133981726157e-12,
+      1.44953493652622e-11
+    ],
+    "element_flux_defect_scaled": [
+      9.381019691734448e-11,
+      8.742550155090543e-11,
+      8.768430719262641e-11,
+      1.054522959184161e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      2.762646155311495e-09,
+      7.761884799183761e-09,
+      1.0961531126689797e-09,
+      1.1406185701268237e-09
+    ],
+    "end": "rich",
+    "T_K": 323.97042199593324,
+    "pressure_pa": 110900.0,
+    "loading": 0.3897371018471898,
+    "kl_m_s": 2.722476681053403e-05,
+    "hatta": 167.56602378376255,
+    "reduced_flux": 0.004066889030862787
+  },
+  {
+    "gas_pressure_pa": 9446.577935457037,
+    "kg": 2.497524050413677e-05,
+    "multiplier": 1.0,
+    "cells": 48,
+    "equilibrium": false,
+    "solve_s": 3.6625680399993144,
+    "finite_rate_sources": false,
+    "wall_limit_s": 30.0,
+    "residual_inf": 2.0821303093925426e-09,
+    "worst_residual_row": 73,
+    "iterations": 8,
+    "gas_flux_defect_mol_m2_s": 7.485331798839923e-16,
+    "surface_flux": 0.006357531051914112,
+    "surface_fugacity_pa": 9192.02458887924,
+    "neutral_thermodynamic_factors": [
+      0.9999821209087252,
+      1.0613069212053687
+    ],
+    "solver_target_met": true,
+    "accepted": true,
+    "omitted_balance_scaled": 1.327726142716067e-10,
+    "omitted_balance_mol_m2_s": 4.426593260779127e-12,
+    "charge_scaled": 2.9088975022751865e-16,
+    "current_scaled": 9.131614640994515e-17,
+    "current_over_faraday_mol_m2_s": 5.624924118311644e-18,
+    "element_flux_defect_mol_m2_s": [
+      2.8332111830231543e-11,
+      7.908024235447897e-11,
+      1.1446688432184549e-11,
+      2.1800852789688463e-11
+    ],
+    "element_flux_defect_scaled": [
+      1.514068339790184e-10,
+      1.401782641896435e-10,
+      1.4410274769433927e-10,
+      1.5859914250576396e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      4.4564645613018865e-09,
+      1.2438829116008746e-08,
+      1.8004927288146241e-09,
+      1.7145691158775157e-09
+    ],
+    "end": "rich",
+    "T_K": 323.97042199593324,
+    "pressure_pa": 110900.0,
+    "loading": 0.3897371018471898,
+    "kl_m_s": 2.722476681053403e-05,
+    "hatta": 167.56602378376255,
+    "reduced_flux": 0.004066889030862787
+  },
+  {
+    "gas_pressure_pa": 9446.577935457037,
+    "kg": 2.497524050413677e-05,
+    "multiplier": 1.0,
+    "cells": 96,
+    "equilibrium": false,
+    "solve_s": 7.50899774500067,
+    "finite_rate_sources": false,
+    "wall_limit_s": 30.0,
+    "residual_inf": 7.477139042194168e-09,
+    "worst_residual_row": 18,
+    "iterations": 9,
+    "gas_flux_defect_mol_m2_s": -1.9334360501499503e-14,
+    "surface_flux": 0.00635836606944265,
+    "surface_fugacity_pa": 9191.99115506512,
+    "neutral_thermodynamic_factors": [
+      0.9999821209087252,
+      1.0613069212053687
+    ],
+    "solver_target_met": true,
+    "accepted": true,
+    "omitted_balance_scaled": 5.431164060475943e-10,
+    "omitted_balance_mol_m2_s": 1.810731404226773e-11,
+    "charge_scaled": 4.4087633095737047e-16,
+    "current_scaled": 1.1264009030434042e-16,
+    "current_over_faraday_mol_m2_s": 6.9384439176539995e-18,
+    "element_flux_defect_mol_m2_s": [
+      1.076147461073762e-10,
+      3.0664204508923376e-10,
+      4.359456177126242e-11,
+      8.51858722450416e-11
+    ],
+    "element_flux_defect_scaled": [
+      5.750933109118879e-10,
+      5.435561188026204e-10,
+      5.488134121049547e-10,
+      6.197191652089597e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      1.6924905696222252e-08,
+      4.822654778605926e-08,
+      6.856252265935319e-09,
+      6.698723486088043e-09
+    ],
+    "end": "rich",
+    "T_K": 323.97042199593324,
+    "pressure_pa": 110900.0,
+    "loading": 0.3897371018471898,
+    "kl_m_s": 2.722476681053403e-05,
+    "hatta": 167.56602378376255,
+    "reduced_flux": 0.004066889030862787
+  },
+  {
+    "gas_pressure_pa": 1658.4337950234687,
+    "kg": 2.523292509751531e-05,
+    "multiplier": 1.0,
+    "cells": 24,
+    "equilibrium": false,
+    "solve_s": 1.6534815710001567,
+    "finite_rate_sources": false,
+    "wall_limit_s": 30.0,
+    "residual_inf": 6.138218158476494e-09,
+    "worst_residual_row": 7,
+    "iterations": 7,
+    "gas_flux_defect_mol_m2_s": -4.601354020028481e-16,
+    "surface_flux": 0.00247684215371002,
+    "surface_fugacity_pa": 1560.2746579381542,
+    "neutral_thermodynamic_factors": [
+      0.9999985281366217,
+      1.1869391704439378
+    ],
+    "solver_target_met": true,
+    "accepted": true,
+    "omitted_balance_scaled": 9.502573848461903e-11,
+    "omitted_balance_mol_m2_s": 1.8256752446627056e-12,
+    "charge_scaled": 3.8325873475579605e-16,
+    "current_scaled": 6.813897695367555e-17,
+    "current_over_faraday_mol_m2_s": 2.4293434322845368e-18,
+    "element_flux_defect_mol_m2_s": [
+      1.7739244101422358e-11,
+      5.388089974189825e-11,
+      7.68722498850627e-12,
+      1.245203939959083e-11
+    ],
+    "element_flux_defect_scaled": [
+      1.1187427566447261e-10,
+      1.0746474712860472e-10,
+      1.08170259042759e-10,
+      1.1915329274457167e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      7.16204061484138e-09,
+      2.175386899855163e-08,
+      3.103639437414978e-09,
+      2.5136925623094577e-09
+    ],
+    "end": "lean",
+    "T_K": 318.15,
+    "pressure_pa": 109796.92300972193,
+    "loading": 0.25,
+    "kl_m_s": 2.68904251178075e-05,
+    "hatta": 246.01854956753982,
+    "reduced_flux": 0.002698732614274107
+  },
+  {
+    "gas_pressure_pa": 1658.4337950234687,
+    "kg": 2.523292509751531e-05,
+    "multiplier": 1.0,
+    "cells": 48,
+    "equilibrium": false,
+    "solve_s": 3.0717395750034484,
+    "finite_rate_sources": false,
+    "wall_limit_s": 30.0,
+    "residual_inf": 6.992213112090085e-09,
+    "worst_residual_row": 29,
+    "iterations": 7,
+    "gas_flux_defect_mol_m2_s": -2.254273157031861e-15,
+    "surface_flux": 0.002490997790036898,
+    "surface_fugacity_pa": 1559.713659311401,
+    "neutral_thermodynamic_factors": [
+      0.9999985281366217,
+      1.1869391704439378
+    ],
+    "solver_target_met": true,
+    "accepted": true,
+    "omitted_balance_scaled": 1.667618604766556e-10,
+    "omitted_balance_mol_m2_s": 3.203900388265915e-12,
+    "charge_scaled": 3.3079811758236833e-16,
+    "current_scaled": 5.968860937444376e-17,
+    "current_over_faraday_mol_m2_s": 2.128064400858023e-18,
+    "element_flux_defect_mol_m2_s": [
+      4.395176280216906e-11,
+      1.3099699103236162e-10,
+      1.873713337263716e-11,
+      3.170130824514672e-11
+    ],
+    "element_flux_defect_scaled": [
+      2.771860852444731e-10,
+      2.6127177874414765e-10,
+      2.636582867897458e-10,
+      3.0334912543273775e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      1.7644239982050736e-08,
+      5.2588160277099734e-08,
+      7.521938978661084e-09,
+      6.363174702912351e-09
+    ],
+    "end": "lean",
+    "T_K": 318.15,
+    "pressure_pa": 109796.92300972193,
+    "loading": 0.25,
+    "kl_m_s": 2.68904251178075e-05,
+    "hatta": 246.01854956753982,
+    "reduced_flux": 0.002698732614274107
+  },
+  {
+    "gas_pressure_pa": 1658.4337950234687,
+    "kg": 2.523292509751531e-05,
+    "multiplier": 1.0,
+    "cells": 96,
+    "equilibrium": false,
+    "solve_s": 8.876348870999209,
+    "finite_rate_sources": false,
+    "wall_limit_s": 30.0,
+    "residual_inf": 1.992073455170997e-08,
+    "worst_residual_row": 18,
+    "iterations": 10,
+    "gas_flux_defect_mol_m2_s": 2.723515857283587e-15,
+    "surface_flux": 0.0024945643296467833,
+    "surface_fugacity_pa": 1559.5723146360958,
+    "neutral_thermodynamic_factors": [
+      0.9999985281366217,
+      1.1869391704439378
+    ],
+    "solver_target_met": false,
+    "accepted": true,
+    "omitted_balance_scaled": 1.027599816394747e-09,
+    "omitted_balance_mol_m2_s": 1.974268841399736e-11,
+    "charge_scaled": 3.3735407693734275e-16,
+    "current_scaled": 7.794651128170682e-17,
+    "current_over_faraday_mol_m2_s": 2.7790092208229526e-18,
+    "element_flux_defect_mol_m2_s": [
+      7.450295502059445e-11,
+      2.299452850351713e-10,
+      3.288900055076205e-11,
+      5.019989979260231e-11
+    ],
+    "element_flux_defect_scaled": [
+      4.698601631578811e-10,
+      4.586228520327422e-10,
+      4.627953148961581e-10,
+      4.803617434693192e-10
+    ],
+    "element_flux_defect_over_surface_transfer": [
+      2.986611895919464e-08,
+      9.217853486573758e-08,
+      1.318426635059716e-08,
+      1.0061857133928942e-08
+    ],
+    "end": "lean",
+    "T_K": 318.15,
+    "pressure_pa": 109796.92300972193,
+    "loading": 0.25,
+    "kl_m_s": 2.68904251178075e-05,
+    "hatta": 246.01854956753982,
+    "reduced_flux": 0.002698732614274107
+  }
+]
