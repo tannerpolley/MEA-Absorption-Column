@@ -845,7 +845,7 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
     if not isinstance(source_settings, Mapping):
         raise ConfigurationError("Retained profile source solver settings are incomplete")
     current_settings = current_config["numerics"]["solver_settings"]
-    seed_overrides = ("nodes", "end_clustering", "max_iterations") if config.design else ("nodes", "end_clustering")
+    seed_overrides = ("nodes", "end_clustering", "max_iterations")
     source_root = (source.get("source_identity") or {}).get("repository_root")
     def checkout_relative(value, root):
         if isinstance(value, Mapping):
