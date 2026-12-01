@@ -61,10 +61,8 @@ Axial refinement changes the predicted capture and tap temperatures by much less
 For the species-resolved film, refining from 33 to 65 nodes changes capture by at most \num{0.022} points and tap temperatures by at most \qty{0.04}{K}, and refining Cases 6C and 7C to 129 nodes changes capture by at most \num{0.006} points.
 For the reduced films, capture changes by at most \num{0.014} points between 65 and 129 nodes.
 The film mesh was refined in Case 3C only, where doubling the film cells changes capture by \num{0.003} points.
-Across the recorded 33- and 65-node runs, the ratio of summed wall times, species-resolved to reduced finite-rate, was 1.15--2.53.
-Both totals include the reduced seed and its recorded predecessor runs, and the species-film total adds the species-film run.
-The timings are from a shared machine.
-% TODO #21 cost: absolute per-solve cost of the species-resolved and reduced films.
+Starting from the converged reduced finite-rate profile on the same mesh, the species-resolved film takes a median of \qtyrange{117}{280}{s} of single-thread wall time for Cases 3C and 7C on 33 and 65 nodes, against \qtyrange{37}{179}{s} to obtain that reduced profile.
+About \qty{85}{\percent} of the species-film time is spent in ePC-SAFT evaluations, chiefly pressure derivatives along film composition directions, and less than \qty{1}{\percent} in the sparse linear solver.
 
 % T5: reduced comparison films
 Among the reduced films, the \NtwoO{}-analogy Henry coefficient gives lower capture than the ePC-SAFT Henry coefficient in every case, by \num{1.10} to \num{5.33} points (\cref{fig:twelve-state}).
