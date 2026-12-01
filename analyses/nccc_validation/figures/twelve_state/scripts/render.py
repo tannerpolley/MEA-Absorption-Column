@@ -17,13 +17,15 @@ FIGURE = Path(__file__).resolve().parents[1]
 REPO = FIGURE.parents[3]
 RUNS = FIGURE.parents[1] / "results/runs/issue109_twelve_state"
 OUTPUT = FIGURE / "output"
+SPECIES = REPO / "analyses/species_film/results/runs/seven_case"
+SPECIES_NODES = "65"
 STEM = "twelve-state-capture-temperatures"
 NODES = 129
 CASES = tuple(f"{i}C" for i in range(1, 8))
 TEMPERATURE_CASES = ("3C", "6C", "7C")
 FILMS = {
-    "finite_rate_epcsaft_henry": ("Finite rate, ePC-SAFT Henry", "#0072B2", "o", "-"),
-    "finite_rate": (r"Finite rate, N$_2$O-analogy Henry", "#D55E00", "s", "--"),
+    "finite_rate_epcsaft_henry": ("Reduced finite rate, ePC-SAFT Henry", "#0072B2", "o", "-"),
+    "finite_rate": (r"Reduced finite rate, N$_2$O-analogy Henry", "#D55E00", "s", "--"),
     "manifold": ("Equilibrium manifold", "#009E73", "^", "None"),
     "enhancement": ("Enhancement factor", "#CC79A7", "x", "None"),
 }
@@ -151,39 +153,47 @@ def render(rows, summary, mesh_index):
 def capture_table(summary, tap_statistics, target):
     films = tuple(FILMS)
     cases = {film: {r["case"]: r for r in summary["films"][film]} for film in films}
+    with (SPECIES / "capture.csv").open(newline="") as stream:
+        species = {r["case"]: float(r["capture_pct"]) for r in csv.DictReader(stream)
+                   if r["film"] == "species_film" and r["axial_nodes"] == SPECIES_NODES}
+    metrics = {m["axial_nodes"]: m for m in json.loads((SPECIES / "summary.json").read_text())["metrics"]
+               if m["film"] == "species_film"}
+    assert tuple(species) == CASES
     source = RUNS.relative_to(REPO)
     lines = [
-        f"% Source: {source}/summary.json and tap_temperatures.json.",
+        f"% Source: {source}/summary.json and tap_temperatures.json;",
+        f"% species-resolved film: {SPECIES.relative_to(REPO)}/capture.csv and summary.json.",
         r"\begin{table}[pos=htbp]",
         r"\centering",
         r"\small",
-        r"\caption{Twelve-state capture and packing-temperature comparison for NCCC Cases 1C--7C.",
-        r"The conservative trapezoidal axial balances use cosine-clustered nodes.",
-        r"Capture and temperature predictions use 129 nodes.",
-        r"Capture mean absolute errors (MAE) cover all seven cases at each mesh.",
+        r"\caption{Capture and packing-temperature errors of the species-resolved and comparison films for NCCC Cases 1C--7C.",
+        r"The species-resolved predictions use 65 axial nodes and 96 film cells; the other films use 129 nodes.",
+        r"Capture mean absolute errors (MAE) cover the seven cases.",
         r"Temperature root-mean-square errors (RMSE) cover 35 packing taps from Morgan et al.\ \cite{Morgan2020}.",
-        r"The two finite-rate columns differ in their interfacial Henry coefficient.}",
+        r"The reduced finite-rate columns differ in interfacial Henry coefficient.}",
         r"\label{tab:twelve-state-capture}",
-        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l S[table-format=2.1] *{4}{S[table-format=2.2]}@{}}",
+        r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l S[table-format=2.1] *{5}{S[table-format=2.2]}@{}}",
         r"\toprule",
-        r" & & \multicolumn{2}{c}{Finite-rate film} & & \\",
-        r"\cmidrule(lr){3-4}",
-        r"Case & {Observed} & {ePC-SAFT Henry} & {\NtwoO{} analogy} & {Manifold} & {Enhancement} \\",
+        r" & & & \multicolumn{2}{c}{Reduced finite rate} & & \\",
+        r"\cmidrule(lr){4-5}",
+        r"Case & {Observed} & {Species-resolved} & {ePC-SAFT Henry} & {\NtwoO{} analogy} & {Manifold} & {Enhancement} \\",
         r"\midrule",
-        r"\multicolumn{6}{@{}l}{\emph{Capture (\%), 129 nodes}} \\",
+        r"\multicolumn{7}{@{}l}{\emph{Capture (\%)}} \\",
     ]
     for case in CASES:
         observed = cases[films[0]][case]["measured_capture_pct"]
         predictions = [f"{cases[film][case]['capture_pct'][-1]:.2f}" for film in films]
-        lines.append(" & ".join([case, f"{observed:.1f}", *predictions]) + r" \\")
-    lines.extend([r"\addlinespace", r"\multicolumn{6}{@{}l}{\emph{Capture MAE (percentage points)}} \\"])
+        lines.append(" & ".join([case, f"{observed:.1f}", f"{species[case]:.2f}", *predictions]) + r" \\")
+    lines.extend([r"\addlinespace", r"\multicolumn{7}{@{}l}{\emph{Capture MAE (percentage points)}} \\"])
     for i, nodes in enumerate(summary["axial_nodes"]):
         errors = [f"{summary['mean_absolute_error_1C_to_7C_pp'][film][i]:.2f}" for film in films]
-        lines.append(" & ".join([f"{nodes} nodes", "", *errors]) + r" \\")
-    lines.extend([r"\addlinespace", r"\multicolumn{6}{@{}l}{\emph{Packing-temperature RMSE (K), 129 nodes}} \\"])
+        lead = f"{metrics[nodes]['capture_mae_pp']:.2f}" if nodes in metrics else "{--}"
+        lines.append(" & ".join([f"{nodes} nodes", "", lead, *errors]) + r" \\")
+    lines.extend([r"\addlinespace", r"\multicolumn{7}{@{}l}{\emph{Packing-temperature RMSE (K)}} \\"])
     for phase in ("liquid", "vapor"):
         errors = [f"{tap_statistics['all_taps'][f'{film}_{phase}_K']['rmse_K']:.2f}" for film in films]
-        lines.append(" & ".join([phase.capitalize(), "", *errors]) + r" \\")
+        lead = f"{metrics[int(SPECIES_NODES)][f'{phase}_rmse_K']:.2f}"
+        lines.append(" & ".join([phase.capitalize(), "", lead, *errors]) + r" \\")
     lines.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}"])
     target.write_text("\n".join(lines) + "\n")
 

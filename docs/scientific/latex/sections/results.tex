@@ -1,196 +1,131 @@
 \section{Results and discussion}\label{sec:results}
-\subsection{Twelve-state capture and temperature comparison}\label{sec:twelve-state-results}
+\subsection{Wetted-wall calibration of the species-resolved film}\label{sec:dugas-results}
+% D1: fitted multiplier and its loading dependence
+The slope-only fit to the six Dugas training groups gives a common forward-rate multiplier $\kappa=0.590$, and leaving out one training group gives 0.514--0.696.
+Fitted separately, the group multipliers vary with loading (\cref{tab:dugas-groups}).
+At \qty{313.15}{K} they fall from 1.85 at loading 0.252 to 0.36 at 0.432, and at \qty{333.15}{K} they fall from 0.79 to 0.52 at 0.351 before rising to 0.61 at 0.432.
+A single multiplier therefore averages a loading-dependent discrepancy between the film and the measured slopes over the training range.
+
+\input{tables/dugas_group_multipliers}
+
+% D2: holdout at loading 0.496
+With $\kappa$ fixed, the held-out slopes at loading 0.496 differ from the measurements by \qty{+12.9}{\percent} at \qty{313.15}{K} and \qty{-45.0}{\percent} at \qty{333.15}{K}.
+At \qty{333.15}{K} no multiplier up to the highest sampled value of 30 reproduces the measured slope.
+In the fit-A speciation, carbamate approaches saturation near loading 0.5, so additional \COtwo{} must react through the slower hydroxide route F3.
+Neither a gas-side limitation nor a defect in the film solution accounts for the shortfall, so the rich, hot holdout lies outside what the calibrated film represents.
+
+% D3: equilibrium-pressure limitation
+The fit-A equilibrium \COtwo{} pressures lie \qtyrange{30}{65}{\percent} below the Dugas measurements at loadings 0.43--0.50 and \qty{313.15}{K} and at loadings 0.35--0.50 and \qty{333.15}{K}.
+At loading 0.496, fit A gives \qty{1473}{Pa} against \qty{4216}{Pa} measured at \qty{313.15}{K} and \qty{7289}{Pa} against \qty{16157}{Pa} at \qty{333.15}{K}.
+The slope-only objective keeps this offset out of $\kappa$, but the column calculations inherit it wherever the solvent is rich.
+
+% D4: standalone verification
+Standalone checks verify the film equations.
+With the finite-rate reactions switched off, the film reproduces the two-resistance flux with a largest normalized error of \num{1.5e-8}, and an ideal pseudo-first-order slab reproduces the $\Ha\coth\Ha$ solution.
+With fast rates, its flux agrees with that of an independently equilibrated film to a root-mean-square difference of \qty{7.7e-5}{mol.m^{-2}.s^{-1}}, within the \qty{2.0e-4}{mol.m^{-2}.s^{-1}} acceptance limit.
+\FloatBarrier
+
+\subsection{Seven-case capture and temperature comparison}\label{sec:twelve-state-results}
 % T1: headline capture comparison
-With the finite-rate film and the ePC-SAFT Henry coefficient, the twelve-state model predicts capture in Cases 1C--7C with a mean absolute error of \num{3.55} percentage points at 129 axial nodes (\cref{tab:twelve-state-capture,fig:twelve-state}).
-The same film with the \NtwoO{}-analogy Henry coefficient gives \num{3.61} points, the equilibrium-manifold film \num{4.52} points and the enhancement-factor film \num{7.37} points.
-At all four meshes both finite-rate variants have lower errors than the manifold film, which in turn has lower errors than the enhancement-factor film.
-The two Henry coefficients exchange rank between meshes and differ by at most \num{0.66} points, so this comparison does not distinguish them.
+With $\kappa$ fixed at the wetted-wall value, the species-resolved film predicts capture in Cases 1C--7C with a mean absolute error of \num{3.34} percentage points and a mean signed error of \num{+2.27} points (\cref{tab:twelve-state-capture,fig:species-film}).
+The reduced finite-rate film with the ePC-SAFT Henry coefficient gives \num{3.85} points with a mean signed error of \num{+0.99} points, the same film with the \NtwoO{}-analogy Henry coefficient \num{3.92} points, the equilibrium-manifold film \num{4.69} points and the enhancement-factor film \num{6.88} points, all at 129 nodes.
+On the common 65-node grid the reduced finite-rate error is also \num{3.85} points.
 
 \input{tables/twelve_state_capture}
 
 % T2: case-level capture
-With the ePC-SAFT Henry coefficient, capture errors in Cases 1C--4C lie between \num{-2.58} and \num{+2.45} points.
-The model overpredicts Case 5C by \num{4.60} points and Case 6C by \num{8.81} points.
-Case 6C, with \qty{60.2}{\percent} observed capture, is overpredicted by every film, by \num{3.47} to \num{21.42} points.
-The \NtwoO{}-analogy coefficient gives lower capture than the ePC-SAFT coefficient in every case, by \num{1.22} to \num{5.34} points.
-It reduces the Case 6C error to \num{3.47} points but increases the Case 3C and 4C underpredictions to \num{7.28} and \num{4.94} points.
+The species-resolved film lowers the absolute capture error relative to the reduced finite-rate film in Cases 1C--5C and 7C, and its errors in Cases 1C--4C lie between \num{-1.01} and \num{+1.54} points.
+In Case 3C it predicts \qty{88.49}{\percent} against \qty{89.5}{\percent} observed and \qty{86.83}{\percent} from the reduced finite-rate film.
+In Case 6C, with \qty{60.2}{\percent} observed capture, it raises the overprediction from \num{+8.88} to \num{+12.47} points; every reference film also overpredicts this case, by \num{3.54} to \num{21.51} points.
+In Cases 6C and 7C the species-resolved film sustains a higher \COtwo{} flux below mid-bed, which raises \COtwo{} uptake from \qty{1.278}{mol.s^{-1}} to \qty{1.344}{mol.s^{-1}} and from \qty{0.620}{mol.s^{-1}} to \qty{0.648}{mol.s^{-1}} at 65 nodes.
+This lowers the Case 7C error from \num{-5.92} to \num{-2.74} points.
 
-% T3: axial mesh
-Between 65 and 129 nodes, capture with the ePC-SAFT Henry coefficient changes by at most \num{0.25} points in Cases 1C--6C.
-Case 7C is not resolved with respect to the axial mesh.
-Its capture falls from \qty{84.48}{\percent} at 17 nodes through \qty{78.92}{\percent} and \qty{74.80}{\percent} to \qty{72.61}{\percent} at 129 nodes, and the last refinement still changes it by \num{-2.19} points; the other three films change by \num{-1.85} to \num{-2.39} points there.
-The observed convergence order is about 0.9; if it holds, Richardson extrapolation gives \qty{70.1}{\percent}, about 6 points below the observed \qty{76.4}{\percent}.
-This continued decrease in Case 7C is why the finite-rate mean absolute errors rise from 65 to 129 nodes.
+\begin{figure}[pos=htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/species-film-capture-temperature.pdf}
+\caption{Species-resolved film against the reduced films. (a) Predicted minus measured \COtwo{} capture for NCCC Cases 1C--7C. (b) Calculated Case 7C liquid temperature against the measured packing temperatures (diamonds) over the normalized packed height. The species-resolved film uses 65 axial nodes and 96 film cells; the reduced films use 129 nodes.}
+\label{fig:species-film}
+\end{figure}
 
-% T4: packing temperatures
-At the 35 packing-temperature taps, the finite-rate film with the ePC-SAFT Henry coefficient gives liquid and vapor root-mean-square errors of \qty{8.34}{K} and \qty{9.59}{K}, with mean deviations of \qty{+4.48}{K} and \qty{+2.58}{K}.
-The finite-rate and manifold films agree within \qty{0.3}{K} on these measures, and the enhancement-factor film gives root-mean-square errors about \qty{1.1}{K} higher.
+% T3: packing temperatures
+The species-resolved film raises the liquid and vapor root-mean-square temperature errors over the 35 taps to \qty{9.20}{K} and \qty{10.40}{K}, against \qty{8.57}{K} and \qty{9.82}{K} for the reduced finite-rate film, whose mean deviations are \qty{+4.52}{K} and \qty{+2.85}{K}.
+The reduced finite-rate and manifold films agree within \qty{0.23}{K} on these errors, and the enhancement-factor film gives errors about \qty{1.2}{K} higher.
 At $\zeta=0$ the calculated vapor temperature is the gas-feed temperature, so the vapor comparison there tests the feed specification rather than the bed.
-Case 7C dominates the temperature error: its liquid root-mean-square error is \qty{17.26}{K}, against \qty{5.61}{K} for the other 30 taps.
-In Case 7C between $\zeta=0.2$ and 0.8 the calculated liquid temperature is \qtyrange{342}{349}{K}, while the reported taps there lie between \qty{324}{K} and \qty{332}{K}; the largest deviation is \qty{24.3}{K} (\cref{fig:twelve-state}d).
+Case 7C dominates the temperature error: with the reduced finite-rate film its liquid error is \qty{17.75}{K}, against \qty{5.76}{K} for the other 30 taps.
+At the four upper Case 7C taps the reduced finite-rate film calculates \qtyrange{346.1}{349.5}{K} where \qtyrange{324.35}{331.35}{K} is reported, \qtyrange{16.83}{25.12}{K} too high, and the species-resolved film is \qtyrange{17.78}{25.79}{K} too high (\cref{fig:species-film}b).
+The higher species-film flux lower in the bed warms the calculated profile, and the discrepancy persists across all four films, so the film description does not explain it.
+
+% T4: numerical resolution and solution checks
+Refining the species-resolved film from 33 to 65 axial nodes changes capture by at most \num{0.022} points (Case 7C) and tap temperatures by at most \qty{0.04}{K}.
+A further refinement to 129 nodes in Cases 6C and 7C changes capture by at most \num{0.006} points, and doubling the film cells from 96 to 192 in Case 3C changes it by \num{0.003} points.
+For the reduced films, capture changes by at most \num{0.004} points between 65 and 129 nodes.
+Discretization therefore contributes negligibly to the capture and temperature errors.
+Including the reduced solutions that seed it, a species-resolved solution costs 1.15--2.53 times the reduced finite-rate path to the same mesh.
+% TODO #21 cost: absolute per-solve cost of the species-resolved and reduced films.
+
+% T5: reduced comparison films
+Among the reduced films, the \NtwoO{}-analogy Henry coefficient gives lower capture than the ePC-SAFT Henry coefficient in every case, by \num{1.10} to \num{5.33} points (\cref{fig:twelve-state}).
+It reduces the Case 6C error to \num{+3.54} points but increases the Case 3C and 4C underpredictions to \num{-7.30} and \num{-5.01} points.
+The two Henry coefficients differ in mean absolute error by \num{0.07} points, so these cases do not distinguish them.
 
 \begin{figure}[pos=htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/twelve-state-capture-temperatures.pdf}
-\caption{Twelve-state model at 129 axial nodes. (a) Calculated against observed \COtwo{} capture for Cases 1C--7C with the four film variants; the dotted line is parity, and Case 7C (*) is not resolved with respect to the axial mesh. (b--d) Finite-rate liquid temperature with both Henry coefficients against measured packing temperatures (crosses); $z/H$ is the packed height from the bottom.}
+\caption{Reduced comparison films at 129 axial nodes. (a) Calculated against observed \COtwo{} capture for Cases 1C--7C; the dotted line is parity. (b--d) Reduced finite-rate liquid temperature with both Henry coefficients in Cases 3C, 6C and 7C against measured packing temperatures (crosses); $z/H$ is the packed height from the bottom.}
 \label{fig:twelve-state}
 \end{figure}
 
-% T5: basis and numerical scope
-All 112 twelve-state solutions (four film variants, seven cases and four meshes) met the IPOPT stopping test; each 129-node solution took \qtyrange{148}{585}{s}.
-The twelve-state vapor takes its ideal-gas records from the same thermochemistry as the liquid; at \qty{313.15}{K} and \qty{353.15}{K} its \COtwo{} and water partial enthalpies agree with those of the nine-species wet vapor within \qty{3}{J.mol^{-1}}, so both models use one enthalpy reference.
+% T6: ion mobility sensitivity
+The joint ion-mobility perturbation moves Case 3C capture of the species-resolved film over \qtyrange{86.05}{89.23}{\percent}, a span of \num{3.18} points, and Case 7C over \qtyrange{71.62}{74.39}{\percent}, a span of \num{2.77} points.
+These spans exceed the axial-mesh effects and are comparable with the difference between the species-resolved and reduced finite-rate predictions, \num{1.67} points in Case 3C and \num{3.18} points in Case 7C.
+The NCCC comparison therefore tests the species-resolved film together with its mobility estimates; it does not identify individual ionic mobilities.
 \FloatBarrier
 
-\subsection{Nine-species reference solution and seven-case comparison}\label{sec:nine-species-results}
-% R1: reference profiles
-The refined nine-species Case 3C solution links \COtwo{} uptake to the predicted fugacity, speciation and temperature profiles (\cref{fig:reactive-case3c-profiles}).
-It predicts \qty{92.91}{\percent} capture against \qty{89.50}{\percent} observed, with peak liquid temperature \qty{349.58}{K}.
-The vapor-to-liquid \COtwo{} fugacity difference remains positive but narrows through most of the bed as cumulative capture flattens.
-Toward the lean inlet, free MEA increases while protonated MEA and carbamate decrease, showing the changing bulk composition supplied to the film calculation.
+\subsection{Case 3C sensitivity and gas-flow basis}\label{sec:sensitivity-results}
+% S1: operating response
+Lean loading produces the largest capture response among the tested operating changes (\cref{tab:case3c-sensitivity}).
+Loadings of 0.225 and 0.275 mol \COtwo{} per mol MEA change Case 3C capture by \num{+4.81} and \num{-6.20} points relative to 0.25, while liquid mass flow multipliers of 0.9 and 1.1 change it by \num{-1.43} and \num{+0.93} points.
+Liquid-inlet temperatures of \qty{313.15}{K} and \qty{323.15}{K}, either side of the \qty{318.15}{K} assumed for Cases 1C--3C, change capture by \num{+0.13} and \num{-0.07} points, small against the \num{-2.67}-point Case 3C error of this film.
 
+\input{tables/case3c_sensitivity}
 
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/reactive-case3c-profiles.pdf}
-\caption{Coupled nine-species Case 3C profiles with conventional reaction enhancement. The 21- and 41-point initial meshes use collocation tolerances of 0.5 and 0.05. The cross in panel (a) is reported outlet capture (Morgan et al.\ \cite{Morgan2020}); curves are calculated profiles. Panels (c) and (d) use the refined calculation, and panel (d) shows six principal species from the nine-species equilibrium solution. Capture is in percent, temperature in kelvin, fugacity in kilopascals and concentration in \unit{mol.m^{-3}}. Normalized position runs from vapor inlet at 0 to liquid inlet at 1.}
-\label{fig:reactive-case3c-profiles}
-\end{figure}
+% S2: thermodynamic response
+Among the tested thermodynamic inputs, the MEA--water interaction produces the largest capture response, \num{-1.06} and \num{+1.00} points for multipliers 0.95 and 1.05, followed by R5, the \COtwo--water interaction and R4.
+The largest peak-temperature shifts, \qty{-0.25}{K} and \qty{+0.24}{K}, also come from the MEA--water interaction.
+These are responses to the stated perturbation sizes, not estimates of parameter uncertainty.
 
+% S3: transport response
+Among the transport inputs, the liquid-side \COtwo{} coefficient produces the largest capture response, \num{-1.87} and \num{+1.44} points, and every transport perturbation shifts the peak liquid temperature by at most \qty{0.20}{K}.
+A higher free \COtwo{} diffusivity lowers capture.
+At the 1.1 multiplier the median manifold resistance rises by \qty{7.9}{\percent} and the kinetic resistance falls by \qty{2.9}{\percent}, because the diffusivity enters both the film thickness and the film conductance.
 
-\subsubsection*{Numerical verification and computational cost}
-% R2: observed refinement
-The joint mesh/tolerance refinement changes Case 3C capture by \num{0.005} percentage points and peak liquid temperature by \qty{-0.026}{K} (\cref{tab:reactive-numerical-verification}).
-The maximum normalized RMS residual decreases from \num{0.189} to \num{0.041}.
-At 10,001 sampled positions the axial net-enthalpy-flow range of both calculations is about \qty{264}{W}, equivalent to \qty{0.035}{K} at the minimum liquid heat-capacity flow of \qty{7440}{W.K^{-1}}.
-The finest additional Case 3C refinement (81 to 126 nodes, tolerance \num{5e-5}) reduces this range to \qty{0.077}{W}, and its capture differs from the refined calculation by \num{0.002} percentage points (\cref{tab:run-diagnostics}).
-
-\input{tables/reactive_numerical_verification}
-
-% R3: separately measured cost
-The three coarse Case 3C repeats have a median BVP wall time of \qty{17.13}{s}, spanning \qtyrange{15.87}{17.33}{s}.
-Their median process CPU time is \qty{17.07}{s} and median total wall time \qty{26.44}{s}; each uses 21 initial and 22 final nodes and two mesh iterations.
-
-\subsubsection*{Seven-case comparison}
-% R4: capture agreement
-The nine-species model overpredicts capture in all seven NCCC cases (\cref{fig:reactive-seven-case-capture}).
-The mean absolute error is \num{5.86} percentage points; signed errors range from \num{+0.57} points in Case 7C to \num{+19.43} points in Case 6C, and Case 5C is overpredicted by \num{7.14} points.
-In Case 3C the nine-species model overpredicts by \num{3.40} points, whereas the twelve-state model with the finite-rate film underpredicts by \num{2.58} points.
-
-
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/reactive-seven-case-capture.pdf}
-\caption{Predicted and reported capture for NCCC Cases 1C--7C using the coupled nine-species model and observations from Morgan et al.\ \cite{Morgan2020}. Signed errors are prediction minus observation, in percentage points; mean absolute error is \num{5.86} percentage points.}
-\label{fig:reactive-seven-case-capture}
-\end{figure}
-
-
-% R4b: property-source attribution
-With the density and enthalpy correlations of \cref{sec:properties} in place of the ePC-SAFT properties, the nine-species capture mean absolute error is \num{5.74} points, against \num{5.86} with ePC-SAFT.
-The ePC-SAFT properties change capture by less than \num{0.01} points in Cases 1C and 2C and raise it by \num{0.08} to \num{0.10} points in Cases 3C--5C, \num{0.28} points in Case 6C and \num{0.86} points in Case 7C.
-In Case 3C the density alone and the enthalpies alone each change capture by less than \num{0.03} points.
-ePC-SAFT gives a water transfer enthalpy of \qtyrange{42.7}{43.2}{kJ.mol^{-1}} at \qty{313.15}{K}, close to the \qty{43.34}{kJ.mol^{-1}} of pure water; the correlations set the water vaporization enthalpy at \qty{43.99}{kJ.mol^{-1}} at \qty{298.15}{K} (\cref{sec:properties}).
-The ePC-SAFT properties change peak liquid temperatures by at most \qty{0.34}{K} and slightly lower the packing-temperature error.
-Liquid and vapor root-mean-square errors are \qty{9.38}{K} and \qty{10.66}{K} with the correlations and \qty{9.24}{K} and \qty{10.51}{K} with ePC-SAFT, and the mean liquid deviations are \qty{+5.76}{K} and \qty{+5.54}{K}, so with either property source the calculated liquid temperatures lie above the taps on average.
-
-% R5: specific thermal observations
-The packing-temperature comparisons expose differences in predicted temperature level and axial shape (\cref{fig:generated-temperature-profiles}).
-For Case 3C, both phase curves lie within \qty{2.1}{K} of the upper-bed taps near $\zeta=0.6$ and 0.8 but \qtyrange{5}{9}{K} above the taps near $\zeta=0.2$ and 0.4; its coarse calculation has \qty{92.90}{\percent} capture and peak liquid temperature \qty{349.60}{K}.
-Case 4C overpredicts the four upper taps by \qtyrange{6.5}{13.1}{K}.
-As in the twelve-state model, Case 7C predicts a broad elevated-temperature region that is absent from the reported profile, \qtyrange{17}{25}{K} above the four upper taps.
-
-
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/reactive-seven-case-temperatures.pdf}
-\caption{Temperature profiles for the seven one-bed NCCC 2017 C cases. Solid and dashed curves denote liquid and vapor temperatures calculated with coupled nine-species reactive ePC-SAFT and conventional reaction enhancement. Crosses are reported packing temperatures from Table C2 of Morgan et al.\ \cite{Morgan2020}, converted to kelvin and normalized bottom-to-top height $\zeta=1-x$, where $x$ is the source coordinate. The vapor inlet is at zero and liquid inlet at one. Cases 1C--3C use the \qty{318.15}{K} lean-inlet assumption in \cref{tab:nccc-one-bed-scope}.}
-\label{fig:generated-temperature-profiles}
-\end{figure}
-
-
-% R6: campaign numerical scope
-All seven calculations converge at the coarse settings (\cref{tab:run-diagnostics}).
-Only Case 3C has the paired refinement, and its changes of \num{0.005} points in capture and \qty{-0.026}{K} in peak liquid temperature set the numerical resolution of the perturbation responses that follow.
-Every capture response below exceeds this resolution except the diffusivity responses, which are comparable with it; the peak-temperature changes from the transport and inlet-temperature perturbations lie within it.
+% S4: density, humidity and gas-flow basis
+The correlation density in place of the solved-state density raises capture by \num{0.004} to \num{0.101} points across Cases 1C--7C, and PC-SAFT inlet saturation in place of the correlation humidity changes it by \num{-0.0046} to \num{+0.0016} points.
+Reading the reported gas flow as dry mass instead raises the inlet dry-gas flow by about \qty{5}{\percent} and lowers capture in all seven cases, by \num{0.048} to \num{1.831} points, most in Case 7C.
+In Case 3C it lowers capture by \num{1.28} points to \qty{85.54}{\percent}.
+Because the NCCC report leaves the moisture basis unspecified, the two readings bound a sensitivity to an unreported experimental input that is comparable with the film-to-film differences above.
 \FloatBarrier
 
-\subsection{Thermodynamic and transport sensitivity}
-% R7: thermodynamic capture response
-Among the tested equal relative thermodynamic changes in the nine-species model, the MEA--water interaction produces the largest capture response (\cref{fig:reactive-parameter-sensitivity}).
-Its 0.95 and 1.05 multipliers change capture by \num{-0.79} and \num{+0.71} percentage points from the refined \qty{92.91}{\percent} baseline.
-The paired capture changes are \num{+0.42}/\num{-0.42} points for R5, \num{+0.35}/\num{-0.35} for R4 and \num{-0.35}/\num{+0.33} for \COtwo--water.
-The perturbed range of \qtyrange{92.12}{93.61}{\percent} remains above the observed \qty{89.50}{\percent}.
-
-
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/reactive-parameter-sensitivity.pdf}
-\caption{Thermodynamic sensitivity of the coupled nine-species Case 3C model. Points represent separate calculations with one binary interaction coefficient or equilibrium constant multiplied by 0.95 or 1.05; crosses denote the unperturbed reference. R4 denotes carbamate hydrolysis and R5 protonated-MEA dissociation. The reference uses 41 initial nodes and tolerance 0.05, with capture \qty{92.91}{\percent} and peak liquid temperature \qty{349.58}{K}. Capture changes are in percentage points and peak liquid-temperature changes are in kelvin.}
-\label{fig:reactive-parameter-sensitivity}
-\end{figure}
-
-
-% R8: thermodynamic temperature response
-The corresponding peak liquid-temperature changes are small; MEA--water gives \qty{-0.19}{K} and \qty{+0.17}{K}.
-The corresponding \COtwo--water changes are \qty{-0.058}{K} and \qty{+0.055}{K}, R4 changes are \qty{+0.046}{K} and \qty{-0.046}{K}, and R5 changes are \qty{+0.038}{K} and \qty{-0.040}{K}.
-
-% R9: transport capture response
-The liquid-side transfer coefficient has the largest capture effect among the three tested transport inputs (\cref{fig:transport-sensitivity}).
-Multipliers of 0.9 and 1.1 give capture changes of \num{-0.31}/\num{+0.23} percentage points, compared with \num{+0.16}/\num{-0.17} for viscosity and \num{-0.011}/\num{-0.001} for free molecular \COtwo{} diffusivity.
-
-
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/transport-sensitivity.pdf}
-\caption{Transport sensitivity of the coupled nine-species Case 3C model. Points denote separate calculations with liquid viscosity, free liquid \COtwo{} diffusivity or the liquid-side \COtwo{} transfer coefficient multiplied by 0.9 or 1.1, including recalculation of dependent transport and enhancement quantities. The cross denotes the refined reference, with capture \qty{92.91}{\percent}; capture changes are in percentage points and peak liquid-temperature changes in kelvin. Shading shows the magnitude of the joint mesh/tolerance refinement change.}
-\label{fig:transport-sensitivity}
-\end{figure}
-
-
-% R10: coupled transport interpretation
-The small capture response to molecular \COtwo{} diffusivity follows from compensating changes in the recalculated enhancement and transfer resistances.
-For the 1.1 multiplier, median perturbed/reference ratios at matched axial positions are \num{1.048} for $k_L$, \num{0.946} for enhancement and \num{0.991} for their product.
-All transport peak-temperature changes are below \qty{0.017}{K}.
-
-% R10b: actual applicability
-The baseline Hatta numbers of approximately 258--649 exceed the enhancement source comparison range of 35--165 throughout the profile (\cref{tab:transport-applicability}).
-\FloatBarrier
-
-\subsection{Operating response}\label{sec:operating-response}
-% R11: discrete operating results
-All seven operating conditions of the nine-species model converged, including the coarse baseline with \qty{92.90}{\percent} capture (\cref{fig:operating-response}).
-Decreasing and increasing liquid flow by ten percent at fixed reported dry-gas flow change capture by \num{-0.21} and \num{+0.07} percentage points.
-Lean loadings 0.225 and 0.275 mol \COtwo{} per mol MEA give changes of \num{+2.41} and \num{-3.92} points relative to 0.25, while liquid-inlet temperatures \qty{313.15}{K} and \qty{323.15}{K} give \num{+0.21} and \num{-0.16} points relative to \qty{318.15}{K}.
-
-
-\begin{figure}[pos=htbp]
-\centering
-\includegraphics[width=0.98\textwidth]{figures/reactive-operating-response.pdf}
-\caption{Operating response of the coupled nine-species Case 3C model. Circles denote discrete one-at-a-time predictions; crosses denote the unperturbed baseline. The baseline has $L/G=3.73$ (liquid mass/reported dry gas mass), loading 0.25 mol \COtwo{} per mol MEA and liquid-inlet temperature \qty{318.15}{K}. Capture is in percent and peak liquid temperature in kelvin. Liquid mass flow changes at fixed reported dry-gas flow for the mass-ratio comparison.}
-\label{fig:operating-response}
-\end{figure}
-
-
-% R12: joint capture and temperature interpretation
-Lower lean loading increases available solvent capacity and gives the largest positive capture response among these specified changes.
-Lower loading raises free MEA and lowers the liquid \COtwo{} fugacity; near the gas inlet, this increases the modeled driving force.
-Peak liquid-temperature changes are \qty{-0.59}{K} and \qty{+0.55}{K} for the lower and higher liquid flows and \qty{+0.07}{K}/\qty{-0.33}{K} for the two loading changes.
-The colder and warmer liquid inlets give peak changes of \qty{-0.014}{K} and \qty{-0.012}{K}.
-
-\FloatBarrier
-
-\subsection{Interpretation and future work}
-% R14: integrated interpretation
-With every bulk-phase property from ePC-SAFT, the twelve-state model with the finite-rate film reproduces capture in Cases 1C--4C within \num{2.6} percentage points, but both models overpredict Case 6C and neither reproduces the Case 7C temperature profile.
-The Case 3C errors of \num{-2.58} points (twelve-state model, finite-rate film) and \num{+3.40} points (nine-species model) far exceed the corresponding refinement changes of \num{0.11} and \num{0.005} points, so they arise from the models rather than their discretization.
-Candidate sources are the reduced vapor composition of the \COtwo{} fugacity coefficient, the enhancement and transport correlations used beyond their source ranges, and the different inputs of the two models.
-Sensitivity probes at \qty{313.15}{K} and \qty{323.15}{K}, either side of the \qty{318.15}{K} lean-inlet temperature assumed for Cases 1C--3C, change the nine-species Case 3C capture by \num{+0.21} and \num{-0.16} percentage points (\cref{sec:operating-response}), small against either Case 3C error.
-
+\subsection{Minimum solvent flow}\label{sec:minimum-solvent}
 % R15: solvent-flow optimum
-Constrained optimization of the twelve-state model with exact first derivatives finds the minimum solvent flow that gives \qty{90}{\percent} capture in Case 3C with the equilibrium-manifold film.
-The calculated optimum lies \qty{7.37}{\percent}, \qty{4.29}{\percent}, \qty{1.93}{\percent} and \qty{0.35}{\percent} below the reference solvent flow at 17, 33, 65 and 129 nodes; the last refinement still changes it by \num{1.58} points, so the optimum is not mesh-independent.
-The reduction shrinks because the capture calculated at the reference flow falls toward \qty{90}{\percent} with refinement, from \qty{92.13}{\percent} at 17 nodes to \qty{90.05}{\percent} at 129 nodes.
+With the equilibrium-manifold film, the minimum Case 3C solvent flow that gives \qty{90}{\percent} capture is \qty{2.123}{kg.s^{-1}} at 129 nodes, \qty{101.68}{\percent} of the \qty{2.088}{kg.s^{-1}} reference flow.
+At 65 nodes it is \qty{2.121}{kg.s^{-1}}, and the mesh changes the minimum by \num{0.11} percent of the reference flow.
+The capture constraint is active with a positive multiplier at both meshes.
+The minimum lies slightly above the reference flow because this film gives \qty{89.80}{\percent} capture at the reference flow, just below the target.
+
+\subsection{Interpretation and limitations}
+% R14: integrated interpretation
+With one rate multiplier fitted to independent wetted-wall slopes, the species-resolved film lowers the seven-case capture error from \num{3.85} to \num{3.34} points relative to the best reduced film, without any parameter fitted to the NCCC cases.
+Its gain comes with a larger positive bias, a larger Case 6C overprediction and higher temperature errors.
+
+% R14b: limitations
+Several limitations bear on these predictions.
+The fitted multiplier varies with loading, and the \qty{333.15}{K} holdout at loading 0.496 fails because fit-A carbamate approaches saturation there.
+The fit-A equilibrium \COtwo{} pressure is \qtyrange{30}{65}{\percent} low over rich solvent, which enlarges the calculated driving force where the solvent is rich; this is consistent with the positive capture bias, but the column results do not isolate it.
+The forward rates of Putta et al.\ were fitted up to loading 0.4 and \qty{343}{K}, and the ion mobilities are estimates whose joint range moves Case 3C capture by \num{3.18} points.
+The gas-flow moisture basis changes capture by up to \num{1.83} points, and no film reproduces the Case 7C temperature profile.
 
 % R16: remaining outlook
+A refit of the rich-solvent equilibrium and measured ionic mobilities in loaded MEA would remove the two largest conditional inputs of the species-resolved film.
 A matched comparison of ePC-SAFT and eNRTL in this column model, with fixed configuration, inlet conditions and transport assumptions and internally consistent parameterizations \cite{Akula2023a,Zhang2011}, would quantify the calibration data and effort each model requires.
 Tests with diethanolamine (DEA), methyldiethanolamine (MDEA), 2-amino-2-methyl-1-propanol (AMP), piperazine (PZ) and blends would show which component, association and ionic inputs transfer and which require solvent-specific calibration.

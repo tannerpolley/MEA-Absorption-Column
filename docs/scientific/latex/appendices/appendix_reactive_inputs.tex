@@ -1,5 +1,5 @@
 \section{Reactive thermodynamic inputs}\label{sec:selected-reactive-inputs}
-The inputs in the following tables define the baseline parameterization for all seven cases and the Case 3C verification; the perturbation studies vary them around this baseline.
+The inputs in the following tables define the baseline parameterization for all seven cases; the perturbation studies vary them around this baseline.
 The tables give component, pair, association and reaction coefficients; full precision and sources are provided with the code.
 
 \input{tables/epcsaft_parameter_summary}
@@ -33,11 +33,53 @@ The thermodynamic calculation converts it to the EOS fugacity basis by evaluatin
 The effective constants therefore depend on the EOS and reference state as well as on these correlations.
 The common calculation range is \qtyrange{293.15}{393.15}{K}; R4 and R5 are extrapolated above \qty{323.15}{K}.
 
-\clearpage
-\begingroup
-\makeatletter
-\setlength{\@fptop}{0pt}
-\makeatother
-\input{tables/run_diagnostics}
-\clearpage
-\endgroup
+\section{Species-resolved film inputs}\label{sec:film-inputs}
+% F1: kinetic coefficients
+The forward coefficients in \cref{eq:film-forward} have the Arrhenius form $k_m(T)=A_m\exp(-B_m/T)$ with the coefficients in \cref{tab:film-kinetics}.
+F1 and F2 use correlation I of Putta et al.\ \cite{Putta2016}, which is written in true molar concentrations; the source prints the units of $A_m$ as \unit{m^6.kmol^{-2}.s^{-2}}, and a rate in \unit{kmol.m^{-3}.s^{-1}} with three concentration factors requires \unit{m^6.kmol^{-2}.s^{-1}}.
+F3 uses the infinite-dilution hydroxide coefficient of Gondal et al.\ \cite{gondalKineticsAbsorptionCarbon2015}, which carries no correction for the ionic strength of loaded MEA.
+Liquid temperatures above \qty{343}{K} extrapolate both coefficients; the Case 3C liquid peak of the reduced finite-rate film is \qty{349.9}{K} (\cref{tab:transport-applicability}).
+\begin{table}[pos=htbp]
+\centering\small
+\caption{Forward rate coefficients of the species-resolved film, $k_m(T)=A_m\exp(-B_m/T)$, before the wetted-wall multiplier $\kappa$.}
+\label{tab:film-kinetics}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Step & $A_m$ & \multicolumn{1}{c}{$B_m$ (\unit{K})} & \multicolumn{1}{c}{Range (\unit{K})} & Source \\
+\midrule
+F1 & \qty{3.1732e9}{m^6.kmol^{-2}.s^{-1}} & 4936.6 & 293--343 & \cite{Putta2016}, correlation I \\
+F2 & \qty{1.0882e8}{m^6.kmol^{-2}.s^{-1}} & 3900.0 & 293--343 & \cite{Putta2016}, correlation I \\
+F3 & \qty{2.327e11}{m^3.kmol^{-1}.s^{-1}} & 5090.9 & 298.15--333.15 & \cite{gondalKineticsAbsorptionCarbon2015}, Eqs.~25a--25b \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.9\linewidth}{\footnotesize The Putta coefficients were fitted for loadings 0--0.4 mol \COtwo{} per mol MEA.}
+\end{table}
+
+% F2: ion mobilities
+\Cref{tab:film-ion-diffusivities} gives the six ion diffusivities at the composition of 30 wt\% MEA on the \COtwo-free basis and loading 0.30.
+The \HCOthree, \ce{CO3^{2-}}, \ce{OH-} and \ce{H3O+} values start from the water-limit entries of the PHREEQC database \cite{parkhurstDescriptionInputExamples2013} at \qty{298.15}{K}.
+The \MEAH{} and \MEACOO{} values start from molecular-dynamics self-diffusivities in loaded 30 wt\% MEA at \qty{313}{K} \cite{melnikovEffectCO2Loading2019}, interpolated linearly in loading.
+Both sets are scaled to the film state by $D\propto T/\mu^\liq$.
+The film evaluates $\mu^\liq$ from the column viscosity correlation of \cref{sec:properties}; the tabulated values use the viscosity correlation of Weiland et al.\ \cite{Weiland1998}, \qty{2.14}{mPa.s} at \qty{313}{K} and \qty{1.38}{mPa.s} at \qty{333}{K}, and show the magnitudes only.
+Self-diffusivities and water-limit values omit ion--ion correlation and proton transfer along hydrogen bonds in the loaded solvent, so the individual errors of these estimates are unquantified.
+The factors in the last column set the joint mobility perturbation of \cref{sec:sensitivity-results}.
+\begin{table}[pos=htbp]
+\centering\small
+\caption{Representative ion diffusivities of the species-resolved film at 30 wt\% MEA and loading 0.30 mol \COtwo{} per mol MEA, and the factors of the mobility perturbation.}
+\label{tab:film-ion-diffusivities}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Ion & \multicolumn{2}{c}{$D$ (\qty{e-9}{m^2.s^{-1}})} & Reference value & Factor \\
+\cmidrule(lr){2-3}
+ & \qty{313}{K} & \qty{333}{K} & & \\
+\midrule
+\HCOthree & 0.516 & 0.848 & PHREEQC water limit & 2 \\
+\ce{CO3^{2-}} & 0.417 & 0.686 & PHREEQC water limit & 2 \\
+\ce{OH-} & 2.30 & 3.79 & PHREEQC water limit & 3 \\
+\ce{H3O+} & 4.07 & 6.69 & PHREEQC water limit & 3 \\
+\MEAH & 0.368 & 0.604 & Molecular dynamics, \qty{313}{K} & 3 \\
+\MEACOO & 0.314 & 0.516 & Molecular dynamics, \qty{313}{K} & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}

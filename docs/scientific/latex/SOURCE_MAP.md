@@ -239,3 +239,45 @@ Mobility source anchors remain in `analyses/reactive_film_evidence/inputs/diffus
 ## Twelve-state enhancement-film values (abstract, T1, T2, T4, C2) — 2026-11-30
 
 The enhancement-factor film values in the abstract (`main.tex`), `sections/results.tex` T1, T2 and T4, `sections/conclusion.tex` C2, `tables/twelve_state_capture.tex` and the twelve-state figure trace to `analyses/nccc_validation/results/runs/issue94_twelve_state/`: `summary.json` (capture by case and mesh, 1C–7C mean absolute errors) and `tap_temperatures.json` (35-tap liquid and vapor root-mean-square errors and mean deviations at 129 nodes). These runs evaluate E without the removed divisor (#94).
+
+## Twelve-state species-resolved article — 2026-11-30
+
+This pass makes the twelve-state column the only model and the species-resolved film the lead film. It supersedes the two 2026-11-30 sections above for the current article: the R4b property-source comparison and the nine-species results, figures and tables are no longer input (their runs and files stay in the repository), and the enhancement-film values now come from the #109 trapezoidal records below. The nine-species model is cited as `polleyReactiveEPCSAFTModeling2026`.
+
+Record abbreviations, relative to the repository root:
+- **#109**: `analyses/nccc_validation/results/runs/issue109_twelve_state/` — `README.md`, `article_number_comparison.csv` (trapezoidal column), `capture_comparison.csv`, `tap_temperatures.csv`, `operating_responses.csv`, `thermodynamics_responses.csv`, `responses.json`, `gas_basis_responses.csv`, `humidity_responses.csv`, `case_3c_profiles.csv`, `summary.json`.
+- **SF**: `analyses/species_film/README.md` (Dugas fit, group multipliers, holdout, standalone checks, mobility sensitivity, Case 3C film-cell refinement).
+- **SF7**: `analyses/species_film/results/runs/seven_case/` — `README.md`, `summary.json` (`mesh`, `axial_refinement_diagnosis`), `capture.csv`, `cost.csv` (`end_to_end_ratio`), `axial_profiles.csv`, `temperature_taps.csv`.
+- **DW**: `analyses/species_film/results/runs/transport_basis/dugas_slope/comparison.json` (fit-A against measured equilibrium pressures and frozen holdout slopes).
+- **RFI**: `analyses/rigorous_film_inputs/README.md`, `rate_coefficients.csv`, `transport/ionic_diffusivities.json`.
+- **Inputs**: the per-case input files named in the SF7 requests (gas-inlet pressure, dry O₂ fraction); conversion rules in `analyses/nccc_validation/inputs/joint_fit_f2/case_rules.md`.
+
+| Article location | Values | Record |
+|---|---|---|
+| `main.tex` abstract | 3.34/+2.27 pp species film; 3.85, 4.69, 6.88 pp reduced, manifold, enhancement; 6C +12.5 pp; 7C upper taps up to 26 K; κ = 0.590; 30–65 % VLE offset; mobility span 3.2 pp; loading +4.8/−6.2 pp; dry-mass 1.3 pp | SF7, #109, SF, DW |
+| `sections/model_framework.tex` M6 | vapor CO₂ dispersion 173.44 K, kij 0.01326 | `src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json` (provenance `mea-retained-phase-two-artifact`); no literature source recorded — open |
+| `sections/model_framework.tex` M19–M22 | film equations, 96 cells, Ha ≤ 6 grading, 1075 unknowns per node, D laws and exponents 0.8/0.6, T/μ ion scaling | SF, RFI, `src/mea_absorption_column/Transport/Species_Film.py` |
+| `sections/methods.tex` E1, `tables/nccc_one_bed_case_scope.tex` | gas-inlet pressures 110.7, 112.5, 110.9, 110.4, 108.7, 112.4, 107.7 kPa; dry y_O2 0.108, 0.109, 0.090, 0.075, 0.110, 0.109, 0.091 | Inputs |
+| `sections/methods.tex` E11–E13 | 48 settings, 0.091 m, 0.003852 m², loadings 0.252–0.496 | SF; RFI source inventory (Dugas Tables C.1–C.2) |
+| `sections/methods.tex` E3b | tolerance 1e-7, 60 iterations, meshes 33/65/129, 96/192 cells, film defects below 1e-6 | #109 `README.md`, SF7 `README.md` |
+| `sections/methods.tex` E9 | mobility factors 2, 2, 3, 3, 3, 2 | RFI ion table |
+| `sections/results.tex` D1, `tables/dugas_group_multipliers.tex` | κ = 0.590; LOGO 0.514–0.696; group multipliers 1.849/0.791, 0.550/0.522, 0.357/0.605; holdout 0.347, above 30; 35.4 % | SF |
+| `sections/results.tex` D2 | holdout +12.9 % / −45.0 %; carbamate saturation near loading 0.5, no gas-side or film defect | SF; DW; #111 closing comment |
+| `sections/results.tex` D3 | 30–65 %; 1473 vs 4216 Pa (313.15 K), 7289 vs 16157 Pa (333.15 K) at loading 0.496 | DW |
+| `sections/results.tex` D4 | 1.5e-8; 7.7e-5 vs 2.0e-4 mol m⁻² s⁻¹ | SF (standalone verification) |
+| `sections/results.tex` T1, `tables/twelve_state_capture.tex` | species 3.34/+2.27 pp and per-case capture; reduced 3.85 (+0.99), 3.92, 4.69, 6.88 pp at 129 and 65 nodes; RMSE table | SF7 `capture.csv`, `summary.json`; #109 `capture_comparison.csv`, `article_number_comparison.csv` |
+| `sections/results.tex` T2 | 3C 88.49/89.5/86.83 %; 1C–4C −1.01 to +1.54; 6C +8.88 → +12.47; reference films +3.54 to +21.51; uptake 1.278→1.344 and 0.620→0.648 mol s⁻¹; 7C −5.92 → −2.74 | SF7 `README.md`, `capture.csv`; #109 `capture_comparison.csv` |
+| `sections/results.tex` T3 | RMSE 9.20/10.40 vs 8.57/9.82 K; mean +4.52/+2.85 K; 0.23 K; 1.2 K; 17.75 vs 5.76 K; 346.1–349.5 K vs 324.35–331.35 K; 16.83–25.12 K; species 17.78–25.79 K | #109 `article_number_comparison.csv`, `tap_temperatures.csv`; SF7 `temperature_taps.csv` |
+| `sections/results.tex` T4 | 0.022 pp, 0.04 K (33→65); 0.006 pp, 0.004 K (65→129); 0.003 pp (96→192 cells); reduced 0.004 pp; cost ratio 1.15–2.53 | SF7 `summary.json` (`mesh`, `axial_refinement_diagnosis`), `cost.csv`; SF; #109 `README.md`. Absolute per-solve cost left as `% TODO #21 cost` |
+| `sections/results.tex` T5 | N₂O analogy lower by 1.10–5.33 pp; 6C +3.54; 3C/4C −7.30/−5.01; MAE difference 0.07 | #109 `capture_comparison.csv` |
+| `sections/results.tex` T6 | 3C 86.05–89.23 % (3.18 pp); 7C 71.62–74.39 % (2.77 pp); species minus reduced 1.67 (3C), 3.18 (7C) | SF; SF7 `summary.json` |
+| `sections/results.tex` S1–S3, `tables/case3c_sensitivity.tex` | baseline 86.83 %; loading +4.81/−6.20; flow −1.43/+0.93; T +0.13/−0.07; kij −1.06/+1.00, −0.54/+0.53; R4 +0.44/−0.43; R5 +0.65/−0.63; viscosity +0.67/−0.65; D_CO2 +0.58/−0.59; k_L −1.87/+1.44; peak shifts −0.25/+0.24 K, ≤ 0.20 K; resistances +7.9 %/−2.9 %; mesh change ≤ 0.0011 pp | #109 `operating_responses.csv`, `thermodynamics_responses.csv`, `responses.json` (transport), `README.md`, `article_number_comparison.csv` |
+| `sections/results.tex` S4 | density +0.004 to +0.101; humidity −0.0046 to +0.0016; dry mass −0.048 to −1.831, about 5 % flow; 3C −1.28 to 85.54 % | #109 `humidity_responses.csv`, `gas_basis_responses.csv`, `README.md` |
+| `sections/results.tex` R15 | 2.123 vs 2.088 kg s⁻¹, 101.68 %; 65 nodes 2.121; 0.11 %; manifold 89.80 % | #109 `README.md` |
+| `tables/transport_applicability.tex` | Case 3C reduced finite-rate peak 349.9 K; Hatta 120–570 | #109 `article_number_comparison.csv` (`case_3c_peak_liquid_temperature`, `case_3c_hatta_range_finite_rate`) |
+| `appendices/appendix_reactive_inputs.tex` C | F1 3.1732e9 / 4936.6 K, F2 1.0882e8 / 3900 K (Putta correlation I, 293–343 K, loading 0–0.4); F3 2.327e11 / 5090.9 K (Gondal Eqs. 25a–25b, 298.15–333.15 K); ion table and factors; Weiland viscosity 2.14 and 1.38 mPa s | RFI `rate_coefficients.csv`, `transport/ionic_diffusivities.json`, README ion table |
+| `sections/conclusion.tex` C1–C5 | restates the values above | as above |
+
+Generated displays: `tables/twelve_state_capture.tex` and `figures/twelve-state-capture-temperatures.pdf` come from `analyses/nccc_validation/figures/twelve_state/scripts/render.py` (species column added from SF7); `figures/species-film-capture-temperature.pdf` comes from `analyses/species_film/scripts/plot_nccc.py`. `tables/dugas_group_multipliers.tex`, `tables/case3c_sensitivity.tex` and the two appendix C tables are hand-set from the records listed.
+
+Left out as untraced: a carbamate-route rate ratio "near 10⁴" from discussion notes. Open: no literature source is recorded for the vapor CO₂ dispersion energy and kij; the linear solver of the column NLP is not recorded (the Engine phase calculations use MA57).
