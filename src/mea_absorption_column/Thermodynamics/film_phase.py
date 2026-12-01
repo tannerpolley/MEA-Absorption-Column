@@ -21,7 +21,7 @@ class FilmBulk:
 class FilmPhase:
     """Pressure-closed phase properties on the neutral composition simplex."""
 
-    def __init__(self, liquid):
+    def __init__(self, liquid, *, pressure_state_capacity=4096):
         self.liquid = liquid
         self.model = liquid.model
         self.name = "film_liquid"
@@ -40,7 +40,7 @@ class FilmPhase:
             for reaction in liquid.reactions
         ], dtype=int)
         self._anchor = None
-        self._states = lru_cache(maxsize=4096)(self._state)
+        self._states = lru_cache(maxsize=pressure_state_capacity)(self._state)
         self.properties = ActionCallback(self.name, self, range(1 + len(self.feed_ids)))
         self._neutral_addition_actions = lru_cache(maxsize=4096)(self._neutral_addition_action)
         self.thermodynamic_factors = ActionCallback("neutral_thermodynamic_factors",
