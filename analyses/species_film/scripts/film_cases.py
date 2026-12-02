@@ -17,8 +17,8 @@ DATASET = ROOT / "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11
 
 
 class FilmCases:
-    def __init__(self):
-        self.phase = FilmPhase(engine_liquid(DATASET, DATASET / "ideal-gas-thermochemistry.json"))
+    def __init__(self, dataset=DATASET):
+        self.phase = FilmPhase(engine_liquid(dataset, dataset / "ideal-gas-thermochemistry.json"))
         self.transport = FilmTransport(INPUTS, self.phase)
 
     def case(self, temperature, pressure, loading, mea_molal, kl, ionic_factor=1., *, ionic_variant="md"):

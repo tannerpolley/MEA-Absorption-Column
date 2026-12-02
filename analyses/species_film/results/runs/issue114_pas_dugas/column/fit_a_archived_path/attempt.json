@@ -1,0 +1,186 @@
+{
+  "attempt_id": "20261202T070800-d8cff55644c5",
+  "config": {
+    "acceptance": {
+      "boundary_residual_max": null,
+      "capture_error_max_pct": null,
+      "numerical": "conserved_original_equations",
+      "physical": "not_evaluated"
+    },
+    "case": {
+      "data_type": "mole",
+      "gas_flow_basis": "reported_total_wet",
+      "id": "corrected published 2017 3C",
+      "physical_input_file": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json",
+      "source": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json",
+      "vapor_composition_mode": "legacy_ratio"
+    },
+    "dependencies": {
+      "dataset": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11",
+      "input_hashes": {
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json": "d5d42e711e345db0b36da893e0129ba003f4319c7b06236298168d69452901be",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/analyses/species_film/results/runs/three_c_fit_a/transport.json": "9df289ab5c156654743ae804079c04c6f4794d13ca4f8c3a1ebe74c9c779d212",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/Properties/Thermophysical_Properties.py": "b308550acf09d140a6348295cdad7d7653551877c92ee7cc888d94e69af2d749",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/Properties/Transport_Properties.py": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/Transport/Hydraulic_Variables_Correlations.py": "17c650879b88b98b53250d1fc392bb155db5c2382e7e9d6806d3dc57338a16fa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/Transport/Pressure_Drop.py": "3c5e82117033a744032f7d7d64155e9175143134195fd926432f0e0e4abaa707",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/Transport/Transfer_Coefficients.py": "e0fe29fe8c98d3c4ad8013865478e3c001bf7428e35a1733d8ef2552d10f43aa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/engine-reactions.json": "74f6ce36760cef4f36dbd9ef385f025d9fca9ea469079ba42d7227cc910d7362",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/parameters.json": "c046138b97c80da7a6d8eeefed2dc7da71d4d14c3eb8f239e8491803ab3717db",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json": "a5ff7a3a5865bfb6688e8e160f854886b9a740408281a3335388ad6c3299fd55"
+      },
+      "mobility_law": null,
+      "references": [
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json"
+      ],
+      "thermal_reference": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json",
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/three_c_fit_a/transport.json"
+    },
+    "engine": {
+      "commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "python": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/.venv/bin/python3",
+      "required": true,
+      "sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"
+    },
+    "execution": {
+      "cache_policy": "legacy_explicit",
+      "output_dir": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/analyses/species_film/results/runs/issue114_pas_dugas/column/fit_a",
+      "process_isolation": false,
+      "resume": false,
+      "retry": false,
+      "threads": 1,
+      "wall_limit_s": 580.0
+    },
+    "initialization": {
+      "policy": "case_declared_native_inputs",
+      "values": {
+        "retained_profile": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978/analyses/species_film/results/runs/transport_basis/reduced_n33/attempt.json"
+      }
+    },
+    "model": {
+      "coordinate": "physical_height",
+      "energy_model": "native_total_enthalpy",
+      "film_model": "species_film",
+      "formulation": "twelve_state_conserved",
+      "layout": "twelve_conserved",
+      "pressure_model": "hydraulic_pressure_drop",
+      "thermo_model": "reactive_epcsaft"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "end_clustering": 1.0,
+        "film_cells": 96,
+        "film_mobility_power": 0,
+        "film_rate_multiplier": 0.5901718256641884,
+        "liquid_density_source": "solved_state",
+        "max_iterations": 60,
+        "nodes": 33,
+        "quadrature_points": 9,
+        "tolerance": 1e-07
+      }
+    },
+    "preset": "twelve_state_conserved",
+    "resolved_config_sha256": "0ee448009e1987a5ee0ed433b07fd5c9216469f9f6f8b61bda7e9906dea45fe4",
+    "schema_version": 1
+  },
+  "config_sha256": "0ee448009e1987a5ee0ed433b07fd5c9216469f9f6f8b61bda7e9906dea45fe4",
+  "coordinate": "physical_height",
+  "execution": {
+    "runtime_s": 1.3312011979942326,
+    "started_at_utc": "2026-12-02T07:08:00Z",
+    "status": "failed"
+  },
+  "failure": {
+    "completed_payload": null,
+    "kind": "preflight_refusal",
+    "last_checkpoint": {
+      "stage": "policy_checked",
+      "support_limits": {
+        "policy": {
+          "branch_policy": {
+            "loading_anchor": 0.25,
+            "max_loading_steps": 32,
+            "max_log_loading_step": 0.1
+          },
+          "id": "retained_3c_only",
+          "initial_bulk_state": [
+            2.4323205276203805,
+            76.97519250729157,
+            1.6540435157308098,
+            1.5624169375299577,
+            318.15,
+            316.75,
+            110900.0,
+            0.052715134432693156
+          ],
+          "initial_interface_bracket": [
+            0.0,
+            0.9
+          ],
+          "physical_residual_tolerance": 1e-07,
+          "temperature_bounds_k": [
+            298.0,
+            393.15
+          ],
+          "temperature_scale_k": 300.0,
+          "temperature_span_k": 100.0,
+          "void_fraction": 0.97
+        },
+        "unsupported": "feed-seed, packing, and temperature domain mismatches"
+      }
+    },
+    "message": "Native declarations/graph construction refused: Species film seed must be a matched, accepted reduced-film profile",
+    "phase": "policy_checked",
+    "raw_output": null,
+    "transport": {
+      "cause": null,
+      "message": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "transport_failure": null,
+    "worker_failure_kind": "preflight_refusal"
+  },
+  "formulation": "twelve_state_conserved",
+  "limitations": [
+    "exploratory numerical attempt only; no solution-verification, validation, or scientific-promotion claim",
+    "diagonal ionic mobilities are estimated from the retained #112 input table",
+    "native vapor caloric reference remains provisional for thermal interpretation",
+    "physical certification is limited to the native grid and configured film quadrature",
+    "the case-declared 3C policy does not establish continuous-profile or peak behavior"
+  ],
+  "native_layout": "twelve_conserved",
+  "native_profile": {
+    "available": false,
+    "reason": "worker has not returned a native profile"
+  },
+  "numerical_acceptance": "not_evaluated",
+  "physical_acceptance": "not_evaluated",
+  "physical_certification": {
+    "accepted": null,
+    "reason": "worker has not returned a candidate"
+  },
+  "preset": "twelve_state_conserved",
+  "schema_version": 1,
+  "scientific_acceptance": "not_evaluated",
+  "solver": {
+    "method": "trapezoidal",
+    "stages": {}
+  },
+  "source_identity": {
+    "commit": "dc8d275cb10f219b5108df4818c15b0c9954e7ea",
+    "dirty": false,
+    "dirty_patch": "",
+    "dirty_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "repository_root": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-c7815614-f0dc5e1985876978",
+    "source_tree_sha256": "7488d0bbae61e73f4d8eb146f64be17fb2c074e875a5db4251e3416f8c301f46"
+  }
+}
