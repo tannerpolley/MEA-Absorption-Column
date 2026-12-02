@@ -46,9 +46,9 @@ Molarities refer to prepared aqueous MEA. The model converts them to molality us
 | Conway et al. (2015), 40 °C | Rows | Fit A | PAS |
 |---|---:|---|---|
 | Standalone MEA in SI Table S2 | 0 | No score | No score |
-| MEA blends in SI Table S2 | 192 | Outside the model basis | Outside the model basis |
+| MEA blends in SI Table S2 (complete pairs) | 194 | Outside the model basis | Outside the model basis |
 
-Conway’s 192 Table S2 flux rows all contain a second amine (AMP, DMEA or DEEA). Table S3 gives calculated standalone 4, 5 and 6 M MEA capacity metrics. The main text (§3.2.2.2, Fig. 6) gives standalone MEA overall \(K_G\) at 0.1 loading, without its underlying flux/pressure pairs. Section 2.2 gives height 8.21 cm and diameter 1.27 cm, implying 0.003276 m² cylindrical wetted area. The paper treats the gas resistance as negligible based on separate SO₂ measurements. Numeric standalone \(k_g\) and physical \(k_l\) were unverified. [Transcribed blend rows](inputs/conway_s2_blends.csv) · [Conway](https://doi.org/10.1016/j.ces.2014.12.053)
+Conway’s 194 complete Table S2 flux rows (plus one incomplete source row at 953 Pa with a blank flux cell on PDF p. 5) all contain a second amine (AMP, DMEA or DEEA). Table S3 gives calculated standalone 4, 5 and 6 M MEA capacity metrics. The main text (§3.2.2.2, Fig. 6) gives standalone MEA overall \(K_G\) at 0.1 loading, without its underlying flux/pressure pairs. Section 2.2 gives height 8.21 cm and diameter 1.27 cm, implying 0.003276 m² cylindrical wetted area. The paper treats the gas resistance as negligible based on separate SO₂ measurements. Numeric standalone \(k_g\) and physical \(k_l\) were unverified. [Transcribed blend rows](inputs/conway_s2_blends.csv) · [Conway](https://doi.org/10.1016/j.ces.2014.12.053)
 
 ## Numerical checks and replay
 

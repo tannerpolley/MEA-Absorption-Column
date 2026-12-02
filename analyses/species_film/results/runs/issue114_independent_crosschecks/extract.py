@@ -21,7 +21,7 @@ SOURCES = {
     "conway": ("RMRTFAC8", "BUFM7SJA", "bb421cd2ae52d0d97b99fa13eea4d3ef9ec3627d37846b9c30f10259ea8d05c4", "10.1016/j.ces.2014.12.053", "PDF pp. 4 and 7 (pp. 449, 452), §2.2 and Fig. 6"),
     "conway_si": ("RMRTFAC8", None, "90743ba4bac3f97be3a2d1ad3a748fdf63e1e360e884b05f71efd90b15577862", "10.1016/j.ces.2014.12.053", "PDF pp. 2–7, Table S2; pp. 7–8, Table S3"),
     "putta": ("VR43Z4ZX", "BSUB8BSF", "fac3789d1ff6baa53e226638a2505ee3f3ff10433e4af89ef0a8e27785771e99", "10.1016/j.ijggc.2016.08.009", "PDF pp. 3 and 8 (printed pp. 340 and 345), §2 and §4.2"),
-    "versteeg": (None, "RBJRWHQZ", "a844567b8aa74a75f2c4cb81f80215a4e8920e65ccf9fc6d4692793addd0bdc5", "10.1021/je00051a011", "PDF p. 3 (printed p. 30), Eqs. 4–6"),
+    "versteeg": (None, "RBJRWHQZ", "a844567b8aa74a75f2c4cb81f80215a4e8920e65ccf9fc6d4692793addd0bdc5", "10.1021/je00051a011", "PDF p. 2 (printed p. 30), Eqs. 4–6"),
 }
 DOWNLOADS = {"luo_si": "1-s2.0-S0009250914005818-mmc1.doc", "conway_si": "1-s2.0-S0009250914007726-mmc1.pdf"}
 DECIMAL = r"\d+\.\d+"
@@ -155,15 +155,28 @@ def luo(path):
 def conway(path):
     rows = []
     coamine = None
+    pending_df = None
     for page, text in enumerate(pages(path), 1):
         text = text.split("Table S2.", 1)[-1] if page == 2 else text
         if not 2 <= page <= 7:
             continue
-        for line in text.split("Table S3.", 1)[0].splitlines():
+        for raw in text.split("Table S3.", 1)[0].splitlines():
+            if not raw.strip():
+                continue
+            indent = len(raw) - len(raw.lstrip())
+            if pending_df is not None and indent >= 40 and (match := re.fullmatch(rf"\s*({DECIMAL})\s*", raw)):
+                rows.append(dict(row_id=f"C-S2-{len(rows) + 1:03}", si_table="S2", si_pdf_page=page,
+                                 temperature_C=40, mea_mol_L=mea, coamine=coamine, coamine_mol_L=second,
+                                 loading_mol_co2_per_mol_total_amine=loading, driving_force_reported_Pa=pending_df,
+                                 flux_mmol_m2_s=match[1], wetted_area_m2=pi * .0821 * .0127, kg=None, kl=None))
+                pending_df = None
+                continue
+            pending_df = None
+            line = raw
             if match := re.search(r"\[MEA\]\s+\[(AMP|DMEA|DEEA)\]", line):
                 coamine = match[1]
                 continue
-            if match := re.match(rf"\s*({DECIMAL}) M\s+({DECIMAL}) M\s+(.*)", line):
+            if match := re.match(rf"\s*({DECIMAL})(?:\s*M)?\s+({DECIMAL})(?:\s*M)?\s+({DECIMAL}.*)", line):
                 mea, second, line = match.groups()
             if match := re.fullmatch(rf"\s*({DECIMAL})(?:\s+(\d+)\s+({DECIMAL}))?\s*", line):
                 loading = match[1]
@@ -173,8 +186,11 @@ def conway(path):
                                  temperature_C=40, mea_mol_L=mea, coamine=coamine, coamine_mol_L=second,
                                  loading_mol_co2_per_mol_total_amine=loading, driving_force_reported_Pa=match[1],
                                  flux_mmol_m2_s=match[2], wetted_area_m2=pi * .0821 * .0127, kg=None, kl=None))
-    assert len(rows) == 192 and {row["coamine"] for row in rows} == {"AMP", "DMEA", "DEEA"}
+            elif match := re.fullmatch(r"\s*(\d+)\s*", line):
+                pending_df = match[1]
+    assert len(rows) == 194 and {row["coamine"] for row in rows} == {"AMP", "DMEA", "DEEA"}
     assert all(float(row["coamine_mol_L"]) > 0 for row in rows)
+    assert any(row["mea_mol_L"] == "2.0" and row["coamine"] == "DMEA" and row["coamine_mol_L"] == "4.0" for row in rows)
     return rows
 
 
