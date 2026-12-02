@@ -1,7 +1,7 @@
 # Manuscript style
 
-Apply CSE Write and the manuscript writing/source-organization protocol in
-CSE Visualize LaTeX. The investigator selected the existing one-column CAS
+Apply PSE Write and the manuscript writing/source-organization protocol in
+PSE LaTeX. The investigator selected the existing one-column CAS
 article and raw-LaTeX build; preserve that choice.
 
 Lead each paragraph with its scientific quantity, mechanism, comparison, or

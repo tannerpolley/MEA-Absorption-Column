@@ -1,18 +1,18 @@
 # Scientific project records
 
-This is a CSE project. Use the installed CSE skills and read this file and
-[CONTEXT.md](CONTEXT.md) before selecting the evidence-justified CSE route.
+This is a PSE project. Use the installed PSE skills and read this file and
+[`CONTEXT.md`](CONTEXT.md) before selecting the evidence-justified PSE route.
 Active work is research in `analyses/`; the submitted manuscript is not edited
 here. Use Research for an unresolved source and Diagnose for an unexplained
 numerical result.
 
-For source discovery, use `cse-zotero wiki-context mea-absorption-column --query "<terms>" --json`; repeat with `--global` if the project view is incomplete. Use `cse-zotero wiki-evidence <KEY>` to inspect exact source passages.
+For source discovery, use `pse-zotero wiki-context mea-absorption-column --query "<terms>" --json`; repeat with `--global` if the project view is incomplete. Use `pse-zotero wiki-evidence <KEY>` to inspect exact source passages.
 
 ## Established owners
 
 | Content | Authoritative location |
 |---|---|
-| Current question, boundaries, and terminology | [CONTEXT.md](CONTEXT.md) |
+| Current question, boundaries, and terminology | [`CONTEXT.md`](CONTEXT.md) |
 | Article formulation and numbered equations | [model_framework.tex](latex/sections/model_framework.tex) |
 | Article methods and comparison design | [methods.tex](latex/sections/methods.tex) |
 | Scientific evidence and result-insertion requirements | [SOURCE_MAP.md](latex/SOURCE_MAP.md), with exact values in the named analysis files |
@@ -43,7 +43,7 @@ python3 docs/scientific/latex/scripts/check_main_pdf_fresh.py
 
 The build renders the manuscript without executing the absorber model.
 It verifies/projects the existing Zotero bibliography through the prescribed
-repository command; source metadata changes require the approved CSE Sources
+repository command; source metadata changes require the approved PSE Sources
 workflow. The root Quarto site at `analyses/` renders only registered
 analysis pages with execution disabled. An optional page PDF uses the same root
 renderer with `bash analyses/render.sh <analysis>/notebook.qmd --to pdf`.

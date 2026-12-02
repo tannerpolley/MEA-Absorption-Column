@@ -7,7 +7,7 @@
   record. Do not hand-edit Zotero-owned bibliography records.
 - Write complete value-independent prose now. Keep bracketed replacements for
   unavailable results and inputs; never invent outcomes to remove them.
-- Apply the installed CSE terminology and banned-language checks to edited
+- Apply the installed PSE terminology and banned-language checks to edited
   prose, using `docs/scientific/CONTEXT.md` for scoped repository terminology.
 - Avoid throat-clearing, vague importance claims, filler adverbs, rhetorical
   contrasts, em dashes, and stacked sentence fragments.
