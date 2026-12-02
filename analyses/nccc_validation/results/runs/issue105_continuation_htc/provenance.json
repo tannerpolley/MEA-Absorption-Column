@@ -1,0 +1,128 @@
+{
+  "source_commit_before_probe": "7f62ebe9a8054926aa32bf8e394fe166e2ad545b",
+  "engine": {
+    "engine_commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+    "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+    "wheel_sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+    "reactive_inputs_sha256": {
+      "parameters.json": "c046138b97c80da7a6d8eeefed2dc7da71d4d14c3eb8f239e8491803ab3717db",
+      "engine-reactions.json": "74f6ce36760cef4f36dbd9ef385f025d9fca9ea469079ba42d7227cc910d7362",
+      "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+    },
+    "release_tag": "main-10b6a052768833e38cb6ee24ebe2098fa1dd5834"
+  },
+  "inputs": {
+    "retained_baseline": {
+      "repository_path": "analyses/nccc_validation/results/runs/issue105_thermal_wave_probe/attempts/fit_a_hot/result.json",
+      "sha256": "0a4e44350bce5bac67b6ba82b8bd12afe91adb79fc98351cf5004a905b7c884f"
+    },
+    "baseline_input_record": {
+      "repository_path": "analyses/nccc_validation/results/runs/issue105_thermal_wave_probe/attempts/fit_a_hot/inputs.json",
+      "sha256": "f3824239e5e0aa4d9e4645eac86c992f28dc035259cd344665443510d9002241"
+    },
+    "case_request": {
+      "repository_path": "analyses/species_film/results/runs/seven_case/7C/species_n65_m96.request.json",
+      "sha256": "71ddfd405d71cbd90ca7841fc65dce01582c9bdcda13700e1c51375c195ce4f4"
+    },
+    "case_transport": {
+      "repository_path": "analyses/species_film/results/runs/seven_case/7C/transport.json",
+      "sha256": "7710a2c0e1a6ddd36744c67d1ab342990f7a4bca3700338941adadde37dae5a0"
+    },
+    "case_scales": {
+      "repository_path": "analyses/species_film/results/runs/seven_case/7C/reduced_n33/attempt.json",
+      "sha256": "9e12166779d08ee92e2dc3cabb6d3c9058b1d65a98cc9624c3c67c9ed334cf32"
+    },
+    "fit_a_thermodynamics": {
+      "repository_path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "sha256": "d5d42e711e345db0b36da893e0129ba003f4319c7b06236298168d69452901be",
+      "native_assets": {
+        "parameters": {
+          "repository_path": "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/parameters.json",
+          "sha256": "c046138b97c80da7a6d8eeefed2dc7da71d4d14c3eb8f239e8491803ab3717db"
+        },
+        "reactions": {
+          "repository_path": "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/engine-reactions.json",
+          "sha256": "74f6ce36760cef4f36dbd9ef385f025d9fca9ea469079ba42d7227cc910d7362"
+        },
+        "calorics": {
+          "repository_path": "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json",
+          "sha256": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+        },
+        "gas_parameters": {
+          "repository_path": "src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json",
+          "sha256": "a5ff7a3a5865bfb6688e8e160f854886b9a740408281a3335388ad6c3299fd55"
+        }
+      }
+    },
+    "pas_thermodynamics": {
+      "repository_path": "analyses/species_film/results/runs/issue114_pas_dugas/pas_thermodynamics.json",
+      "sha256": "8be8afa6c20c03f4c7a66f3953b10a7b410654c1d7de63e78c1e456374ae8a53",
+      "native_assets": {
+        "parameters": {
+          "repository_path": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted/parameters.json",
+          "sha256": "bf220110c4605d16d931a8273799ab00cf46dab1265331b5274c7a3e1646224d"
+        },
+        "reactions": {
+          "repository_path": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted/engine-reactions.json",
+          "sha256": "70c08ee292b95b025c34fba50fcf95b70be89c53d999992cd4e9016ce6feffe3"
+        },
+        "calorics": {
+          "repository_path": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted/ideal-gas-thermochemistry.json",
+          "sha256": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+        },
+        "gas_parameters": {
+          "repository_path": "src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json",
+          "sha256": "a5ff7a3a5865bfb6688e8e160f854886b9a740408281a3335388ad6c3299fd55"
+        }
+      }
+    },
+    "aronu_vle": {
+      "repository_path": "analyses/nccc_validation/results/runs/issue105_thermal_wave_probe/inputs/Aronu_2011_VLE.csv",
+      "sha256": "4cf4bf29af9fc4f2046c8ca161a0065bab923c36725b18e598c2d5a8eac86192"
+    },
+    "vle_source_receipt": {
+      "repository_path": "analyses/nccc_validation/results/runs/issue105_thermal_wave_probe/inputs/vle_provenance.json",
+      "sha256": "05cdbef3226622b24358f492fbad69e3e14aebd5880f84c7a68eb65b141bc0bd"
+    },
+    "morgan_table_c2": {
+      "repository_path": "analyses/nccc_validation/figures/reactive_parallel/inputs/morgan2020_table_c2.csv",
+      "sha256": "42097684c0ac53e4ee094ee90dd5009cf3136b63e452ce6d53d1d12626fe8812"
+    }
+  },
+  "heat_transfer_sources": {
+    "penetration": {
+      "source": "Ralph Higbie (1935), Trans. AIChE 31, p. 365 ff.",
+      "bibliographic_url": "https://books.google.com/books/about/The_Rate_of_Absorption_of_a_Pure_Gas_Int.html?id=qT3PAAAAMAAJ",
+      "use": "Same-exposure-time heat analogue derived from semi-infinite diffusion"
+    },
+    "conductivity": {
+      "source": "Ghasem, Abdul Rahim and Al-Marzouqi (2016), Table 2, Eq. (1), Sec. 3.2",
+      "doi": "10.15377/2409-983X.2016.03.01.2",
+      "zotero_item_key": "59PPUX7U",
+      "zotero_pdf_key": "ICA5HUJZ",
+      "use": "Ambient unloaded binary conductivity proxy on the CO2-free liquid mass basis"
+    }
+  },
+  "scripts": [
+    {
+      "repository_path": "analyses/nccc_validation/results/runs/issue105_continuation_htc/check_results.py",
+      "sha256": "527ab7ee7e8b1103797fd9316814774fd6711d89bec325b24c1a962296463820"
+    },
+    {
+      "repository_path": "analyses/nccc_validation/results/runs/issue105_continuation_htc/htc.py",
+      "sha256": "dccc33911d38cba7178aacfc576107b94ed07afde4c20f492f7950ac22c15427"
+    },
+    {
+      "repository_path": "analyses/nccc_validation/results/runs/issue105_continuation_htc/pas.py",
+      "sha256": "b8fb42020e2d47b4ca386b430c096a3f112b4965a59f10de08977339a78c6fa0"
+    },
+    {
+      "repository_path": "analyses/nccc_validation/results/runs/issue105_continuation_htc/solve.py",
+      "sha256": "948678ff471b8c7c1a769e09b069155d8cba1b2689c2744ab985d910a015d8b4"
+    },
+    {
+      "repository_path": "analyses/nccc_validation/results/runs/issue105_continuation_htc/summarize_runs.py",
+      "sha256": "4fa411abdd916846c878039ce017dd806b5be281a0d4d253f025134011979483"
+    }
+  ]
+}
