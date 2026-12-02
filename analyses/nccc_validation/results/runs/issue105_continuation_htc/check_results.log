@@ -1,0 +1,8 @@
+Pass: zero-resistance recovery, native liquid caloric slopes and liquid k_L basis.
+Pass: aronu_linear_pressure/04_a1.000000, max scaled residual 2.45e-11, conservation verified.
+Pass: aronu_log_pressure/04_a1.000000, max scaled residual 1.71e-11, conservation verified.
+Pass: htc_restart, max scaled residual 1.53e-08, conservation verified.
+Pass: pas/04_a1.000000, max scaled residual 3.18e-08, conservation verified.
+Pass: pas_direct, max scaled residual 4.81e-09, conservation verified.
+Pass: direct PAS and continued PAS agree at the printed capture and tap precision.
+Pass: retained Aronu continuation uses strictly increasing isotherm knots.

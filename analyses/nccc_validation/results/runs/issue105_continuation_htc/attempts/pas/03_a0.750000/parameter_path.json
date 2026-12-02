@@ -1,0 +1,79 @@
+{
+  "amplitude": 0.75,
+  "fit_a": {
+    "parameters": "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/parameters.json",
+    "reactions": "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/engine-reactions.json",
+    "calorics": "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json"
+  },
+  "pas": {
+    "parameters": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted/parameters.json",
+    "reactions": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted/engine-reactions.json",
+    "calorics": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted/ideal-gas-thermochemistry.json"
+  },
+  "changed_coefficients": {
+    "component/protonated-monoethanolamine/born_diameter": [
+      5.010868133403071,
+      4.560227494955793
+    ],
+    "component/protonated-monoethanolamine/debye_huckel_diameter": [
+      5.010868133403071,
+      4.560227494955793
+    ],
+    "component/protonated-monoethanolamine/dispersion_energy_over_k": [
+      179.57266840153633,
+      156.80060171915142
+    ],
+    "component/protonated-monoethanolamine/packing_diameter": [
+      4.4095639573947025,
+      4.013000195561098
+    ],
+    "component/protonated-monoethanolamine/segment_diameter": [
+      5.010868133403071,
+      4.560227494955793
+    ],
+    "component/carbamate-anion/born_diameter": [
+      5.200200106626989,
+      5.533090763752362
+    ],
+    "component/carbamate-anion/debye_huckel_diameter": [
+      5.200200106626989,
+      5.533090763752362
+    ],
+    "component/carbamate-anion/dispersion_energy_over_k": [
+      203.87102490432383,
+      220.27896251813456
+    ],
+    "component/carbamate-anion/packing_diameter": [
+      4.57617609383175,
+      4.869119872102079
+    ],
+    "component/carbamate-anion/segment_diameter": [
+      5.200200106626989,
+      5.533090763752362
+    ],
+    "pair/monoethanolamine/water/k_ij": [
+      -0.08831189850679369,
+      -0.0880667162227216
+    ],
+    "pair/monoethanolamine/water/k_ij/reciprocal_temperature_slope": [
+      -5.382922478175561,
+      -4.25651684096008
+    ],
+    "pair/bicarbonate-anion/protonated-monoethanolamine/k_ij": [
+      1.0,
+      -1.0
+    ],
+    "pair/carbamate-anion/water/k_ij": [
+      -0.16605794693980067,
+      -0.023142652157761068
+    ],
+    "pair/protonated-monoethanolamine/water/k_ij": [
+      -0.24595488950169636,
+      -0.5
+    ],
+    "pair/protonated-monoethanolamine/water/k_ij/reciprocal_temperature_slope": [
+      108.62374753273308,
+      201.43049276406194
+    ]
+  }
+}
