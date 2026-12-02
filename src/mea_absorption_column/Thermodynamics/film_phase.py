@@ -96,9 +96,13 @@ class FilmPhase:
         return columns
 
     def _pressure_first_actions(self, temperature, pressure, x, anchor, directions):
-        # Engine #395's Mixture.pressure_first_actions takes this ordered list
-        # once the pinned wheel provides it. pressure_actions takes a mixed derivative.
         observables = [epcsaft.PropertyObservable.LogFugacityCoefficient]
+        batch = getattr(self.model, "pressure_first_actions", None)
+        if batch is not None:
+            yield from batch(temperature, pressure, x=x, phase="liquid", anchor=anchor,
+                             observables=observables, directions=directions)
+            return
+        # Older wheels use the mixed-action API with one direction per column.
         for direction in directions:
             yield self.model.pressure_actions(temperature, pressure, x=x, phase="liquid", anchor=anchor,
                                               observables=observables, directions=[direction])
