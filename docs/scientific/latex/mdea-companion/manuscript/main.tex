@@ -35,7 +35,7 @@
 
 \newcommand{\liq}{\ell}
 \newcommand{\vap}{v}
-\newcommand{\FloatBarrier}{\par}
+\usepackage{placeins}
 
 \usepackage{color}
 \usepackage{siunitx}
@@ -73,7 +73,14 @@
 
     % Here goes the abstract
     \begin{abstract}
-        Post-combustion carbon dioxide (CO$_2$) capture with aqueous monoethanolamine (MEA) is an established rate-based separation, but absorber comparisons often change thermodynamics, solver formulation, and evaluation scope simultaneously. This work uses one steady-state packed-column model to compare boundary-value problem (BVP) solvers and CO$_2$ fugacity closures while holding chemical equilibrium, reaction enhancement, transport correlations, hydraulics, and material and energy balances fixed. The routine thermodynamic campaign replaces the Henry-law CO$_2$ closure with a liquid-side ionic electrolyte perturbed-chain statistical associating fluid theory (ePC-SAFT) fugacity calculation while retaining concentration-based chemical equilibrium with unit activity coefficients. For nine National Carbon Capture Center (NCCC) cases satisfying solver success, a boundary-residual norm no greater than 1.0, a predicted capture between 0 and 100\%, and a \SI{90}{s} wall-time limit, ePC-SAFT gave a capture mean absolute error of 3.32 percentage points, compared with 3.14 percentage points for Henry-law closure; the corresponding median runtimes were 7.70 and \SI{5.25}{s}. Collocation satisfied these criteria for the reported NCCC rows, whereas shooting had shorter recorded runtimes on smoother high-liquid-to-gas-ratio probes. A separate nine-species activity calculation, rebased to the concentration-based initial composition for each local chemistry call, returned solutions for all seven 2017 C rows under relaxed settings, with chemistry residuals below $10^{-8}$, capture mean absolute error of 6.595 percentage points, and mean runtime of \SI{171.102}{s}. This activity-rebased calculation tests numerical coupling and does not establish independently parameterized activity-basis reaction constants. The comparison reports attempted cases, residuals, runtimes, and capture errors under the stated equations, inputs, solver settings, and inclusion criteria.
+        The carbon dioxide (CO$_2$) fugacity closure sets the driving force for absorption in rate-based monoethanolamine (MEA) absorber models, but its effect is hard to isolate when chemistry, transport, and solver formulation change with it.
+        This work solves one steady-state packed-column model with two CO$_2$ fugacity closures for the same one-bed National Carbon Capture Center (NCCC) cases.
+        One closure is Henry's law with an ideal vapor, and the other uses electrolyte perturbed-chain statistical associating fluid theory (ePC-SAFT) fugacity coefficients for the ionic liquid and neutral vapor.
+        Inputs, concentration-based chemical equilibrium, reaction enhancement, transport, hydraulics, balances, and collocation settings are identical within each pair of calculations.
+        A separate solver contrast with the Henry-law closure shows that a near-zero boundary residual does not guarantee a physical column solution: at a smooth operating point, shooting and collocation gave captures near 90\%, whereas finite difference gave 107.65\%.
+        A feasibility test under relaxed solver settings coupled nine-species ePC-SAFT activities to chemical equilibrium and returned all seven 2017 cases, with a capture mean absolute error of 6.6 percentage points.
+        In the matched fugacity comparison, nine cases met the solver, boundary-residual, capture-range, and \SI{90}{s} criteria with both closures, and the closure changed predicted capture by at most 0.64 percentage points.
+        The capture mean absolute error was 3.32 percentage points with ePC-SAFT and 3.14 percentage points with Henry's law, and the median recorded wall-clock runtimes, on hardware that was not recorded, were 7.70 and \SI{5.25}{s}.
     \end{abstract}
 
     \begin{keywords}

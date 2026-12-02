@@ -1,79 +1,122 @@
-    \section{Results}
-        The results are organized around one question at a time. The NCCC one-bed cases compare predicted capture and temperature profiles with observations from two no-intercooler pilot-plant campaigns. The thermodynamic comparison then changes only the CO$_2$ fugacity driving force. The solver comparison isolates numerical behavior, and the final timing test records a separate activity-rebased speciation calculation under feasibility settings.
+    \section{Results}\label{sec:results}
+    \subsection{One-Bed Cases and Attempted Calculations}
+        The comparison uses ten one-bed, no-intercooler MEA runs from the NCCC absorber: three from the 2014 K campaign \cite{Morgan2018a} and seven from the 2017 C campaign \cite{Morgan2020}.
+        Table~\ref{tab:nccc-one-bed-scope} lists their operating conditions, which span lean loadings of 0.075 to 0.34 and measured captures of 60.2 to 98.2\%.
+        The 2017 source table leaves the lean inlet temperature blank for 1C--3C, and \SI{45.0}{\degreeCelsius} was assumed for those three inputs; sensitivity to this assumption was not evaluated.
 
-    \subsection{NCCC One-Bed Physical Comparison}
-        The model is compared with one-bed, no-intercooler NCCC MEA absorber runs from the 2014 K campaign and the 2017 C campaign \cite{Morgan2020}. The evaluated operating points are listed in Table~\ref{tab:nccc-one-bed-scope}. The 2017 source table leaves the lean inlet temperature blank for 1C--3C; \SI{45.0}{\degreeCelsius} was assumed for those three model-input rows. Sensitivity to this assumed temperature was not evaluated.
+        The inlet-gas composition is treated differently for the two campaigns because the sources state it differently.
+        The 2017 mole fractions are dry, and the model converts them to wet fractions with inlet water at saturation at the tabulated gas temperature and pressure, taking the reported gas flow as the total wet flow.
+        The 2014 CO$_2$ fractions are used directly as wet-gas values, with inlet water set to $y_{\HtwoO}=0.963\,y_{\COtwo}$ and an O$_2$-to-N$_2$ ratio of 0.0849.
 
         \input{tables/nccc_one_bed_case_scope}
 
-        The one-bed aggregate contains K18, K19, and 1C--7C. K20 was run with the same bounded-state solver formulation but did not satisfy all row-inclusion criteria and is excluded from the aggregate capture-error statistics. Table~\ref{tab:nccc-attempted-status} records every attempted case and the applicable criteria.
+        Nine of the ten cases satisfied all four inclusion criteria with both closures (Table~\ref{tab:nccc-attempted-status}).
+        Both K20 calculations stopped at the mesh-node limit and recorded trial states outside the domain of the hydraulic and pressure-drop correlations.
+        K20 therefore has no converged capture from either closure and gives no information on their agreement with its measured 95.55\% capture.
 
         \input{tables/nccc_one_bed_attempted_status}
 
-        \begin{center}
-            \centering
-            \includegraphics[width=0.9\textwidth]{figures/case-3c-temperature-validation.png}
-            \captionof{figure}{Representative comparison of the 2017 Case 3C ePC-SAFT liquid-temperature profile with measured pilot-plant taps. The model input has $\alpha = 0.25$, inlet $y_{\mathrm{CO_2}} = 0.093$, and the \SI{45.0}{\degreeCelsius} lean-inlet assumption used for the blank source temperature row. The normalized coordinate runs from the vapor inlet at 0 to the liquid inlet at 1; the sharp feature near normalized position 1.0 is the imposed lean-liquid inlet boundary response rather than an internal temperature tap.}
-            \label{fig:temp_profiles}
-        \end{center}
+    \subsection{Matched Fugacity-Closure Comparison}
+        Replacing the Henry-law CO$_2$ fugacity with the ePC-SAFT fugacity changes predicted capture by at most 0.64 percentage points in the nine matched cases (Table~\ref{tab:nccc-closure-comparison}).
+        The capture mean absolute error is 3.32 percentage points with ePC-SAFT and 3.14 percentage points with Henry's law.
+        For Case 3C, the ePC-SAFT closure predicts 88.32\% capture and the Henry-law closure predicts 87.70\%, against a measured 89.50\%.
 
-        Case 3C is used as the representative temperature-profile comparison because it has measured liquid-temperature taps. In the year-split NCCC rerun, the ePC-SAFT calculation predicts $\SI{88.32}{\percent}$ capture against the $\SI{89.50}{\percent}$ pilot-plant value, a difference of $-1.18$ percentage points.
+        \input{tables/nccc_closure_comparison}
 
-        \begin{center}
-            \centering
-            \includegraphics[width=0.82\textwidth]{figures/case-c-temperature-overlay.png}
-            \captionof{figure}{Temperature-profile overlays for the included 2017 one-bed NCCC C cases. Markers are measured liquid-temperature taps; curves show the ePC-SAFT liquid-temperature profiles. The normalized coordinate runs from the vapor inlet to the liquid inlet, and the terminal point represents the imposed lean-liquid inlet condition. No temperature-error acceptance criterion is applied.}
-            \label{fig:generated-temperature-profiles}
-        \end{center}
+        The closure shift is smaller than the difference between model and measurement in eight of the nine cases (Figure~\ref{fig:nccc-one-bed-thermo-benchmark}).
+        The exception is 4C, where both predictions lie within 0.5 percentage points of the measurement.
+        In the other eight cases the two closures err in the same direction: both overpredict capture in K18, K19, 1C, 2C, 5C, and 6C, and both underpredict it in 3C and 7C.
+        The largest error with either closure occurs in 7C, at $-6.80$ points for ePC-SAFT and $-6.38$ points for Henry's law.
+        This shared error pattern indicates that most of the remaining difference comes from what the two comparisons have in common: the measurements, case inputs, chemistry, enhancement, transport, hydraulics, and balances.
+        It also means that the 0.18-point difference in mean absolute error does not rank one closure above the other for these cases.
 
-        Figure~\ref{fig:generated-temperature-profiles} extends the temperature-profile comparison across the included 2017 C cases. The overlays document the coupled mass-transfer and energy-balance response along the bed, but without a temperature-error acceptance criterion they are not treated as standalone model-validation evidence. The thermodynamic comparison is reported separately in Figure~\ref{fig:nccc-one-bed-thermo-benchmark}.
-
-        \FloatBarrier
-
-    \subsection{ePC-SAFT Driving-Force Comparison}
-        The Henry-law baseline uses a liquid Henry-law CO$_2$ fugacity and an ideal vapor partial-pressure expression. The ePC-SAFT calculation replaces that closure with vapor- and liquid-side fugacity coefficients computed from pressure-specified phase states. The liquid phase uses the ePC-SAFT electrolyte configuration described in Section~\ref{sec:model-framework}. The vapor-side calculation uses the same fugacity-coefficient framework with only neutral species present.
-
-        \begin{center}
+        \begin{figure}[pos=htbp]
             \centering
             \includegraphics[width=0.92\textwidth]{figures/nccc-one-bed-thermo-benchmark.pdf}
-            \captionof{figure}{Thermodynamic driving-force comparison for one-bed, no-intercooler NCCC cases from the 2014 K and 2017 C campaigns that satisfied solver success, boundary-residual norm $\leq 1.0$, predicted capture between 0 and 100\%, and runtime $\leq\SI{90}{s}$. The left panel reports case-wise capture error, and the right panel reports median runtime. K20 is excluded because neither thermodynamic row satisfied all four criteria.}
+            \caption{Capture errors are similar for the Henry-law and ePC-SAFT closures in the nine matched cases, and the median recorded runtime is longer for ePC-SAFT. Left: predicted minus measured capture; the paired markers overlap for K19 and 6C. Right: median wall-clock runtime.}
             \label{fig:nccc-one-bed-thermo-benchmark}
-        \end{center}
+        \end{figure}
 
-        Figure~\ref{fig:nccc-one-bed-thermo-benchmark} is the main thermodynamic comparison. Across the included one-bed rows, ePC-SAFT gives a capture mean absolute error of 3.32 percentage points, compared with 3.14 percentage points for Henry-law closure. Its median runtime is \SI{7.70}{s}, compared with \SI{5.25}{s} for Henry-law closure. The 0.18-percentage-point difference in mean absolute error does not show lower aggregate capture error for ePC-SAFT; the calculation instead quantifies the effect and runtime of replacing the Henry-law driving force with vapor- and liquid-side fugacity coefficients.
+        The ePC-SAFT closure raises the median recorded runtime from 5.25 to \SI{7.70}{s}.
+        It takes 1.8 to \SI{2.5}{s} longer in eight of the nine cases.
+        The order reverses in 7C, where the Henry-law calculation recorded 116 guard events and took \SI{19.71}{s}, and the ePC-SAFT calculation recorded 3 guard events and took \SI{13.79}{s}.
 
-        \FloatBarrier
+    \subsection{Axial Temperature Profiles}
+        Close agreement in capture does not imply close agreement in temperature.
+        In Case 3C, the modeled liquid warms faster above the gas inlet than the packing taps do (Figure~\ref{fig:temp_profiles}).
+        It starts about \SI{4}{K} below the tap at the gas inlet, rises to \SI{7.7}{K} above the tap at a normalized position of 0.2, and stays about \SI{2}{K} above the two uppermost taps.
+        The model therefore places more of the temperature rise in the lower fifth of the bed than the taps indicate.
+        Above the last tap, the modeled liquid falls by about \SI{32}{K} to the imposed lean-inlet temperature within the top tenth of the bed, where no measurement is available.
 
-    \subsection{Numerical Solver Behavior}
-        The solver comparison answers a different question than the thermodynamic comparison. It tests how shooting, collocation, and finite difference behave when they are applied to the same absorber equations under representative operating conditions. A smooth one-bed operating point is favorable to all three methods. The NCCC 3C case is more demanding because the measured profile contains a sharper temperature feature.
+        \begin{figure}[pos=htbp]
+            \centering
+            \includegraphics[width=0.72\textwidth]{figures/case-3c-temperature-validation.png}
+            \caption{The modeled liquid in Case 3C warms faster above the gas inlet than the packing taps. Curve: modeled liquid temperature with the ePC-SAFT closure (88.32\% capture). Markers: tabulated absorber temperatures \cite{Morgan2020}, phase not designated. Position 0 is the vapor inlet and position 1 the liquid inlet, where the assumed \SI{45.0}{\degreeCelsius} lean temperature is imposed. Lean loading is 0.25 mol CO$_2$ per mol MEA, and the dry-gas inlet CO$_2$ mole fraction is 0.093.}
+            \label{fig:temp_profiles}
+        \end{figure}
+
+        The same shape appears in all six plotted 2017 cases (Figure~\ref{fig:generated-temperature-profiles}).
+        The modeled liquid is warmer than the taps on average in every case, by 2.4 to \SI{6.3}{K}, and the largest difference, 7.7 to \SI{12.0}{K}, always occurs at a normalized position of 0.2.
+        The cases separate in the upper bed.
+        In 1C--3C the model stays within about \SI{2}{K} of the taps at positions 0.6 and 0.8.
+        In 4C--6C the tap temperatures peak near position 0.6, whereas the modeled liquid keeps warming toward the lean inlet and exceeds the uppermost tap by 7 to \SI{10}{K}.
+        The tap RMSE ranges from \SI{4.5}{K} in 3C to \SI{8.7}{K} in 5C and does not follow capture error: 4C has the smallest ePC-SAFT capture error of the six, $+0.42$ points, and the second-largest RMSE, \SI{7.7}{K}.
+
+        \begin{figure}[pos=htbp]
+            \centering
+            \includegraphics[width=0.78\textwidth]{figures/case-c-temperature-overlay.png}
+            \caption{The modeled liquid is warmer than the packing taps through most of the bed in Cases 1C--6C, with the largest difference at a normalized position of 0.2. Curves: modeled liquid temperatures with the ePC-SAFT closure. Markers: tabulated absorber temperatures \cite{Morgan2020}, phase not designated. Legends give predicted capture and its error in percentage points. Position 0 is the vapor inlet and position 1 the liquid inlet, where the lean temperature is imposed. Case 7C is not plotted.}
+            \label{fig:generated-temperature-profiles}
+        \end{figure}
+
+    \subsection{Solver Contrast}
+        The solver contrast holds the Henry-law closure fixed and changes the numerical method at two operating points.
+        The smooth point is a synthetic one-bed condition with a molar liquid-to-gas ratio of 7, a lean loading of 0.25, an inlet CO$_2$ mole fraction of 0.10, and no measured capture.
+        The second point is NCCC Case 3C, solved from a separate input record that applies an inlet CO$_2$ mole fraction of 0.079 directly as a wet-gas value.
+        Its 89.40\% collocation capture therefore differs in closure and inputs from the 88.32\% of the matched ePC-SAFT calculation, and in inputs and starting mesh from the 87.70\% of the matched Henry-law calculation.
 
         \input{tables/method_case_contrast}
 
-        \begin{center}
+        A near-zero boundary residual did not ensure a physical solution at either operating point (Table~\ref{tab:method-case-contrast}).
+        At the smooth point, shooting and collocation agree within 0.22 percentage points, at 90.17 and 89.95\% capture, whereas finite difference returns 107.65\%.
+        At Case 3C, finite difference again reports convergence but returns zero capture.
+        The boundary residual measures only the inlet conditions, which the finite-difference system contains as equations, so it does not detect an inaccurate solution between the nodes.
+
+        Shooting depends strongly on the operating point.
+        It is the fastest method at the smooth point, at \SI{4.91}{s}, but the 3C attempt stopped at its \SI{60}{s} solver limit without returning a solution (Figure~\ref{fig:method-case-solver-contrast}).
+        Collocation solved 3C in \SI{9.40}{s} from 51 starting points.
+        The stopped attempt shows that shooting did not finish within the limit for these settings, not that it cannot solve the case.
+
+        \begin{figure}[pos=htbp]
             \centering
-            \includegraphics[width=0.78\textwidth]{figures/method-case-solver-contrast.pdf}
-            \captionof{figure}{Runtime and method comparison for representative one-bed cases. Shooting required \SI{4.91}{s} for the smooth operating point, whereas the collocation BVP calculation required \SI{9.40}{s} and returned \SI{89.40}{\percent} capture for NCCC Case 3C. The y-axis is linear.}
+            \includegraphics[width=0.68\textwidth]{figures/method-case-solver-contrast.pdf}
+            \caption{Collocation is the only method with an in-range capture at both operating points. Bars are recorded wall-clock runtimes with the Henry-law closure. At the smooth point, finite difference took \SI{15.62}{s} and returned 107.65\% capture despite a near-zero boundary residual. At NCCC Case 3C, labeled thermal pinch, the bars marked ``failed'' are the shooting attempt stopped at its \SI{60}{s} limit and the finite-difference solution with zero capture.}
             \label{fig:method-case-solver-contrast}
-        \end{center}
+        \end{figure}
 
-        Table~\ref{tab:method-case-contrast} and Figure~\ref{fig:method-case-solver-contrast} show why collocation is used for the routine NCCC rows. Shooting required \SI{4.91}{s} for the smooth comparison point but did not return a solution satisfying the reported criteria for NCCC 3C. In a separate high-liquid-to-gas-ratio probe, shooting returned 20 of 25 explicit-vapor-water rows with a median model runtime of \SI{0.78}{s} and 25 of 25 rows under the older vapor-water-ratio assumption with a median model runtime of \SI{0.85}{s}. These counts and runtimes describe numerical behavior only. The smooth-case finite-difference calculation returned a boundary-residual norm of $9.93\times10^{-13}$ but predicted \SI{107.65}{\percent} capture, demonstrating that a low boundary residual does not establish physical validity. For NCCC 3C, collocation returned \SI{89.40}{\percent} capture in \SI{9.40}{s}. Final mesh size, refinement history, and method-specific evaluation counts were not retained.
+        Shooting was also fast in a separate set of 25 synthetic cases at high liquid-to-gas ratio, solved with the Henry-law closure.
+        With the inlet water fraction specified directly, it solved 20 of the 25 cases with a median runtime of \SI{0.78}{s}, and the five others ended in non-finite property or transport states.
+        With inlet water fixed at $y_{\HtwoO}=0.963\,y_{\COtwo}$, it solved all 25 with a median runtime of \SI{0.85}{s}.
 
-        \FloatBarrier
-
-    \subsection{Activity-Rebased Ionic Speciation Timing Test}
-        The routine one-bed campaign keeps the concentration-based chemical-equilibrium calculation fixed and uses ePC-SAFT for the CO$_2$ fugacity coefficients. A separate ionic activity-speciation calculation tested numerical coupling between ePC-SAFT activity-related quantities and chemical equilibrium. The calculation used a nine-species ionic state for CO$_2$, MEA, H$_2$O, MEAH$^+$, MEACOO$^-$, HCO$_3^-$, $\mathrm{CO_3^{2-}}$, $\mathrm{H_3O^+}$, and $\mathrm{OH^-}$. For each local chemistry call, it evaluated the ePC-SAFT activity quotient at the concentration-based initial composition and used that quotient as the local reaction constant. It did not use an independent set of standard-state activity-basis $K_r(T)$ values. The solver returned all seven 2017 C-case rows with no invalid states, no domain guards, and chemistry residuals below $10^{-8}$ under the feasibility settings reported below.
+    \subsection{Activity-Rebased Feasibility Test}
+        The nine-species activity calculation of Section~\ref{subsubsec:activity-rebased} returned a column solution for all seven 2017 C cases under relaxed settings (Table~\ref{tab:full-ionic-speciation-timing}).
+        The chemistry equations closed to residuals below $10^{-8}$ without invalid states or guard penalties.
+        The chemistry solution dominates the cost, taking 128 of the \SI{171}{s} mean runtime.
 
         \input{tables/full_ionic_speciation_timing}
 
-Table~\ref{tab:full-ionic-speciation-timing} compares this calculation with the routine rows. The activity-rebased calculation uses feasibility settings of 7 starting mesh points, a solver tolerance of 10, a boundary-condition tolerance of 0.5, and a maximum of 80 mesh nodes. The nine-species Case 3C row predicts $\SI{88.736}{\percent}$ capture, $-0.764$ percentage points from the measured value, and requires \SI{139.420}{s}; \SI{102.267}{s} is spent in the ePC-SAFT chemistry solves. Across all seven C rows, the mean runtime is \SI{171.102}{s}, the mean chemistry-solve time is \SI{127.764}{s}, and the capture mean absolute error is 6.595 percentage points. These values establish only that the numerical activity calculation returned solutions under the stated feasibility settings. They do not establish predictive reactive ePC-SAFT chemistry because the reaction constants were not obtained independently of the initial state.
+        Under these settings, activity rebasing gives a capture mean absolute error of 6.6 percentage points.
+        The calculation underpredicts capture in 1C--3C and overpredicts it increasingly from 4C to 7C as lean loading rises from 0.25 to 0.34, reaching $+16.5$ points in 7C.
+        Case 3C returns 88.7\% capture in \SI{139}{s}, close to the 88.32\% of the matched ePC-SAFT closure, but the two calculations differ in chemistry and in solver tolerance.
+
+    \subsection{Scope and Future Work}
+        The physical comparison covers one-bed NCCC cases from two campaigns at a single facility, with a pressure gradient fixed at zero.
+        The results are conditional on the selected ePC-SAFT parameters and on the transport, enhancement, and hydraulic correlations, and neither parameter nor correlation uncertainty was propagated.
+        The flows, loadings, compositions, and temperatures of the cases vary together, so they do not form a controlled operating sweep and support no optimal operating condition.
+
+        Three extensions follow from these results.
+        The common error pattern of the two closures points to the shared inputs, chemistry, enhancement, and transport as the next targets for reducing capture error.
+        Predictive nine-species calculations need independently sourced or fitted activity-basis $K_r(T)$ values in place of the rebased constants.
+        Application to another amine needs that solvent's reaction network, thermodynamic parameters, property and transport correlations, kinetics, and absorber data.
 
         \FloatBarrier
-
-    \subsection{Limitations and Future Work}
-        The absorber model is a simplified one-bed benchmark built from literature submodels for reaction enhancement, transport properties, hydraulics, and heat transfer. The primary physical-comparison set contains one-bed NCCC cases from the 2014 K and 2017 C campaigns. Attempted two-bed 2017 D cases and higher-height cases did not satisfy the stated solver, boundary-residual, physical-capture, and runtime criteria, so they are excluded from the reported aggregate. The thermodynamic conclusions remain conditional on the selected ePC-SAFT parameters and fixed transport correlations; this work includes neither parameter uncertainty propagation nor transport-correlation uncertainty propagation.
-
-        The NCCC cases span several flows, loadings, compositions, and temperatures, but those inputs co-vary as validation observations. They do not form a controlled operating sweep. The model also omits a plant-level energy or economic objective and fixes the one-bed pressure gradient at zero. No optimal operating condition is inferred from these rows. Plant optimization would require predeclared decision variables, hydraulic and process constraints, an energy or cost objective, and uncertainty analysis.
-
-        The governing balances can be applied to another solvent only after replacing the solvent-specific submodels. The present calculation uses an MEA species set, reaction network, equilibrium constants, physical-property and transport correlations, kinetics, and enhancement model. Extension to another amine requires a declared activity standard state and reaction network; pure, binary, association, and electrolyte parameters with documented sources and estimation or transfer procedures; solvent-specific property, transport, and kinetic correlations; and independent thermodynamic and absorber validation. An ePC-SAFT parameter file alone does not establish a second-solvent model.
-
-        The routine ePC-SAFT campaign changes the CO$_2$ fugacity driving force while holding the concentration-based chemistry, enhancement factor, transport correlations, and governing balances fixed. Future reactive work should replace the local rebasing procedure with independently sourced or regressed activity-basis $K_r(T)$ values before using the nine-species path for prediction. Direct eNRTL comparisons should likewise be added only when the calibration choices and timing data are reported on the same basis as the present benchmark.

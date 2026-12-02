@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Matched Henry-law and ePC-SAFT results for the nine included cases. Error is predicted minus measured capture, shift is the ePC-SAFT minus the Henry-law capture, and runtimes are recorded wall-clock durations on unrecorded hardware. The last row gives the mean absolute error, the mean absolute shift, and the median runtime.}
+    \label{tab:nccc-closure-comparison}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{@{}lrrrrrrrr@{}}
+        \toprule
+        & & \multicolumn{2}{c}{\textbf{Capture (\%)}} & \multicolumn{2}{c}{\textbf{Error (points)}} & & \multicolumn{2}{c}{\textbf{Runtime (s)}} \\
+        \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){8-9}
+        \textbf{Case} & \textbf{Measured (\%)} & \textbf{Henry} & \textbf{ePC-SAFT} & \textbf{Henry} & \textbf{ePC-SAFT} & \textbf{Shift (points)} & \textbf{Henry} & \textbf{ePC-SAFT} \\
+        \midrule
+        K18 & 92.85 & 98.32 & 98.57 & $+5.47$ & $+5.72$ & $+0.25$ & 5.95 & 8.08 \\
+        K19 & 98.21 & 99.95 & 99.95 & $+1.74$ & $+1.74$ & $0.00$ & 5.78 & 8.06 \\
+        1C & 97.10 & 98.70 & 98.91 & $+1.60$ & $+1.81$ & $+0.21$ & 4.91 & 6.67 \\
+        2C & 92.30 & 95.27 & 95.77 & $+2.97$ & $+3.47$ & $+0.50$ & 5.23 & 7.32 \\
+        3C & 89.50 & 87.70 & 88.32 & $-1.80$ & $-1.18$ & $+0.62$ & 5.22 & 7.44 \\
+        4C & 88.90 & 88.71 & 89.32 & $-0.19$ & $+0.42$ & $+0.61$ & 5.25 & 7.70 \\
+        5C & 86.40 & 89.69 & 90.33 & $+3.29$ & $+3.93$ & $+0.64$ & 5.07 & 7.26 \\
+        6C & 60.20 & 65.04 & 65.02 & $+4.84$ & $+4.82$ & $-0.01$ & 5.82 & 8.01 \\
+        7C & 76.40 & 70.02 & 69.60 & $-6.38$ & $-6.80$ & $-0.42$ & 19.71 & 13.79 \\
+        \midrule
+        All nine & & & & 3.14 & 3.32 & 0.36 & 5.25 & 7.70 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
