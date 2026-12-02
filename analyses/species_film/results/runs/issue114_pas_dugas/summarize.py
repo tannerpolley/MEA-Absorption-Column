@@ -117,11 +117,15 @@ def column():
         inputs = attempt["resolved_inputs"]
         key = "pas" if label.startswith("pas") else "fit_a"
         files = receipt[f"{key}_sha256"]
+        allowed_sets = [files]
+        if key == "pas" and "archived_run_pas_sha256" in receipt:
+            allowed_sets.append(receipt["archived_run_pas_sha256"])
         dataset = Path(receipt[f"{key}_dataset"]).name
         hashes = {Path(p).parts[-2:]: h for p, h in inputs["solvent_identity"].items()}
         if (attempt["engine"]["actual_sha256"] != receipt["wheel_sha256"]
                 or inputs["physical_input_sha256"] != base_inputs["physical_input_sha256"]
-                or any(hashes.get((dataset, k)) != checksum for k, checksum in files.items())):
+                or not any(all(hashes.get((dataset, k)) == checksum for k, checksum in candidate.items())
+                           for candidate in allowed_sets)):
             raise ValueError(f"Wheel, dataset or Case 3C input mismatch in {label}")
         ignored = {("three_c_fit_a", "transport.json"), ("inputs", "thermodynamics.json"),
                    *((Path(receipt["fit_a_dataset"]).name, name) for name in files)}

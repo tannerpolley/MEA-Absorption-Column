@@ -61,6 +61,7 @@ def prepare(source, fit_chart):
                     for owner in parameters[section] for c in owner["coefficients"]}
     if len(rows) != 11 or {row["parameter"] for row in rows} != set(chart):
         raise ValueError("Selected PAS coordinates disagree with the reported fit chart")
+    pas_source_id = "amine-thermodynamics-450-pas-provisional"
     coordinates = []
     for row in rows:
         identity = row["parameter"]
@@ -68,7 +69,8 @@ def prepare(source, fit_chart):
         targets = []
         for family, owner, factor in chart[identity]["targets"]:
             target = identity if isinstance(owner, list) else f"component/{owner}/{family}"
-            coefficient = coefficients[target]["value"]
+            entry = coefficients[target]
+            coefficient = entry["value"]
             baseline = coefficient["magnitude"]
             if not math.isclose(baseline, factor * float(row["reported_value"]), rel_tol=1e-7, abs_tol=1e-9):
                 raise ValueError(f"Fit-A coefficient does not match the reported chart target: {target}")
@@ -76,11 +78,35 @@ def prepare(source, fit_chart):
             targets.append({"identity": target, "factor": factor, "unit": coefficient["unit"],
                             "fit_a": baseline, "pas": mapped})
             coefficient["magnitude"] = mapped
+            entry["source_sha256"] = f"sha256:{SOURCE_SHA}"
+            provenance = dict(entry.get("provenance") or {})
+            provenance["source_id"] = pas_source_id
+            provenance["locator"] = f"{SOURCE_RELATIVE}:arm=PAS:selected=True:parameter={identity}:factor={factor}"
+            entry["provenance"] = provenance
         coordinates.append({"identity": identity, "pas": value, "targets": targets})
 
+    parameters["document_id"] = "amine-thermodynamics-450-pas-provisional-unadopted"
+    parameters["purpose"] = (
+        "Provisional unadopted Amine-Thermodynamics #450 PAS endpoint materialized on the fit-A MEA basis "
+        "(11 fitted coordinates mapped to 17 coefficient targets, 16 magnitudes changed); not an adopted parameter set."
+    )
+    sources = [s for s in parameters.get("sources", []) if s.get("source_id") != pas_source_id]
+    sources.append({
+        "source_id": pas_source_id,
+        "citation": (
+            f"tannerpolley/Amine-Thermodynamics #450 commit {SOURCE_COMMIT}; "
+            f"{SOURCE_RELATIVE} SHA-256 {SOURCE_SHA} (arm=PAS, selected=True); "
+            f"target chart {CHART_RELATIVE} SHA-256 {CHART_SHA}"
+        ),
+        "use_basis": (
+            "Provisional prototype MEA refit adding rich-loading absorber (Aronu/Idris/Wagner, 313-333 K, "
+            "alpha 0.35-0.50) and stripper (373-393 K) static pressures; stationarity and phase stability unverified; "
+            "unadopted."
+        ),
+    })
+    parameters["sources"] = sources
+
     PAS_DATASET.mkdir(exist_ok=True)
-    # The parameter body differs only in these magnitudes. Dataset identity and
-    # coefficient lineage are recorded with the external calibration receipt.
     write(PAS_DATASET / "parameters.json", parameters)
     reactions = load(DATASET / "engine-reactions.json")
     reactions["parameter_sha256"] = digest(PAS_DATASET / "parameters.json")
@@ -105,6 +131,16 @@ def prepare(source, fit_chart):
         "fit_a_sha256": files,
         "pas_dataset": relative(PAS_DATASET),
         "pas_sha256": thermodynamics["engine"]["reactive_inputs_sha256"],
+        "archived_run_pas_sha256": {
+            "parameters.json": "26f9fe531caa7884a4a933f519866351624226586553d77f106ddf37850a6850",
+            "engine-reactions.json": "c9ccdded658504c2d5deedf85c866df078546a70f82ea2a6096128f6a9c293d5",
+            "ideal-gas-thermochemistry.json": files["ideal-gas-thermochemistry.json"],
+        },
+        "archived_run_note": (
+            "Archived PAS column attempts ran on the pre-metadata-cleanup JSON (archived_run_pas_sha256); "
+            "all numerical and structural fields in parameters.json are bit-for-bit identical after updating "
+            "document_id, purpose, sources, and modified-coefficient provenance."
+        ),
         "engine_commit": thermodynamics["engine"]["engine_commit"],
         "wheel_sha256": thermodynamics["engine"]["wheel_sha256"],
         "source": {"repository": "tannerpolley/Amine-Thermodynamics", "issue": 450, "commit": SOURCE_COMMIT,

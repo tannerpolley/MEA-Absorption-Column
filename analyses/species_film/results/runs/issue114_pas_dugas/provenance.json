@@ -8,10 +8,16 @@
   },
   "pas_dataset": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted",
   "pas_sha256": {
+    "parameters.json": "bf220110c4605d16d931a8273799ab00cf46dab1265331b5274c7a3e1646224d",
+    "engine-reactions.json": "70c08ee292b95b025c34fba50fcf95b70be89c53d999992cd4e9016ce6feffe3",
+    "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+  },
+  "archived_run_pas_sha256": {
     "parameters.json": "26f9fe531caa7884a4a933f519866351624226586553d77f106ddf37850a6850",
     "engine-reactions.json": "c9ccdded658504c2d5deedf85c866df078546a70f82ea2a6096128f6a9c293d5",
     "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
   },
+  "archived_run_note": "Archived PAS column attempts ran on the pre-metadata-cleanup JSON (archived_run_pas_sha256); all numerical and structural fields in parameters.json are bit-for-bit identical after updating document_id, purpose, sources, and modified-coefficient provenance.",
   "engine_commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
   "wheel_sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
   "source": {

@@ -380,11 +380,11 @@
           "family": "born_diameter",
           "identity": "component/protonated-monoethanolamine/born_diameter",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/protonated-monoethanolamine/segment_diameter:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 4.560227494955793,
             "unit": "angstrom"
@@ -395,11 +395,11 @@
           "family": "debye_huckel_diameter",
           "identity": "component/protonated-monoethanolamine/debye_huckel_diameter",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/protonated-monoethanolamine/segment_diameter:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 4.560227494955793,
             "unit": "angstrom"
@@ -410,11 +410,11 @@
           "family": "dispersion_energy_over_k",
           "identity": "component/protonated-monoethanolamine/dispersion_energy_over_k",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/protonated-monoethanolamine/dispersion_energy_over_k:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 156.80060171915142,
             "unit": "kelvin"
@@ -425,11 +425,11 @@
           "family": "packing_diameter",
           "identity": "component/protonated-monoethanolamine/packing_diameter",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/protonated-monoethanolamine/segment_diameter:factor=0.88",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 4.013000195561098,
             "unit": "angstrom"
@@ -456,11 +456,11 @@
           "family": "segment_diameter",
           "identity": "component/protonated-monoethanolamine/segment_diameter",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/protonated-monoethanolamine/segment_diameter:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 4.560227494955793,
             "unit": "angstrom"
@@ -526,11 +526,11 @@
           "family": "born_diameter",
           "identity": "component/carbamate-anion/born_diameter",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/carbamate-anion/segment_diameter:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 5.533090763752362,
             "unit": "angstrom"
@@ -541,11 +541,11 @@
           "family": "debye_huckel_diameter",
           "identity": "component/carbamate-anion/debye_huckel_diameter",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/carbamate-anion/segment_diameter:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 5.533090763752362,
             "unit": "angstrom"
@@ -556,11 +556,11 @@
           "family": "dispersion_energy_over_k",
           "identity": "component/carbamate-anion/dispersion_energy_over_k",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/carbamate-anion/dispersion_energy_over_k:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 220.27896251813456,
             "unit": "kelvin"
@@ -571,11 +571,11 @@
           "family": "packing_diameter",
           "identity": "component/carbamate-anion/packing_diameter",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/carbamate-anion/segment_diameter:factor=0.88",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 4.869119872102079,
             "unit": "angstrom"
@@ -602,11 +602,11 @@
           "family": "segment_diameter",
           "identity": "component/carbamate-anion/segment_diameter",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=component/carbamate-anion/segment_diameter:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 5.533090763752362,
             "unit": "angstrom"
@@ -1327,7 +1327,7 @@
       ]
     }
   ],
-  "document_id": "joint-recalibration-170-stage5-smaller-dV",
+  "document_id": "amine-thermodynamics-450-pas-provisional-unadopted",
   "document_version": 2,
   "domains": [
     {
@@ -1923,11 +1923,11 @@
           "family": "k_ij",
           "identity": "pair/monoethanolamine/water/k_ij",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=pair/monoethanolamine/water/k_ij:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": -0.0880667162227216,
             "unit": "dimensionless"
@@ -1938,15 +1938,15 @@
           "family": "k_ij_reciprocal_temperature_slope",
           "identity": "pair/monoethanolamine/water/k_ij/reciprocal_temperature_slope",
           "provenance": {
-            "locator": "tmp/joint-design/amendment-6-paper-candidate.md \u00a70b Revision 3, Stage 2b",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=pair/monoethanolamine/water/k_ij/reciprocal_temperature_slope:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
           "reference_temperature": {
             "magnitude": 313.15,
             "unit": "kelvin"
           },
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": -4.25651684096008,
             "unit": "kelvin"
@@ -1964,11 +1964,11 @@
           "identity": "pair/bicarbonate-anion/protonated-monoethanolamine/k_ij",
           "provenance": {
             "domain_id": "mea-diagnostic-293-15-to-393-15-k",
-            "locator": "data/reference/epcsaft_datasets/MEA_CO2_H2O_phase2/mixed/binary_interaction/k_ij.csv:row=MEAH+:column=HCO3-:status=explicit-diagnostic",
-            "source_id": "mea-retained-phase-two-artifact"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=pair/bicarbonate-anion/protonated-monoethanolamine/k_ij:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:670123adfda293c6bb60afe57b457534cabae65849d5731b5509d5723e69f38c",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": -1.0,
             "unit": "dimensionless"
@@ -1985,11 +1985,11 @@
           "family": "k_ij",
           "identity": "pair/carbamate-anion/protonated-monoethanolamine/k_ij",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=pair/carbamate-anion/protonated-monoethanolamine/k_ij:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:bec9ff29d0200d7bcb0b522a4a012800471c05fc4a5292d74f77a375b48037f7",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": -1.0,
             "unit": "dimensionless"
@@ -2093,11 +2093,11 @@
           "family": "k_ij",
           "identity": "pair/carbamate-anion/water/k_ij",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=pair/carbamate-anion/water/k_ij:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:bec9ff29d0200d7bcb0b522a4a012800471c05fc4a5292d74f77a375b48037f7",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": -0.023142652157761068,
             "unit": "dimensionless"
@@ -2201,11 +2201,11 @@
           "family": "k_ij",
           "identity": "pair/protonated-monoethanolamine/water/k_ij",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=pair/protonated-monoethanolamine/water/k_ij:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
-          "source_sha256": "sha256:bec9ff29d0200d7bcb0b522a4a012800471c05fc4a5292d74f77a375b48037f7",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": -0.5,
             "unit": "dimensionless"
@@ -2216,15 +2216,15 @@
           "family": "k_ij_reciprocal_temperature_slope",
           "identity": "pair/protonated-monoethanolamine/water/k_ij/reciprocal_temperature_slope",
           "provenance": {
-            "locator": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/170#issuecomment-6158000594",
-            "source_id": "joint-recalibration-170"
+            "locator": "analyses/amines/results/prototype/mea-rich-stripper/parameters.csv:arm=PAS:selected=True:parameter=pair/protonated-monoethanolamine/water/k_ij/reciprocal_temperature_slope:factor=1.0",
+            "source_id": "amine-thermodynamics-450-pas-provisional"
           },
           "qualification": "candidate_extrapolation",
           "reference_temperature": {
             "magnitude": 313.15,
             "unit": "kelvin"
           },
-          "source_sha256": "sha256:bec9ff29d0200d7bcb0b522a4a012800471c05fc4a5292d74f77a375b48037f7",
+          "source_sha256": "sha256:6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b",
           "value": {
             "magnitude": 201.43049276406194,
             "unit": "kelvin"
@@ -2235,7 +2235,7 @@
       "component_id_b": "water"
     }
   ],
-  "purpose": "Amendment 6 revision 3 held joint start: A4 larger-dV control start with the stage-2b MEA-water pair (k(313.15 K), b) = (-0.08989182870906888, -8.948391950297685 K) substituted (stage2b/step-ledger.json); no fitted endpoint.",
+  "purpose": "Provisional unadopted Amine-Thermodynamics #450 PAS endpoint materialized on the fit-A MEA basis (11 fitted coordinates mapped to 17 coefficient targets, 16 magnitudes changed); not an adopted parameter set.",
   "reaction_correlations": [
     {
       "candidate_domain_id": "mea-candidate-293-15-to-393-15-k",
@@ -2503,6 +2503,11 @@
       "citation": "Yang2024 Eqs.1a/2a/2b Table6; AgieienkoBuchner2024 ESI S1/S2",
       "source_id": "joint-recalibration-170-stage5",
       "use_basis": "Measured Schreckenberg coefficient calibration on the revised neutral binary, retaining both roots; no parameter adoption."
+    },
+    {
+      "source_id": "amine-thermodynamics-450-pas-provisional",
+      "citation": "tannerpolley/Amine-Thermodynamics #450 commit 1d4b329d46c3e54d4c8f0c3b6386d78fb29b00b9; analyses/amines/results/prototype/mea-rich-stripper/parameters.csv SHA-256 6f38c72acbb02983be32f13b98ea91490c7017fde11f5d2f912ec1be047b7e4b (arm=PAS, selected=True); target chart analyses/amines/results/move/mea/reported/fit/A.json.gz SHA-256 371f7b5bf02d2e20ca560cff39ab388bb6500223f600d17e41b3fd28f075d8a2",
+      "use_basis": "Provisional prototype MEA refit adding rich-loading absorber (Aronu/Idris/Wagner, 313-333 K, alpha 0.35-0.50) and stripper (373-393 K) static pressures; stationarity and phase stability unverified; unadopted."
     }
   ],
   "topology": {
