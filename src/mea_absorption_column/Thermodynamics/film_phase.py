@@ -41,10 +41,12 @@ class FilmPhase:
         ], dtype=int)
         self._anchor = None
         self._states = lru_cache(maxsize=pressure_state_capacity)(self._state)
-        self.properties = ActionCallback(self.name, self, range(1 + len(self.feed_ids)))
         self._neutral_addition_actions = lru_cache(maxsize=4096)(self._neutral_addition_action)
         self.thermodynamic_factors = ActionCallback("neutral_thermodynamic_factors",
                                                     NeutralThermodynamicFactors(self), (0, 1))
+
+    def property_callback(self, points):
+        return ActionCallback(self.name, self, range(1 + len(self.feed_ids)), points=points)
 
     def _state(self, inputs):
         temperature, pressure, *x = inputs
@@ -66,32 +68,50 @@ class FilmPhase:
 
     def actions(self, inputs, observables, directions=()):
         u = tuple(np.asarray(inputs).ravel())
-        temperature, pressure, *x = u
         if not directions:
+            temperature, pressure, *x = u
             state = self._states(u)
             # EOS density standard, a = f / (RT * 1 mol/m³).
             log_a = np.log(np.array(x) * pressure / (epcsaft.GAS_CONSTANT_J_PER_MOL_K * temperature))
             return np.r_[log_a + state.log_fugacity_coefficient, state.molar_density]
 
         (j,) = directions
+        return self._first_actions(u, (j,))[:, 0]
+
+    def first_actions(self, inputs, observables, indices):
+        return self._first_actions(tuple(np.asarray(inputs).ravel()), indices)
+
+    def _first_actions(self, u, indices):
+        temperature, pressure, *x = u
         # The extended chart uses water and the singly charged cation
         # as dependent composition coordinates. Their basis actions vanish.
-        if j in (self.water + 2, self.meah + 2):
-            return np.zeros(len(x) + 1)
-        direction = self._direction(j)
+        active = [(column, j, self._direction(j)) for column, j in enumerate(indices)
+                  if j not in (self.water + 2, self.meah + 2)]
+        columns = np.zeros((len(x) + 1, len(indices)), order="F")
+        if active:
+            directions = [direction for _, _, direction in active]
+            batches = self._pressure_first_actions(temperature, pressure, x, self._states(u), directions)
+            for (column, j, direction), batch in zip(active, batches, strict=True):
+                columns[:, column] = self._pressure_column(temperature, pressure, x, batch, direction, j)
+        return columns
+
+    def _pressure_first_actions(self, temperature, pressure, x, anchor, directions):
+        # Engine #395's Mixture.pressure_first_actions takes this ordered list
+        # once the pinned wheel provides it. pressure_actions takes a mixed derivative.
+        observables = [epcsaft.PropertyObservable.LogFugacityCoefficient]
+        for direction in directions:
+            yield self.model.pressure_actions(temperature, pressure, x=x, phase="liquid", anchor=anchor,
+                                              observables=observables, directions=[direction])
+
+    def _pressure_column(self, temperature, pressure, x, action, direction, j):
         dx = np.asarray(direction.composition)
         # This extension agrees with the derivative on the neutral simplex.
-        action = self.model.pressure_actions(
-            temperature, pressure, x=x, phase="liquid", anchor=self._states(u),
-            observables=[epcsaft.PropertyObservable.LogFugacityCoefficient],
-            directions=[direction],
-        )
         for item in action.results:
             if item.action is None:
-                raise ActionUnavailable(self.name, "log fugacity coefficient", directions,
+                raise ActionUnavailable(self.name, "log fugacity coefficient", (j,),
                                         item.status.name, str(item.status))
         if not action.density_action:
-            raise ActionUnavailable(self.name, "molar density", directions,
+            raise ActionUnavailable(self.name, "molar density", (j,),
                                     action.density_status.name, action.density_message)
         return np.r_[np.array([item.action for item in action.results]) + dx / x + direction.pressure / pressure
                      - direction.temperature / temperature, action.density_action[0]]

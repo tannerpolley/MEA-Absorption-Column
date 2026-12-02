@@ -152,8 +152,20 @@ class EnginePhase:
         compiled, central = self.solve(tuple(float(v) for v in np.asarray(inputs).ravel()))
         request = self._q.SolvedStateActionRequest(
             list(observables), [self._direction(d) for d in directions] or [self._direction(None)])
+        batch = self._q.solved_state_actions(compiled, central, request)
+        return self._action_values(batch, directions)
+
+    def first_actions(self, inputs, observables, indices):
+        """Return ordered independent first-action columns at one solved bulk state."""
+        compiled, central = self.solve(tuple(float(v) for v in np.asarray(inputs).ravel()))
+        batches = self._q.solved_state_first_actions(
+            compiled, central, list(observables), [self._direction(j) for j in indices])
+        return np.column_stack([self._action_values(batch, (j,))
+                                for j, batch in zip(indices, batches, strict=True)])
+
+    def _action_values(self, batch, directions):
         values = []
-        for item in self._q.solved_state_actions(compiled, central, request).results:
+        for item in batch.results:
             value = item.action if directions else item.value
             if item.status.name != "Available" or value is None or not math.isfinite(value):
                 raise ActionUnavailable(self.name, item.observable.kind.name, tuple(directions),
@@ -175,10 +187,12 @@ class ActionCallback(ca.Callback):
     along=None returns values (Jacobian: first actions). along=(d,...) returns
     first actions D O[e_d] for each listed input index (Jacobian: second
     actions D^2 O[e_d, e_j]). No higher order is provided.
+    Point columns are independent and have a block-diagonal Jacobian.
     """
 
-    def __init__(self, name, phase, observables, along=None):
+    def __init__(self, name, phase, observables, along=None, *, points=1):
         self.phase, self.observables, self.along = phase, tuple(observables), along
+        self.points = points
         self._owned = []
         super().__init__()
         self.construct(name, {"enable_fd": False})
@@ -190,20 +204,42 @@ class ActionCallback(ca.Callback):
         return 1
 
     def get_sparsity_in(self, index):
-        return ca.Sparsity.dense(2 + len(self.phase.feed_ids), 1)
+        return ca.Sparsity.dense(2 + len(self.phase.feed_ids), self.points)
 
     def get_sparsity_out(self, index):
-        return ca.Sparsity.dense(len(self.observables) * (1 if self.along is None else len(self.along)), 1)
+        return ca.Sparsity.dense(len(self.observables) * (1 if self.along is None else len(self.along)), self.points)
 
     def evaluate(self, inputs, extra=()):
-        prefixes = [()] if self.along is None else [(d,) for d in self.along]
-        return np.concatenate([self.phase.actions(inputs, self.observables, p + extra) for p in prefixes])
+        if self.along is None:
+            return self.phase.actions(inputs, self.observables, extra)
+        if not extra and len(self.along) > 1 and hasattr(self.phase, "first_actions"):
+            return self.phase.first_actions(inputs, self.observables, self.along).ravel(order="F")
+        return np.concatenate([self.phase.actions(inputs, self.observables, (d,) + extra) for d in self.along])
 
-    def eval(self, arguments):
-        return [ca.DM(self.evaluate(arguments[0]))]
+    def has_eval_buffer(self):
+        return True
+
+    def eval_buffer(self, arguments, results):
+        inputs = np.frombuffer(arguments[0]).reshape(self.points, self.size1_in(0))
+        values = np.frombuffer(results[0]).reshape(self.points, self.size1_out(0))
+        for index, (point, output) in enumerate(zip(inputs, values, strict=True)):
+            try:
+                output[:] = self.evaluate(point)
+            except Exception as exc:
+                if self.points > 1:
+                    _attach_point_context(exc, index, point)
+                raise
+        return 0
 
     def has_jacobian(self):
         return True
+
+    def has_jac_sparsity(self, output, input_):
+        return True
+
+    def get_jac_sparsity(self, output, input_, symmetric):
+        block = ca.Sparsity.dense(self.size1_out(0), self.size1_in(0))
+        return ca.diagcat(*[block] * self.points)
 
     def get_jacobian(self, name, inames, onames, opts):
         jacobian = _ActionJacobian(name, self, inames, onames, opts)
@@ -233,17 +269,45 @@ class _ActionJacobian(ca.Callback):
         return self.parent.sparsity_in(0) if index == 0 else self.parent.sparsity_out(0)
 
     def get_sparsity_out(self, index):
-        return ca.Sparsity.dense(self.parent.size1_out(0), self.parent.size1_in(0))
+        return self.parent.get_jac_sparsity(0, 0, False)
 
-    def eval(self, arguments):
+    def _columns(self, inputs):
         step = getattr(self.parent.phase, "fd_relative_step", None)
         if step is not None:
-            inputs = np.asarray(arguments[0]).ravel()
             base = self.parent.evaluate(inputs)
             differences = [self.parent.evaluate(inputs + h) - base for h in np.diag(step * inputs)]
-            return [ca.DM(np.asarray(differences).T / (step * inputs))]
-        count = self.parent.size1_in(0)
-        return [ca.DM(np.column_stack([self.parent.evaluate(arguments[0], (j,)) for j in range(count)]))]
+            return np.asarray(differences).T / (step * inputs)
+        indices = range(self.parent.size1_in(0))
+        phase = self.parent.phase
+        if self.parent.along is None and hasattr(phase, "first_actions"):
+            return phase.first_actions(inputs, self.parent.observables, indices)
+        return np.column_stack([self.parent.evaluate(inputs, (j,)) for j in indices])
+
+    def has_eval_buffer(self):
+        return True
+
+    def eval_buffer(self, arguments, results):
+        # CasADi stores dense point columns and sparse Jacobian blocks in column-major order.
+        points, rows, columns = self.parent.points, self.parent.size1_out(0), self.parent.size1_in(0)
+        inputs = np.frombuffer(arguments[0]).reshape(points, columns)
+        blocks = np.frombuffer(results[0]).reshape(points, columns, rows)
+        for index, (point, block) in enumerate(zip(inputs, blocks, strict=True)):
+            try:
+                block[:] = self._columns(point).T
+            except Exception as exc:
+                if points > 1:
+                    _attach_point_context(exc, index, point)
+                raise
+        return 0
+
+
+def _attach_point_context(exc, index, point):
+    state = tuple(float(value) for value in point)
+    exc.point_index = index
+    exc.point_state = state
+    detail = f"point {index} (T={state[0]!r}, P={state[1]!r}, composition={list(state[2:])!r})"
+    message = f"{detail}: {exc}"
+    exc.args = (message, *exc.args[1:]) if exc.args else (message,)
 
 
 def build_loading_path_function(liquid):
