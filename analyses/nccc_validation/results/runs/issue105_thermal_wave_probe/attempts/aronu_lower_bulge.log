@@ -1,0 +1,52 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=356.129 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=356.129 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.057 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.057 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=392.603 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=392.603 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=386.115 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=386.115 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=365.055 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=365.055 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=361.822 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=361.822 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=371.815 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=371.815 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=366.664 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=366.664 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=360.23 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=360.23 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=381.672 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=381.672 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=372.581 above 353.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-de92d538-cbcf7fac728b7b32/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:156: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=372.581 above 353.15 kelvin
+  for item in self._q.solved_state_actions(compiled, central, request).results:
+exit_code=124

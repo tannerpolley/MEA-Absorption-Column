@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/tannerpolley/Amine-Thermodynamics",
+  "commit": "7ea696bfafd219b9920170c45dbe52e8d174b065",
+  "source_manifest": "data/reference/MEA/manifests/source_status_manifest.csv",
+  "selection": "unloaded MEA mass fraction = 0.30 and T in {40,60,80} C; original loading and pCO2 strings",
+  "sources": {
+    "aronu": {
+      "file": "Aronu_2011_VLE.csv",
+      "sha256": "4cf4bf29af9fc4f2046c8ca161a0065bab923c36725b18e598c2d5a8eac86192",
+      "rows": 36,
+      "source_path": "data/reference/MEA/observations/vapor_liquid_equilibrium/Aronu_2011_VLE.csv",
+      "source_sha256": "820a167e73071d15b0c48c90bb6a50545016457e9717d7a2f18ae6bad74ed052",
+      "doi": "10.1016/j.ces.2011.08.042",
+      "source_locator": "Table 4, pp. 6397–6398",
+      "zotero_key": "AYEZBMRS",
+      "attachment_key": "W2NNU9H6",
+      "source_pdf_sha256": "205cc977ae7c737f61195b85d01e74caa68dcc9d876aa1e88fc0d22c707dc7e9"
+    },
+    "jou": {
+      "file": "Jou_1995_VLE.csv",
+      "sha256": "9d886d0c83d13f7478d051a35fc1e89e67eb9f33346c1c23acc4194a24539f81",
+      "rows": 28,
+      "source_path": "data/reference/MEA/observations/vapor_liquid_equilibrium/Jou_1995_VLE.csv",
+      "source_sha256": "ed376aec2bda38348ed5387197215b744e15719f1f6041e998913991ca1a213a",
+      "doi": "10.1002/cjce.5450730116",
+      "source_locator": "Table 2, pp. 142–143",
+      "zotero_key": "XIY346VI",
+      "attachment_key": "VF5GM23T",
+      "source_pdf_sha256": "3fe40a0b2de7ab08896f6f8cf923d5fb5dda068b31c2bc644dbd442f48b85267"
+    }
+  }
+}
