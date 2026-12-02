@@ -137,7 +137,7 @@ def _write_temperature_plot(profile, df, run, case_id, method, thermo_model, res
     tap_columns = [column for column in df.columns if _is_float(column)]
     if tap_columns:
         taps = df.iloc[run][tap_columns].astype(float)
-        ax.scatter([float(column) for column in tap_columns], taps.to_numpy(), label="NCCC liquid taps", s=28, c="black")
+        ax.scatter([float(column) for column in tap_columns], taps.to_numpy(), label="NCCC packing taps", s=28, c="black")
 
     ax.set_xlabel("Normalized column position")
     ax.set_ylabel("Temperature [K]")
