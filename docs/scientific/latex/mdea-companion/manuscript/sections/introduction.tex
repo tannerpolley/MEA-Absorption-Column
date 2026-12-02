@@ -1,43 +1,64 @@
     \section{Introduction}\label{sec:introduction}
-        Aqueous monoethanolamine (MEA) absorption is a common reference process for post-combustion CO$_2$ capture, and packed-column models of this process have an extensive published basis. A new comparison must therefore identify the changed assumptions, the observations used for evaluation, and the remaining model limitations rather than rely on a single pilot-plant case.
+        Aqueous monoethanolamine (MEA) absorption is a common reference process for post-combustion CO$_2$ capture, and packed-column models of this process have an extensive published basis.
+        Those models often differ in thermodynamics, solver formulation, and case selection at the same time, so a difference in predicted capture cannot be assigned to any one of them.
 
-        The present work uses a steady-state MEA absorber model to compare numerical solution methods and CO$_2$ fugacity driving-force assumptions under one set of governing equations. The physical submodels form a simplified rate-based model assembled from literature correlations. The paper does not claim that those correlations, the electrolyte perturbed-chain statistical associating fluid theory (ePC-SAFT) equations of state, or the boundary-value algorithms are new. The thermodynamic contribution is a packed-column comparison that isolates a liquid-side ionic ePC-SAFT CO$_2$ fugacity closure while holding chemistry, enhancement, transport, hydraulics, balances, solver settings, and row-inclusion criteria fixed. The liquid-side calculation uses ePC-SAFT for the MEA--CO$_2$--water electrolyte state, while the vapor-side calculation applies the same fugacity formulation to neutral species. The equations, National Carbon Capture Center (NCCC) case inputs, initialization rules, solver settings, thermodynamic options, inclusion criteria, and reported quantities are held fixed across the comparison.
+        This work uses one steady-state MEA absorber model to answer three separate questions.
+        The first is how much predicted capture and runtime change when an electrolyte perturbed-chain statistical associating fluid theory (ePC-SAFT) CO$_2$ fugacity replaces a Henry-law fugacity.
+        This comparison pairs the two closures case by case for one-bed runs from the National Carbon Capture Center (NCCC).
+        Only the CO$_2$ fugacity expressions change within a pair; the case inputs, concentration-based chemical equilibrium, reaction enhancement, transport correlations, hydraulics, balances, collocation settings, and inclusion criteria stay the same.
+        The second question is how shooting, finite-difference, and collocation solutions of the same boundary-value problem (BVP) behave.
+        That contrast uses the Henry-law closure in every run and changes the numerical method, together with the initialization and starting mesh recorded for each run.
+        The third question is whether ePC-SAFT activities can be coupled to the chemical-equilibrium calculation inside the column solution.
+        A nine-species feasibility calculation tests this coupling for the seven 2017 NCCC cases under relaxed solver settings.
 
-Two needs motivate this benchmark. Solver behavior should be reported with enough numerical detail to recalculate capture and temperature predictions from the stated inputs and settings. The effect of replacing a Henry-law CO$_2$ driving force with an equation-of-state fugacity calculation should also be isolated before reaction chemistry, transport correlations, or other model assumptions change. The benchmark evaluates shooting, finite-difference, and collocation BVP solution methods, and it compares a Henry-law baseline with an ePC-SAFT fugacity-coefficient calculation that changes only the CO$_2$ fugacity driving force. In this paper, an ``ePC-SAFT fugacity benchmark'' means this controlled replacement of the local phase-state-to-fugacity calculation under fixed chemistry, transport, hydraulics, balances, solver settings, and row-inclusion criteria. It does not mean that ePC-SAFT supplies the reaction network or the equilibrium constants in the routine campaign.
+        The physical submodels form a simplified rate-based model assembled from literature correlations.
+        Those correlations, the ePC-SAFT equations of state, and the boundary-value algorithms are established, and the contribution is their controlled comparison inside a solved packed column.
+        In the matched fugacity comparison, ePC-SAFT supplies the CO$_2$ fugacity coefficients of the ionic liquid and the neutral vapor, while the reaction network and equilibrium constants come from the concentration-based calculation used with both closures.
 
         \subsection{Literature Review}
 
-        Rate-based MEA absorber modeling has an established literature. Foundational and subsequent studies have coupled chemical reaction, vapor-liquid equilibrium, transport, hydraulics, and energy balances to predict pilot-scale CO$_2$ absorption behavior \cite{Freguia2003,Mores2012,Zhang2009}. Related process-simulation studies have extended this approach toward load variation, solvent comparison, process control, and design analysis \cite{Moioli2012,Harun2012a,Greer2008,Rodriguez2014}. These studies establish the relevance of mechanistic absorber models and the need to report inputs, physical comparisons, and numerical diagnostics.
+        Rate-based MEA absorber modeling has an established literature.
+        Foundational and subsequent studies have coupled chemical reaction, vapor--liquid equilibrium, transport, hydraulics, and energy balances to predict pilot-scale CO$_2$ absorption behavior \cite{Freguia2003,Mores2012,Zhang2009}.
+        Related process-simulation studies have extended this approach toward load variation, solvent comparison, process control, and design analysis \cite{Moioli2012,Harun2012a,Greer2008,Rodriguez2014}.
 
-        Physical comparison is central to this manuscript. Prior MEA absorber studies have used pilot-scale or campaign data to constrain and evaluate rate-based models, including packed-column validation, hydraulic and mass-transfer modeling, and uncertainty-oriented procedures \cite{Razi2013,Chinen2018,Morgan2018,Morgan2020}. A single successful case shows only that the model executes for that operating point. This benchmark reports case-wise capture error, temperature-profile error where measured taps are available, boundary residuals, solver messages, and runtime across the evaluated one-bed NCCC cases.
+        Pilot-scale and campaign data have been used to constrain and evaluate these models through packed-column validation, hydraulic and mass-transfer modeling, and uncertainty-oriented procedures \cite{Razi2013,Chinen2018,Morgan2018,Morgan2018a,Morgan2020}.
+        A single successful case shows only that a model executes at one operating point.
+        This benchmark therefore reports case-wise capture error, temperature-profile error where column taps are available, boundary residuals, solver messages, and runtime across the evaluated one-bed NCCC cases.
 
-        Thermodynamic model choice is another source of ambiguity. Electrolyte activity-coefficient models such as electrolyte nonrandom two-liquid (eNRTL) represent liquid-phase excess Gibbs energy and species activities through fitted interaction parameters and a declared calibration procedure \cite{Zhang2011}. SAFT-family equations of state provide a route for associating systems \cite{Gross2001,Cameretti2005}, and ePC-SAFT extends that route with electrolyte contributions. SAFT-family models have also been applied to CO$_2$ solubility in aqueous MEA with explicit association-scheme choices \cite{Baygi2015,Najafloo2018}, while recent acid-gas absorption studies apply ePC-SAFT to reactive aqueous amine systems \cite{Cleeton2020,Bulow2021a}. That literature motivates an equation-of-state (EOS) driving-force comparison, but it does not by itself validate the present column model. In this work, ePC-SAFT is not introduced as a new thermodynamic theory or as a complete MEA thermodynamic replacement. It computes residual-Helmholtz, fugacity-coefficient, and activity-related thermodynamic quantities for the CO$_2$ driving force. This isolates the effect of replacing the Henry-law fugacity closure without simultaneously changing reaction chemistry, enhancement factors, or transport correlations. The routine ePC-SAFT calculation is therefore a controlled electrolyte-EOS CO$_2$ fugacity closure whose computational cost is reported for the evaluated column cases.
+        Thermodynamic model choice adds a second source of variation between absorber studies.
+        Electrolyte activity-coefficient models such as electrolyte nonrandom two-liquid (eNRTL) represent liquid-phase excess Gibbs energy and species activities through fitted interaction parameters and a declared calibration procedure \cite{Zhang2011}.
+        SAFT-family equations of state provide a route for associating systems \cite{Gross2001,Cameretti2005}, and ePC-SAFT extends that route with electrolyte contributions.
+        SAFT-family models have been applied to CO$_2$ solubility in aqueous MEA with explicit association-scheme choices \cite{Baygi2015,Najafloo2018}, and recent acid-gas absorption studies apply ePC-SAFT to reactive aqueous amine systems \cite{Cleeton2020,Bulow2021a}.
 
-        \begin{table*}
+        Table~\ref{tab:thermodynamic-model-comparison} shows why these approaches are difficult to compare through published column results alone.
+        Each one represents liquid nonideality differently, and each still needs its own reaction constants or fitted interaction parameters, so changing the approach normally changes the chemistry along with the CO$_2$ fugacity.
+        The matched comparison in this work separates the two by changing the fugacity and retaining the chemistry.
+
+        \begin{table}[htbp]
             \centering
             \small
-            \caption{Scope comparison of thermodynamic approaches commonly used for reactive amine absorption. The entries describe model structure, not an accuracy ranking; each approach remains conditional on its reaction constants, parameters, and validation data.}
+            \caption{Thermodynamic approaches used for reactive amine absorption and the inputs each one still requires.}
             \label{tab:thermodynamic-model-comparison}
-            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm}XXX}
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}XX}
                 \toprule
-                \textbf{Approach} & \textbf{Primary thermodynamic role} & \textbf{Reported use} & \textbf{Main requirement or limitation} \\
+                \textbf{Approach} & \textbf{Liquid-phase treatment} & \textbf{Inputs still required} \\
                 \midrule
-                Kent--Eisenberg & Reaction-equilibrium/speciation correlation with a simplified liquid-phase nonideality treatment & Correlation for solvent systems and loading ranges represented by fitted empirical constants \cite{Shahid2019,Zhu2022} & Empirical constants are solvent- and range-specific; molecular phase nonideality is not represented with an electrolyte EOS \\
-                eNRTL & Liquid-phase excess Gibbs energy and species activities coupled to reaction equilibrium & Aqueous-amine VLE and speciation calculated from a calibrated excess-Gibbs-energy model \cite{Zhang2011} & Requires a declared species/reaction model and fitted interaction-parameter set \\
-                CPA & Cubic EOS plus association, optionally coupled to explicit or pseudo-reaction chemistry & Provides one pressure-explicit EOS framework for physical and associating contributions \cite{Chen2023} & Reactive applications still require reaction assumptions and often temperature-dependent binary fitting \\
-                ePC-SAFT & Residual-Helmholtz EOS with chain, dispersion, association, and electrolyte contributions & Gives pressure-explicit phase fugacities with explicit chain, association, and ionic contributions \cite{Cameretti2005,Bulow2021a} & Does not supply the reaction network or $K_r(T)$; predictive use requires consistent pure, binary, ionic, association, dielectric, and standard-state records \\
+                Kent--Eisenberg \cite{Shahid2019,Zhu2022} & Reaction-equilibrium correlation with simplified nonideality & Empirical constants specific to the solvent and loading range \\
+                eNRTL \cite{Zhang2011} & Excess Gibbs energy and species activities & Reaction set and fitted interaction parameters \\
+                CPA \cite{Chen2023} & Cubic equation of state with association & Reaction assumptions and binary parameters, often fitted with temperature \\
+                ePC-SAFT \cite{Cameretti2005,Bulow2021a} & Helmholtz-energy equation of state with chain, dispersion, association, and ionic terms & Reaction network, $K_r(T)$, and pure, binary, ionic, and association parameters \\
                 \bottomrule
             \end{tabularx}
-        \end{table*}
+        \end{table}
 
-        Numerical method comparisons in absorber models must also be interpreted carefully. Shooting, finite-difference, and collocation BVP methods are established numerical methods, but their results depend on scaling, initialization, mesh size, residual definitions, and physical-domain constraints. This manuscript treats them as specified solver configurations rather than as new algorithms. Applying the same model, data, and inclusion criteria permits comparison of recorded runtime, residuals, and unsuccessful calculations without treating a solver success message as physical validation.
+        Numerical method is a third source of variation.
+        Shooting, finite-difference, and collocation methods for BVPs are established, but their results depend on scaling, initialization, mesh size, residual definitions, and physical-domain constraints.
+        This work treats them as specified solver configurations and compares their recorded runtimes, residuals, and captures without taking a solver success message as physical validation.
 
     \subsection{Scope and Contributions}
-        The literature contains many MEA absorber models, but differences in thermodynamic assumptions, solver formulations, inclusion criteria, and physical-comparison subsets can obscure whether a discrepancy arises from the numerical method or model form. This work makes four bounded contributions.
+        The three questions lead to three contributions, reported in the same order in Section~\ref{sec:results}.
         \begin{itemize}
-            \item It provides a common benchmark in which shooting, finite-difference, and collocation BVP solution paths are evaluated against the same absorber equations and case data.
-            \item It expands the physical comparison beyond the original Case 3C illustration to nine one-bed NCCC cases satisfying the stated solver, boundary-residual, capture-range, and runtime criteria, with K20 retained in attempted-case accounting.
-            \item It embeds a liquid-side ionic ePC-SAFT CO$_2$ fugacity-coefficient calculation in a solved packed-column absorber comparison while keeping chemical equilibrium, enhancement factors, transport, hydraulics, and balances fixed.
-            \item It records solver settings, solver messages, residual norms, runtime, and row-inclusion criteria so the numerical comparison can be checked from the reported records.
+            \item A matched comparison embeds a liquid-side ionic ePC-SAFT CO$_2$ fugacity calculation in a solved packed-column absorber and evaluates it against a Henry-law closure for nine one-bed NCCC cases, with the unconverged case K20 retained in the attempted-case accounting.
+            \item A solver contrast applies shooting, finite difference, and collocation to the same absorber equations at a smooth operating point and at NCCC Case 3C, with the closure, starting mesh, residual, and stopping condition of each run.
+            \item A feasibility calculation reports the convergence, chemistry residual, capture error, and runtime obtained when nine-species ePC-SAFT activities enter the chemical-equilibrium solution.
         \end{itemize}
-        Each claim is bounded by a reported case set, solver configuration, thermodynamic option, and runtime.

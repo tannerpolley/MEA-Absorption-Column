@@ -1,29 +1,31 @@
     \section{Absorber and Thermodynamic Model}
     \label{sec:model-framework}
-        Solvent-based post-combustion carbon capture (PCC) models describe how $\COtwo$ moves from the vapor phase into the liquid solvent inside a packed column. That transfer is driven by thermodynamics and limited by transport, reaction kinetics, hydraulics, and heat release. Local temperature, pressure, composition, and flow rates determine the properties used in those submodels. The governing mass and energy balances then track how the liquid and vapor streams change with packed height.
+        Solvent-based post-combustion carbon capture (PCC) models describe how $\COtwo$ moves from the vapor phase into the liquid solvent inside a packed column. That transfer is driven by thermodynamics and limited by transport, reaction kinetics, hydraulics, and heat release. Temperature, pressure, composition, and flow rates at each axial position determine the properties used in those submodels. The governing mass and energy balances then track how the liquid and vapor streams change with packed height.
 
         \begin{figure}
             \centering
             \includegraphics[width=12cm]{figures/model-framework-flowchart.png}
-            \caption{Absorber calculation sequence. Chemical equilibrium converts apparent component amounts to true species concentrations. The selected phase-equilibrium closure then converts each local $(T,P,\mathbf{x})$ state to CO$_2$ fugacities. Transport, hydraulics, interfacial fluxes, and column balances remain common to both thermodynamic closures.}\label{fig:absorber-calculation-sequence}
+            \caption{Absorber calculation sequence. Chemical equilibrium converts apparent component amounts to true species concentrations. The selected phase-equilibrium closure then converts the $(T,P,\mathbf{x})$ state at each axial position to CO$_2$ fugacities. Transport, hydraulics, interfacial fluxes, and column balances remain common to both thermodynamic closures.}\label{fig:absorber-calculation-sequence}
         \end{figure}
         Figure~\ref{fig:absorber-calculation-sequence}, adapted from Luo \cite{Luo2017}, outlines the calculation sequence used for the MEA absorber benchmark. The calculation begins with flow, composition, pressure, and temperature variables for the vapor and liquid phases. Chemical equilibrium determines the true liquid species state before the phase-equilibrium closure evaluates the CO$_2$ fugacity driving force. Transport and hydraulic properties then define interfacial fluxes and close the governing balances. This ordering allows the numerical method and CO$_2$ fugacity closure to change while the reaction, transport, hydraulic, and balance equations remain fixed.
 
-        Thermodynamic modeling includes both chemical equilibrium and vapor--liquid equilibrium (VLE). The chemical-equilibrium calculation determines true species concentrations from apparent component amounts and the retained reaction set. The VLE calculation then supplies the fugacities used in the interfacial driving force. The model switches the CO$_2$ driving-force calculation between the baseline Henry-law expression and an ePC-SAFT fugacity-coefficient calculation. In the routine ePC-SAFT campaign, the equation of state supplies local mixture density, residual-Helmholtz contributions, and vapor- and liquid-side CO$_2$ fugacity coefficients. It does not supply the reaction network or reaction-equilibrium constants. Chemical equilibrium, enhancement factor, transport correlations, hydraulics, and balances remain unchanged. Table~\ref{tab:thermodynamic-responsibility} lists the quantities supplied by each calculation.
+        The model switches only the CO$_2$ fugacity calculation between a Henry-law expression and an ePC-SAFT fugacity-coefficient calculation.
+        Table~\ref{tab:thermodynamic-responsibility} lists the quantities supplied by each calculation.
+        In the fugacity comparison, the equation of state supplies mixture density and the vapor- and liquid-side CO$_2$ fugacity coefficients, and the reaction network and equilibrium constants come from the concentration-based chemical-equilibrium calculation.
 
         \begin{table}[htbp]
             \centering
             \caption{Thermodynamic and column-model responsibilities in the benchmark.}
             \label{tab:thermodynamic-responsibility}
-            \begin{tabularx}{\textwidth}{p{0.22\textwidth} X X}
+            \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
                 \toprule
                 Calculation & Quantities supplied & Role in the comparison \\
                 \midrule
-                Routine chemical equilibrium & True-species concentrations, charge balance, component balances, and the retained concentration-basis $K_r(T)$ record & Fixed in the Henry-law and routine ePC-SAFT rows; unit activity coefficients are used \\
+                Chemical equilibrium & True-species concentrations from charge and component balances and concentration-basis $K_r(T)$ & Common to both closures, with unit activity coefficients \\
                 Henry-law closure & Liquid CO$_2$ fugacity from the mixture Henry coefficient and ideal vapor partial pressure & Baseline phase-equilibrium driving force \\
-                Routine ePC-SAFT closure & Phase density, residual-Helmholtz contributions, and vapor- and liquid-side CO$_2$ fugacity coefficients at local $(T,P,\mathbf{x})$ & Replaces only the Henry-law CO$_2$ fugacity closure \\
-                Transport and column model & Transfer coefficients, enhancement factor, interfacial fluxes, hydraulics, and material and energy balances & Fixed across the thermodynamic comparison \\
-                Activity-rebased feasibility path & ePC-SAFT activity-related quantities combined with locally rebased reaction constants & Separate numerical coupling test; not an independently parameterized reactive-thermodynamic model \\
+                ePC-SAFT closure & Phase density, residual-Helmholtz contributions, and vapor- and liquid-side CO$_2$ fugacity coefficients at each axial $(T,P,\mathbf{x})$ state & Replaces only the Henry-law CO$_2$ fugacity closure \\
+                Transport and column model & Transfer coefficients, enhancement factor, interfacial fluxes, hydraulics, and material and energy balances & Common to both closures \\
+                Activity-rebased feasibility test & Nine-species ePC-SAFT activities with rebased reaction constants (Section~\ref{subsubsec:activity-rebased}) & Separate numerical-coupling test \\
                 \bottomrule
             \end{tabularx}
         \end{table}
@@ -31,7 +33,8 @@
         Once the thermodynamic terms are evaluated, they are combined with hydraulic variables, transfer coefficients, heat transfer, and the enhancement factor to calculate species and enthalpy fluxes. These fluxes close the governing mass and energy balances.
 
         \subsection{Thermodynamics}\label{subsec:thermodynamics}
-            The thermodynamics section establishes the chemical and phase behavior that sets the local $\COtwo$ driving force in the MEA solvent system. It begins by solving chemical equilibrium for true species concentrations. Those concentrations then feed transport-property calculations and the vapor--liquid fugacity calculation. Together, the speciation and VLE models determine the local mass-transfer driving force used by the packed-column balances.
+            Chemical equilibrium and vapor--liquid equilibrium (VLE) together set the $\COtwo$ driving force at each axial position.
+            The chemical-equilibrium calculation gives true species concentrations, which feed both the transport properties and the fugacity calculation.
 
             \subsubsection{Chemical Equilibrium}
                 The liquid-phase chemical-equilibrium calculation converts apparent component concentrations into true species concentrations. These true species are used in the transport correlations, enhancement factor, and fugacity calculations. The calculation begins with the apparent species concentrations and equilibrium constants for the two retained reactions:
@@ -59,11 +62,11 @@
                 The retained temperature-dependent equilibrium-constant record has the form
 
                 \begin{align}
-                    \log K_r = a_r + \frac{b_r}{T_l} + c_r \ln(T_l) + d_r T_l
+                    \ln K_r = a_r + \frac{b_r}{T_l} + c_r \ln(T_l) + d_r T_l
                     && \text{dimensionless}
                 \end{align}
 
-                 where $r$ represents a reaction number. The $K_r$ values use a concentration standard state. Their estimation dataset, objective, weights, parameter bounds, and uncertainty were not recovered for this manuscript, so they are treated as fixed inputs rather than parameters estimated in this study. With $C^\circ=\SI{1}{mol\,L^{-1}}=\SI{1000}{mol\,m^{-3}}$ and unit activity coefficients in the routine campaign, the dimensionless species activities and reaction quotient are
+                 where $r$ represents a reaction number. The $K_r$ values use a concentration standard state. Their estimation dataset, objective, weights, parameter bounds, and uncertainty were not recovered for this manuscript, so they are treated as fixed inputs rather than parameters estimated in this study. With $C^\circ=\SI{1}{mol\,L^{-1}}=\SI{1000}{mol\,m^{-3}}$ and unit activity coefficients, the dimensionless species activities and reaction quotient are
                  \begin{align}
                      a_i^{(c)} &= \frac{C_i}{C^\circ},
                      & Q_r &= \prod_i \left(a_i^{(c)}\right)^{\nu_{i,r}},
@@ -89,61 +92,33 @@
                     && \left(\unit{mol\,m^{-3}}\right)
                 \end{align}
                 where $\textbf{C}$ is the array of unknown true-species concentrations.
-                Each equation is set to zero and the true species concentrations are obtained as the roots of the nonlinear algebraic system. Concentrations are the unknowns because the routine calculation uses a concentration standard state and unit activity coefficients. The unknowns and equations are scaled before the nonlinear solve. The calculation reuses the preceding axial-point solution as the initial guess for the next local chemical-equilibrium calculation.
+                Each equation is set to zero and the true species concentrations are obtained as the roots of the nonlinear algebraic system. Concentrations are the unknowns because the calculation uses a concentration standard state and unit activity coefficients. The unknowns and equations are scaled before the nonlinear solve. The calculation reuses the preceding axial-point solution as the initial guess for the next axial chemical-equilibrium calculation.
 
-                The routine validation campaign uses this concentration-based equilibrium calculation. It assumes unit activity coefficients in the equilibrium equations but still produces true ionic species concentrations for $\COtwo$, MEA, H$_2$O, MEAH$^+$, MEACOO$^-$, and HCO$_3^-$. Those true species states are passed to the transport-property and ePC-SAFT fugacity calculations. The routine ePC-SAFT campaign therefore changes the CO$_2$ fugacity closure, not the chemical-equilibrium model. A separate activity-rebased path was used as a numerical feasibility test. For each local chemistry call, that path set the reaction constants equal to the ePC-SAFT activity quotient evaluated at the legacy-derived initial composition. The rebasing produces a locally consistent starting state but does not introduce independently sourced or regressed activity-basis $K_r(T)$ values. The resulting sweep demonstrates numerical activity coupling only; it does not validate predictive reactive ePC-SAFT chemistry. Once true species concentrations are known, VLE behavior can be evaluated.
+                Both closures in the fugacity comparison use this concentration-based calculation with unit activity coefficients, and its true species concentrations enter the transport-property and ePC-SAFT fugacity calculations.
 
+            \subsubsection{Activity-Rebased Chemical Equilibrium}\label{subsubsec:activity-rebased}
+                A separate feasibility test replaces unit activity coefficients with ePC-SAFT activities of nine species: CO$_2$, MEA, H$_2$O, MEAH$^+$, MEACOO$^-$, HCO$_3^-$, $\mathrm{CO_3^{2-}}$, $\mathrm{H_3O^+}$, and $\mathrm{OH^-}$.
+                For each chemistry call, the reaction constants are set equal to the ePC-SAFT activity quotient evaluated at the concentration-based initial composition.
+                The calculation therefore starts from a composition that satisfies its own rebased constants, and it contains no independently sourced or fitted activity-basis $K_r(T)$.
+                It tests whether ePC-SAFT activities can be evaluated and converged inside the column solution and does not predict reactive equilibrium.
 
             \subsubsection{Vapor-Liquid Equilibrium}
-                The vapor--liquid equilibrium calculation determines the $\COtwo$ driving force for absorption in the column. This driving force is the difference between vapor and liquid fugacities. One activity-coefficient route is the eNRTL model developed by Zhang et al. \cite{Zhang2011}. In that model, binary electrolyte interaction parameters between molecules and electrolytes are estimated from speciation data, and thermodynamic properties such as heat capacity and excess enthalpy can be derived. SAFT-family equations of state provide another route for associating systems \cite{Gross2001,Cameretti2005}, and ePC-SAFT adds electrolyte terms for ionic liquid states. SAFT-family parameters for $\COtwo$ solubility in aqueous MEA have been reported by Fakouri Baygi and Pahlavanzadeh \cite{Baygi2015}. The benchmark retains the Henry-law model as the reference closure and adds an ePC-SAFT driving-force calculation to evaluate how an EOS-based CO$_2$ fugacity-coefficient calculation changes the solved column predictions. The following outlines the derivation and assumptions for relating liquid fugacity to Henry's Law. The equilibrium definition for a species between liquid and vapor phases is
-                \begin{equation}
-                    f_i^v = f_i^l
-                    \qquad \left(\unit{Pa}\right)
-                \end{equation}
+                The $\COtwo$ driving force for absorption is the difference between its vapor and liquid fugacities, which vanishes at interfacial equilibrium.
 
-                Evaluate both fugacities in terms of fugacity/activity coefficients:
-                \begin{equation}
-                    y_i \, \hat{\phi}_i^v \, P = x_i \, \gamma_i \, f_i^\circ
-                    \qquad \left(\unit{Pa}\right)
-                \end{equation}
-
-                If $i$ is an infinitely dilute solute such that:
-                \begin{equation}
-                    \lim_{x_i \to 0} \left( \frac{f_i^l}{x_i} \right) = H_{i,j}
-                    \qquad \left(\unit{Pa}\right)
-                \end{equation}
-
-                Then $f_i^l \approx x_i H_{i,j}$, and therefore $H_{i,j} = \gamma_i \, f_i^\circ$. Substituting this relation and assuming an ideal vapor phase gives
-                \begin{equation}
-                    y_i\, P = x_i H_{i,j}
-                    \qquad \left(\unit{Pa}\right)
-                \end{equation}
-
-                Henry's law can also be written in concentration form:
-                \begin{equation}
-                    y_i \, P = C_i \, H^{c}_{i,j}
-                    \qquad \left(\unit{Pa}\right)
-                \end{equation}
-
-                Therefore, we obtain the simplified expressions:
-                \begin{align}
-                    f_i^v &= y_i P
-                    && \left(\unit{Pa}\right)\\
-                    f_i^l &= C_i H^{c}_{i,j}
-                    && \left(\unit{Pa}\right)
-                \end{align}
-
-                In an activity-coefficient model, Henry's law can determine the solute activity coefficient through the infinite-dilution relation $H_{i,j} = \gamma^{\infty}_i f^{\circ}_i$.
-
-                The following equations summarize the Henry-law fugacity expressions used in the baseline model for $\COtwo$.
+                \subsubsection*{Henry-law closure}
+                The baseline closure treats the vapor as ideal and molecular $\COtwo$ as a dilute solute:
                 \begin{align}
                     \textit{f}^{\:\vap}_{ \COtwo} &= P y_{\COtwo} && \left(\unit{Pa} \right)\\
                     \textit{f}^{\:\liq}_{ \COtwo} &= C^{\liq}_{ \COtwo, \text{true}} H_{\COtwo,\text{mix}} &&\left(\unit{Pa} \right) \label{eq:ideal}
                 \end{align}
-                The coefficients used in the Henry-law expression are retained from the existing model record. Their estimation dataset, objective, weights, bounds, and uncertainty were not recovered for this manuscript; the Henry-law calculation is therefore treated as a fixed reference closure rather than a parameter-estimation result of this study. The ePC-SAFT calculation is introduced as a comparison model and does not replace the chemical-equilibrium calculation.
+                Here $C^{\liq}_{\COtwo,\text{true}}$ is the molecular $\COtwo$ concentration from the chemical-equilibrium calculation, and $H_{\COtwo,\text{mix}}$ is the concentration-basis mixture Henry coefficient in \unit{Pa\,m^{3}\,mol^{-1}} given in Appendix~\ref{sec:properties}.
+                The estimation dataset, objective, weights, bounds, and uncertainty of its coefficients were not recovered for this manuscript, so the Henry-law calculation is a fixed reference closure rather than a parameter-estimation result of this study.
 
                 \subsubsection*{ePC-SAFT fugacity-coefficient calculation}
-                The ePC-SAFT calculation is used here as a residual-Helmholtz equation of state for the fugacity coefficient of $\COtwo$, while the absorber chemistry remains the concentration-based calculation described above. For the liquid phase, the local MEA electrolyte state activates the ionic terms. For the vapor phase, the same ePC-SAFT machinery is used but the electrolyte terms vanish because the vapor composition contains only neutral species. For each phase state $(T,P,\mathbf{x})$, the equation of state solves for the phase density and evaluates the residual Helmholtz energy as $\tilde{a}^{res}=\tilde{a}^{hc}+\tilde{a}^{disp}+\tilde{a}^{assoc}+\tilde{a}^{DH}+\tilde{a}^{Born}$. The hard-chain term accounts for excluded-volume and chain-connectivity effects, the dispersion term accounts for attractive interactions, the association term accounts for site-specific association such as hydrogen bonding, the Debye--Huckel term accounts for long-range ionic screening, and the Born term accounts for ion-solvation work. The five residual-Helmholtz contribution terms evaluated by the ePC-SAFT calculation are summarized as
+                The ePC-SAFT closure obtains the fugacity coefficient of $\COtwo$ in each phase from a residual-Helmholtz equation of state.
+                For each phase state $(T,P,\mathbf{x})$, it solves for the phase density and evaluates $\tilde{a}^{res}=\tilde{a}^{hc}+\tilde{a}^{disp}+\tilde{a}^{assoc}+\tilde{a}^{DH}+\tilde{a}^{Born}$, the sum of hard-chain, dispersion, association, Debye--H\"uckel, and Born contributions.
+                The liquid is the six-species electrolyte mixture from the chemical-equilibrium calculation, and the two ionic terms vanish for the neutral vapor.
+                The five contributions are
                 \begin{align}
                     \tilde{a}^{hc}
                     &= \bar{m}\tilde{a}^{hs}
@@ -170,26 +145,24 @@
                     D_{i,\delta}^{(m_\delta)}
                     && \text{dimensionless}\label{eq:epcsaft-born}.
                 \end{align}
-                Here $\bar{m}$ is the mean segment number, $\rho$ is molar density, $\eta$ is the packing fraction, $X^{A_i}$ is the fraction of nonbonded association sites, $\kappa$ and $\chi_i$ are the Debye--Huckel screening quantities, and $D_{i,\delta}^{(m_\delta)}$ collects the ion-solvation diameter terms used by the Born contribution. For the Born contribution, the implementation follows the 2025 update of Figiel et al. \cite{Figiel2025}, including its solvation-shell model and dielectric-saturation (SSM+DS) additions; that paper gives the full auxiliary definitions. The remaining derivative expressions and mixing rules follow the cited SAFT-family and ePC-SAFT formulations \cite{Gross2001,Cameretti2005,Bulow2019,Bulow2020,Bulow2021a}. They are not repeated here because the present paper uses ePC-SAFT as a thermodynamic closure inside the absorber benchmark rather than deriving the equation of state itself. All quantities are evaluated at the local phase state $(T,P,\mathbf{x})$ after the density solve. The parameter record used for the ePC-SAFT runs is summarized in Appendix~\ref{sec:appendix-properties}.
+                Here $\bar{m}$ is the mean segment number, $\rho$ is molar density, $\eta$ is the packing fraction, $X^{A_i}$ is the fraction of nonbonded association sites, $\kappa$ and $\chi_i$ are the Debye--H\"uckel screening quantities, and $D_{i,\delta}^{(m_\delta)}$ collects the ion-solvation diameter terms used by the Born contribution. For the Born contribution, the implementation follows the 2025 update of Figiel et al. \cite{Figiel2025}, including its solvation-shell model and dielectric-saturation (SSM+DS) additions; that paper gives the full auxiliary definitions. The remaining derivative expressions and mixing rules follow the cited SAFT-family and ePC-SAFT formulations \cite{Gross2001,Cameretti2005,Bulow2019,Bulow2020,Bulow2021a}. The parameters used for the ePC-SAFT runs are summarized in Appendix~\ref{sec:appendix-properties}.
 
-                The residual Helmholtz energy is then differentiated by the ePC-SAFT implementation to obtain residual chemical potentials, compressibility factors, and fugacity coefficients.
-                The ePC-SAFT calculation then uses separate vapor- and liquid-side fugacity coefficients,
+                Differentiating the residual Helmholtz energy gives the fugacity coefficients, and the $\COtwo$ fugacities are
                 \begin{align}
                     f_{\COtwo}^{\vap} &= y_{\COtwo}\phi_{\COtwo}^{\vap}P
                     && \left(\unit{Pa}\right),\\
                     f_{\COtwo}^{\liq} &= x_{\COtwo}^{\liq}\phi_{\COtwo}^{\liq}P
                     && \left(\unit{Pa}\right).
                 \end{align}
-                This keeps the comparison narrow: only the CO$_2$ fugacity driving force changes, while the same column balances, reaction speciation, enhancement factor, and transport correlations are retained. The recorded runtimes quantify the computational cost of evaluating the liquid-side ionic ePC-SAFT fugacity calculation inside the absorber model.
-                The corresponding $\HtwoO$ fugacity expressions are
+                Both closures use the same $\HtwoO$ fugacity expressions,
                 \begin{align}
                     \textit{f}^{\:\vap}_{ \HtwoO} &= P y_{\HtwoO} && \left(\unit{Pa} \right)\\
-                    \textit{f}^{\:\liq}_{ \HtwoO} &= P_{\text{sat}, \HtwoO} x_{\HtwoO, \text{true}} && \left(\unit{Pa} \right)
+                    \textit{f}^{\:\liq}_{ \HtwoO} &= P_{\text{sat}, \HtwoO} x_{\HtwoO, \text{true}} && \left(\unit{Pa} \right),
                 \end{align}
-                and these equations are retained because $\HtwoO$ is the abundant solvent and the routine comparison is localized to the CO$_2$ driving-force closure. The H$_2$O flux therefore uses the same vapor-pressure-based expressions in both thermodynamic campaigns. The vapor--liquid fugacity difference sets the thermodynamic part of the mass-transfer rate, while the transfer coefficients, interfacial area, and enhancement correction determine how that driving force changes the local column profiles.
+                so the H$_2$O flux responds to the closure only through the solved column state.
 
         \subsection{Transport}\label{subsec:transport}
-            Transport and hydraulic correlations convert local temperature, composition, pressure, and flow rates into interfacial area, liquid holdup, phase velocities, mass-transfer coefficients, heat-transfer coefficients, and pressure drop. These quantities determine both the resistance to $\COtwo$ transfer and the heat exchange between phases. They are also a major source of numerical stiffness because the correlations are meaningful only inside a restricted physical domain: positive densities and viscosities, positive diffusivities, physically meaningful holdup, nonzero vapor void fraction, and bounded temperatures. Successful benchmark rows are interpreted together with boundary residuals and convergence information, not from solver success alone.
+            Transport and hydraulic correlations convert the temperature, composition, pressure, and flow rates at each axial position into interfacial area, liquid holdup, phase velocities, mass-transfer coefficients, heat-transfer coefficients, and pressure drop. These quantities determine both the resistance to $\COtwo$ transfer and the heat exchange between phases. They are also a major source of numerical stiffness because the correlations are meaningful only inside a restricted physical domain: positive densities and viscosities, positive diffusivities, physically meaningful holdup, nonzero vapor void fraction, and bounded temperatures. Successful benchmark rows are interpreted together with boundary residuals and convergence information, not from solver success alone.
 
             The thermodynamic comparison holds every transport and hydraulic correlation fixed, so uncertainty in those correlations is shared by both fugacity closures. Liquid viscosity and diffusivity enter the Reynolds and Schmidt numbers, liquid-film coefficient, Hatta number, and reaction-enhancement calculation; errors in those properties can therefore shift predicted capture and the axial temperature response. Gas-side diffusivity, interfacial area, holdup, and heat-transfer correlations provide additional shared uncertainty. The present work does not propagate parameter distributions or correlation uncertainty. Its Henry-law/ePC-SAFT comparison is conditional on the selected transport model and its stated validity domain.
 
@@ -213,10 +186,10 @@
                 \paragraph{Liquid Holdup}\mbox{}\\[0.5em]
                 The liquid holdup is the volume of liquid held per volume of a packed bed under operating conditions. It is found in each of the mass transfer coefficient equations given by Chinen and Tsai~\cite{Chinen2018,Tsai2010}
                 \begin{align}
-                    h_L &= A\left[u_L \alpha\left(\frac{\mu_L}{\rho_L}\right)^{1 / 3}\right]^{B} && \text{dimensionless}\\
+                    h_L &= A_h\left[u_L \lambda_p\left(\frac{\mu_L}{\rho_L}\right)^{1 / 3}\right]^{B_h} && \text{dimensionless}\\
                     h_V &= \epsilon - h_L && \text{dimensionless}
                 \end{align}
-                Here $A$ and $B$ are correlation parameters, and $\alpha$ combines packing-specific constants.
+                Here $A_h$ and $B_h$ are fitted correlation parameters, and the packing constant $\lambda_p$ is distinct from the CO$_2$ loading $\alpha$ and the column area $A$.
 
                 \paragraph{Mass Transfer Coefficients}\mbox{}\\[0.5em]
                 The liquid and vapor mass-transfer coefficients are evaluated from correlations that depend on phase density, viscosity, diffusivity, superficial velocity, packing area, void fraction, and packing-specific constants. The coefficients and constants follow regression-based packed-column correlations reported by Billet and Schultes and by Chinen and co-workers~\cite{Billet1999,Chinen2018}.
@@ -274,7 +247,7 @@
                     \Psi_H &= \frac{\Psi}{\Psi + H_{\COtwo, \text{mix}}}
                     && \text{dimensionless},
                 \end{align}
-                The routine campaign uses this expression directly in both the Henry-law and ePC-SAFT campaigns. It is not adjusted by case or by thermodynamic model, so the benchmark compares thermodynamic closures without introducing a replacement mass-transfer tuning factor.
+                Both closures use this expression directly. It is not adjusted by case or by closure, so no mass-transfer tuning enters the fugacity comparison.
 
             \subsubsection{Flux}
                 \paragraph{Molar Flux}\mbox{}\\[0.5em]
@@ -381,24 +354,32 @@
                     \unit{Pa\,m^{-1}}
                     \right)^{\mathsf{T}}.
                 \end{align}
-                Numerical status is determined from the solver success report and boundary-residual norm. Capture and temperature comparisons with NCCC observations are reported separately and do not establish numerical convergence.
+                Numerical convergence is determined from the solver success report and boundary-residual norm. Capture and temperature comparisons with NCCC observations are reported separately and do not establish numerical convergence.
 
-            \subsubsection{Boundary Conditions}
-                The equations are solved as a boundary-value problem because the vapor enters at the bottom and the lean liquid enters at the top. Let $a=0$ denote the vapor inlet and $b=H$ denote the liquid inlet. The seven differential states require seven boundary conditions:
+            \subsubsection{Boundary Conditions}\label{subsubsec:boundary-conditions}
+                The equations form a boundary-value problem because the vapor enters at the bottom and the lean liquid enters at the top.
+                Let $a=0$ denote the vapor inlet and $b=H$ denote the liquid inlet.
+                The state divides into a vapor block that carries the pressure and a liquid block,
                 \begin{align}
-                    \boldsymbol{\alpha} &= \left[F^{\vap}_{ \COtwo, a}, F^{\vap}_{ \HtwoO, a}, \dot{H}^{\vap}_{ a}, P_a\right]
+                    \mathbf{y}_{\vap}(z) &= \left[F^{\vap}_{ \COtwo}, F^{\vap}_{ \HtwoO}, \dot{H}^{\vap}, P\right]^{\mathsf{T}},
+                    &
+                    \mathbf{y}_{\liq}(z) &= \left[F^{\liq}_{ \COtwo}, F^{\liq}_{ \HtwoO}, \dot{H}^{\liq}\right]^{\mathsf{T}}.
+                \end{align}
+                Four conditions fix the vapor block at the vapor inlet, and three fix the liquid block at the liquid inlet:
+                \begin{align}
+                    \boldsymbol{\alpha} &= \left[F^{\vap}_{ \COtwo, a}, F^{\vap}_{ \HtwoO, a}, \dot{H}^{\vap}_{ a}, P_a\right]^{\mathsf{T}}
                     && \left(
                     2\times\unit{mol\,s^{-1}},
                     \unit{J\,s^{-1}},
                     \unit{Pa}
                     \right)^{\mathsf{T}}\\
-                    \boldsymbol{\beta} &= \left[F^{\liq}_{ \COtwo, b}, F^{\liq}_{ \HtwoO, b}, \dot{H}^{\liq}_{ b}\right]
+                    \boldsymbol{\beta} &= \left[F^{\liq}_{ \COtwo, b}, F^{\liq}_{ \HtwoO, b}, \dot{H}^{\liq}_{ b}\right]^{\mathsf{T}}
                     && \left(
                     2\times\unit{mol\,s^{-1}},
                     \unit{J\,s^{-1}}
                     \right)^{\mathsf{T}}
                 \end{align}
-                or equivalently,
+                The boundary residual is then
                 \begin{align}
                     \mathbf{r}(\mathbf{y}) &=
                     \begin{pmatrix}
@@ -415,3 +396,4 @@
                     \unit{J\,s^{-1}}
                     \right)^{\mathsf{T}}.
                 \end{align}
+                The lean-inlet temperature enters through $\dot{H}^{\liq}_{b}$, so the modeled liquid temperature at $z=H$ is an imposed condition rather than a prediction.
