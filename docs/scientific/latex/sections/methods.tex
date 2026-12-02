@@ -47,7 +47,7 @@ The NCCC column predictions use this value without further adjustment.
 
 \subsection{Numerical solution}
 % E3b: column solution
-The column equations, with the film equations where they apply, are solved simultaneously by IPOPT \cite{Wachter2006} through CasADi \cite{anderssonCasADiSoftwareFramework2019}, with the MUMPS linear solver (version 5.4.1 in CasADi 3.7.2).
+The column equations, with the film equations where they apply, are solved simultaneously by IPOPT \cite{Wachter2006} through CasADi \cite{anderssonCasADiSoftwareFramework2019}, with the MUMPS linear solver \cite{amestoyFullyAsynchronousMultifrontal2001} (version 5.4.1 in CasADi 3.7.2).
 The solves use exact first derivatives, a limited-memory Hessian approximation, a scaled tolerance of \num{1e-7} and at most 60 iterations.
 The ePC-SAFT phase and equilibrium calculations inside the column use IPOPT with the MA57 linear solver.
 The comparison films were evaluated at 65 and 129 nodes; continuation from a retained profile was used where recorded.
