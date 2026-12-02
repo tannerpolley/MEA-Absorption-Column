@@ -153,7 +153,11 @@ f_{i}^{\liq}&=x_{i}^{\mathrm{true}}\phi_{i}^{\liq}(T^\liq,P,\mathbf x^{\mathrm{t
 \end{align}
 Both fugacities are in pascals; the liquid \COtwo{} fraction is the true-species mole fraction of unreacted molecular \COtwo{}, not apparent absorbed carbon.
 The liquid coefficients come from the reactive state of the nine true species.
-The vapor coefficients come from a wet four-species PC-SAFT vapor of \COtwo, water, nitrogen and oxygen whose parameter set has a \COtwo{} dispersion energy of \qty{173.44}{K} and a constant \COtwo--water $k_{ij}$ of \num{0.01326}, with zero binary corrections for the other pairs.
+The vapor coefficients come from a wet four-species PC-SAFT vapor of \COtwo, water, nitrogen and oxygen.
+Its \COtwo{} segment count and diameter are those of Gross and Sadowski \cite{Gross2001}.
+Its \COtwo{} dispersion energy of \qty{173.44}{K} and constant \COtwo--water $k_{ij}$ of \num{0.01326} are kept from an earlier MEA parameter set of the authors' amine-thermodynamics study, in which the dispersion energy was raised from the \qty{169.21}{K} of Gross and Sadowski by calibration to \COtwo{} partial pressures and liquid speciation.
+The liquid calculation instead uses \qty{169.21}{K} and the temperature-dependent $k_{ij}$ of \cref{tab:epcsaft-binary-parameters}.
+Binary corrections for the other vapor pairs are zero.
 The same vapor state supplies vapor density, enthalpy, partial enthalpies and heat capacity.
 The vapor--liquid fugacity difference supplies the driving force, while the transfer coefficients and the film description determine the flux.
 
