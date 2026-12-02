@@ -1,0 +1,32 @@
+{
+  "case": "3C",
+  "model": "epcsaft_reactive_nine",
+  "channel": "both",
+  "settings": {
+    "liquid_density_source": "correlation",
+    "energy_model": "correlation",
+    "water_transfer_source": "correlation",
+    "inlet_humidity_source": "correlation",
+    "thermal_state_mode": "enthalpy",
+    "transform_mode": "raw",
+    "co2_vapor_basis": "wet_pcsaft",
+    "vapor_composition_mode": "dry_saturated",
+    "gas_flow_basis": "reported_dry_mass",
+    "jacobian_mode": "numerical",
+    "reactive_reuse_states": true,
+    "reactive_dataset": "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11",
+    "mesh_points": 21,
+    "tol": 0.05,
+    "bc_tol": 0.001,
+    "max_nodes": 1000,
+    "return_internal_profile": true,
+    "return_profiles": true,
+    "verbose": 0
+  },
+  "execution": {
+    "wall_limit_s": 300
+  },
+  "seed_source": "analyses/nccc_validation/results/runs/fitA_article_20261128/coarse",
+  "seed_sha256": "c2772617443298e89e74eb2acbdce8bf29f6008233eb3255889295f39a1796f5",
+  "water_vaporization_J_mol": 43990.0
+}

@@ -20,6 +20,7 @@ from urllib.parse import unquote, urlparse
 SCHEMA_VERSION = 1
 SEVEN_PRESET = "seven_state_legacy"
 TWELVE_PRESET = "twelve_state_conserved"
+ENRTL_PRESETS = {"enrtl_zhang2011": "zhang_que_chen_2011", "enrtl_local6": "local_6param_packet_v1"}
 _ROOT = Path(__file__).resolve().parents[3]
 _REACTIVE_DATASET = "src/mea_absorption_column/data/epcsaft_datasets/MEA_greenfield_exploratory"
 _NEUTRAL_VAPOR_DATASET = "src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor"
@@ -45,6 +46,7 @@ _COMMON_NUMERIC_KEYS = {
     "gas_velocity_area_exponent", "gas_velocity_area_reference_m_s", "gas_velocity_area_bounds",
     "jacobian_mode", "shooting_seed_jacobian_mode", "continuation_stage", "continuation_path",
     "return_profiles", "return_internal_profile", "profile_pngs", "profile_csvs", "profile_csv_dir",
+    "enrtl_channels", "co2_vapor_basis",
     "reactive_dataset", "reactive_loading_anchor", "reactive_reuse_states", "reactive_kij_scale",
     "reactive_reaction_scale", "reactive_max_log_loading_step", "reactive_max_loading_steps",
     "success_boundary_residual_max", "success_capture_error_max_pct",
@@ -60,6 +62,25 @@ _COMMON_NUMERIC_KEYS = {
 class ConfigurationError(ValueError):
     """A request cannot be resolved without changing its scientific meaning."""
     kind = "preflight_refusal"
+
+
+def check_enrtl_options(thermo_model, method, settings, *, conserved=False, film="enhancement_factor"):
+    if thermo_model not in ENRTL_PRESETS:
+        return
+    if conserved or method not in ("scipy-bvp", "collocation") or film != "enhancement_factor":
+        raise ConfigurationError("eNRTL requires the seven-state scipy-bvp enhancement-factor column")
+    if not isinstance(settings, Mapping):
+        raise ConfigurationError("numerics.solver_settings must be a table/mapping")
+    if settings.get("jacobian_mode", "numerical") != "numerical":
+        raise ConfigurationError("eNRTL requires a numerical Jacobian")
+    for name in ("liquid_density_source", "energy_model", "water_transfer_source", "inlet_humidity_source",
+                 "density_source", "enthalpy_source", "cp_source", "water_fugacity_source"):
+        if settings.get(name, "correlation") != "correlation":
+            raise ConfigurationError(f"eNRTL requires correlation properties for {name}")
+    if settings.get("co2_vapor_basis", "wet_pcsaft") != "wet_pcsaft":
+        raise ConfigurationError("eNRTL requires the four-component wet PC-SAFT vapor")
+    if settings.get("enrtl_channels", "both") not in ("both", "fugacity", "speciation"):
+        raise ConfigurationError("enrtl_channels must select both, fugacity or speciation")
 
 
 class CapabilityRefusal(RuntimeError):
@@ -387,7 +408,7 @@ def _case(request: Mapping[str, Any]) -> CaseRequest:
     return CaseRequest(source, case_id.strip(), data_type, vapor_mode, gas_basis, physical)
 
 
-def _numeric(request: Mapping[str, Any]) -> NumericConfig:
+def _numeric(request: Mapping[str, Any], thermo_model: str) -> NumericConfig:
     values = dict(request)
     settings = values.pop("solver_settings", values.pop("settings", {}))
     method = values.pop("method", "single")
@@ -400,7 +421,9 @@ def _numeric(request: Mapping[str, Any]) -> NumericConfig:
     if not isinstance(settings, Mapping):
         raise ConfigurationError("numerics.solver_settings must be a table/mapping")
     settings = dict(settings)
-    unknown = set(settings) - set(_METHOD_DEFAULTS[method]) - _COMMON_NUMERIC_KEYS
+    enrtl_settings = {"liquid_density_source", "energy_model", "water_transfer_source", "inlet_humidity_source",
+                      "water_vaporization_enthalpy"} if thermo_model in ENRTL_PRESETS else set()
+    unknown = set(settings) - set(_METHOD_DEFAULTS[method]) - _COMMON_NUMERIC_KEYS - enrtl_settings
     if unknown:
         raise ConfigurationError(f"Unknown or irrelevant solver settings: {sorted(unknown)}")
     if settings.get("co2_mass_transfer_model", "enhancement_factor") != "enhancement_factor":
@@ -668,6 +691,11 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             dependencies = replace(dependencies, input_hashes=hashes, dataset=str(solvent.paths["parameters"].parent),
                                    thermal_reference=str(solvent.paths["calorics"]),
                                    references=(str(solvent.paths["gas_parameters"]), str(solvent.paths["calorics"])))
+    numerics_request = _section(request, "numerics")
+    check_enrtl_options(model_values.get("thermo_model"), numerics_request.get("method", "single"),
+                        numerics_request.get("solver_settings", numerics_request.get("settings", {})),
+                        conserved=preset == TWELVE_PRESET,
+                        film=model_values.get("film_model", "enhancement_factor"))
     case = _case(case_values)
     if preset == TWELVE_PRESET:
         film_model = model_values.get("film_model", "equilibrium_manifold")
@@ -724,7 +752,7 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             expected["mea_diffusivity_anchors"] = model_values.get("mea_diffusivity_anchors", False)
     else:
         thermo_model = model_values.get("thermo_model", "ideal_henry")
-        if thermo_model not in {"ideal_henry", "epcsaft_neutral", "epcsaft_ionic", "epcsaft_reactive_nine"}:
+        if thermo_model not in {"ideal_henry", "epcsaft_neutral", "epcsaft_ionic", "epcsaft_reactive_nine", *ENRTL_PRESETS}:
             raise ConfigurationError(f"Unsupported seven-state thermodynamic model: {thermo_model!r}")
         expected = {
             "formulation": "seven_state",
@@ -741,8 +769,7 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
         if value != expected[name]:
             raise ConfigurationError(f"{preset} fixes model.{name}={expected[name]!r}; got {value!r}")
     model = ModelConfig(**expected)
-    numerics_request = _section(request, "numerics")
-    numerics = _conserved_numeric(numerics_request) if preset == TWELVE_PRESET else _numeric(numerics_request)
+    numerics = _conserved_numeric(numerics_request) if preset == TWELVE_PRESET else _numeric(numerics_request, model.thermo_model)
     design = dict(_section(request, "design"))
     if "design" in request:
         if "source_homotopy_initial_step" in dict(numerics.settings):

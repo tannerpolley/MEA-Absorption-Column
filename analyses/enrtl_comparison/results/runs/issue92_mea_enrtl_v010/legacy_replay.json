@@ -1,0 +1,21 @@
+{
+  "base_commit": "6893ff97",
+  "case": "3C",
+  "settings": "retained #95 correlation properties, temperature states, numerical controls from #95, native Jacobian",
+  "current_base": {
+    "case_id": "3C",
+    "capture_pct": 92.70354721710159,
+    "success": true,
+    "final_mesh_nodes": 22,
+    "max_rms_residual": 0.1664914975254868
+  },
+  "restored_divisor": {
+    "divisor": 1.04542981654115,
+    "change": "inverse of 46e46b5e on Transport/Enhancement_Factor.py and BVP/reactive_jacobian.py only",
+    "case_id": "3C",
+    "capture_pct": 92.82653707768168,
+    "success": true,
+    "final_mesh_nodes": 22,
+    "max_rms_residual": 0.16612873628814526
+  }
+}

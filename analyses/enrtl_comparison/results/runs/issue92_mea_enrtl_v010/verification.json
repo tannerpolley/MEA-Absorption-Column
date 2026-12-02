@@ -1,0 +1,18 @@
+{
+  "preset": "seven_state_legacy",
+  "model": "enrtl_zhang2011",
+  "case": "3C",
+  "method": "scipy-bvp",
+  "execution": {
+    "runtime_s": 14.264380238999365,
+    "started_at_utc": "2026-12-02T20:45:52Z",
+    "status": "completed"
+  },
+  "numerical_acceptance": "not_evaluated",
+  "capture_pct": 84.23859716994174,
+  "matches_study_result": true,
+  "explicit_acceptance_thresholds_requested": false,
+  "fresh_wheel_install": "scripts/setup_environment.sh from empty build and environment directories installed epcsaft 0.1.2 and mea-enrtl 0.1.0; both presets listed.",
+  "tests": 174,
+  "zero_byte_logs": 0
+}

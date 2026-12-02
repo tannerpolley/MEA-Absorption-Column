@@ -419,6 +419,14 @@ def bulk_vapor_phase(dataset, parameters_path=BULK_VAPOR):
 
 
 @lru_cache(maxsize=2048)
+def wet_co2_fugacity(temperature, pressure, composition):
+    """CO2 fugacity [Pa] in the fixed four-component neutral vapor for the comparison."""
+    model = bulk_vapor_phase(str(FIT_A)).model
+    state = model.state(temperature, P=pressure, x=composition, phase="vapor")
+    return math.exp(state.log_fugacity_coefficient[0]) * composition[0] * pressure
+
+
+@lru_cache(maxsize=2048)
 def bulk_vapor_state(temperature, pressure, feed, dataset, caloric, parameters_path=BULK_VAPOR):
     """One four-species wet-gas state, with native first actions in absolute-feed coordinates."""
     from epcsaft import equilibrium as q

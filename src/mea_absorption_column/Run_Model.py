@@ -1,3 +1,4 @@
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import time
@@ -20,6 +21,7 @@ from mea_absorption_column.BVP.Methods.Finite_Difference_Solve import (
 from mea_absorption_column.BVP.robust_core import make_solver_diagnostics
 from mea_absorption_column.intercooling import build_bed_stack_spec
 from mea_absorption_column.misc.Convert_Data import convert_data
+from mea_absorption_column.Properties.Thermophysical_Properties import WATER_VAPORIZATION_ENTHALPY
 
 # Initialization only: at 43.99 kJ/mol the ideal-Henry seed exceeds the mesh-node limit for NCCC 2C-4C;
 # the earlier 49.99 kJ/mol offset converges and the reactive solve does not depend on its seed (#95).
@@ -33,6 +35,9 @@ from mea_absorption_column.Thermodynamics.thermo_models import MEA_THERMODYNAMIC
 from mea_absorption_column.Thermodynamics.reactive_bundle import (
     CORRELATION_SOURCES, FIT_A, MODEL as REACTIVE_MODEL, ReactiveLiquid, reactive_property_sources,
 )
+
+from mea_absorption_column.config.column import ENRTL_PRESETS, check_enrtl_options
+from mea_absorption_column.Thermodynamics.enrtl import EnrtlLiquid
 
 np.set_printoptions(suppress=True)
 
@@ -53,8 +58,19 @@ def run_model(df,
 
     thermo_model = (thermo_model or 'ideal_henry').lower()
     solver_settings_for_run = dict(solver_settings or {})
+    enrtl = thermo_model in ENRTL_PRESETS
+    coupled = enrtl or thermo_model == REACTIVE_MODEL
+    check_enrtl_options(thermo_model, method, solver_settings_for_run,
+                        film=solver_settings_for_run.get("co2_mass_transfer_model", "enhancement_factor"))
+    channels = solver_settings_for_run.get('enrtl_channels', 'both')
+    if not enrtl and 'enrtl_channels' in solver_settings_for_run:
+        raise ValueError('enrtl_channels requires an eNRTL liquid')
+    vapor_basis = solver_settings_for_run.get('co2_vapor_basis', 'wet_pcsaft' if enrtl else 'reduced')
+    if vapor_basis not in ('wet_pcsaft', 'reduced') or (vapor_basis == 'wet_pcsaft' and
+            (not coupled or solver_settings_for_run.get('jacobian_mode') == 'native')):
+        raise ValueError('Four-component PC-SAFT CO2 fugacity requires a coupled liquid and numerical Jacobian')
     # The 2017 NCCC mass table reports dry gas flow and dry CO2 and O2 fractions.
-    nccc_2017 = (thermo_model == REACTIVE_MODEL
+    nccc_2017 = (coupled
                  and {'L', 'G', 'y_O2', 'lean_solvent_temp_imputed'}.issubset(df.columns))
     if data_type is None:
         data_type = 'mass' if nccc_2017 else 'mole'
@@ -112,9 +128,11 @@ def run_model(df,
         if staged_beds != "auto"
         else method == "scipy-bvp" and (beds_count > 1 or intercoolers_count > 0)
     )
+    if enrtl and use_staged_beds:
+        raise ValueError('eNRTL requires the unstaged seven-state column')
     if use_staged_beds and solver_settings_for_run.get('co2_mass_transfer_model') == 'reactive_film_linearization':
         raise ValueError('reactive_film_linearization requires unstaged beds; per-bed profile coordinates are not implemented')
-    if (thermo_model == REACTIVE_MODEL and property_sources['energy_model'] == 'epcsaft'
+    if (thermo_model == REACTIVE_MODEL and vapor_basis == 'reduced' and property_sources['energy_model'] == 'epcsaft'
             and method == 'scipy-bvp' and not use_staged_beds
             and solver_settings_for_run.get('transform_mode', 'raw') in ('raw', 'bounded_guarded_raw_state')
             and solver_settings_for_run.get('co2_mass_transfer_model', 'enhancement_factor') == 'enhancement_factor'
@@ -193,6 +211,7 @@ def run_model(df,
 
     Fl_b, Fv_a, Tl_b, Tv_a, z, H, A, P, packing = inputs
 
+    inlet_feeds = {'liquid_CO2_MEA_H2O': list(Fl_b), 'vapor_CO2_H2O_N2_O2': list(Fv_a)}
     Fl_CO2_b, Fl_MEA_b, Fl_H2O_b = Fl_b
     Fv_CO2_a, Fv_H2O_a, Fv_N2_a, Fv_O2_a = Fv_a
 
@@ -288,21 +307,31 @@ def run_model(df,
         'gas_velocity_area_bounds': solver_settings_for_run.get('gas_velocity_area_bounds', (0.1, 3.0)),
     }
     solver_diagnostics["_strict_domain_guards"] = bool(model_options["strict_domain_guards"])
-    if 'water_vaporization_enthalpy' in solver_settings_for_run and thermo_model in (REACTIVE_MODEL, 'ideal_henry'):
-        if property_sources['energy_model'] != 'correlation' or thermal_state_mode != 'temperature':
-            raise ValueError('The correlation water enthalpy control requires correlation energy and temperature states')
+    if 'water_vaporization_enthalpy' in solver_settings_for_run and (coupled or thermo_model == 'ideal_henry'):
+        if property_sources['energy_model'] != 'correlation' or (thermal_state_mode != 'temperature' and
+                solver_settings_for_run['water_vaporization_enthalpy'] != WATER_VAPORIZATION_ENTHALPY):
+            raise ValueError('A nondefault correlation water enthalpy requires correlation energy and temperature states')
         model_options['water_vaporization_enthalpy'] = solver_settings_for_run['water_vaporization_enthalpy']
-    if thermo_model == REACTIVE_MODEL:
+    if coupled:
         model_options.update(property_sources)
         if 'bulk_vapor_parameters' in solver_settings_for_run:
             model_options['bulk_vapor_parameters'] = solver_settings_for_run['bulk_vapor_parameters']
-        model_options['reactive_liquid'] = ReactiveLiquid(
+        model_options['co2_vapor_basis'] = vapor_basis
+    if enrtl and (Path(reactive_dataset).resolve() != FIT_A or solver_settings_for_run.get('reactive_kij_scale')
+                  or solver_settings_for_run.get('reactive_reaction_scale')):
+        raise ValueError('eNRTL comparisons require unmodified Fit A')
+    if thermo_model == REACTIVE_MODEL or (enrtl and channels != 'both'):
+        engine_liquid = ReactiveLiquid(
             reactive_dataset,
             loading_anchor=solver_settings_for_run.get('reactive_loading_anchor', .25),
             water_per_mea_anchor=Fl_H2O_b/Fl_MEA_b,
             reuse_states=bool(solver_settings_for_run.get('reactive_reuse_states', False)),
             kij_scale=solver_settings_for_run.get('reactive_kij_scale'),
             reaction_scale=solver_settings_for_run.get('reactive_reaction_scale'))
+        model_options['attribution_liquid' if enrtl else 'reactive_liquid'] = engine_liquid
+    if enrtl:
+        model_options['reactive_liquid'] = EnrtlLiquid(ENRTL_PRESETS[thermo_model])
+        model_options['enrtl_channels'] = channels
     parameters = scales, eq_scales, const_flow, H, A, packing, model_options
     stack_spec = build_bed_stack_spec(
         beds=beds_count if use_staged_beds else 1,
@@ -547,7 +576,7 @@ Run #{run + 1:03d}:
                                   include_coordinate_columns=bool(profile_csv_dir),
                                   )
         except Exception as exc:
-            if thermo_model == "epcsaft_reactive_nine":
+            if coupled:
                 raise
             dfs_dict = _fallback_temperature_profile(
                 Y,
@@ -606,14 +635,20 @@ Run #{run + 1:03d}:
             boundary_residual_norm=boundary_residual_norm,
             capture_error_pct=capture_error_pct,
             settings={**solver_settings_for_run, "accept_low_residual_final_iterate": False}
-            if thermo_model == "epcsaft_reactive_nine" else solver_settings_for_run,
+            if coupled else solver_settings_for_run,
         )
         cache_stats = _epcsaft_cache_delta(epcsaft_cache_start, epcsaft_cache_stats())
         result = {
             **({**property_sources, 'inlet_humidity_source': case_metadata.get('inlet_humidity_source', 'specified'),
-                'water_vaporization_enthalpy': model_options.get('water_vaporization_enthalpy'),
-                'co2_vapor_fugacity_basis': 'CO2/MEA/H2O reduced composition, rescaled to wet CO2 mole fraction'}
-               if thermo_model == REACTIVE_MODEL else {}),
+                'water_vaporization_enthalpy': (model_options.get('water_vaporization_enthalpy', WATER_VAPORIZATION_ENTHALPY)
+                                               if property_sources['energy_model'] == 'correlation' else None),
+                'resolved_feeds_mol_s': inlet_feeds,
+                'co2_vapor_fugacity_basis': ('four-component wet PC-SAFT' if vapor_basis == 'wet_pcsaft' else
+                    'CO2/MEA/H2O reduced composition, rescaled to wet CO2 mole fraction')}
+               if coupled else {}),
+            **({'enrtl_preset': ENRTL_PRESETS[thermo_model], 'enrtl_channels': channels,
+                'enrtl_fingerprint': model_options['reactive_liquid'].model.fingerprint,
+                'enrtl_evaluations': model_options['reactive_liquid'].stats} if enrtl else {}),
             'case_id': str(df.index[run]),
             'method': method,
             'thermo_model': thermo_model,
@@ -640,7 +675,7 @@ Run #{run + 1:03d}:
             'co2_capture_guess_pct': CO2_cap_guess,
             'h2o_capture_guess_pct': H2O_cap_guess,
             'epcsaft_fugacity_blend': float(solver_settings_for_run.get('epcsaft_fugacity_blend', 1.0)),
-            'epcsaft_dataset': str(model_options['reactive_liquid'].dataset if thermo_model == REACTIVE_MODEL else MEA_THERMODYNAMICS_EPCSAFT_DATASET),
+            'epcsaft_dataset': str(reactive_dataset if coupled else MEA_THERMODYNAMICS_EPCSAFT_DATASET),
             'eta_psi': float(solver_settings_for_run.get('eta_psi', 1.0)),
             'gas_flow_basis': case_metadata.get('gas_flow_basis', 'reported_total_wet'),
             'beds': beds_count,
@@ -673,9 +708,9 @@ Run #{run + 1:03d}:
             'epcsaft_chemistry_cache_hits': int(solver_diagnostics.get('epcsaft_chemistry_cache_hits', 0)),
             'epcsaft_chemistry_cache_misses': int(solver_diagnostics.get('epcsaft_chemistry_cache_misses', 0)),
             'epcsaft_chemistry_solve_s': float(solver_diagnostics.get('epcsaft_chemistry_solve_s', 0.0)),
-            'epcsaft_chemistry_max_mass_residual': None if thermo_model == REACTIVE_MODEL else float(solver_diagnostics.get('epcsaft_chemistry_max_mass_residual', 0.0)),
-            'epcsaft_chemistry_max_reaction_residual': None if thermo_model == REACTIVE_MODEL else float(solver_diagnostics.get('epcsaft_chemistry_max_reaction_residual', 0.0)),
-            'epcsaft_chemistry_max_charge_residual': None if thermo_model == REACTIVE_MODEL else float(solver_diagnostics.get('epcsaft_chemistry_max_charge_residual', 0.0)),
+            'epcsaft_chemistry_max_mass_residual': None if coupled else float(solver_diagnostics.get('epcsaft_chemistry_max_mass_residual', 0.0)),
+            'epcsaft_chemistry_max_reaction_residual': None if coupled else float(solver_diagnostics.get('epcsaft_chemistry_max_reaction_residual', 0.0)),
+            'epcsaft_chemistry_max_charge_residual': None if coupled else float(solver_diagnostics.get('epcsaft_chemistry_max_charge_residual', 0.0)),
             'epcsaft_chemistry_last_evidence': json.dumps(solver_diagnostics.get('epcsaft_chemistry_last_evidence', {}), sort_keys=True),
             'reactive_evaluations': solver_diagnostics.get('reactive_evaluations'),
             'reactive_kij_scale': solver_settings_for_run.get('reactive_kij_scale'),
@@ -858,6 +893,7 @@ def _epcsaft_cache_delta(start, end):
 def _default_chemical_equilibrium_model(thermo_model):
     normalized = (thermo_model or "").lower()
     if normalized in {
+        *ENRTL_PRESETS,
         "epcsaft_reactive_six",
         "epcsaft_reactive_six_concentration",
         "epcsaft_reactive_six_activity",
