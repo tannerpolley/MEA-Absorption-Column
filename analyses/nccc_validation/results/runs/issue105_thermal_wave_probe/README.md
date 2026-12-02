@@ -18,7 +18,7 @@ All 18 attempts (including recovered timeout iterates `aronu_hot_full`, `aronu_l
 | `aronu_hot` | Undecided (`User_Requested_Stop`) | `0.509` | `67.46` | `75.08` | `4.90` |
 | `aronu_hot_linear` | Undecided (`User_Requested_Stop`) | `0.319` | `69.54` | `76.32` | `5.12` |
 | `fit_a_cool` | Undecided (`User_Requested_Stop`) | `10.79` | `78.02` | `93.62` | `4.90` |
-| `fit_a_lower_bulge` | Undecided (timeout callback iterate) | `9.52` | `73.76` | `85.75` | `4.15` |
+| `fit_a_lower_bulge` | Undecided (timeout callback iterate) | `9.52` | `67.00` | `105.44` | `4.15` |
 | `aronu_cool` | Undecided (`User_Requested_Stop`) | `9.70` | `80.75` | `93.13` | `2.13` |
 | `aronu_lower_bulge` | Undecided (timeout callback iterate) | `21.86` | `69.56` | `119.45` | `3.00` |
 | `jou_cool` | Undecided (timeout callback iterate) | `210.6` | `87.03` | `77.42` | `2.13` |
