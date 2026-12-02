@@ -1,0 +1,27 @@
+$ bash scripts/setup_environment.sh
+Using unpublished Engine wheel from /home/tnnrpolley21/Workspaces/Engineering/Amine-Thermodynamics/build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl
+   Building mea-absorption-column @ file:///home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333
+      Built mea-absorption-column @ file:///home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333
+Prepared 2 packages in 1.13s
+Uninstalled 2 packages in 7ms
+Installed 2 packages in 9ms
+ - epcsaft==0.1.2 (from file:///home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl)
+ + epcsaft==0.1.2 (from file:///home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl)
+ ~ mea-absorption-column==0.1.0 (from file:///home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333)
+$ uv lock --check --offline
+Resolved 25 packages in 6ms
+$ uv run --frozen python scripts/check_epcsaft_integration.py --mode final
+contract mode: final
+epcsaft module path: /home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/.venv/lib/python3.13/site-packages/epcsaft/__init__.py
+epcsaft version: 0.1.2
+epcsaft source kind: local_file
+epcsaft source detail: {"archive_info": {}, "url": "file:///home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"}
+epcsaft wheel SHA-256: 9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1
+Engine commit: 38fba6d496b64f932c3235359f86fc4ffa7393cf
+dataset path: /home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/data/epcsaft_datasets/MEA_greenfield_exploratory
+Nine-species CO2 fugacity [Pa]: 35.328943619143864
+Nine-species liquid density [mol/m3]: 48710.8356541166
+$ uv run --frozen pytest -q tests/test_epcsaft_contract.py tests/test_seven_state_invariants.py tests/test_enrtl_column.py tests/test_finite_rate_film.py tests/test_manufactured_film.py tests/test_reactive_film.py tests/test_thermodynamic_callback_batches.py tests/test_reactive_column_jacobian.py tests/test_reactive_column_properties.py
+........................................................................ [ 94%]
+....                                                                     [100%]
+76 passed in 78.44s (0:01:18)

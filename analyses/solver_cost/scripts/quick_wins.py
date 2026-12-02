@@ -6,7 +6,7 @@ import subprocess
 
 from mea_absorption_column.config.column import resolve_column_config
 
-from benchmark import SCRATCH, inputs, read, run, write
+from benchmark import LIMIT, SCRATCH, inputs, read, run, write
 from summarize import retain_arrays
 
 
@@ -93,9 +93,10 @@ def relocate_species_seed(request, target):
     request["initialization"]["values"]["retained_profile"] = str(target)
 
 
-def timed(output, scratch, repetition, case, nodes, film, request, reference):
+def timed(output, scratch, repetition, case, nodes, film, request, reference, *, load_limit=LIMIT):
     print(subprocess.check_output(["uptime"], text=True).strip(), flush=True)
-    record = run((repetition, case, nodes, film), output, scratch, workload=(request, reference), launch_load_only=True)
+    record = run((repetition, case, nodes, film), output, scratch, workload=(request, reference),
+                 launch_load_only=True, load_limit=load_limit)
     for path in sorted(output.glob(f"{case}-{nodes}-{repetition}-{film}-*.json")):
         previous = read(path)
         if "numerical_record" not in previous and (arrays := retain_arrays(output, path, scratch)):

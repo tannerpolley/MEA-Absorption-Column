@@ -1,0 +1,23 @@
+{
+  "case": "2C",
+  "nodes": 33,
+  "film": "seed",
+  "repetition": 1,
+  "retry": 1,
+  "retained_attempt": "analyses/species_film/results/runs/seven_case/2C/reduced_n33/attempt.json",
+  "retained_attempt_sha256": "2d5598565292dba86d7e7a98f7e98aa1a7d23f8924c69ad2ba86ca99c5fb1c83",
+  "retained_capture_percent": 94.75148277458264,
+  "retained_capture_source": "retained certificate percent",
+  "load_samples": [
+    {
+      "elapsed_s": 90.05003379299887,
+      "load_average": [
+        15.984375,
+        20.37060546875,
+        33.62109375
+      ]
+    }
+  ],
+  "status": "machine_busy",
+  "load_accepted": false
+}

@@ -119,7 +119,7 @@ def worker(request_path, output, *, worker_script=WORKER):
     })
 
 
-def run(job, output, scratch, *, workload=None, launch_load_only=False, launcher=SCRIPT):
+def run(job, output, scratch, *, workload=None, launch_load_only=False, launcher=SCRIPT, load_limit=LIMIT):
     repetition, case, nodes, film = job
     request, reference = inputs(case, nodes, film) if workload is None else workload
     digest = hashlib.sha256(reference.read_bytes()).hexdigest()
@@ -134,17 +134,18 @@ def run(job, output, scratch, *, workload=None, launch_load_only=False, launcher
                 if launch_load_only:
                     continue
                 return previous
-            if previous["load_accepted"] or (launch_load_only and previous["load_samples"][0]["load_average"][0] < LIMIT):
+            previous_loads = [sample["load_average"][0] for sample in previous["load_samples"]]
+            if (previous_loads[0] < load_limit if launch_load_only else max(previous_loads) <= load_limit):
                 return previous
             continue
-        while os.getloadavg()[0] >= LIMIT and time.monotonic() - started < 90:
+        while os.getloadavg()[0] >= load_limit and time.monotonic() - started < 90:
             time.sleep(3)
         samples = [load_sample(started)]
         record = {"case": case, "nodes": nodes, "film": film, "repetition": repetition,
                   "retry": retry, "retained_attempt": str(reference), "retained_attempt_sha256": digest,
                   "retained_capture_percent": retained_capture, "retained_capture_source": capture_source,
-                  "load_samples": samples}
-        if samples[-1]["load_average"][0] >= LIMIT:
+                  "load_samples": samples, "load_limit_1m": load_limit}
+        if samples[-1]["load_average"][0] >= load_limit:
             record.update(status="machine_busy", load_accepted=False)
             write(path, record)
             return record
@@ -166,7 +167,7 @@ def run(job, output, scratch, *, workload=None, launch_load_only=False, launcher
                 except subprocess.TimeoutExpired:
                     pass
                 samples.append(load_sample(started))
-        record["load_accepted"] = max(sample["load_average"][0] for sample in samples) <= LIMIT
+        record["load_accepted"] = max(sample["load_average"][0] for sample in samples) <= load_limit
         record.update(returncode=process.returncode, process_wall_s=time.monotonic() - wall_start,
                       request=request)
         measurement_path = target / "measurement.json"

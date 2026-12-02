@@ -1,0 +1,192 @@
+case,nodes,wheel,film,retry,status,numerical_acceptance,physical_acceptance,wall_s,cpu_s,ipopt_iterations,ipopt_status,scaled_residual_inf,capture_percent,linear_solver,column_linear_solver,launch_load_1m,launch_load_5m,launch_load_15m,peak_load_1m,load_limit_1m,load_accepted,jacobian_wall_s,film_action_wall_s,failure_phase,failure,attempt
+1C,33,baseline,seed,1,accepted,accepted,accepted,269.9737599990003,243.14125781,28,Solve_Succeeded,1.2122814654618882e-09,98.36566077272892,,mumps,7.7734375,32.7177734375,41.7275390625,16.169921875,8.0,False,132.98893399999997,0,,,baseline/1C/1C-33-1-seed-1.json
+1C,33,baseline,species,1,accepted,accepted,accepted,161.54026650500055,134.54152860899998,6,Solve_Succeeded,2.295768129581055e-08,97.77322315225254,ma57,mumps,15.09423828125,19.5224609375,32.70654296875,16.38134765625,16.0,False,139.832739318,125.56500691511428,,,baseline/1C/1C-33-1-species-1.json
+2C,33,baseline,seed,1,machine_busy,,,,,,,,,,,15.984375,20.37060546875,33.62109375,15.984375,8.0,False,,,,,baseline/2C/2C-33-1-seed-1.json
+2C,33,baseline,seed,2,accepted,accepted,accepted,163.88380519899874,160.60580532,19,Solve_Succeeded,9.758054104491527e-08,94.7514821339208,,mumps,11.52685546875,16.5595703125,29.45654296875,12.9306640625,16.0,True,86.217540875,0,,,baseline/2C/2C-33-1-seed-2.json
+2C,33,baseline,species,1,accepted,accepted,accepted,126.93752657600089,125.18666183299999,6,Solve_Succeeded,3.1865020397087326e-08,93.84420689665161,ma57,mumps,12.77587890625,14.515625,26.53369140625,12.77587890625,16.0,True,111.041003992,100.47228473759242,,,baseline/2C/2C-33-1-species-1.json
+3C,33,baseline,seed,1,accepted,accepted,accepted,91.87249417900057,89.32314459599999,10,Solve_Succeeded,1.0940918235709436e-09,86.82523737348902,,mumps,10.2353515625,14.7275390625,27.544921875,12.9306640625,16.0,True,47.481091568,0,,,baseline/3C/3C-33-1-seed-1.json
+3C,33,baseline,species,1,accepted,accepted,accepted,111.34638416000053,109.881024299,5,Solve_Succeeded,2.2088170597025982e-08,88.48869123116586,ma57,mumps,12.11328125,14.216796875,26.11474609375,12.4306640625,16.0,True,95.19639773300001,86.86771408997083,,,baseline/3C/3C-33-1-species-1.json
+4C,33,baseline,seed,1,accepted,accepted,accepted,97.51690262900047,94.211148715,11,Solve_Succeeded,9.070267390910733e-12,87.48638411053147,,mumps,10.96435546875,14.46875,27.04931640625,12.9306640625,16.0,True,49.41307480099999,0,,,baseline/4C/4C-33-1-seed-1.json
+4C,33,baseline,species,1,accepted,accepted,accepted,122.3946292010005,121.828181174,6,Solve_Succeeded,1.3962557949874667e-08,89.5733561923541,ma57,mumps,6.2373046875,10.82373046875,22.14111328125,6.44921875,16.0,True,106.852632889,97.57645650481754,,,baseline/4C/4C-33-1-species-1.json
+5C,33,baseline,seed,1,accepted,accepted,accepted,80.1241318909997,79.89840005100001,10,Solve_Succeeded,4.814782224023917e-08,90.7595538304623,,mumps,6.2373046875,10.82373046875,22.14111328125,6.44921875,16.0,True,41.55099214399999,0,,,baseline/5C/5C-33-1-seed-1.json
+5C,33,baseline,species,1,accepted,accepted,accepted,102.59366761800084,102.32405483900001,5,Solve_Succeeded,1.6413089755011925e-08,90.65310512937033,ma57,mumps,6.2197265625,9.7099609375,20.81201171875,6.2197265625,16.0,True,89.228955264,81.18553644380881,,,baseline/5C/5C-33-1-species-1.json
+6C,65,baseline,seed,1,accepted,accepted,accepted,127.35586291800064,116.906815278,7,Solve_Succeeded,3.07308597333282e-08,69.07835933833702,,mumps,7.7734375,32.7177734375,41.7275390625,12.064453125,8.0,False,65.817224833,0,,,baseline/6C/6C-65-1-seed-1.json
+6C,65,baseline,species,1,machine_busy,,,,,,,,,,,10.81298828125,21.41015625,35.2802734375,10.81298828125,8.0,False,,,,,baseline/6C/6C-65-1-species-1.json
+6C,65,baseline,species,2,accepted,accepted,accepted,285.863763112,258.70483489200006,6,Solve_Succeeded,1.522073300246945e-08,72.66878326296403,ma57,mumps,15.08642578125,19.447265625,32.611328125,16.38134765625,16.0,False,245.04598453199998,226.68886510153243,,,baseline/6C/6C-65-1-species-2.json
+7C,65,baseline,seed,1,accepted,accepted,accepted,290.2717863079997,262.072402268,11,Solve_Succeeded,1.0097432959078365e-10,70.47742634867758,,mumps,7.7734375,32.7177734375,41.7275390625,17.87890625,8.0,False,107.38030913400002,0,,,baseline/7C/7C-65-1-seed-1.json
+7C,65,baseline,species,1,accepted,accepted,accepted,257.0008014990017,229.52983039699998,5,Solve_Succeeded,3.6007029646905484e-08,73.66191364087227,ma57,mumps,15.08642578125,19.447265625,32.611328125,16.38134765625,16.0,False,213.275568531,201.54047025935142,,,baseline/7C/7C-65-1-species-1.json
+1C,33,candidate,seed,1,accepted,accepted,accepted,250.5183755300004,249.076693632,28,Solve_Succeeded,1.2126256094082522e-09,98.36566077272909,,mumps,4.78076171875,6.0791015625,15.3515625,15.6318359375,16.0,True,122.52301290099999,0,,,candidate/1C/1C-33-1-seed-1.json
+1C,33,candidate,species,1,accepted,accepted,accepted,86.72107314999994,86.45391660599999,6,Solve_Succeeded,9.0119888557101e-08,97.77322315225268,ma57,mumps,10.2109375,9.40087890625,14.59912109375,10.2109375,16.0,True,70.664049035,61.290297506729985,,,candidate/1C/1C-33-1-species-1.json
+2C,33,candidate,seed,1,accepted,accepted,accepted,156.9302336689998,155.66715153700002,19,Solve_Succeeded,1.1846731325936692e-09,94.75148281168096,,mumps,8.67333984375,9.06103515625,14.12548828125,10.19677734375,16.0,True,80.900984226,0,,,candidate/2C/2C-33-1-seed-1.json
+2C,33,candidate,species,1,accepted,accepted,accepted,89.94044985799883,89.754896845,6,Solve_Succeeded,3.4854278000968786e-08,93.84420689659177,ma57,mumps,9.376953125,9.06005859375,13.29833984375,9.376953125,16.0,True,72.95710906800001,64.11831545509631,,,candidate/2C/2C-33-1-species-1.json
+3C,33,candidate,seed,1,accepted,accepted,accepted,83.83483977700052,83.16692239800001,10,Solve_Succeeded,1.0941674185401832e-09,86.8252373734895,,mumps,7.93115234375,8.8623046875,13.95166015625,10.19677734375,16.0,True,42.048017374000004,0,,,candidate/3C/3C-33-1-seed-1.json
+3C,33,candidate,species,1,accepted,accepted,accepted,92.31928118699943,91.98476070800001,6,Solve_Succeeded,5.226561747031463e-08,88.4886912311597,ma57,mumps,10.1005859375,9.10498046875,13.57421875,10.1005859375,16.0,True,72.331271323,65.99150454111259,,,candidate/3C/3C-33-1-species-1.json
+4C,33,candidate,seed,1,accepted,accepted,accepted,92.20685931099979,91.964594822,11,Solve_Succeeded,2.2977122011169834e-11,87.48638411053126,,mumps,9.54052734375,9.07958984375,13.3505859375,9.54052734375,16.0,True,46.938079769000005,0,,,candidate/4C/4C-33-1-seed-1.json
+4C,33,candidate,species,1,accepted,accepted,accepted,97.12756443100079,96.931000699,6,Solve_Succeeded,1.531082075718251e-08,89.57335619235339,ma57,mumps,8.78955078125,8.94482421875,12.904296875,12.59033203125,16.0,True,76.39935001399999,69.29528539193234,,,candidate/4C/4C-33-1-species-1.json
+5C,33,candidate,seed,1,accepted,accepted,accepted,84.40566527800001,84.142916585,10,Solve_Succeeded,4.8147858807208075e-08,90.75955383046232,,mumps,8.93603515625,8.9755859375,13.08935546875,9.17236328125,16.0,True,42.906115546,0,,,candidate/5C/5C-33-1-seed-1.json
+5C,33,candidate,species,1,accepted,accepted,accepted,84.96238486199945,84.88081313100001,5,Solve_Succeeded,1.1056815457435104e-08,90.65310512936585,ma57,mumps,8.5029296875,8.84326171875,12.68115234375,13.10400390625,16.0,True,67.065688284,59.866423138089885,,,candidate/5C/5C-33-1-species-1.json
+6C,65,candidate,seed,1,accepted,accepted,accepted,120.93538832099875,120.222233809,7,Solve_Succeeded,3.073100878944144e-08,69.0783593383364,,mumps,4.78076171875,6.0791015625,15.3515625,11.37109375,16.0,True,62.231745977,0,,,candidate/6C/6C-65-1-seed-1.json
+6C,65,candidate,species,1,accepted,accepted,accepted,194.99284499200076,194.579182259,6,Solve_Succeeded,2.352138816124957e-08,72.66878326296462,ma57,mumps,9.45654296875,7.83544921875,14.89013671875,15.6318359375,16.0,True,148.54471546300002,142.05639535411683,,,candidate/6C/6C-65-1-species-1.json
+7C,65,candidate,seed,1,accepted,accepted,accepted,284.9713423360008,283.524864999,11,Solve_Succeeded,1.0638366867600432e-10,70.47742634867872,,mumps,4.78076171875,6.0791015625,15.3515625,15.6318359375,16.0,True,93.56444152899999,0,,,candidate/7C/7C-65-1-seed-1.json
+7C,65,candidate,species,1,accepted,accepted,accepted,177.46907424700112,176.43310444099998,5,Solve_Succeeded,2.9940124510192285e-08,73.66191364086144,ma57,mumps,8.4453125,9.05419921875,14.28955078125,10.19677734375,16.0,True,121.912327629,128.11772448395823,,,candidate/7C/7C-65-1-species-1.json
+1C,33,candidate_preflight,seed,1,launcher_failed,,,,,,,,,,,8.95654296875,8.2412109375,18.0458984375,8.95654296875,16.0,True,,,,"Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 83, in __init__
+    self.validate()
+    ~~~~~~~~~~~~~^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 134, in validate
+    raise SolventRefusal('Solvent Engine identity differs from column pin')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent Engine identity differs from column pin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 224, in <module>
+    worker(Path(sys.argv[2]), Path(sys.argv[3]))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 83, in worker
+    attempt = _run_conserved_preparation(resolve_column_config(request), worker_args=worker_args)
+                                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/config/column.py"", line 675, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: Solvent Engine identity differs from column pin
+",candidate_preflight/1C/1C-33-1-seed-1.json
+2C,33,candidate_preflight,seed,1,launcher_failed,,,,,,,,,,,8.95654296875,8.2412109375,18.0458984375,8.95654296875,16.0,True,,,,"Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 83, in __init__
+    self.validate()
+    ~~~~~~~~~~~~~^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 134, in validate
+    raise SolventRefusal('Solvent Engine identity differs from column pin')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent Engine identity differs from column pin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 224, in <module>
+    worker(Path(sys.argv[2]), Path(sys.argv[3]))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 83, in worker
+    attempt = _run_conserved_preparation(resolve_column_config(request), worker_args=worker_args)
+                                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/config/column.py"", line 675, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: Solvent Engine identity differs from column pin
+",candidate_preflight/2C/2C-33-1-seed-1.json
+3C,33,candidate_preflight,seed,1,launcher_failed,,,,,,,,,,,8.95654296875,8.2412109375,18.0458984375,8.95654296875,16.0,True,,,,"Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 83, in __init__
+    self.validate()
+    ~~~~~~~~~~~~~^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 134, in validate
+    raise SolventRefusal('Solvent Engine identity differs from column pin')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent Engine identity differs from column pin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 224, in <module>
+    worker(Path(sys.argv[2]), Path(sys.argv[3]))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 83, in worker
+    attempt = _run_conserved_preparation(resolve_column_config(request), worker_args=worker_args)
+                                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/config/column.py"", line 675, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: Solvent Engine identity differs from column pin
+",candidate_preflight/3C/3C-33-1-seed-1.json
+4C,33,candidate_preflight,seed,1,launcher_failed,,,,,,,,,,,8.95654296875,8.2412109375,18.0458984375,8.95654296875,16.0,True,,,,"Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 83, in __init__
+    self.validate()
+    ~~~~~~~~~~~~~^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 134, in validate
+    raise SolventRefusal('Solvent Engine identity differs from column pin')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent Engine identity differs from column pin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 224, in <module>
+    worker(Path(sys.argv[2]), Path(sys.argv[3]))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 83, in worker
+    attempt = _run_conserved_preparation(resolve_column_config(request), worker_args=worker_args)
+                                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/config/column.py"", line 675, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: Solvent Engine identity differs from column pin
+",candidate_preflight/4C/4C-33-1-seed-1.json
+5C,33,candidate_preflight,seed,1,launcher_failed,,,,,,,,,,,8.95654296875,8.2412109375,18.0458984375,8.95654296875,16.0,True,,,,"Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 83, in __init__
+    self.validate()
+    ~~~~~~~~~~~~~^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 134, in validate
+    raise SolventRefusal('Solvent Engine identity differs from column pin')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent Engine identity differs from column pin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 224, in <module>
+    worker(Path(sys.argv[2]), Path(sys.argv[3]))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 83, in worker
+    attempt = _run_conserved_preparation(resolve_column_config(request), worker_args=worker_args)
+                                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/config/column.py"", line 675, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: Solvent Engine identity differs from column pin
+",candidate_preflight/5C/5C-33-1-seed-1.json
+6C,65,candidate_preflight,seed,1,launcher_failed,,,,,,,,,,,8.95654296875,8.2412109375,18.0458984375,8.95654296875,16.0,True,,,,"Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 83, in __init__
+    self.validate()
+    ~~~~~~~~~~~~~^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 134, in validate
+    raise SolventRefusal('Solvent Engine identity differs from column pin')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent Engine identity differs from column pin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 224, in <module>
+    worker(Path(sys.argv[2]), Path(sys.argv[3]))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 83, in worker
+    attempt = _run_conserved_preparation(resolve_column_config(request), worker_args=worker_args)
+                                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/config/column.py"", line 675, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: Solvent Engine identity differs from column pin
+",candidate_preflight/6C/6C-65-1-seed-1.json
+7C,65,candidate_preflight,seed,1,launcher_failed,,,,,,,,,,,8.95654296875,8.2412109375,18.0458984375,8.95654296875,16.0,True,,,,"Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 83, in __init__
+    self.validate()
+    ~~~~~~~~~~~~~^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 134, in validate
+    raise SolventRefusal('Solvent Engine identity differs from column pin')
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent Engine identity differs from column pin
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 224, in <module>
+    worker(Path(sys.argv[2]), Path(sys.argv[3]))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py"", line 83, in worker
+    attempt = _run_conserved_preparation(resolve_column_config(request), worker_args=worker_args)
+                                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/config/column.py"", line 675, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File ""/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py"", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: Solvent Engine identity differs from column pin
+",candidate_preflight/7C/7C-65-1-seed-1.json
