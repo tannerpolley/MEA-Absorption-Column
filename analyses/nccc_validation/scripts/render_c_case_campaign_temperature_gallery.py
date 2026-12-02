@@ -146,7 +146,7 @@ def _plot_case(
         edgecolors="white",
         linewidths=0.8,
         zorder=5,
-        label="NCCC liquid taps",
+        label="NCCC packing taps",
     )
     ax.set_title(f"{case_id} ePC-SAFT temperature profile")
     ax.set_xlabel("Normalized column position")
