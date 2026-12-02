@@ -477,7 +477,7 @@ def _dependency_path(value: str) -> Path:
     return path if path.is_absolute() else _ROOT / path
 
 
-def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str, Any], *, finite_rate_multiplier=1.):
+def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str, Any], *, finite_rate_multiplier=1., conductivity_law=None):
     """Build the native twelve-state graph and retain every callback owner."""
     import casadi as ca
 
@@ -566,6 +566,9 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         liquid_co2_diffusivity_multiplier=settings.get("liquid_co2_diffusivity_multiplier", 1.),
         liquid_co2_transfer_multiplier=settings.get("liquid_co2_transfer_multiplier", 1.),
         species_film_options=species_options,
+        liquid_heat_resistance=settings.get("liquid_heat_resistance", 0.),
+        interface_film_temperature=settings.get("liquid_heat_film_temperature", "bulk") == "interface",
+        conductivity_law=conductivity_law,
         co2_model={
             "equilibrium_manifold": "reactive_film",
             "enhancement_reference": "enhancement_reference",

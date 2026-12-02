@@ -120,7 +120,7 @@ def face_flux(concentrations, log_activities, diffusivities, charge, distances):
     return -mobility * chemical_gradient - charged_mobility * ca.repmat(field, mobility.size1(), 1)
 
 
-def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
+def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False, separate_surface_temperature=False):
     """Map film equations without a CO₂ surface boundary condition.
 
     The gas boundary equation is supplied by the caller. Bulk affinities are
@@ -235,7 +235,16 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
         ca.vec(ca.vertcat(scaled_defects[balanced, :], scaled_charge[1:cells + 1], affinity[INSTANTANEOUS, :],
                            *additional_affinities)),
     )
-    surface_fugacity_pa = ca.exp(log_a[0, 0]) * phase.liquid._gas_constant * tp[0]
+    surface_t, surface_activity = tp[0], log_a[0, 0]
+    surface_owners = ()
+    if separate_surface_temperature:
+        surface_t = ca.MX.sym("surface_temperature")
+        inputs.append(surface_t)
+        input_names.append("surface_temperature")
+        surface = phase.property_callback(1)
+        surface_activity = surface(ca.vertcat(surface_t, tp[1], compositions[:, 0]))[0]
+        surface_owners = (surface,)
+    surface_fugacity_pa = ca.exp(surface_activity) * phase.liquid._gas_constant * surface_t
     film = ca.Function(
         "species_film",
         [y, sources, bulk, tp, diffusivities, thickness, reference_c, bulk_affinity, forward, surface_water_flux, *inputs],
@@ -248,7 +257,7 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
          "scaled_charge", "current_over_faraday", "integrated_water_source", "finite_affinity", "finite_rates",
          "water_flux", "neutral_thermodynamic_factors"],
     )
-    film._thermodynamic_callbacks = (phase, callback)
+    film._thermodynamic_callbacks = (phase, callback) + surface_owners
     return film
 
 

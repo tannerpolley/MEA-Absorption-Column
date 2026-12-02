@@ -138,7 +138,8 @@ def build_coupled_column_functions(
     co2_model="reactive_film", film_thickness_multiplier=1., inlet=None,
     henry_basis=None, finite_rate_multiplier=1., mea_diffusivity_anchors=False,
     liquid_viscosity_multiplier=1., liquid_co2_diffusivity_multiplier=1.,
-    liquid_co2_transfer_multiplier=1., species_film_options=None, **column_inputs,
+    liquid_co2_transfer_multiplier=1., species_film_options=None, liquid_heat_resistance=0.,
+    interface_film_temperature=False, conductivity_law=None, **column_inputs,
 ):
     """Twelve-state native node, inlet residuals and physical diagnostics.
 
@@ -160,6 +161,10 @@ def build_coupled_column_functions(
     reference kinetics, common-property diffusivities
     and E bounds. Its conductance diagnostic is empty; integral is thickness
     times reference flux, and an enhancement_factor output is appended.
+    A positive liquid_heat_resistance opts into two-sided interfacial energy
+    transfer using the Higbie analogy. One gives the physical estimate. Both
+    surface fugacities use the interface temperature. Liquid film transport and
+    kinetics use bulk T unless interface_film_temperature is enabled.
     The positive thickness multiplier applies only to reactive_film; species
     diffusivity changes do not alter the independently defined thickness.
     The finite-rate transport study scales viscosity in both hydraulics and
@@ -177,6 +182,13 @@ def build_coupled_column_functions(
         raise ValueError("Film quadrature requires an integer point count >= 2")
     finite_rate = co2_model == "finite_rate_film"
     resolved_film = co2_model == "species_film"
+    if not np.isfinite(liquid_heat_resistance) or liquid_heat_resistance < 0:
+        raise ValueError("Liquid heat resistance must be finite and nonnegative")
+    if liquid_heat_resistance and (not (finite_rate or resolved_film)
+                                   or tuple(liquid.roles["amines"]) != ("monoethanolamine",)):
+        raise ValueError("Finite liquid heat resistance requires the native aqueous MEA film")
+    if interface_film_temperature and not (resolved_film and liquid_heat_resistance):
+        raise ValueError("Interface film properties require species film and finite heat resistance")
     if co2_model not in ("reactive_film", "enhancement_reference", "finite_rate_film", "species_film"):
         raise ValueError(f"Unsupported CO2 model: {co2_model}")
     if finite_rate and henry_basis not in ("n2o_analogy", "epcsaft_free_co2"):
@@ -246,11 +258,26 @@ def build_coupled_column_functions(
         cp = cp.attachAssert(cp > 0., "Native vapor Cp must be positive for heat transfer")
         heat = heat_transfer_expression(state[6], kg[0],
             thermal_conductivity(state[5], y[vp], species_viscosities), cp, v[vi["molar-density"]], dv[0])
+    ti, thermal_fields, thermal_owners = state[4], {}, ()
+    water_fugacity = l[li[f"fugacity:{roles['water']}"]]
+    if liquid_heat_resistance:
+        from ..Transport.Liquid_Heat import higbie_interface, loaded_mea_conductivity
+
+        ti, hl, k, partial_l, owner = higbie_interface(
+            liquid, liquid_inputs, hydraulics[0], mass, lp, dl, kl, state,
+            liquid_heat_resistance, conductivity_law or loaded_mea_conductivity)
+        water_fugacity = liquid(ca.vertcat(ti, state[6], liquid_flow))[li[f"fugacity:{roles['water']}"]]
+        latent = state[8:10] * (partial_h[:2] - partial_l)
+        thermal_fields = dict(interface_temperature_k=ti, liquid_h_w_m2_k=hl, conductivity_w_m_k=k,
+                              gas_sensible_w_m2=heat*(state[5]-ti), co2_latent_w_m2=latent[0],
+                              water_latent_w_m2=latent[1], area_per_length_m=hydraulics[5],
+                              partial_liquid_enthalpies=partial_l)
+        thermal_owners = (owner,)
     conductances, film_values, film_names = [], [], []
     if resolved_film:
         species_outputs, interface_fugacity, thickness, seed, seed_s, species_owners = _species_film_node(
             species_film_options, liquid, state, z, liquid_inputs, liquid_flow, l, kg[0],
-            v[vi[f"fugacity:{roles['co2']}"]], kl,
+            v[vi[f"fugacity:{roles['co2']}"]], kl, ti if liquid_heat_resistance else None, interface_film_temperature,
         )
         loading_thickness = thickness
         integral = thickness * species_outputs[1][0, 0]
@@ -294,12 +321,15 @@ def build_coupled_column_functions(
         film_values = [ha, theta, 1. / kg[0], kinetic_resistance, manifold_resistance, remainder]
         film_names = ["hatta", "theta", "gas_resistance", "kinetic_resistance", "manifold_resistance", "one_minus_theta"]
         loading_thickness = thickness * remainder
+        if liquid_heat_resistance:
+            surface_feed = liquid.flow(state[0] * ca.exp(state[11]), state[1], fl)
+            interface_fugacity = liquid(ca.vertcat(ti, state[6], surface_feed))[co2_fugacity]
         interface_fugacity += kinetic_resistance * state[8]
     interface = interface_balance_residuals(state[8:11], liquid_conductance_integral=integral,
         film_thickness_m=loading_thickness, vapor_fugacities_pa=v[[vi[f"fugacity:{roles[r]}"] for r in ("co2", "water")]],
-        interface_co2_fugacity_pa=interface_fugacity, liquid_water_fugacity_pa=l[li[f"fugacity:{roles['water']}"]],
+        interface_co2_fugacity_pa=interface_fugacity, liquid_water_fugacity_pa=water_fugacity,
         gas_coefficients_mol_m2_s_pa=kg, heat_coefficient_w_m2_k=heat,
-        vapor_temperature_k=state[5], liquid_temperature_k=state[4], transfer_enthalpies_j_mol=partial_h[:2])
+        vapor_temperature_k=state[5], liquid_temperature_k=ti, transfer_enthalpies_j_mol=partial_h[:2])
     if resolved_film:
         film_residual = ca.vertcat((state[8] - species_outputs[1][0, 0]) / species_outputs[-1][0], species_outputs[0])
         interface = ca.vertcat(film_residual[0], interface[1:], film_residual[1:])
@@ -310,8 +340,11 @@ def build_coupled_column_functions(
         (["z"] if resolved_film else []) + ["state"] + (["inlet"] if inlet_args else []), ["conductances", "integral", "thickness", "gas_coefficients", "heat_coefficient",
                     "vapor_cp", "vapor_partial_enthalpies", "interface_fugacity"]
         + film_names)
+    if thermal_fields:
+        diagnostics.liquid_heat = ca.Function("liquid_heat_fields", [state], list(thermal_fields.values()),
+                                             ["state"], list(thermal_fields))
     for function in (node, diagnostics):
-        function._thermodynamic_callbacks = (balance, loading_path, vapor_caloric, liquid, vapor)
+        function._thermodynamic_callbacks = (balance, loading_path, vapor_caloric, liquid, vapor) + thermal_owners
     if resolved_film:
         diagnostics.species_film = ca.Function("column_species_film", [z, state], species_outputs)
         diagnostics.species_seed = seed
@@ -324,7 +357,7 @@ def build_coupled_column_functions(
     return node, boundary, diagnostics
 
 
-def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg, gas_fugacity, kl):
+def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg, gas_fugacity, kl, ti=None, interface_film_temperature=False):
     from ..Thermodynamics.film_phase import FilmPhase
     from ..Transport.Species_Film import INSTANTANEOUS, FilmTransport, film_faces, species_film
 
@@ -369,13 +402,25 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
 
     seed_s = perf_counter() - seed_started
     positions = ca.interpolant("film_faces_on_reference_grid", "linear", [options["grid"]], np.ravel(meshes))(z).T
-    film = species_film(phase, cells)
+    film_t = state[4]
+    if interface_film_temperature:
+        # Re-equilibrate the apparent bulk feed at the uniform film temperature.
+        # The frozen film mesh above is always built from the same reduced seed.
+        at_temperature = ca.Function("film_transport_at_temperature", [state],
+                                     [log_ratios, diffusion, thickness, c_solutes, forward])
+        film_state = ca.vertcat(state[:4], ti, state[5:])
+        log_ratios, diffusion, thickness, c_solutes, forward = at_temperature(film_state)
+        film_t = ti
+    separate_surface_t = ti is not None and not interface_film_temperature
+    film = species_film(phase, cells, separate_surface_temperature=separate_surface_t)
     log_compositions = ca.reshape(state[11:11 + 8 * (cells + 1)], 8, -1) + ca.repmat(log_ratios, 1, cells + 1)
     rates = ca.reshape(state[11 + 8 * (cells + 1):], 3, cells)
     # Measure affinities relative to the equilibrated bulk. Its exact
     # equilibrium constants cancel the base composition at the same T and P.
-    args = [log_compositions, rates, log_ratios, state[[4, 6]], diffusion, thickness, c_solutes,
+    args = [log_compositions, rates, log_ratios, ca.vertcat(film_t, state[6]), diffusion, thickness, c_solutes,
             ca.DM.zeros(len(phase.stoichiometry)), multiplier * forward, state[9], positions]
+    if separate_surface_t:
+        args.append(ti)
     outputs = film(*args)
     flux_scale = diffusion * c_solutes / thickness
     # Project the initial per-cell transport defects onto instantaneous
