@@ -63,7 +63,7 @@
 
             Unless another calculation supplies the starting profile, each state starts from a fixed polynomial or exponential shape in $z$.
             Its level at the vapor inlet comes from the specified vapor state and from a liquid state estimated with 95\% CO$_2$ capture and a liquid temperature of \SI{325}{K}.
-            Flow and enthalpy states are scaled, and bounded state transforms keep property calls inside their physical domains.
+            Flow and enthalpy states are scaled; in the retained \texttt{bounded\_guarded\_raw\_state} mode, the coordinate maps pass the incoming state unchanged while a right-hand-side evaluation guard screens trial states and returns penalties for invalid evaluations.
             Collocation is the method used for the NCCC cases in the fugacity comparison.
 
         \subsection{Calculation Settings}\label{subsec:settings}
@@ -73,13 +73,13 @@
 
             \input{tables/calculation_settings}
 
-            The ePC-SAFT calculations use parameter set \texttt{MEA\_CO2\_H2O\_ionic\_fit}, summarized in Appendix~\ref{sec:appendix-properties}, and \texttt{epcsaft} version 0.2 \cite{Polley2026epcsaft}, with Helmholtz-energy derivatives evaluated by automatic differentiation.
+            The archived routine ePC-SAFT calculations use parameter set \texttt{MEA\_CO2\_H2O\_ionic\_fit}, summarized in Appendix~\ref{sec:appendix-properties}, and \texttt{epcsaft} version 0.2 \cite{Polley2026epcsaft}, with Helmholtz-energy derivatives evaluated by automatic differentiation (the archived activity-rebased feasibility rows come from an earlier interface noted in Code Availability).
             Pressure is specified for each phase state.
             The liquid phase includes the ionic terms, and the vapor phase contains only neutral species.
 
             The calculations were run in Python 3.13 with fixed package versions.
             Each result row records the case, method, convergence message, residuals, capture error, runtime, starting mesh, tolerances, and thermodynamic model.
-            The rows do not identify the processor, memory, linear-algebra thread settings, or system load, and they do not retain the final adaptive node count or method-specific iteration counts.
+            The matched-comparison rows do not identify the processor, memory, linear-algebra thread settings, or system load (whereas all seven activity-rebased rows record single-threaded OpenBLAS, OpenMP, and MKL settings), and they do not retain the final adaptive node count or method-specific iteration counts.
             Runtimes are therefore recorded wall-clock durations rather than a controlled hardware benchmark.
 
         \subsection{Row-Inclusion Criteria and Reported Metrics}
