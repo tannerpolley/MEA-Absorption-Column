@@ -294,6 +294,8 @@ def run_model(df,
         model_options['water_vaporization_enthalpy'] = solver_settings_for_run['water_vaporization_enthalpy']
     if thermo_model == REACTIVE_MODEL:
         model_options.update(property_sources)
+        if 'bulk_vapor_parameters' in solver_settings_for_run:
+            model_options['bulk_vapor_parameters'] = solver_settings_for_run['bulk_vapor_parameters']
         model_options['reactive_liquid'] = ReactiveLiquid(
             reactive_dataset,
             loading_anchor=solver_settings_for_run.get('reactive_loading_anchor', .25),

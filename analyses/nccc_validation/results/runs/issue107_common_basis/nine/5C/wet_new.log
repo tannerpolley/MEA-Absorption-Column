@@ -1,0 +1,28 @@
+column rhs_batches=1 nodes=33 elapsed=0.00s thermodynamics={'queries': 0, 'cache_hits': 0, 'native_solves': 0, 'native_seconds': 0.0, 'warm_starts': 0}
+   Iteration    Max residual  Max BC residual  Total nodes    Nodes added  
+column rhs_batches=2 nodes=33 elapsed=0.66s thermodynamics={'queries': 33, 'cache_hits': 0, 'native_solves': 38, 'native_seconds': 0.25502035599492956, 'warm_starts': 32}
+column rhs_batches=3 nodes=32 elapsed=0.68s thermodynamics={'queries': 66, 'cache_hits': 33, 'native_solves': 38, 'native_seconds': 0.25502035599492956, 'warm_starts': 32}
+column jacobian_batches=1 nodes=33 elapsed=1.29s thermodynamics={'queries': 98, 'cache_hits': 33, 'native_solves': 75, 'native_seconds': 0.49551185299787903, 'warm_starts': 63}
+column jacobian_batches=2 nodes=32 elapsed=2.61s thermodynamics={'queries': 131, 'cache_hits': 66, 'native_solves': 75, 'native_seconds': 0.49551185299787903, 'warm_starts': 63}
+column rhs_batches=4 nodes=33 elapsed=3.92s thermodynamics={'queries': 163, 'cache_hits': 98, 'native_solves': 75, 'native_seconds': 0.49551185299787903, 'warm_starts': 63}
+column rhs_batches=5 nodes=32 elapsed=4.56s thermodynamics={'queries': 196, 'cache_hits': 98, 'native_solves': 113, 'native_seconds': 0.7517430180014344, 'warm_starts': 95}
+column rhs_batches=6 nodes=33 elapsed=5.19s thermodynamics={'queries': 228, 'cache_hits': 98, 'native_solves': 150, 'native_seconds': 0.9995504599864944, 'warm_starts': 126}
+column rhs_batches=7 nodes=32 elapsed=5.21s thermodynamics={'queries': 261, 'cache_hits': 131, 'native_solves': 150, 'native_seconds': 0.9995504599864944, 'warm_starts': 126}
+column rhs_batches=8 nodes=32 elapsed=5.25s thermodynamics={'queries': 293, 'cache_hits': 163, 'native_solves': 150, 'native_seconds': 0.9995504599864944, 'warm_starts': 126}
+column rhs_batches=9 nodes=32 elapsed=5.87s thermodynamics={'queries': 325, 'cache_hits': 163, 'native_solves': 187, 'native_seconds': 1.24337252596888, 'warm_starts': 157}
+       1          3.57e-02       1.73e-18          33              3       
+column rhs_batches=10 nodes=36 elapsed=6.50s thermodynamics={'queries': 357, 'cache_hits': 163, 'native_solves': 224, 'native_seconds': 1.4886489379641716, 'warm_starts': 188}
+column rhs_batches=11 nodes=35 elapsed=6.57s thermodynamics={'queries': 393, 'cache_hits': 196, 'native_solves': 227, 'native_seconds': 1.5114641629697871, 'warm_starts': 191}
+column jacobian_batches=3 nodes=36 elapsed=6.71s thermodynamics={'queries': 428, 'cache_hits': 225, 'native_solves': 233, 'native_seconds': 1.559902577973844, 'warm_starts': 197}
+column jacobian_batches=4 nodes=35 elapsed=8.17s thermodynamics={'queries': 464, 'cache_hits': 261, 'native_solves': 233, 'native_seconds': 1.559902577973844, 'warm_starts': 197}
+column rhs_batches=12 nodes=36 elapsed=9.60s thermodynamics={'queries': 499, 'cache_hits': 296, 'native_solves': 233, 'native_seconds': 1.559902577973844, 'warm_starts': 197}
+column rhs_batches=13 nodes=35 elapsed=10.33s thermodynamics={'queries': 535, 'cache_hits': 296, 'native_solves': 274, 'native_seconds': 1.8433178500126814, 'warm_starts': 232}
+column rhs_batches=14 nodes=36 elapsed=11.03s thermodynamics={'queries': 570, 'cache_hits': 296, 'native_solves': 314, 'native_seconds': 2.119480873028806, 'warm_starts': 266}
+column rhs_batches=15 nodes=35 elapsed=11.06s thermodynamics={'queries': 606, 'cache_hits': 332, 'native_solves': 314, 'native_seconds': 2.119480873028806, 'warm_starts': 266}
+column rhs_batches=16 nodes=35 elapsed=11.08s thermodynamics={'queries': 641, 'cache_hits': 367, 'native_solves': 314, 'native_seconds': 2.119480873028806, 'warm_starts': 266}
+column rhs_batches=17 nodes=35 elapsed=11.80s thermodynamics={'queries': 676, 'cache_hits': 367, 'native_solves': 354, 'native_seconds': 2.4002979420110933, 'warm_starts': 300}
+       2          8.35e-03       2.78e-17          36              0       
+Solved in 2 iterations, number of nodes 36. 
+Maximum relative residual: 8.35e-03 
+Maximum boundary residual: 2.78e-17
+accepted 93.55906483346874 The algorithm converged to the desired accuracy.

@@ -1,0 +1,20 @@
+case,stage,model,wall_limit_s,rhs_or_jacobian_batches,last_progress_s,last_batch_nodes,native_thermodynamics_s,stderr_tail,log_bytes
+1C,dry,twelve-state reduced film,360,0,,,,"{'numerical_acceptance': 'not_evaluated', 'physical_acceptance': 'not_evaluated'",57982
+2C,dry,twelve-state reduced film,360,0,,,,,0
+7C,dry,twelve-state species film,800,0,,,,"{'numerical_acceptance': 'not_evaluated', 'physical_acceptance': 'not_evaluated'",1543723
+1C,dry_new,nine-species,240,16,111.39,32,,,1092
+1C,dry_old,nine-species,240,0,,,,,0
+1C,inlet_pressure,nine-species,240,0,,,,,0
+1C,original,nine-species,240,113,218.15,32,23.331476244944497,,9995
+1C,wet_new,nine-species,240,0,,,,,0
+1C,wet_old,nine-species,240,0,,,,,0
+2C,dry_new,nine-species,240,1,0.00,33,,,62
+2C,dry_old,nine-species,240,0,,,,,0
+2C,inlet_pressure,nine-species,240,0,,,,,0
+2C,original,nine-species,240,0,,,,,0
+2C,wet_new,nine-species,240,1,0.10,33,,,62
+2C,wet_old,nine-species,240,15,226.05,32,,,1031
+6C,original,nine-species,240,1,0.00,65,,,62
+7C,dry_new,nine-species,240,0,,,,,0
+7C,wet_new,nine-species,240,96,118.15,64,,,6128
+7C,wet_old,nine-species,240,371,209.18,591,,,24651

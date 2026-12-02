@@ -16,7 +16,7 @@ from ..Properties.Thermophysical_Properties import (
     thermal_conductivity_expression, surface_tension, vapor_pressure, WATER_VAPORIZATION_ENTHALPY,
 )
 from ..Properties.Transport_Properties import viscosity, diffusivity
-from ..Thermodynamics.reactive_bundle import bulk_vapor_enthalpy_jacobian
+from ..Thermodynamics.reactive_bundle import BULK_VAPOR, bulk_vapor_enthalpy_jacobian
 from ..Thermodynamics.thermo_models import COMPOSITION_FLOOR
 from ..Transport.Hydraulic_Variables_Correlations import (
     velocity_expression, interfacial_area_expression, raw_holdup_expression,
@@ -162,7 +162,8 @@ class ReactiveColumnJacobian:
                 values.extend((liquid['enthalpy_partials'], wet_vapor['enthalpy_partials']))
                 feed = (physical[2], physical[3], fixed[1], fixed[2])
                 vapor_enthalpy_rows = bulk_vapor_enthalpy_jacobian(
-                    physical[5], physical[6], feed, options['reactive_liquid'].dataset)
+                    physical[5], physical[6], feed, options['reactive_liquid'].dataset,
+                    options.get('bulk_vapor_parameters', BULK_VAPOR))
                 rows.extend((liquid['enthalpy_jacobian'] @ liquid_inputs, vapor_enthalpy_rows @ vapor_inputs))
             rhs, direct, thermo = self.algebra(physical, *values)
             # A value mismatch exposes an omitted term before any derivative reaches SciPy.
