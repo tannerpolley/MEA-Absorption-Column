@@ -1,0 +1,657 @@
+{
+  "campaign": {
+    "1A": {
+      "cap_reported_pct": 97.5,
+      "cap_dry_co2_pct": 98.87936717205011,
+      "cap_o2_tracer_pct": 98.88127393670631,
+      "lean_flow_kg_h": 8180.0,
+      "rich_flow_kg_h": 8682.0,
+      "expected_rich_flow_kg_h": 8526.923515913066,
+      "rich_excess_kg_h": 155.07648408693422,
+      "rich_to_lean_ratio": 1.0613691931540343,
+      "expected_rich_to_lean_ratio": 1.0424111877644335
+    },
+    "2A": {
+      "cap_reported_pct": 93.4,
+      "cap_dry_co2_pct": 92.74193548387098,
+      "cap_o2_tracer_pct": 92.82474226804123
+    },
+    "3A": {
+      "cap_reported_pct": 81.1,
+      "cap_dry_co2_pct": 77.95269602251122,
+      "cap_o2_tracer_pct": 78.30361225422955,
+      "lean_flow_kg_h": 3354.0,
+      "rich_flow_kg_h": 3641.0,
+      "expected_rich_flow_kg_h": 3439.962305586753,
+      "rich_excess_kg_h": 201.0376944132472,
+      "rich_to_lean_ratio": 1.0855694692903994,
+      "expected_rich_to_lean_ratio": 1.0256297869966466
+    },
+    "4A": {
+      "cap_reported_pct": 70.6,
+      "cap_dry_co2_pct": 66.26277925028398,
+      "cap_o2_tracer_pct": 66.58117752007135,
+      "lean_flow_kg_h": 3600.0,
+      "rich_flow_kg_h": 3863.0,
+      "expected_rich_flow_kg_h": 3673.6018410550428,
+      "rich_excess_kg_h": 189.39815894495723,
+      "rich_to_lean_ratio": 1.0730555555555557,
+      "expected_rich_to_lean_ratio": 1.020444955848623
+    },
+    "5A": {
+      "cap_reported_pct": 53.9,
+      "cap_dry_co2_pct": 44.83590060379012,
+      "cap_o2_tracer_pct": 45.02755811167025,
+      "lean_flow_kg_h": 3380.0,
+      "rich_flow_kg_h": 3495.0,
+      "expected_rich_flow_kg_h": 3471.673494870592,
+      "rich_excess_kg_h": 23.326505129407906,
+      "rich_to_lean_ratio": 1.0340236686390532,
+      "expected_rich_to_lean_ratio": 1.0271223357605301
+    },
+    "6A": {
+      "cap_reported_pct": 51.7,
+      "cap_dry_co2_pct": 44.043162299053066,
+      "cap_o2_tracer_pct": 44.62242562929062,
+      "lean_flow_kg_h": 3130.0,
+      "rich_flow_kg_h": 3366.0,
+      "expected_rich_flow_kg_h": 3176.766621378443,
+      "rich_excess_kg_h": 189.23337862155722,
+      "rich_to_lean_ratio": 1.0753993610223642,
+      "expected_rich_to_lean_ratio": 1.0149414125809721
+    },
+    "7A": {
+      "cap_reported_pct": 72.5,
+      "cap_dry_co2_pct": 68.59298636714396,
+      "cap_o2_tracer_pct": 69.4925095807688,
+      "lean_flow_kg_h": 4730.0,
+      "rich_flow_kg_h": 5022.0,
+      "expected_rich_flow_kg_h": 4855.181985978808,
+      "rich_excess_kg_h": 166.81801402119163,
+      "rich_to_lean_ratio": 1.0617336152219874,
+      "expected_rich_to_lean_ratio": 1.0264655361477397
+    },
+    "8A": {
+      "cap_reported_pct": 56.3,
+      "cap_dry_co2_pct": 49.553522759933,
+      "cap_o2_tracer_pct": 50.14378145219267,
+      "lean_flow_kg_h": 3230.0,
+      "rich_flow_kg_h": 3628.0,
+      "expected_rich_flow_kg_h": 3291.755298623727,
+      "rich_excess_kg_h": 336.24470137627304,
+      "rich_to_lean_ratio": 1.123219814241486,
+      "expected_rich_to_lean_ratio": 1.0191192874996058
+    },
+    "9A": {
+      "cap_reported_pct": 74.2,
+      "cap_dry_co2_pct": 70.93014339391151,
+      "cap_o2_tracer_pct": 71.27314814814815,
+      "lean_flow_kg_h": 3224.0,
+      "rich_flow_kg_h": 3526.0,
+      "expected_rich_flow_kg_h": 3296.5037122033677,
+      "rich_excess_kg_h": 229.49628779663226,
+      "rich_to_lean_ratio": 1.0936724565756824,
+      "expected_rich_to_lean_ratio": 1.0224887444799529
+    },
+    "10A": {
+      "cap_reported_pct": 79.9,
+      "cap_dry_co2_pct": 78.1794548160428,
+      "cap_o2_tracer_pct": 78.53211009174312,
+      "lean_flow_kg_h": 7980.0,
+      "rich_flow_kg_h": 8505.0,
+      "expected_rich_flow_kg_h": 8222.198007928428,
+      "rich_excess_kg_h": 282.8019920715724,
+      "rich_to_lean_ratio": 1.0657894736842106,
+      "expected_rich_to_lean_ratio": 1.0303506275599534
+    },
+    "11A": {
+      "cap_reported_pct": 60.5,
+      "cap_dry_co2_pct": 54.59468902865129,
+      "cap_o2_tracer_pct": 54.21296296296296,
+      "lean_flow_kg_h": 3016.0,
+      "rich_flow_kg_h": 3220.0,
+      "expected_rich_flow_kg_h": 3077.5620887186687,
+      "rich_excess_kg_h": 142.43791128133125,
+      "rich_to_lean_ratio": 1.0676392572944298,
+      "expected_rich_to_lean_ratio": 1.020411833129532
+    },
+    "12A": {
+      "cap_reported_pct": 75.4,
+      "cap_dry_co2_pct": 71.51900569252626,
+      "cap_o2_tracer_pct": 71.85747663551402,
+      "lean_flow_kg_h": 4170.0,
+      "rich_flow_kg_h": 4407.0,
+      "expected_rich_flow_kg_h": 4259.296904222995,
+      "rich_excess_kg_h": 147.70309577700482,
+      "rich_to_lean_ratio": 1.0568345323741006,
+      "expected_rich_to_lean_ratio": 1.0214141257129485
+    },
+    "13A": {
+      "cap_reported_pct": 80.6,
+      "cap_dry_co2_pct": 77.95269602251122,
+      "cap_o2_tracer_pct": 78.0324074074074,
+      "lean_flow_kg_h": 6910.0,
+      "rich_flow_kg_h": 7354.0,
+      "expected_rich_flow_kg_h": 7124.733228262554,
+      "rich_excess_kg_h": 229.2667717374461,
+      "rich_to_lean_ratio": 1.0642547033285095,
+      "expected_rich_to_lean_ratio": 1.0310757204432062
+    },
+    "14A": {
+      "cap_reported_pct": 57.8,
+      "cap_dry_co2_pct": 51.93023711542231,
+      "cap_o2_tracer_pct": 52.38095238095239,
+      "lean_flow_kg_h": 6505.0,
+      "rich_flow_kg_h": 6872.0,
+      "expected_rich_flow_kg_h": 6654.481934620526,
+      "rich_excess_kg_h": 217.51806537947414,
+      "rich_to_lean_ratio": 1.0564181398923904,
+      "expected_rich_to_lean_ratio": 1.022979544138436
+    },
+    "15A": {
+      "cap_reported_pct": 76.8,
+      "cap_dry_co2_pct": 72.69666360575451,
+      "cap_o2_tracer_pct": 72.9957805907173,
+      "lean_flow_kg_h": 8000.0,
+      "rich_flow_kg_h": 8436.0,
+      "expected_rich_flow_kg_h": 8227.546444320378,
+      "rich_excess_kg_h": 208.4535556796218,
+      "rich_to_lean_ratio": 1.0545,
+      "expected_rich_to_lean_ratio": 1.0284433055400473
+    },
+    "1B": {
+      "cap_reported_pct": 96.1,
+      "cap_dry_co2_pct": 96.39307532988576,
+      "cap_o2_tracer_pct": 96.42857142857143,
+      "lean_flow_kg_h": 7959.0,
+      "rich_flow_kg_h": 8767.0,
+      "expected_rich_flow_kg_h": 8215.50727998653,
+      "rich_excess_kg_h": 551.4927200134698,
+      "rich_to_lean_ratio": 1.1015202914939062,
+      "expected_rich_to_lean_ratio": 1.0322285814783931
+    },
+    "2B": {
+      "cap_reported_pct": 97.7,
+      "cap_dry_co2_pct": 96.88155375216559,
+      "cap_o2_tracer_pct": 96.90656565656566,
+      "lean_flow_kg_h": 9871.0,
+      "rich_flow_kg_h": 10716.0,
+      "expected_rich_flow_kg_h": 10218.81430423424,
+      "rich_excess_kg_h": 497.1856957657601,
+      "rich_to_lean_ratio": 1.0856042954107994,
+      "expected_rich_to_lean_ratio": 1.0352359744944017
+    },
+    "3B": {
+      "cap_reported_pct": 94.8,
+      "cap_dry_co2_pct": 94.17776285852821,
+      "cap_o2_tracer_pct": 94.31870141746685,
+      "lean_flow_kg_h": 11412.0,
+      "rich_flow_kg_h": 12528.0,
+      "expected_rich_flow_kg_h": 11841.089237877337,
+      "rich_excess_kg_h": 686.9107621226631,
+      "rich_to_lean_ratio": 1.0977917981072556,
+      "expected_rich_to_lean_ratio": 1.0375998280649612
+    },
+    "1C": {
+      "cap_reported_pct": 97.1,
+      "cap_dry_co2_pct": 96.39307532988576,
+      "cap_o2_tracer_pct": 96.4340744001761,
+      "lean_flow_kg_h": 6185.0,
+      "rich_flow_kg_h": 6830.0,
+      "expected_rich_flow_kg_h": 6189.515401897307,
+      "rich_excess_kg_h": 640.4845981026929,
+      "rich_to_lean_ratio": 1.1042845594179467,
+      "expected_rich_to_lean_ratio": 1.0007300568952802
+    },
+    "2C": {
+      "cap_reported_pct": 92.3,
+      "cap_dry_co2_pct": 91.54994049253868,
+      "cap_o2_tracer_pct": 91.60246533127889,
+      "lean_flow_kg_h": 7765.0,
+      "rich_flow_kg_h": 8366.0,
+      "expected_rich_flow_kg_h": 7765.647900667625,
+      "rich_excess_kg_h": 600.3520993323746,
+      "rich_to_lean_ratio": 1.077398583386993,
+      "expected_rich_to_lean_ratio": 1.000083438592096
+    },
+    "3C": {
+      "cap_reported_pct": 89.5,
+      "cap_dry_co2_pct": 88.15462975055505,
+      "cap_o2_tracer_pct": 88.26979472140762,
+      "lean_flow_kg_h": 7517.0,
+      "rich_flow_kg_h": 7765.0,
+      "expected_rich_flow_kg_h": 7533.1408782550525,
+      "rich_excess_kg_h": 231.85912174494752,
+      "rich_to_lean_ratio": 1.0329918850605295,
+      "expected_rich_to_lean_ratio": 1.002147250000672
+    },
+    "4C": {
+      "cap_reported_pct": 88.9,
+      "cap_dry_co2_pct": 88.27285703553453,
+      "cap_o2_tracer_pct": 88.42592592592592,
+      "lean_flow_kg_h": 6160.0,
+      "rich_flow_kg_h": 6954.0,
+      "expected_rich_flow_kg_h": 6329.138538523039,
+      "rich_excess_kg_h": 624.8614614769613,
+      "rich_to_lean_ratio": 1.1288961038961038,
+      "expected_rich_to_lean_ratio": 1.0274575549550387
+    },
+    "5C": {
+      "cap_reported_pct": 86.4,
+      "cap_dry_co2_pct": 84.21163436361005,
+      "cap_o2_tracer_pct": 84.26150121065376,
+      "lean_flow_kg_h": 5237.0,
+      "rich_flow_kg_h": 5976.0,
+      "expected_rich_flow_kg_h": 5352.934771172478,
+      "rich_excess_kg_h": 623.0652288275223,
+      "rich_to_lean_ratio": 1.1411113232766852,
+      "expected_rich_to_lean_ratio": 1.0221376305465872
+    },
+    "6C": {
+      "cap_reported_pct": 60.2,
+      "cap_dry_co2_pct": 53.94397917762404,
+      "cap_o2_tracer_pct": 54.45511010728402,
+      "lean_flow_kg_h": 7665.0,
+      "rich_flow_kg_h": 8356.0,
+      "expected_rich_flow_kg_h": 7781.399542595048,
+      "rich_excess_kg_h": 574.6004574049521,
+      "rich_to_lean_ratio": 1.090150032615786,
+      "expected_rich_to_lean_ratio": 1.0151858503059423
+    },
+    "7C": {
+      "cap_reported_pct": 76.4,
+      "cap_dry_co2_pct": 72.16494845360825,
+      "cap_o2_tracer_pct": 72.14285714285715,
+      "lean_flow_kg_h": 5414.0,
+      "rich_flow_kg_h": 6127.0,
+      "expected_rich_flow_kg_h": 5527.770570672794,
+      "rich_excess_kg_h": 599.2294293272062,
+      "rich_to_lean_ratio": 1.1316956039896564,
+      "expected_rich_to_lean_ratio": 1.0210141430869586
+    },
+    "1D": {
+      "cap_reported_pct": 78.4,
+      "cap_dry_co2_pct": 77.86885245901641,
+      "cap_o2_tracer_pct": 77.93939393939394,
+      "lean_flow_kg_h": 4912.0,
+      "rich_flow_kg_h": 5600.0,
+      "expected_rich_flow_kg_h": 5011.81068625411,
+      "rich_excess_kg_h": 588.1893137458901,
+      "rich_to_lean_ratio": 1.1400651465798046,
+      "expected_rich_to_lean_ratio": 1.020319765116879
+    },
+    "2D": {
+      "cap_reported_pct": 80.5,
+      "cap_dry_co2_pct": 79.85398129135295,
+      "cap_o2_tracer_pct": 80.27777777777779,
+      "lean_flow_kg_h": 4600.0,
+      "rich_flow_kg_h": 5244.0,
+      "expected_rich_flow_kg_h": 4707.524416580635,
+      "rich_excess_kg_h": 536.4755834193647,
+      "rich_to_lean_ratio": 1.14,
+      "expected_rich_to_lean_ratio": 1.0233748731697032
+    },
+    "3D": {
+      "cap_reported_pct": 87.0,
+      "cap_dry_co2_pct": 85.14819060094973,
+      "cap_o2_tracer_pct": 85.33724340175954,
+      "lean_flow_kg_h": 9534.0,
+      "rich_flow_kg_h": 10078.0,
+      "expected_rich_flow_kg_h": 9540.754746466637,
+      "rich_excess_kg_h": 537.2452535333632,
+      "rich_to_lean_ratio": 1.0570589469267884,
+      "expected_rich_to_lean_ratio": 1.000708490294382
+    },
+    "4D": {
+      "cap_reported_pct": 96.4,
+      "cap_dry_co2_pct": 96.49200766857534,
+      "cap_o2_tracer_pct": 96.52710159039273,
+      "lean_flow_kg_h": 4733.0,
+      "rich_flow_kg_h": 5411.0,
+      "expected_rich_flow_kg_h": 4812.381867304584,
+      "rich_excess_kg_h": 598.6181326954156,
+      "rich_to_lean_ratio": 1.1432495246144094,
+      "expected_rich_to_lean_ratio": 1.016771998162811
+    }
+  },
+  "one_bed": {
+    "1C": {
+      "mea_rich_to_lean_ratio": 1.1228945872681206,
+      "hx_q_lean_kw": 395.47805544458606,
+      "hx_q_rich_raw_kw": 372.8793105070981,
+      "hx_raw_diff_kw": -22.598744937487936,
+      "hx_q_rich_rec_kw": 343.32031459848076,
+      "hx_rec_diff_kw": -52.1577408461053,
+      "hx_rec_loss_pct": 13.188529711837218,
+      "absorber_wet_capR": {
+        "q_gap_kw": 99.86902818920498,
+        "dh2o_gas_kg_h": 205.87904824380018,
+        "lean_mass_kg_h": 6185.0,
+        "rich_mass_kg_h": 6189.513821115443
+      },
+      "absorber_wet_capY": {
+        "q_gap_kw": 100.80771551939688,
+        "dh2o_gas_kg_h": 206.05881943313696,
+        "lean_mass_kg_h": 6185.0,
+        "rich_mass_kg_h": 6187.802310381656
+      },
+      "absorber_dry_capR": {
+        "q_gap_kw": 101.70483723235884,
+        "dh2o_gas_kg_h": 216.69652683063748,
+        "lean_mass_kg_h": 6185.0,
+        "rich_mass_kg_h": 6189.750990286748
+      },
+      "absorber_rh0_capR": {
+        "q_gap_kw": -101.25510425660832,
+        "dh2o_gas_kg_h": -99.66483117805245,
+        "lean_mass_kg_h": 6185.0,
+        "rich_mass_kg_h": 6495.057700537296
+      },
+      "absorber_trustR": {
+        "q_gap_kw": 106.58843291829908,
+        "dh2o_gas_kg_h": 205.87904824380018,
+        "lean_mass_kg_h": 6825.484598102692,
+        "rich_mass_kg_h": 6829.9984192181355
+      }
+    },
+    "2C": {
+      "mea_rich_to_lean_ratio": 1.1339235437162936,
+      "hx_q_lean_kw": 483.92977493807484,
+      "hx_q_rich_raw_kw": 457.24255323297984,
+      "hx_raw_diff_kw": -26.687221705095,
+      "hx_q_rich_rec_kw": 431.1116728521192,
+      "hx_rec_diff_kw": -52.818102085955616,
+      "hx_rec_loss_pct": 10.914414615780643,
+      "absorber_wet_capR": {
+        "q_gap_kw": 116.98384729925237,
+        "dh2o_gas_kg_h": 249.94286706112854,
+        "lean_mass_kg_h": 7764.999999999999,
+        "rich_mass_kg_h": 7765.646091391565
+      },
+      "absorber_wet_capY": {
+        "q_gap_kw": 118.22045379817064,
+        "dh2o_gas_kg_h": 250.1737205725659,
+        "lean_mass_kg_h": 7764.999999999999,
+        "rich_mass_kg_h": 7763.378871349767
+      },
+      "absorber_dry_capR": {
+        "q_gap_kw": 119.33609629099374,
+        "dh2o_gas_kg_h": 262.7011139719732,
+        "lean_mass_kg_h": 7764.999999999999,
+        "rich_mass_kg_h": 7765.6790709024335
+      },
+      "absorber_rh0_capR": {
+        "q_gap_kw": -127.45903909439585,
+        "dh2o_gas_kg_h": -121.33456183694052,
+        "lean_mass_kg_h": 7764.999999999999,
+        "rich_mass_kg_h": 8136.923520289634
+      },
+      "absorber_trustR": {
+        "q_gap_kw": 122.47610957360666,
+        "dh2o_gas_kg_h": 249.94286706112854,
+        "lean_mass_kg_h": 8365.352099332373,
+        "rich_mass_kg_h": 8365.99819072394
+      }
+    },
+    "3C": {
+      "mea_rich_to_lean_ratio": 1.0182187837711505,
+      "hx_q_lean_kw": 435.6967243296058,
+      "hx_q_rich_raw_kw": 401.17013587653855,
+      "hx_raw_diff_kw": -34.526588453067234,
+      "hx_q_rich_rec_kw": 392.7923501560326,
+      "hx_rec_diff_kw": -42.90437417357316,
+      "hx_rec_loss_pct": 9.847302441758979,
+      "absorber_wet_capR": {
+        "q_gap_kw": 117.86401295995165,
+        "dh2o_gas_kg_h": 218.39946166893748,
+        "lean_mass_kg_h": 7517.0,
+        "rich_mass_kg_h": 7533.138943423056
+      },
+      "absorber_wet_capY": {
+        "q_gap_kw": 119.99682188125735,
+        "dh2o_gas_kg_h": 218.83582477625833,
+        "lean_mass_kg_h": 7517.0,
+        "rich_mass_kg_h": 7529.176982633468
+      },
+      "absorber_dry_capR": {
+        "q_gap_kw": 119.62250033368764,
+        "dh2o_gas_kg_h": 229.9760135442417,
+        "lean_mass_kg_h": 7517.0,
+        "rich_mass_kg_h": 7533.994409431634
+      },
+      "absorber_rh0_capR": {
+        "q_gap_kw": -91.61858720740565,
+        "dh2o_gas_kg_h": -101.30443754402177,
+        "lean_mass_kg_h": 7517.0,
+        "rich_mass_kg_h": 7852.842842636017
+      },
+      "absorber_trustR": {
+        "q_gap_kw": 120.48874088569573,
+        "dh2o_gas_kg_h": 218.39946166893748,
+        "lean_mass_kg_h": 7748.8591217449475,
+        "rich_mass_kg_h": 7764.998065168005
+      }
+    },
+    "4C": {
+      "mea_rich_to_lean_ratio": 1.1241121234573994,
+      "hx_q_lean_kw": 342.194271480148,
+      "hx_q_rich_raw_kw": 345.3557404156163,
+      "hx_raw_diff_kw": 3.1614689354682923,
+      "hx_q_rich_rec_kw": 316.36021675540906,
+      "hx_rec_diff_kw": -25.834054724738962,
+      "hx_rec_loss_pct": 7.549528696957656,
+      "absorber_wet_capR": {
+        "q_gap_kw": -1.1670517222628405,
+        "dh2o_gas_kg_h": 31.432390194433065,
+        "lean_mass_kg_h": 6159.999999999999,
+        "rich_mass_kg_h": 6329.134469658685
+      },
+      "absorber_wet_capY": {
+        "q_gap_kw": -0.3869043772065197,
+        "dh2o_gas_kg_h": 31.511552683209413,
+        "lean_mass_kg_h": 6159.999999999999,
+        "rich_mass_kg_h": 6327.640412962239
+      },
+      "absorber_dry_capR": {
+        "q_gap_kw": -5.298102096985531,
+        "dh2o_gas_kg_h": 33.068722906650834,
+        "lean_mass_kg_h": 6159.999999999999,
+        "rich_mass_kg_h": 6337.939408250822
+      },
+      "absorber_rh0_capR": {
+        "q_gap_kw": -69.48925564139063,
+        "dh2o_gas_kg_h": -74.21373803619595,
+        "lean_mass_kg_h": 6159.999999999999,
+        "rich_mass_kg_h": 6434.780597889313
+      },
+      "absorber_trustR": {
+        "q_gap_kw": 6.8443992889806395,
+        "dh2o_gas_kg_h": 31.432390194433065,
+        "lean_mass_kg_h": 6784.861461476961,
+        "rich_mass_kg_h": 6953.995931135646
+      }
+    },
+    "5C": {
+      "mea_rich_to_lean_ratio": 1.1049331542065,
+      "hx_q_lean_kw": 294.37901730197154,
+      "hx_q_rich_raw_kw": 305.40286671384456,
+      "hx_raw_diff_kw": 11.023849411873016,
+      "hx_q_rich_rec_kw": 274.67942430800395,
+      "hx_rec_diff_kw": -19.6995929939676,
+      "hx_rec_loss_pct": 6.691914788804366,
+      "absorber_wet_capR": {
+        "q_gap_kw": 2.010893776514422,
+        "dh2o_gas_kg_h": 24.321817307442224,
+        "lean_mass_kg_h": 5236.999999999999,
+        "rich_mass_kg_h": 5352.931962262811
+      },
+      "absorber_wet_capY": {
+        "q_gap_kw": 3.977827718186745,
+        "dh2o_gas_kg_h": 24.503237656544247,
+        "lean_mass_kg_h": 5236.999999999999,
+        "rich_mass_kg_h": 5349.19815127036
+      },
+      "absorber_dry_capR": {
+        "q_gap_kw": -0.9040693889546674,
+        "dh2o_gas_kg_h": 25.62499407663502,
+        "lean_mass_kg_h": 5236.999999999999,
+        "rich_mass_kg_h": 5359.143662569498
+      },
+      "absorber_rh0_capR": {
+        "q_gap_kw": -63.176134322471626,
+        "dh2o_gas_kg_h": -76.17170483979075,
+        "lean_mass_kg_h": 5236.999999999999,
+        "rich_mass_kg_h": 5453.425484410043
+      },
+      "absorber_trustR": {
+        "q_gap_kw": 8.763068055141048,
+        "dh2o_gas_kg_h": 24.321817307442224,
+        "lean_mass_kg_h": 5860.065228827521,
+        "rich_mass_kg_h": 5975.997191090332
+      }
+    },
+    "6C": {
+      "mea_rich_to_lean_ratio": 1.072232396510247,
+      "hx_q_lean_kw": 440.7727301940431,
+      "hx_q_rich_raw_kw": 448.0425576474154,
+      "hx_raw_diff_kw": 7.269827453372272,
+      "hx_q_rich_rec_kw": 414.4204577553319,
+      "hx_rec_diff_kw": -26.352272438711225,
+      "hx_rec_loss_pct": 5.9786530866167835,
+      "absorber_wet_capR": {
+        "q_gap_kw": -4.75824701826059,
+        "dh2o_gas_kg_h": 60.03407871803705,
+        "lean_mass_kg_h": 7664.999999999999,
+        "rich_mass_kg_h": 7781.396466715814
+      },
+      "absorber_wet_capY": {
+        "q_gap_kw": 5.3664123193048,
+        "dh2o_gas_kg_h": 61.01104051011167,
+        "lean_mass_kg_h": 7664.999999999999,
+        "rich_mass_kg_h": 7762.084734725446
+      },
+      "absorber_dry_capR": {
+        "q_gap_kw": -7.143709589199716,
+        "dh2o_gas_kg_h": 63.15379747259783,
+        "lean_mass_kg_h": 7664.999999999999,
+        "rich_mass_kg_h": 7787.445101889904
+      },
+      "absorber_rh0_capR": {
+        "q_gap_kw": -131.25421657201878,
+        "dh2o_gas_kg_h": -133.35744292041628,
+        "lean_mass_kg_h": 7664.999999999999,
+        "rich_mass_kg_h": 7974.787988354267
+      },
+      "absorber_trustR": {
+        "q_gap_kw": -1.636958367384068,
+        "dh2o_gas_kg_h": 60.03407871803705,
+        "lean_mass_kg_h": 8239.600457404951,
+        "rich_mass_kg_h": 8355.996924120765
+      }
+    },
+    "7C": {
+      "mea_rich_to_lean_ratio": 1.1472587216276822,
+      "hx_q_lean_kw": 285.71493570736857,
+      "hx_q_rich_raw_kw": 297.8257332924113,
+      "hx_raw_diff_kw": 12.110797585042747,
+      "hx_q_rich_rec_kw": 269.8471594807488,
+      "hx_rec_diff_kw": -15.867776226619753,
+      "hx_rec_loss_pct": 5.553709044763292,
+      "absorber_wet_capR": {
+        "q_gap_kw": -10.145652237319155,
+        "dh2o_gas_kg_h": -7.2971078126163285,
+        "lean_mass_kg_h": 5414.0,
+        "rich_mass_kg_h": 5527.7680379577305
+      },
+      "absorber_wet_capY": {
+        "q_gap_kw": -7.096347599392175,
+        "dh2o_gas_kg_h": -7.097320316371517,
+        "lean_mass_kg_h": 5414.0,
+        "rich_mass_kg_h": 5521.666288715977
+      },
+      "absorber_dry_capR": {
+        "q_gap_kw": -13.22246197311324,
+        "dh2o_gas_kg_h": -7.688194724104303,
+        "lean_mass_kg_h": 5414.0,
+        "rich_mass_kg_h": 5533.865411291588
+      },
+      "absorber_rh0_capR": {
+        "q_gap_kw": -38.32138524481343,
+        "dh2o_gas_kg_h": -50.86368223987043,
+        "lean_mass_kg_h": 5414.0,
+        "rich_mass_kg_h": 5571.334612384985
+      },
+      "absorber_trustR": {
+        "q_gap_kw": -4.85491878231187,
+        "dh2o_gas_kg_h": -7.2971078126163285,
+        "lean_mass_kg_h": 6013.229429327206,
+        "rich_mass_kg_h": 6126.997467284937
+      },
+      "variants_7C": {
+        "sat_at_44_7C_lean_in": {
+          "q_gap_kw": -4.565456318843644,
+          "dh2o_gas_kg_h": 0.18931917547229976,
+          "lean_mass_kg_h": 5414.0,
+          "rich_mass_kg_h": 5520.281610969642
+        },
+        "sat_at_46_8C_model_out": {
+          "q_gap_kw": 0.14870871349194204,
+          "dh2o_gas_kg_h": 6.598989758339002,
+          "lean_mass_kg_h": 5414.0,
+          "rich_mass_kg_h": 5513.871940386776
+        },
+        "rh50_at_41_9C": {
+          "q_gap_kw": -24.778440970123484,
+          "dh2o_gas_kg_h": -29.947408975410752,
+          "lean_mass_kg_h": 5414.0,
+          "rich_mass_kg_h": 5550.418339120525
+        }
+      }
+    }
+  },
+  "probe_7C_trustR_n33": {
+    "lean_flow_kg_h": 6013.229429327206,
+    "scale_factor": 1.1106814609026978,
+    "status": "Solve_Succeeded",
+    "scaled_residual_inf": 1.0897668671647542e-11,
+    "capture_pct": 81.21683471861856,
+    "baseline_capture_pct": 70.46208912425269,
+    "outlet_rich_c": 54.79741806707176,
+    "outlet_gas_c": 45.066668382082185,
+    "tap_z_m": [
+      0.0,
+      1.2,
+      2.4,
+      3.6,
+      4.8
+    ],
+    "reported_taps_c": [
+      54.9,
+      51.4,
+      54.7,
+      58.2,
+      51.2
+    ],
+    "tl_taps_c": [
+      54.79741806707176,
+      70.09969265974036,
+      73.19131084622211,
+      74.87269713441464,
+      60.189149458515715
+    ],
+    "tap_errors_k": [
+      -0.10258193292823847,
+      18.699692659740357,
+      18.491310846222106,
+      16.672697134414634,
+      8.989149458515712
+    ],
+    "delta_vs_baseline_k": [
+      1.0437926935648534,
+      0.6782289710184841,
+      0.183812101087085,
+      -0.16158905523650446,
+      -16.13666273186726
+    ]
+  }
+}
