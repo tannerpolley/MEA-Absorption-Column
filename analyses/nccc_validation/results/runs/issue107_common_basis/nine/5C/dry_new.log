@@ -1,0 +1,39 @@
+column rhs_batches=1 nodes=33 elapsed=0.00s thermodynamics={'queries': 0, 'cache_hits': 0, 'native_solves': 0, 'native_seconds': 0.0, 'warm_starts': 0}
+   Iteration    Max residual  Max BC residual  Total nodes    Nodes added  
+column rhs_batches=2 nodes=33 elapsed=0.68s thermodynamics={'queries': 33, 'cache_hits': 0, 'native_solves': 38, 'native_seconds': 0.2676031070004683, 'warm_starts': 32}
+column rhs_batches=3 nodes=32 elapsed=0.70s thermodynamics={'queries': 66, 'cache_hits': 33, 'native_solves': 38, 'native_seconds': 0.2676031070004683, 'warm_starts': 32}
+column jacobian_batches=1 nodes=33 elapsed=1.35s thermodynamics={'queries': 98, 'cache_hits': 33, 'native_solves': 75, 'native_seconds': 0.5211496589836315, 'warm_starts': 63}
+column jacobian_batches=2 nodes=32 elapsed=2.76s thermodynamics={'queries': 131, 'cache_hits': 66, 'native_solves': 75, 'native_seconds': 0.5211496589836315, 'warm_starts': 63}
+column rhs_batches=4 nodes=33 elapsed=4.13s thermodynamics={'queries': 163, 'cache_hits': 98, 'native_solves': 75, 'native_seconds': 0.5211496589836315, 'warm_starts': 63}
+column rhs_batches=5 nodes=32 elapsed=4.80s thermodynamics={'queries': 196, 'cache_hits': 98, 'native_solves': 113, 'native_seconds': 0.7865978849804378, 'warm_starts': 95}
+column rhs_batches=6 nodes=33 elapsed=5.49s thermodynamics={'queries': 228, 'cache_hits': 98, 'native_solves': 150, 'native_seconds': 1.0588349749959889, 'warm_starts': 126}
+column rhs_batches=7 nodes=32 elapsed=5.52s thermodynamics={'queries': 261, 'cache_hits': 131, 'native_solves': 150, 'native_seconds': 1.0588349749959889, 'warm_starts': 126}
+column rhs_batches=8 nodes=32 elapsed=5.56s thermodynamics={'queries': 293, 'cache_hits': 163, 'native_solves': 150, 'native_seconds': 1.0588349749959889, 'warm_starts': 126}
+column rhs_batches=9 nodes=32 elapsed=6.24s thermodynamics={'queries': 325, 'cache_hits': 163, 'native_solves': 187, 'native_seconds': 1.321602158001042, 'warm_starts': 157}
+       1          6.36e-02       0.00e+00          33              3       
+column rhs_batches=10 nodes=36 elapsed=6.90s thermodynamics={'queries': 357, 'cache_hits': 163, 'native_solves': 224, 'native_seconds': 1.5802432200071053, 'warm_starts': 188}
+column rhs_batches=11 nodes=35 elapsed=7.01s thermodynamics={'queries': 393, 'cache_hits': 195, 'native_solves': 228, 'native_seconds': 1.6194594870103174, 'warm_starts': 192}
+column jacobian_batches=3 nodes=36 elapsed=7.16s thermodynamics={'queries': 428, 'cache_hits': 224, 'native_solves': 234, 'native_seconds': 1.6728879320144188, 'warm_starts': 198}
+column jacobian_batches=4 nodes=35 elapsed=8.65s thermodynamics={'queries': 464, 'cache_hits': 260, 'native_solves': 234, 'native_seconds': 1.6728879320144188, 'warm_starts': 198}
+column rhs_batches=12 nodes=36 elapsed=10.28s thermodynamics={'queries': 499, 'cache_hits': 295, 'native_solves': 234, 'native_seconds': 1.6728879320144188, 'warm_starts': 198}
+column rhs_batches=13 nodes=35 elapsed=11.03s thermodynamics={'queries': 535, 'cache_hits': 296, 'native_solves': 274, 'native_seconds': 1.9633948070404585, 'warm_starts': 232}
+column rhs_batches=14 nodes=36 elapsed=11.83s thermodynamics={'queries': 570, 'cache_hits': 296, 'native_solves': 314, 'native_seconds': 2.270157562037639, 'warm_starts': 266}
+column rhs_batches=15 nodes=35 elapsed=11.86s thermodynamics={'queries': 606, 'cache_hits': 332, 'native_solves': 314, 'native_seconds': 2.270157562037639, 'warm_starts': 266}
+column rhs_batches=16 nodes=35 elapsed=11.88s thermodynamics={'queries': 641, 'cache_hits': 367, 'native_solves': 314, 'native_seconds': 2.270157562037639, 'warm_starts': 266}
+column rhs_batches=17 nodes=35 elapsed=12.62s thermodynamics={'queries': 676, 'cache_hits': 367, 'native_solves': 354, 'native_seconds': 2.558638791029807, 'warm_starts': 300}
+       2          1.10e-02       0.00e+00          36              1       
+column rhs_batches=18 nodes=37 elapsed=13.47s thermodynamics={'queries': 711, 'cache_hits': 367, 'native_solves': 394, 'native_seconds': 2.8822843050511437, 'warm_starts': 334}
+column rhs_batches=19 nodes=36 elapsed=13.51s thermodynamics={'queries': 748, 'cache_hits': 404, 'native_solves': 394, 'native_seconds': 2.8822843050511437, 'warm_starts': 334}
+column jacobian_batches=5 nodes=37 elapsed=13.58s thermodynamics={'queries': 784, 'cache_hits': 438, 'native_solves': 396, 'native_seconds': 2.9062980630551465, 'warm_starts': 336}
+column jacobian_batches=6 nodes=36 elapsed=15.27s thermodynamics={'queries': 821, 'cache_hits': 475, 'native_solves': 396, 'native_seconds': 2.9062980630551465, 'warm_starts': 336}
+column rhs_batches=20 nodes=37 elapsed=16.80s thermodynamics={'queries': 857, 'cache_hits': 511, 'native_solves': 396, 'native_seconds': 2.9062980630551465, 'warm_starts': 336}
+column rhs_batches=21 nodes=36 elapsed=17.55s thermodynamics={'queries': 894, 'cache_hits': 512, 'native_solves': 437, 'native_seconds': 3.1936062790773576, 'warm_starts': 371}
+column rhs_batches=22 nodes=37 elapsed=18.32s thermodynamics={'queries': 930, 'cache_hits': 512, 'native_solves': 478, 'native_seconds': 3.490209426068759, 'warm_starts': 406}
+column rhs_batches=23 nodes=36 elapsed=18.34s thermodynamics={'queries': 967, 'cache_hits': 549, 'native_solves': 478, 'native_seconds': 3.490209426068759, 'warm_starts': 406}
+column rhs_batches=24 nodes=36 elapsed=18.37s thermodynamics={'queries': 1003, 'cache_hits': 585, 'native_solves': 478, 'native_seconds': 3.490209426068759, 'warm_starts': 406}
+column rhs_batches=25 nodes=36 elapsed=19.08s thermodynamics={'queries': 1039, 'cache_hits': 585, 'native_solves': 519, 'native_seconds': 3.7681121230780263, 'warm_starts': 441}
+       3          7.75e-03       0.00e+00          37              0       
+Solved in 3 iterations, number of nodes 37. 
+Maximum relative residual: 7.75e-03 
+Maximum boundary residual: 0.00e+00
+accepted 93.45189266697447 The algorithm converged to the desired accuracy.

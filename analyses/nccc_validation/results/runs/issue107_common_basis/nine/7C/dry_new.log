@@ -1,0 +1,17 @@
+column rhs_batches=1 nodes=65 elapsed=0.00s thermodynamics={'queries': 0, 'cache_hits': 0, 'native_solves': 0, 'native_seconds': 0.0, 'warm_starts': 0}
+   Iteration    Max residual  Max BC residual  Total nodes    Nodes added  
+column rhs_batches=2 nodes=65 elapsed=1.38s thermodynamics={'queries': 65, 'cache_hits': 0, 'native_solves': 71, 'native_seconds': 0.5296607169948402, 'warm_starts': 64}
+column rhs_batches=3 nodes=64 elapsed=1.43s thermodynamics={'queries': 130, 'cache_hits': 65, 'native_solves': 71, 'native_seconds': 0.5296607169948402, 'warm_starts': 64}
+column jacobian_batches=1 nodes=65 elapsed=2.72s thermodynamics={'queries': 194, 'cache_hits': 65, 'native_solves': 141, 'native_seconds': 1.0315492230074597, 'warm_starts': 127}
+column jacobian_batches=2 nodes=64 elapsed=5.41s thermodynamics={'queries': 259, 'cache_hits': 130, 'native_solves': 141, 'native_seconds': 1.0315492230074597, 'warm_starts': 127}
+column rhs_batches=4 nodes=65 elapsed=8.12s thermodynamics={'queries': 323, 'cache_hits': 194, 'native_solves': 141, 'native_seconds': 1.0315492230074597, 'warm_starts': 127}
+column rhs_batches=5 nodes=64 elapsed=9.46s thermodynamics={'queries': 388, 'cache_hits': 194, 'native_solves': 212, 'native_seconds': 1.5517603010157472, 'warm_starts': 191}
+column rhs_batches=6 nodes=65 elapsed=10.78s thermodynamics={'queries': 452, 'cache_hits': 194, 'native_solves': 282, 'native_seconds': 2.0578185510094045, 'warm_starts': 254}
+column rhs_batches=7 nodes=64 elapsed=10.82s thermodynamics={'queries': 517, 'cache_hits': 259, 'native_solves': 282, 'native_seconds': 2.0578185510094045, 'warm_starts': 254}
+column rhs_batches=8 nodes=64 elapsed=10.88s thermodynamics={'queries': 581, 'cache_hits': 323, 'native_solves': 282, 'native_seconds': 2.0578185510094045, 'warm_starts': 254}
+column rhs_batches=9 nodes=64 elapsed=12.26s thermodynamics={'queries': 645, 'cache_hits': 323, 'native_solves': 352, 'native_seconds': 2.58535560900782, 'warm_starts': 317}
+       1          4.71e-03       0.00e+00          65              0       
+Solved in 1 iterations, number of nodes 65. 
+Maximum relative residual: 4.71e-03 
+Maximum boundary residual: 0.00e+00
+accepted 76.89075985817676 The algorithm converged to the desired accuracy.

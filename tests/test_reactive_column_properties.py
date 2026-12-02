@@ -6,7 +6,9 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from mea_absorption_column.Thermodynamics.reactive_bundle import FIT_A, ReactiveLiquid
+from mea_absorption_column.Thermodynamics.reactive_bundle import (
+    BULK_VAPOR, FIT_A, ReactiveLiquid, bulk_vapor_enthalpy_jacobian, bulk_vapor_state,
+)
 
 
 CHECKS = SimpleNamespace(**runpy.run_path(str(Path(__file__).resolve().parents[1]
@@ -36,3 +38,16 @@ def test_fit_a_signed_water_flux_and_column_jacobian():
     assert comparison['water_flux'] == pytest.approx(comparison['expected_water_flux'], abs=1e-6, rel=0.)
     for actual, expected in CHECKS.directional_comparison(liquid, vapor):
         np.testing.assert_allclose(actual, expected, rtol=CHECKS.RTOL, atol=CHECKS.ATOL)
+
+
+def test_selected_bulk_vapor_parameters_reach_state_and_enthalpy_jacobian():
+    temperature, pressure, feed = 330., 109500., (2., 1.67, 20., 2.)
+    path = BULK_VAPOR.with_name('parameters.json')
+    state = bulk_vapor_state(temperature, pressure, feed, FIT_A, True, path)
+    default = bulk_vapor_state(temperature, pressure, feed, FIT_A, True)
+    assert abs(state['enthalpy_partials'][1] - default['enthalpy_partials'][1]) > .1  # J/mol, CO2
+    rows = bulk_vapor_enthalpy_jacobian(temperature, pressure, feed, FIT_A, path)
+    step = .02
+    ends = [bulk_vapor_state(temperature + sign*step, pressure, feed, FIT_A, True, path)['enthalpy_partials']
+            for sign in (-1, 1)]
+    np.testing.assert_allclose(rows[:, 0], np.subtract(ends[1], ends[0])/(2*step), rtol=1e-4)

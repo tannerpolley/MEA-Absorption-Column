@@ -9,7 +9,7 @@ from ..Properties.Transport_Properties import viscosity, diffusivity
 from ..Thermodynamics.Fugacity import fugacity
 from ..Thermodynamics.Chemical_Equilibrium import chemical_equilibrium_with_model, record_coupled_result
 from ..Thermodynamics.reactive_bundle import (MODEL as REACTIVE_MODEL, reactive_liquid,
-                                              neutral_vapor_state, bulk_vapor_state)
+                                              neutral_vapor_state, bulk_vapor_state, BULK_VAPOR)
 from ..Thermodynamics.thermo_models import neutral_vapor_composition
 from ..Transport.Hydraulic_Variables_Correlations import velocity, holdup, interfacial_area, flooding_fraction
 from ..Transport.Transfer_Coefficients import mass_transfer_coeff, heat_transfer_coeff
@@ -100,7 +100,8 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
         native_state = liquid.solve(Tl, P, Fl, state_input_derivatives=True, caloric=engine_energy,
                                    water=engine_water, caloric_jacobian=engine_energy and jacobian is not None)
         if engine_density or engine_energy or engine_water:
-            wet_vapor = bulk_vapor_state(Tv, float(P), tuple(Fv), liquid.dataset, engine_energy)
+            wet_vapor = bulk_vapor_state(Tv, float(P), tuple(Fv), liquid.dataset, engine_energy,
+                                        model_options.get('bulk_vapor_parameters', BULK_VAPOR))
         record_coupled_result(solver_diagnostics, native_state, time.perf_counter()-started)
         x_true = native_state['composition']
         Cl_true = x_true * native_state['density_mol_m3']

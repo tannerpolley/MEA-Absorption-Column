@@ -411,16 +411,19 @@ def reactive_property_sources(dataset, settings):
 
 
 @lru_cache(maxsize=4)
-def bulk_vapor_phase(dataset):
-    return engine_vapor(BULK_VAPOR, Path(dataset) / _IDEAL_GAS, name="bulk_vapor")
+def bulk_vapor_phase(dataset, parameters_path=BULK_VAPOR):
+    phase = engine_vapor(parameters_path, Path(dataset) / _IDEAL_GAS, name="bulk_vapor")
+    if tuple(phase.model.component_ids) != ("carbon-dioxide", "water", "nitrogen", "oxygen"):
+        raise ValueError("Bulk vapor PC-SAFT inputs must follow CO2, H2O, N2, O2 feed order")
+    return phase
 
 
 @lru_cache(maxsize=2048)
-def bulk_vapor_state(temperature, pressure, feed, dataset, caloric):
+def bulk_vapor_state(temperature, pressure, feed, dataset, caloric, parameters_path=BULK_VAPOR):
     """One four-species wet-gas state, with native first actions in absolute-feed coordinates."""
     from epcsaft import equilibrium as q
 
-    phase = bulk_vapor_phase(dataset)
+    phase = bulk_vapor_phase(dataset, parameters_path)
     compiled, result = phase.solve((temperature, pressure, *feed))
     composition = np.asarray(result.mole_fractions)
     density = result.molar_densities[0]
@@ -443,8 +446,8 @@ def bulk_vapor_state(temperature, pressure, feed, dataset, caloric):
 
 
 @lru_cache(maxsize=2048)
-def bulk_vapor_enthalpy_jacobian(temperature, pressure, feed, dataset):
-    compiled, result = bulk_vapor_phase(dataset).solve((temperature, pressure, *feed))
+def bulk_vapor_enthalpy_jacobian(temperature, pressure, feed, dataset, parameters_path=BULK_VAPOR):
+    compiled, result = bulk_vapor_phase(dataset, parameters_path).solve((temperature, pressure, *feed))
     return _enthalpy_rows(compiled, result, _action_directions(4, 4), (0, 2, 3), np.zeros(6), True)[2]
 
 
