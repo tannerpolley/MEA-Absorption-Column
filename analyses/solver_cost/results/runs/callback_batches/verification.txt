@@ -1,0 +1,28 @@
+Focused pytest on dc5ecfbc
+Tests: test_thermodynamic_callback_batches, test_reactive_column_properties, test_reactive_column_jacobian, test_reactive_film, test_finite_rate_film, test_manufactured_column, test_manufactured_film, test_column_energy, test_column_config, test_thermodynamics_adapter
+........................................................................ [ 64%]
+........................................                                 [100%]
+112 passed in 73.40s (0:01:13)
+
+uv run --frozen python scripts/check_epcsaft_integration.py --mode final
+contract mode: final
+epcsaft version: 0.1.2
+epcsaft source kind: local_file
+epcsaft wheel SHA-256: dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875
+Engine commit: 10b6a052768833e38cb6ee24ebe2098fa1dd5834
+
+Verified all 20 timed records, their referenced and retained data hashes, pinned Engine identity,
+launch-load gate, settings, numerics, replay gates, outer MUMPS for all solves, nested MA57 for the species solves, and conservation.
+Matched initial iterate, residual, fused residual, and sparse Jacobian hashes are identical.
+All three matched final native profiles are identical.
+All recorded statuses: {'accepted': 20}
+
+A representative pinned Fit A liquid equilibrium returned linear_solver=ma57.
+
+The archived reduced seed workers report outer IPOPT but omit the nested solver field.
+
+Resolved development checks
+
+The first two-point grouping probe exposed a dense 20 × 22 dependency pattern where 220 structural nonzeros were expected. The full-column probe reached its 150 s cap. Declaring the CasADi Jacobian dependency sparsity restored the expected structure and passed the full-column exact replay.
+
+The first focused test run found that the retained-profile test double has no first_actions method. Conditional instrumentation restored support for the scalar phase interface. The full focused suite then passed.

@@ -1,0 +1,1398 @@
+{
+  "case": "6C",
+  "nodes": 65,
+  "film": "species",
+  "repetition": 1,
+  "retry": 1,
+  "retained_attempt": "analyses/species_film/results/runs/seven_case/6C/species_n65_m96/attempt.json.gz",
+  "retained_attempt_sha256": "3c05d2de4b1058b8c3be0d89b6d83d52972438f5238154eecfa253fbdd365d81",
+  "retained_capture_percent": 72.668783262963,
+  "retained_capture_source": "retained certificate percent",
+  "load_samples": [
+    {
+      "elapsed_s": 81.00239102399792,
+      "load_average": [
+        7.673828125,
+        9.21484375,
+        6.48681640625
+      ]
+    },
+    {
+      "elapsed_s": 83.02116882900009,
+      "load_average": [
+        7.673828125,
+        9.21484375,
+        6.48681640625
+      ]
+    },
+    {
+      "elapsed_s": 85.0212710009946,
+      "load_average": [
+        7.673828125,
+        9.21484375,
+        6.48681640625
+      ]
+    },
+    {
+      "elapsed_s": 87.02135813499626,
+      "load_average": [
+        7.45947265625,
+        9.14453125,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 89.02145575000031,
+      "load_average": [
+        7.45947265625,
+        9.14453125,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 91.02155206599855,
+      "load_average": [
+        7.42236328125,
+        9.10888671875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 93.02163939299498,
+      "load_average": [
+        7.42236328125,
+        9.10888671875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 95.02172279099614,
+      "load_average": [
+        7.42236328125,
+        9.10888671875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 97.02181597099843,
+      "load_average": [
+        7.30810546875,
+        9.05712890625,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 99.02191345099709,
+      "load_average": [
+        7.30810546875,
+        9.05712890625,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 101.02202608299558,
+      "load_average": [
+        7.283203125,
+        9.02294921875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 103.02212802499707,
+      "load_average": [
+        7.283203125,
+        9.02294921875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 105.02217831899907,
+      "load_average": [
+        7.283203125,
+        9.02294921875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 107.02227912299713,
+      "load_average": [
+        7.18017578125,
+        8.97265625,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 109.02240427799552,
+      "load_average": [
+        7.18017578125,
+        8.97265625,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 111.022522113999,
+      "load_average": [
+        7.00537109375,
+        8.90625,
+        6.47021484375
+      ]
+    },
+    {
+      "elapsed_s": 113.03649529099494,
+      "load_average": [
+        7.00537109375,
+        8.90625,
+        6.47021484375
+      ]
+    },
+    {
+      "elapsed_s": 115.03659683799924,
+      "load_average": [
+        7.00537109375,
+        8.90625,
+        6.47021484375
+      ]
+    },
+    {
+      "elapsed_s": 117.03668957599439,
+      "load_average": [
+        6.8447265625,
+        8.84130859375,
+        6.4619140625
+      ]
+    },
+    {
+      "elapsed_s": 119.03678950500034,
+      "load_average": [
+        6.8447265625,
+        8.84130859375,
+        6.4619140625
+      ]
+    },
+    {
+      "elapsed_s": 121.03688826399593,
+      "load_average": [
+        6.77685546875,
+        8.7939453125,
+        6.458984375
+      ]
+    },
+    {
+      "elapsed_s": 123.0369844339948,
+      "load_average": [
+        6.77685546875,
+        8.7939453125,
+        6.458984375
+      ]
+    },
+    {
+      "elapsed_s": 125.03708030399866,
+      "load_average": [
+        6.77685546875,
+        8.7939453125,
+        6.458984375
+      ]
+    },
+    {
+      "elapsed_s": 127.03888654299953,
+      "load_average": [
+        7.435546875,
+        8.8974609375,
+        6.5048828125
+      ]
+    },
+    {
+      "elapsed_s": 129.03957989999617,
+      "load_average": [
+        7.435546875,
+        8.8974609375,
+        6.5048828125
+      ]
+    },
+    {
+      "elapsed_s": 131.03967054199893,
+      "load_average": [
+        7.48095703125,
+        8.88232421875,
+        6.51318359375
+      ]
+    },
+    {
+      "elapsed_s": 133.03976442400017,
+      "load_average": [
+        7.48095703125,
+        8.88232421875,
+        6.51318359375
+      ]
+    },
+    {
+      "elapsed_s": 135.03985119599383,
+      "load_average": [
+        7.48095703125,
+        8.88232421875,
+        6.51318359375
+      ]
+    },
+    {
+      "elapsed_s": 137.03994432799664,
+      "load_average": [
+        7.2021484375,
+        8.80126953125,
+        6.49951171875
+      ]
+    },
+    {
+      "elapsed_s": 139.04003833099705,
+      "load_average": [
+        7.2021484375,
+        8.80126953125,
+        6.49951171875
+      ]
+    },
+    {
+      "elapsed_s": 141.0401469339995,
+      "load_average": [
+        7.025390625,
+        8.73779296875,
+        6.4912109375
+      ]
+    },
+    {
+      "elapsed_s": 143.04048939499626,
+      "load_average": [
+        7.025390625,
+        8.73779296875,
+        6.4912109375
+      ]
+    },
+    {
+      "elapsed_s": 145.0405845379937,
+      "load_average": [
+        7.025390625,
+        8.73779296875,
+        6.4912109375
+      ]
+    },
+    {
+      "elapsed_s": 147.04068151099636,
+      "load_average": [
+        6.78271484375,
+        8.65869140625,
+        6.4775390625
+      ]
+    },
+    {
+      "elapsed_s": 149.04077689499536,
+      "load_average": [
+        6.78271484375,
+        8.65869140625,
+        6.4775390625
+      ]
+    },
+    {
+      "elapsed_s": 151.04087009799696,
+      "load_average": [
+        6.7197265625,
+        8.6142578125,
+        6.474609375
+      ]
+    },
+    {
+      "elapsed_s": 153.04096525099885,
+      "load_average": [
+        6.7197265625,
+        8.6142578125,
+        6.474609375
+      ]
+    },
+    {
+      "elapsed_s": 155.0410726239934,
+      "load_average": [
+        6.7197265625,
+        8.6142578125,
+        6.474609375
+      ]
+    },
+    {
+      "elapsed_s": 157.04117289699934,
+      "load_average": [
+        6.50146484375,
+        8.53759765625,
+        6.4609375
+      ]
+    },
+    {
+      "elapsed_s": 159.04127599899948,
+      "load_average": [
+        6.50146484375,
+        8.53759765625,
+        6.4609375
+      ]
+    },
+    {
+      "elapsed_s": 161.04137036199972,
+      "load_average": [
+        6.380859375,
+        8.478515625,
+        6.45263671875
+      ]
+    },
+    {
+      "elapsed_s": 163.0426945759973,
+      "load_average": [
+        6.380859375,
+        8.478515625,
+        6.45263671875
+      ]
+    },
+    {
+      "elapsed_s": 165.0427876679969,
+      "load_average": [
+        6.380859375,
+        8.478515625,
+        6.45263671875
+      ]
+    },
+    {
+      "elapsed_s": 167.04288286899828,
+      "load_average": [
+        6.27001953125,
+        8.42041015625,
+        6.44482421875
+      ]
+    },
+    {
+      "elapsed_s": 169.04297717999725,
+      "load_average": [
+        6.27001953125,
+        8.42041015625,
+        6.44482421875
+      ]
+    },
+    {
+      "elapsed_s": 171.04306882099627,
+      "load_average": [
+        6.087890625,
+        8.3466796875,
+        6.431640625
+      ]
+    },
+    {
+      "elapsed_s": 173.04312350199325,
+      "load_average": [
+        6.087890625,
+        8.3466796875,
+        6.431640625
+      ]
+    },
+    {
+      "elapsed_s": 175.04317922199698,
+      "load_average": [
+        6.087890625,
+        8.3466796875,
+        6.431640625
+      ]
+    },
+    {
+      "elapsed_s": 177.0432695319978,
+      "load_average": [
+        6.2412109375,
+        8.3408203125,
+        6.4404296875
+      ]
+    },
+    {
+      "elapsed_s": 179.04335937099677,
+      "load_average": [
+        6.2412109375,
+        8.3408203125,
+        6.4404296875
+      ]
+    },
+    {
+      "elapsed_s": 181.0434501089985,
+      "load_average": [
+        5.9814453125,
+        8.251953125,
+        6.421875
+      ]
+    },
+    {
+      "elapsed_s": 183.04354014699493,
+      "load_average": [
+        5.9814453125,
+        8.251953125,
+        6.421875
+      ]
+    },
+    {
+      "elapsed_s": 185.04489085499517,
+      "load_average": [
+        5.9814453125,
+        8.251953125,
+        6.421875
+      ]
+    },
+    {
+      "elapsed_s": 187.04513491999387,
+      "load_average": [
+        5.82275390625,
+        8.18115234375,
+        6.40869140625
+      ]
+    },
+    {
+      "elapsed_s": 189.04521629599913,
+      "load_average": [
+        5.82275390625,
+        8.18115234375,
+        6.40869140625
+      ]
+    },
+    {
+      "elapsed_s": 191.0453036109975,
+      "load_average": [
+        5.83740234375,
+        8.14453125,
+        6.40625
+      ]
+    },
+    {
+      "elapsed_s": 193.04539558499528,
+      "load_average": [
+        5.83740234375,
+        8.14453125,
+        6.40625
+      ]
+    },
+    {
+      "elapsed_s": 195.0454906879968,
+      "load_average": [
+        5.83740234375,
+        8.14453125,
+        6.40625
+      ]
+    },
+    {
+      "elapsed_s": 197.04558726999676,
+      "load_average": [
+        5.68994140625,
+        8.07568359375,
+        6.39306640625
+      ]
+    },
+    {
+      "elapsed_s": 199.04567937199317,
+      "load_average": [
+        5.68994140625,
+        8.07568359375,
+        6.39306640625
+      ]
+    },
+    {
+      "elapsed_s": 201.046080549997,
+      "load_average": [
+        5.63427734375,
+        8.0244140625,
+        6.38525390625
+      ]
+    },
+    {
+      "elapsed_s": 203.04667293599778,
+      "load_average": [
+        5.63427734375,
+        8.0244140625,
+        6.38525390625
+      ]
+    },
+    {
+      "elapsed_s": 205.04676947400003,
+      "load_average": [
+        5.63427734375,
+        8.0244140625,
+        6.38525390625
+      ]
+    },
+    {
+      "elapsed_s": 207.0468645019937,
+      "load_average": [
+        6.06396484375,
+        8.07421875,
+        6.41015625
+      ]
+    },
+    {
+      "elapsed_s": 209.04695564799476,
+      "load_average": [
+        6.06396484375,
+        8.07421875,
+        6.41015625
+      ]
+    },
+    {
+      "elapsed_s": 211.04750519999652,
+      "load_average": [
+        5.978515625,
+        8.02294921875,
+        6.40234375
+      ]
+    },
+    {
+      "elapsed_s": 213.04760103399894,
+      "load_average": [
+        5.978515625,
+        8.02294921875,
+        6.40234375
+      ]
+    },
+    {
+      "elapsed_s": 215.04769261699403,
+      "load_average": [
+        5.978515625,
+        8.02294921875,
+        6.40234375
+      ]
+    },
+    {
+      "elapsed_s": 217.07750035299978,
+      "load_average": [
+        5.89990234375,
+        7.97265625,
+        6.39453125
+      ]
+    },
+    {
+      "elapsed_s": 219.07761204399867,
+      "load_average": [
+        5.89990234375,
+        7.97265625,
+        6.39453125
+      ]
+    },
+    {
+      "elapsed_s": 221.07784990199434,
+      "load_average": [
+        5.908203125,
+        7.939453125,
+        6.39208984375
+      ]
+    },
+    {
+      "elapsed_s": 223.07794555999862,
+      "load_average": [
+        5.908203125,
+        7.939453125,
+        6.39208984375
+      ]
+    },
+    {
+      "elapsed_s": 225.07803564599453,
+      "load_average": [
+        5.908203125,
+        7.939453125,
+        6.39208984375
+      ]
+    },
+    {
+      "elapsed_s": 227.07813204099511,
+      "load_average": [
+        5.83544921875,
+        7.890625,
+        6.38427734375
+      ]
+    },
+    {
+      "elapsed_s": 229.078440942998,
+      "load_average": [
+        5.83544921875,
+        7.890625,
+        6.38427734375
+      ]
+    },
+    {
+      "elapsed_s": 231.07918836099998,
+      "load_average": [
+        6.4892578125,
+        7.9921875,
+        6.42529296875
+      ]
+    },
+    {
+      "elapsed_s": 233.07928097199328,
+      "load_average": [
+        6.4892578125,
+        7.9921875,
+        6.42529296875
+      ]
+    },
+    {
+      "elapsed_s": 235.0871881569983,
+      "load_average": [
+        6.4892578125,
+        7.9921875,
+        6.42529296875
+      ]
+    },
+    {
+      "elapsed_s": 237.09804988099495,
+      "load_average": [
+        6.36962890625,
+        7.9423828125,
+        6.41748046875
+      ]
+    },
+    {
+      "elapsed_s": 239.09814564699627,
+      "load_average": [
+        6.36962890625,
+        7.9423828125,
+        6.41748046875
+      ]
+    },
+    {
+      "elapsed_s": 241.09824697199656,
+      "load_average": [
+        6.1796875,
+        7.87646484375,
+        6.404296875
+      ]
+    },
+    {
+      "elapsed_s": 243.0983389739995,
+      "load_average": [
+        6.1796875,
+        7.87646484375,
+        6.404296875
+      ]
+    },
+    {
+      "elapsed_s": 245.09843877499952,
+      "load_average": [
+        6.1796875,
+        7.87646484375,
+        6.404296875
+      ]
+    },
+    {
+      "elapsed_s": 247.0985386849934,
+      "load_average": [
+        6.1650390625,
+        7.84521484375,
+        6.40185546875
+      ]
+    },
+    {
+      "elapsed_s": 249.10235744699457,
+      "load_average": [
+        6.1650390625,
+        7.84521484375,
+        6.40185546875
+      ]
+    },
+    {
+      "elapsed_s": 251.10245017299894,
+      "load_average": [
+        6.23193359375,
+        7.8310546875,
+        6.4052734375
+      ]
+    },
+    {
+      "elapsed_s": 253.10254788699967,
+      "load_average": [
+        6.23193359375,
+        7.8310546875,
+        6.4052734375
+      ]
+    },
+    {
+      "elapsed_s": 255.102647118998,
+      "load_average": [
+        6.23193359375,
+        7.8310546875,
+        6.4052734375
+      ]
+    },
+    {
+      "elapsed_s": 257.1027543289965,
+      "load_average": [
+        6.53369140625,
+        7.8671875,
+        6.4248046875
+      ]
+    },
+    {
+      "elapsed_s": 259.10285344699514,
+      "load_average": [
+        6.53369140625,
+        7.8671875,
+        6.4248046875
+      ]
+    },
+    {
+      "elapsed_s": 261.10295065399987,
+      "load_average": [
+        6.49072265625,
+        7.8359375,
+        6.42236328125
+      ]
+    },
+    {
+      "elapsed_s": 263.10304092799925,
+      "load_average": [
+        6.49072265625,
+        7.8359375,
+        6.42236328125
+      ]
+    },
+    {
+      "elapsed_s": 265.1031315799992,
+      "load_average": [
+        6.49072265625,
+        7.8359375,
+        6.42236328125
+      ]
+    },
+    {
+      "elapsed_s": 267.1031854510002,
+      "load_average": [
+        6.37109375,
+        7.78857421875,
+        6.41455078125
+      ]
+    },
+    {
+      "elapsed_s": 269.10328001899325,
+      "load_average": [
+        6.37109375,
+        7.78857421875,
+        6.41455078125
+      ]
+    },
+    {
+      "elapsed_s": 271.10338236499956,
+      "load_average": [
+        6.34130859375,
+        7.7587890625,
+        6.412109375
+      ]
+    },
+    {
+      "elapsed_s": 273.1034847389965,
+      "load_average": [
+        6.34130859375,
+        7.7587890625,
+        6.412109375
+      ]
+    },
+    {
+      "elapsed_s": 275.1035742209933,
+      "load_average": [
+        6.34130859375,
+        7.7587890625,
+        6.412109375
+      ]
+    },
+    {
+      "elapsed_s": 277.10367118099384,
+      "load_average": [
+        6.474609375,
+        7.76318359375,
+        6.4208984375
+      ]
+    },
+    {
+      "elapsed_s": 279.1037635479952,
+      "load_average": [
+        6.474609375,
+        7.76318359375,
+        6.4208984375
+      ]
+    },
+    {
+      "elapsed_s": 281.10385400299856,
+      "load_average": [
+        6.3564453125,
+        7.71728515625,
+        6.4130859375
+      ]
+    },
+    {
+      "elapsed_s": 283.10394851599995,
+      "load_average": [
+        6.3564453125,
+        7.71728515625,
+        6.4130859375
+      ]
+    },
+    {
+      "elapsed_s": 285.10404089599615,
+      "load_average": [
+        6.3564453125,
+        7.71728515625,
+        6.4130859375
+      ]
+    },
+    {
+      "elapsed_s": 287.10413366399735,
+      "load_average": [
+        6.24755859375,
+        7.671875,
+        6.4052734375
+      ]
+    },
+    {
+      "elapsed_s": 289.10420113099826,
+      "load_average": [
+        6.24755859375,
+        7.671875,
+        6.4052734375
+      ]
+    },
+    {
+      "elapsed_s": 291.1043070939995,
+      "load_average": [
+        6.86865234375,
+        7.77734375,
+        6.4462890625
+      ]
+    },
+    {
+      "elapsed_s": 293.10440293499414,
+      "load_average": [
+        6.86865234375,
+        7.77734375,
+        6.4462890625
+      ]
+    },
+    {
+      "elapsed_s": 295.1048788709959,
+      "load_average": [
+        6.86865234375,
+        7.77734375,
+        6.4462890625
+      ]
+    },
+    {
+      "elapsed_s": 297.1049744069969,
+      "load_average": [
+        7.43994140625,
+        7.880859375,
+        6.4873046875
+      ]
+    },
+    {
+      "elapsed_s": 299.1054213479947,
+      "load_average": [
+        7.43994140625,
+        7.880859375,
+        6.4873046875
+      ]
+    },
+    {
+      "elapsed_s": 301.1055170990003,
+      "load_average": [
+        7.56494140625,
+        7.89990234375,
+        6.5009765625
+      ]
+    },
+    {
+      "elapsed_s": 303.10560746699775,
+      "load_average": [
+        7.56494140625,
+        7.89990234375,
+        6.5009765625
+      ]
+    },
+    {
+      "elapsed_s": 305.1057039629959,
+      "load_average": [
+        7.56494140625,
+        7.89990234375,
+        6.5009765625
+      ]
+    },
+    {
+      "elapsed_s": 307.10580084499816,
+      "load_average": [
+        7.92041015625,
+        7.96826171875,
+        6.53076171875
+      ]
+    },
+    {
+      "elapsed_s": 309.1058991259997,
+      "load_average": [
+        7.92041015625,
+        7.96826171875,
+        6.53076171875
+      ]
+    },
+    {
+      "elapsed_s": 311.10599885400006,
+      "load_average": [
+        8.16748046875,
+        8.01904296875,
+        6.55517578125
+      ]
+    },
+    {
+      "elapsed_s": 313.1061001179987,
+      "load_average": [
+        8.16748046875,
+        8.01904296875,
+        6.55517578125
+      ]
+    },
+    {
+      "elapsed_s": 315.10619054099516,
+      "load_average": [
+        8.16748046875,
+        8.01904296875,
+        6.55517578125
+      ]
+    },
+    {
+      "elapsed_s": 317.10629055999743,
+      "load_average": [
+        7.91357421875,
+        7.96875,
+        6.54638671875
+      ]
+    },
+    {
+      "elapsed_s": 319.10638653599744,
+      "load_average": [
+        7.91357421875,
+        7.96875,
+        6.54638671875
+      ]
+    },
+    {
+      "elapsed_s": 321.10648131999915,
+      "load_average": [
+        7.76025390625,
+        7.93603515625,
+        6.54296875
+      ]
+    },
+    {
+      "elapsed_s": 323.10658037099347,
+      "load_average": [
+        7.76025390625,
+        7.93603515625,
+        6.54296875
+      ]
+    },
+    {
+      "elapsed_s": 324.42279003099975,
+      "load_average": [
+        7.76025390625,
+        7.93603515625,
+        6.54296875
+      ]
+    }
+  ],
+  "load_accepted": false,
+  "returncode": 0,
+  "process_wall_s": 243.4080549479986,
+  "request": {
+    "preset": "twelve_state_conserved",
+    "case": {
+      "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json"
+    },
+    "dependencies": {
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/seven_case/6C/transport.json"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "nodes": 65,
+        "quadrature_points": 9,
+        "tolerance": 1e-07,
+        "max_iterations": 60,
+        "liquid_density_source": "solved_state",
+        "end_clustering": 1.0,
+        "film_cells": 96,
+        "film_rate_multiplier": 0.5902,
+        "film_mobility_power": 0
+      }
+    },
+    "initialization": {
+      "values": {
+        "retained_profile": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.tmp_local/issue21/callback_batches/fresh-6C/6C-65-1-seed-1/column/attempt.json"
+      }
+    },
+    "execution": {
+      "output_dir": "analyses/species_film/results/runs/seven_case/6C/species_n65_m96",
+      "wall_limit_s": 1000,
+      "threads": 1
+    },
+    "model": {
+      "film_model": "species_film"
+    }
+  },
+  "measurement": {
+    "wall_s": 241.97966116399766,
+    "cpu_s": 240.406874359,
+    "max_child_rss_kib": 810304,
+    "execution": {
+      "status": "completed",
+      "started_at_utc": "2026-12-02T07:11:35Z",
+      "runtime_s": 241.0950092560015
+    },
+    "failure": null,
+    "engine": {
+      "actual_sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "archive_hash_status": "verified_from_installed_contents",
+      "commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "commit_evidence": "not_available_from_installed_distribution",
+      "declared_archive_sha256": null,
+      "declared_commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "declared_wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+      "expected_commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "expected_sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "installed_artifact_members": 41,
+      "loaded_distribution_root": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/lib/python3.13/site-packages",
+      "loaded_module": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/lib/python3.13/site-packages/epcsaft/__init__.py",
+      "loaded_version": "0.1.2",
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "python": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/bin/python3",
+      "python_exec_prefix": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv",
+      "python_executable": "/home/tnnrpolley21/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/bin/python3.13",
+      "python_implementation": "cpython",
+      "python_prefix": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv",
+      "python_version": "3.13.13",
+      "required": true,
+      "status": "verified",
+      "verified_commit": null,
+      "wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"
+    },
+    "config_sha256": "2cdd50d042bc5152eb9f848bdd3075e054fd04691531cf5c297a85549f89daf8",
+    "numerical_acceptance": "accepted",
+    "physical_acceptance": "accepted",
+    "capture": {
+      "accepted": true,
+      "criterion": "0 <= outlet_vapor_co2_mol_s <= inlet_vapor_co2_mol_s",
+      "inlet_vapor_co2_mol_s": 1.849836243958282,
+      "outlet_vapor_co2_mol_s": 0.5055827531164837,
+      "percent": 72.66878326296403
+    },
+    "certification_scaled_residual_inf": {
+      "boundary": 5.684341886080802e-16,
+      "charge": 1.499640236859661e-15,
+      "energy": 4.88818885236925e-14,
+      "interface": 1.522073300246945e-08,
+      "material": 2.835101192503943e-16
+    },
+    "result_status": "Solve_Succeeded",
+    "scaled_residual_inf": 1.522073300246945e-08,
+    "scaled_bound_violation_inf": 0.0,
+    "iterations": 6,
+    "casadi_statistics": {
+      "iter_count": 6,
+      "iterations": {
+        "alpha_du": [
+          0.0,
+          0.9911741836733217,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha_pr": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "d_norm": [
+          0.0,
+          2.164570964467511,
+          10.107741060925356,
+          8.12791929543507,
+          0.03751653892760478,
+          0.0007231506521856258,
+          2.6234930310389063e-07
+        ],
+        "inf_du": [
+          1.0,
+          60160.398439496996,
+          55592.985697968135,
+          4033.4496909684954,
+          993.2388262348143,
+          1.916067824821585,
+          1.0404024233312855e-05
+        ],
+        "inf_pr": [
+          4878.888595247641,
+          2084.2438864224796,
+          196.39777363345746,
+          1.8677994907931976,
+          0.02048877703586958,
+          1.457078019920265e-05,
+          1.522073300246945e-08
+        ],
+        "mu": [
+          1.0,
+          0.10426820139827303,
+          0.009467496245765266,
+          0.00045445065969937105,
+          5.799746987106041e-06,
+          7.555592120216844e-08,
+          1e-11
+        ],
+        "obj": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "regularization_size": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "n_call_callback_fun": 0,
+      "n_call_nlp_f": 7,
+      "n_call_nlp_g": 7,
+      "n_call_nlp_grad": 0,
+      "n_call_nlp_grad_f": 7,
+      "n_call_nlp_jac_g": 7,
+      "n_call_total": 1,
+      "return_status": "Solve_Succeeded",
+      "success": true,
+      "t_proc_callback_fun": 0.0,
+      "t_proc_nlp_f": 1.7999999999999997e-05,
+      "t_proc_nlp_g": 18.253923,
+      "t_proc_nlp_grad": 0.0,
+      "t_proc_nlp_grad_f": 0.0004630000000000001,
+      "t_proc_nlp_jac_g": 208.876434,
+      "t_proc_total": 229.075281,
+      "t_wall_callback_fun": 0.0,
+      "t_wall_nlp_f": 1.7709999999999998e-05,
+      "t_wall_nlp_g": 18.451033812,
+      "t_wall_nlp_grad": 0.0,
+      "t_wall_nlp_grad_f": 0.000464666,
+      "t_wall_nlp_jac_g": 209.675606995,
+      "t_wall_total": 230.127781958,
+      "unified_return_status": "SOLVER_RET_SUCCESS"
+    },
+    "native_calls": {
+      "film_actions": {
+        "failed": 0,
+        "returned": 246155,
+        "started": 246155,
+        "wall_s": 194.15244492482452
+      },
+      "liquid_actions": {
+        "failed": 0,
+        "returned": 4940,
+        "started": 4940,
+        "wall_s": 7.417534977939795
+      },
+      "liquid_solve": {
+        "failed": 0,
+        "returned": 4940,
+        "started": 4940,
+        "wall_s": 3.843009902309859
+      },
+      "vapor_actions": {
+        "failed": 0,
+        "returned": 17485,
+        "started": 17485,
+        "wall_s": 11.268708234987571
+      }
+    },
+    "column_ipopt": [
+      {
+        "wall_s": 230.19950830900052,
+        "cpu_s": 229.140144357,
+        "native_before": {
+          "liquid_solve": {
+            "started": 0,
+            "returned": 0,
+            "failed": 0,
+            "wall_s": 0.0
+          },
+          "liquid_actions": {
+            "started": 0,
+            "returned": 0,
+            "failed": 0,
+            "wall_s": 0.0
+          },
+          "vapor_actions": {
+            "started": 0,
+            "returned": 0,
+            "failed": 0,
+            "wall_s": 0.0
+          },
+          "film_actions": {
+            "started": 0,
+            "returned": 0,
+            "failed": 0,
+            "wall_s": 0.0
+          }
+        },
+        "native_after": {
+          "liquid_solve": {
+            "started": 4550,
+            "returned": 4550,
+            "failed": 0,
+            "wall_s": 3.8425579142858624
+          },
+          "liquid_actions": {
+            "started": 4550,
+            "returned": 4550,
+            "failed": 0,
+            "wall_s": 7.253078090943745
+          },
+          "vapor_actions": {
+            "started": 16835,
+            "returned": 16835,
+            "failed": 0,
+            "wall_s": 11.116169165841711
+          },
+          "film_actions": {
+            "started": 227045,
+            "returned": 227045,
+            "failed": 0,
+            "wall_s": 193.99566105158738
+          }
+        }
+      }
+    ],
+    "initialization_seconds": {
+      "film_initialization_s": 4.326865795002959,
+      "preparation_s": 4.659410629996273,
+      "reduced_runtime_s": 145.99607414600177
+    },
+    "film_pressure_state_cache": {
+      "currsize": 6370,
+      "hits": 224120,
+      "maxsize": 6370,
+      "misses": 44590
+    },
+    "engine_liquid_linear_solver": "ma57",
+    "worker_stdout": "\n******************************************************************************\nThis program contains Ipopt, a library for large-scale nonlinear optimization.\n Ipopt is released as open source code under the Eclipse Public License (EPL).\n         For more information visit https://github.com/coin-or/Ipopt\n******************************************************************************\n\nThis is Ipopt version 3.14.11, running with linear solver MUMPS 5.4.1.\n\nNumber of nonzeros in equality constraint Jacobian...:  1712151\nNumber of nonzeros in inequality constraint Jacobian.:        0\nNumber of nonzeros in Lagrangian Hessian.............:        0\n\nTotal number of variables............................:    69875\n                     variables with only lower bounds:      260\n                variables with lower and upper bounds:      260\n                     variables with only upper bounds:        0\nTotal number of equality constraints.................:    69875\nTotal number of inequality constraints...............:        0\n        inequality constraints with only lower bounds:        0\n   inequality constraints with lower and upper bounds:        0\n        inequality constraints with only upper bounds:        0\n\niter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls\n   0  0.0000000e+00 4.88e+03 1.00e+00   0.0 0.00e+00    -  0.00e+00 0.00e+00   0\n   1  0.0000000e+00 2.08e+03 6.02e+04  -1.0 2.16e+00    -  9.91e-01 1.00e+00h  1\n   2  0.0000000e+00 1.96e+02 5.56e+04  -2.0 1.01e+01    -  1.00e+00 1.00e+00h  1\n   3  0.0000000e+00 1.87e+00 4.03e+03  -3.3 8.13e+00    -  1.00e+00 1.00e+00h  1\n   4  0.0000000e+00 2.05e-02 9.93e+02  -5.2 3.75e-02    -  1.00e+00 1.00e+00h  1\n   5  0.0000000e+00 1.46e-05 1.92e+00  -7.1 7.23e-04    -  1.00e+00 1.00e+00h  1\n   6  0.0000000e+00 1.52e-08 1.04e-05 -11.0 2.62e-07    -  1.00e+00 1.00e+00h  1\n\nNumber of Iterations....: 6\n\n                                   (scaled)                 (unscaled)\nObjective...............:   0.0000000000000000e+00    0.0000000000000000e+00\nDual infeasibility......:   0.0000000000000000e+00    0.0000000000000000e+00\nConstraint violation....:   1.5220733002469450e-08    1.5220733002469450e-08\nVariable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00\nComplementarity.........:   0.0000000000000000e+00    0.0000000000000000e+00\nOverall NLP error.......:   1.5220733002469450e-08    1.5220733002469450e-08\n\n\nNumber of objective function evaluations             = 7\nNumber of objective gradient evaluations             = 7\nNumber of equality constraint evaluations            = 7\nNumber of inequality constraint evaluations          = 0\nNumber of equality constraint Jacobian evaluations   = 7\nNumber of inequality constraint Jacobian evaluations = 0\nNumber of Lagrangian Hessian evaluations             = 0\nTotal seconds in IPOPT (w/o function evaluations)    =      1.981\nTotal seconds in NLP function evaluations            =    228.139\n\n\nTiming Statistics:\n\nOverallAlgorithm....................:    228.418 (sys:      0.651 wall:    230.121)\n PrintProblemStatistics.............:      0.000 (sys:      0.000 wall:      0.000)\n InitializeIterates.................:      0.008 (sys:      0.015 wall:      0.023)\n UpdateHessian......................:      0.022 (sys:      0.001 wall:      0.028)\n OutputIteration....................:      0.000 (sys:      0.000 wall:      0.000)\n UpdateBarrierParameter.............:      1.374 (sys:      0.185 wall:      1.608)\n ComputeSearchDirection.............:      0.153 (sys:      0.001 wall:      0.154)\n ComputeAcceptableTrialPoint........:     17.698 (sys:      0.371 wall:     18.266)\n AcceptTrialPoint...................:      0.000 (sys:      0.000 wall:      0.000)\n CheckConvergence...................:    209.058 (sys:      0.048 wall:    209.906)\nPDSystemSolverTotal.................:      1.525 (sys:      0.186 wall:      1.758)\n PDSystemSolverSolveOnce............:      1.462 (sys:      0.185 wall:      1.695)\n ComputeResiduals...................:      0.060 (sys:      0.001 wall:      0.061)\n StdAugSystemSolverMultiSolve.......:      1.554 (sys:      0.214 wall:      1.817)\n LinearSystemScaling................:      0.000 (sys:      0.000 wall:      0.000)\n LinearSystemSymbolicFactorization..:      0.320 (sys:      0.023 wall:      0.343)\n LinearSystemFactorization..........:      0.000 (sys:      0.000 wall:      0.000)\n LinearSystemBackSolve..............:      0.606 (sys:      0.000 wall:      0.610)\n LinearSystemStructureConverter.....:      0.000 (sys:      0.000 wall:      0.000)\n  LinearSystemStructureConverterInit:      0.000 (sys:      0.000 wall:      0.000)\nQualityFunctionSearch...............:      0.002 (sys:      0.000 wall:      0.002)\nTryCorrector........................:      0.000 (sys:      0.000 wall:      0.000)\nTask1...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask2...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask3...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask4...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask5...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask6...............................:      0.000 (sys:      0.000 wall:      0.000)\nFunction Evaluations................:    226.724 (sys:      0.419 wall:    228.139)\n Objective function.................:      0.000 (sys:      0.000 wall:      0.000)\n Objective function gradient........:      0.000 (sys:      0.000 wall:      0.000)\n Equality constraints...............:     17.884 (sys:      0.371 wall:     18.452)\n Inequality constraints.............:      0.000 (sys:      0.000 wall:      0.000)\n Equality constraint Jacobian.......:    208.840 (sys:      0.048 wall:    209.687)\n Inequality constraint Jacobian.....:      0.000 (sys:      0.000 wall:      0.000)\n Lagrangian Hessian.................:      0.000 (sys:      0.000 wall:      0.000)\n\nEXIT: Optimal Solution Found.\nCOLUMN_TIMING_JSON [{\"wall_s\": 230.19950830900052, \"cpu_s\": 229.140144357, \"native_before\": {\"liquid_solve\": {\"started\": 0, \"returned\": 0, \"failed\": 0, \"wall_s\": 0.0}, \"liquid_actions\": {\"started\": 0, \"returned\": 0, \"failed\": 0, \"wall_s\": 0.0}, \"vapor_actions\": {\"started\": 0, \"returned\": 0, \"failed\": 0, \"wall_s\": 0.0}, \"film_actions\": {\"started\": 0, \"returned\": 0, \"failed\": 0, \"wall_s\": 0.0}}, \"native_after\": {\"liquid_solve\": {\"started\": 4550, \"returned\": 4550, \"failed\": 0, \"wall_s\": 3.8425579142858624}, \"liquid_actions\": {\"started\": 4550, \"returned\": 4550, \"failed\": 0, \"wall_s\": 7.253078090943745}, \"vapor_actions\": {\"started\": 16835, \"returned\": 16835, \"failed\": 0, \"wall_s\": 11.116169165841711}, \"film_actions\": {\"started\": 227045, \"returned\": 227045, \"failed\": 0, \"wall_s\": 193.99566105158738}}}]\n",
+    "worker_stderr": ""
+  },
+  "capture_error_pp": 1.0231815394945443e-12,
+  "capture_pass": true,
+  "status": "accepted",
+  "numerical_record": "numerical/d11e0e121b74aaa2dd3319abb28256dd00ec81e9a44ed0348b5385955be23ebf.json.gz",
+  "numerical_record_sha256": "d11e0e121b74aaa2dd3319abb28256dd00ec81e9a44ed0348b5385955be23ebf",
+  "attempt_id": "20261202T071135-1c9b39dd4756",
+  "resolved_config": {
+    "acceptance": {
+      "boundary_residual_max": null,
+      "capture_error_max_pct": null,
+      "numerical": "conserved_original_equations",
+      "physical": "not_evaluated"
+    },
+    "case": {
+      "data_type": "mole",
+      "gas_flow_basis": "reported_total_wet",
+      "id": "corrected published 2017 6C",
+      "physical_input_file": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json",
+      "source": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json",
+      "vapor_composition_mode": "legacy_ratio"
+    },
+    "dependencies": {
+      "dataset": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11",
+      "input_hashes": {
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json": "d5d42e711e345db0b36da893e0129ba003f4319c7b06236298168d69452901be",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json": "384a26b9fd332045a872786866d561a5122bba05f2ba6f79c15677dce830f3a2",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/species_film/results/runs/seven_case/6C/transport.json": "7b2e4dc046f707243999c096b4c1692234a8eddb14406259525bbd2483a9223d",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Properties/Thermophysical_Properties.py": "b308550acf09d140a6348295cdad7d7653551877c92ee7cc888d94e69af2d749",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Properties/Transport_Properties.py": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Transport/Hydraulic_Variables_Correlations.py": "17c650879b88b98b53250d1fc392bb155db5c2382e7e9d6806d3dc57338a16fa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Transport/Pressure_Drop.py": "3c5e82117033a744032f7d7d64155e9175143134195fd926432f0e0e4abaa707",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Transport/Transfer_Coefficients.py": "e0fe29fe8c98d3c4ad8013865478e3c001bf7428e35a1733d8ef2552d10f43aa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/engine-reactions.json": "74f6ce36760cef4f36dbd9ef385f025d9fca9ea469079ba42d7227cc910d7362",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/parameters.json": "c046138b97c80da7a6d8eeefed2dc7da71d4d14c3eb8f239e8491803ab3717db",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json": "a5ff7a3a5865bfb6688e8e160f854886b9a740408281a3335388ad6c3299fd55"
+      },
+      "mobility_law": null,
+      "references": [
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json"
+      ],
+      "thermal_reference": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json",
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/seven_case/6C/transport.json"
+    },
+    "engine": {
+      "commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "python": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/bin/python3",
+      "required": true,
+      "sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"
+    },
+    "execution": {
+      "cache_policy": "legacy_explicit",
+      "output_dir": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.tmp_local/issue21/callback_batches/fresh-6C/6C-65-1-species-1/column",
+      "process_isolation": false,
+      "resume": false,
+      "retry": false,
+      "threads": 1,
+      "wall_limit_s": 1000.0
+    },
+    "initialization": {
+      "policy": "case_declared_native_inputs",
+      "values": {
+        "retained_profile": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.tmp_local/issue21/callback_batches/fresh-6C/6C-65-1-seed-1/column/attempt.json"
+      }
+    },
+    "model": {
+      "coordinate": "physical_height",
+      "energy_model": "native_total_enthalpy",
+      "film_model": "species_film",
+      "formulation": "twelve_state_conserved",
+      "layout": "twelve_conserved",
+      "pressure_model": "hydraulic_pressure_drop",
+      "thermo_model": "reactive_epcsaft"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "end_clustering": 1.0,
+        "film_cells": 96,
+        "film_mobility_power": 0,
+        "film_rate_multiplier": 0.5902,
+        "liquid_density_source": "solved_state",
+        "max_iterations": 60,
+        "nodes": 65,
+        "quadrature_points": 9,
+        "tolerance": 1e-07
+      }
+    },
+    "preset": "twelve_state_conserved",
+    "resolved_config_sha256": "2cdd50d042bc5152eb9f848bdd3075e054fd04691531cf5c297a85549f89daf8",
+    "schema_version": 1
+  },
+  "source_identity": {
+    "commit": "dc5ecfbc231c3345ec65295183a80c66d6146cf0",
+    "dirty": false,
+    "dirty_patch": "",
+    "dirty_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "repository_root": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83",
+    "source_tree_sha256": "ff1aca848cdf877f90bc618c0d2ea6ba98b6c3d6b609186ae1a1ea1d9f7aaa11"
+  }
+}

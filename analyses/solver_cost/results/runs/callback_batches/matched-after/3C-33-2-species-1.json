@@ -1,0 +1,838 @@
+{
+  "case": "3C",
+  "nodes": 33,
+  "film": "species",
+  "repetition": 2,
+  "retry": 1,
+  "retained_attempt": "analyses/species_film/results/runs/seven_case/3C/species_n33_m96/attempt.json.gz",
+  "retained_attempt_sha256": "43271dac3202c78907d4c269eb13646f296120a2e74ef1684cf7f7853b72df0e",
+  "retained_capture_percent": 88.48869123116586,
+  "retained_capture_source": "retained certificate percent",
+  "load_samples": [
+    {
+      "elapsed_s": 6.618999759666622e-05,
+      "load_average": [
+        7.673828125,
+        9.21484375,
+        6.48681640625
+      ]
+    },
+    {
+      "elapsed_s": 2.0008168279964593,
+      "load_average": [
+        7.673828125,
+        9.21484375,
+        6.48681640625
+      ]
+    },
+    {
+      "elapsed_s": 4.00092163199588,
+      "load_average": [
+        7.673828125,
+        9.21484375,
+        6.48681640625
+      ]
+    },
+    {
+      "elapsed_s": 6.001014927998767,
+      "load_average": [
+        7.45947265625,
+        9.14453125,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 8.001105724993977,
+      "load_average": [
+        7.45947265625,
+        9.14453125,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 10.001195372999064,
+      "load_average": [
+        7.42236328125,
+        9.10888671875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 12.001297511997109,
+      "load_average": [
+        7.42236328125,
+        9.10888671875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 14.00138784199953,
+      "load_average": [
+        7.42236328125,
+        9.10888671875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 16.001480683997215,
+      "load_average": [
+        7.30810546875,
+        9.05712890625,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 18.001570585998707,
+      "load_average": [
+        7.30810546875,
+        9.05712890625,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 20.00166741999419,
+      "load_average": [
+        7.283203125,
+        9.02294921875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 22.001770063994627,
+      "load_average": [
+        7.283203125,
+        9.02294921875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 24.001879108996945,
+      "load_average": [
+        7.283203125,
+        9.02294921875,
+        6.4814453125
+      ]
+    },
+    {
+      "elapsed_s": 26.001973225000256,
+      "load_average": [
+        7.18017578125,
+        8.97265625,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 28.002060491999146,
+      "load_average": [
+        7.18017578125,
+        8.97265625,
+        6.478515625
+      ]
+    },
+    {
+      "elapsed_s": 30.00214975999552,
+      "load_average": [
+        7.00537109375,
+        8.90625,
+        6.47021484375
+      ]
+    },
+    {
+      "elapsed_s": 32.00224699899991,
+      "load_average": [
+        7.00537109375,
+        8.90625,
+        6.47021484375
+      ]
+    },
+    {
+      "elapsed_s": 34.002344937995076,
+      "load_average": [
+        7.00537109375,
+        8.90625,
+        6.47021484375
+      ]
+    },
+    {
+      "elapsed_s": 36.00243954799953,
+      "load_average": [
+        6.8447265625,
+        8.84130859375,
+        6.4619140625
+      ]
+    },
+    {
+      "elapsed_s": 38.002543648995925,
+      "load_average": [
+        6.8447265625,
+        8.84130859375,
+        6.4619140625
+      ]
+    },
+    {
+      "elapsed_s": 40.002631809999,
+      "load_average": [
+        6.77685546875,
+        8.7939453125,
+        6.458984375
+      ]
+    },
+    {
+      "elapsed_s": 42.00272835099895,
+      "load_average": [
+        6.77685546875,
+        8.7939453125,
+        6.458984375
+      ]
+    },
+    {
+      "elapsed_s": 44.00280791399564,
+      "load_average": [
+        6.77685546875,
+        8.7939453125,
+        6.458984375
+      ]
+    },
+    {
+      "elapsed_s": 46.010498461997486,
+      "load_average": [
+        7.435546875,
+        8.8974609375,
+        6.5048828125
+      ]
+    },
+    {
+      "elapsed_s": 48.01191511599609,
+      "load_average": [
+        7.435546875,
+        8.8974609375,
+        6.5048828125
+      ]
+    },
+    {
+      "elapsed_s": 50.02683877399977,
+      "load_average": [
+        7.48095703125,
+        8.88232421875,
+        6.51318359375
+      ]
+    },
+    {
+      "elapsed_s": 52.02692881799885,
+      "load_average": [
+        7.48095703125,
+        8.88232421875,
+        6.51318359375
+      ]
+    },
+    {
+      "elapsed_s": 54.02701540199632,
+      "load_average": [
+        7.48095703125,
+        8.88232421875,
+        6.51318359375
+      ]
+    },
+    {
+      "elapsed_s": 56.02711260599608,
+      "load_average": [
+        7.2021484375,
+        8.80126953125,
+        6.49951171875
+      ]
+    },
+    {
+      "elapsed_s": 58.027206070997636,
+      "load_average": [
+        7.2021484375,
+        8.80126953125,
+        6.49951171875
+      ]
+    },
+    {
+      "elapsed_s": 60.02729984599864,
+      "load_average": [
+        7.025390625,
+        8.73779296875,
+        6.4912109375
+      ]
+    },
+    {
+      "elapsed_s": 62.027395599994634,
+      "load_average": [
+        7.025390625,
+        8.73779296875,
+        6.4912109375
+      ]
+    },
+    {
+      "elapsed_s": 64.02749145599955,
+      "load_average": [
+        7.025390625,
+        8.73779296875,
+        6.4912109375
+      ]
+    },
+    {
+      "elapsed_s": 66.02757741099776,
+      "load_average": [
+        6.78271484375,
+        8.65869140625,
+        6.4775390625
+      ]
+    },
+    {
+      "elapsed_s": 68.03079572299612,
+      "load_average": [
+        6.78271484375,
+        8.65869140625,
+        6.4775390625
+      ]
+    },
+    {
+      "elapsed_s": 70.03387670799566,
+      "load_average": [
+        6.7197265625,
+        8.6142578125,
+        6.474609375
+      ]
+    },
+    {
+      "elapsed_s": 72.03397238299658,
+      "load_average": [
+        6.7197265625,
+        8.6142578125,
+        6.474609375
+      ]
+    },
+    {
+      "elapsed_s": 74.0340568679967,
+      "load_average": [
+        6.7197265625,
+        8.6142578125,
+        6.474609375
+      ]
+    },
+    {
+      "elapsed_s": 76.03415404199768,
+      "load_average": [
+        6.50146484375,
+        8.53759765625,
+        6.4609375
+      ]
+    },
+    {
+      "elapsed_s": 78.03425853699446,
+      "load_average": [
+        6.50146484375,
+        8.53759765625,
+        6.4609375
+      ]
+    },
+    {
+      "elapsed_s": 80.03436365099333,
+      "load_average": [
+        6.380859375,
+        8.478515625,
+        6.45263671875
+      ]
+    },
+    {
+      "elapsed_s": 82.0377528619938,
+      "load_average": [
+        6.380859375,
+        8.478515625,
+        6.45263671875
+      ]
+    },
+    {
+      "elapsed_s": 84.03784964599618,
+      "load_average": [
+        6.380859375,
+        8.478515625,
+        6.45263671875
+      ]
+    },
+    {
+      "elapsed_s": 86.03793274899363,
+      "load_average": [
+        6.27001953125,
+        8.42041015625,
+        6.44482421875
+      ]
+    },
+    {
+      "elapsed_s": 88.04129460900003,
+      "load_average": [
+        6.27001953125,
+        8.42041015625,
+        6.44482421875
+      ]
+    },
+    {
+      "elapsed_s": 90.04158411099343,
+      "load_average": [
+        6.087890625,
+        8.3466796875,
+        6.431640625
+      ]
+    },
+    {
+      "elapsed_s": 92.04483158099902,
+      "load_average": [
+        6.087890625,
+        8.3466796875,
+        6.431640625
+      ]
+    },
+    {
+      "elapsed_s": 94.0449199729992,
+      "load_average": [
+        6.087890625,
+        8.3466796875,
+        6.431640625
+      ]
+    },
+    {
+      "elapsed_s": 96.04523114199401,
+      "load_average": [
+        6.2412109375,
+        8.3408203125,
+        6.4404296875
+      ]
+    },
+    {
+      "elapsed_s": 98.04648116499447,
+      "load_average": [
+        6.2412109375,
+        8.3408203125,
+        6.4404296875
+      ]
+    },
+    {
+      "elapsed_s": 100.0465793849944,
+      "load_average": [
+        5.9814453125,
+        8.251953125,
+        6.421875
+      ]
+    },
+    {
+      "elapsed_s": 102.04667363499902,
+      "load_average": [
+        5.9814453125,
+        8.251953125,
+        6.421875
+      ]
+    },
+    {
+      "elapsed_s": 104.04676804299379,
+      "load_average": [
+        5.9814453125,
+        8.251953125,
+        6.421875
+      ]
+    },
+    {
+      "elapsed_s": 105.81892725899525,
+      "load_average": [
+        5.82275390625,
+        8.18115234375,
+        6.40869140625
+      ]
+    }
+  ],
+  "load_accepted": true,
+  "returncode": 0,
+  "process_wall_s": 105.82432745099504,
+  "request": {
+    "preset": "twelve_state_conserved",
+    "case": {
+      "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json"
+    },
+    "dependencies": {
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/three_c_fit_a/transport.json"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "nodes": 33,
+        "quadrature_points": 9,
+        "tolerance": 1e-07,
+        "max_iterations": 60,
+        "liquid_density_source": "solved_state",
+        "end_clustering": 1.0,
+        "film_cells": 96,
+        "film_rate_multiplier": 0.5902,
+        "film_mobility_power": 0
+      }
+    },
+    "initialization": {
+      "values": {
+        "retained_profile": ".tmp_local/issue21/callback_batches/matched-after/3C-33-reduced-seed.json"
+      }
+    },
+    "execution": {
+      "output_dir": "analyses/species_film/results/runs/seven_case/3C/species_n33_m96",
+      "wall_limit_s": 1000,
+      "threads": 1
+    },
+    "model": {
+      "film_model": "species_film"
+    }
+  },
+  "measurement": {
+    "wall_s": 104.95032853500015,
+    "cpu_s": 104.59338096899998,
+    "max_child_rss_kib": 481000,
+    "execution": {
+      "status": "completed",
+      "started_at_utc": "2026-12-02T07:11:35Z",
+      "runtime_s": 104.47914168400166
+    },
+    "failure": null,
+    "engine": {
+      "actual_sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "archive_hash_status": "verified_from_installed_contents",
+      "commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "commit_evidence": "not_available_from_installed_distribution",
+      "declared_archive_sha256": null,
+      "declared_commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "declared_wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+      "expected_commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "expected_sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "installed_artifact_members": 41,
+      "loaded_distribution_root": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/lib/python3.13/site-packages",
+      "loaded_module": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/lib/python3.13/site-packages/epcsaft/__init__.py",
+      "loaded_version": "0.1.2",
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "python": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/bin/python3",
+      "python_exec_prefix": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv",
+      "python_executable": "/home/tnnrpolley21/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/bin/python3.13",
+      "python_implementation": "cpython",
+      "python_prefix": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv",
+      "python_version": "3.13.13",
+      "required": true,
+      "status": "verified",
+      "verified_commit": null,
+      "wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"
+    },
+    "config_sha256": "7eb61a609428657eb6731cdf5f613562b4335286b06a040254bb1b79475fb2c7",
+    "numerical_acceptance": "accepted",
+    "physical_acceptance": "accepted",
+    "capture": {
+      "accepted": true,
+      "criterion": "0 <= outlet_vapor_co2_mol_s <= inlet_vapor_co2_mol_s",
+      "inlet_vapor_co2_mol_s": 1.6540435157308098,
+      "outlet_vapor_co2_mol_s": 0.1904020562666532,
+      "percent": 88.48869123116586
+    },
+    "certification_scaled_residual_inf": {
+      "boundary": 0.0,
+      "charge": 3.792340481610461e-12,
+      "energy": 8.563605098811996e-13,
+      "interface": 2.2088170597025982e-08,
+      "material": 3.6515681614094647e-16
+    },
+    "result_status": "Solve_Succeeded",
+    "scaled_residual_inf": 2.2088170597025982e-08,
+    "scaled_bound_violation_inf": 0.0,
+    "iterations": 5,
+    "casadi_statistics": {
+      "iter_count": 5,
+      "iterations": {
+        "alpha_du": [
+          0.0,
+          0.9925309596457654,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha_pr": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "d_norm": [
+          0.0,
+          1.677188181595009,
+          3.3511913742019126,
+          1.8920868522295604,
+          0.007095997185121997,
+          2.3667961562142226e-05
+        ],
+        "inf_du": [
+          1.0,
+          33841.11068903181,
+          17077.60855248113,
+          982.3106406088134,
+          60.34375013376646,
+          0.0022508028910638717
+        ],
+        "inf_pr": [
+          7233.770021871308,
+          3731.6160047258077,
+          437.70805620168903,
+          8.223809001338365,
+          0.004332526412792941,
+          2.2088170597025982e-08
+        ],
+        "mu": [
+          1.0,
+          0.27904351310621955,
+          0.0250879170566223,
+          0.002660164768615778,
+          3.394587478159055e-05,
+          2.7292950650950896e-07
+        ],
+        "obj": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "regularization_size": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "n_call_callback_fun": 0,
+      "n_call_nlp_f": 6,
+      "n_call_nlp_g": 6,
+      "n_call_nlp_grad": 0,
+      "n_call_nlp_grad_f": 6,
+      "n_call_nlp_jac_g": 6,
+      "n_call_total": 1,
+      "return_status": "Solve_Succeeded",
+      "success": true,
+      "t_proc_callback_fun": 0.0,
+      "t_proc_nlp_f": 1.3999999999999998e-05,
+      "t_proc_nlp_g": 6.759591,
+      "t_proc_nlp_grad": 0.0,
+      "t_proc_nlp_grad_f": 0.00024,
+      "t_proc_nlp_jac_g": 90.54216199999999,
+      "t_proc_total": 98.12744,
+      "t_wall_callback_fun": 0.0,
+      "t_wall_nlp_f": 1.5100000000000001e-05,
+      "t_wall_nlp_g": 6.786895865,
+      "t_wall_nlp_grad": 0.0,
+      "t_wall_nlp_grad_f": 0.000240129,
+      "t_wall_nlp_jac_g": 90.782240064,
+      "t_wall_total": 98.406568814,
+      "unified_return_status": "SOLVER_RET_SUCCESS"
+    },
+    "native_calls": {
+      "film_actions": {
+        "failed": 0,
+        "returned": 108504,
+        "started": 108504,
+        "wall_s": 83.05411044204811
+      },
+      "liquid_actions": {
+        "failed": 0,
+        "returned": 2178,
+        "started": 2178,
+        "wall_s": 3.1836433569551446
+      },
+      "liquid_solve": {
+        "failed": 0,
+        "returned": 2178,
+        "started": 2178,
+        "wall_s": 1.6434737270028563
+      },
+      "vapor_actions": {
+        "failed": 0,
+        "returned": 7656,
+        "started": 7656,
+        "wall_s": 4.868437163597264
+      }
+    },
+    "column_ipopt": [
+      {
+        "wall_s": 98.44408612400002,
+        "cpu_s": 98.164955599,
+        "native_before": {
+          "liquid_solve": {
+            "started": 0,
+            "returned": 0,
+            "failed": 0,
+            "wall_s": 0.0
+          },
+          "liquid_actions": {
+            "started": 0,
+            "returned": 0,
+            "failed": 0,
+            "wall_s": 0.0
+          },
+          "vapor_actions": {
+            "started": 0,
+            "returned": 0,
+            "failed": 0,
+            "wall_s": 0.0
+          },
+          "film_actions": {
+            "started": 0,
+            "returned": 0,
+            "failed": 0,
+            "wall_s": 0.0
+          }
+        },
+        "native_after": {
+          "liquid_solve": {
+            "started": 1980,
+            "returned": 1980,
+            "failed": 0,
+            "wall_s": 1.6432666480977787
+          },
+          "liquid_actions": {
+            "started": 1980,
+            "returned": 1980,
+            "failed": 0,
+            "wall_s": 3.1053480709524592
+          },
+          "vapor_actions": {
+            "started": 7326,
+            "returned": 7326,
+            "failed": 0,
+            "wall_s": 4.795234445635288
+          },
+          "film_actions": {
+            "started": 98802,
+            "returned": 98802,
+            "failed": 0,
+            "wall_s": 82.97893399184977
+          }
+        }
+      }
+    ],
+    "initialization_seconds": {
+      "film_initialization_s": 2.087206973999855,
+      "preparation_s": 2.4055216620035935,
+      "reduced_runtime_s": 96.34652916699997
+    },
+    "film_pressure_state_cache": {
+      "currsize": 3234,
+      "hits": 99396,
+      "maxsize": 3234,
+      "misses": 19404
+    },
+    "engine_liquid_linear_solver": "ma57",
+    "worker_stdout": "\n******************************************************************************\nThis program contains Ipopt, a library for large-scale nonlinear optimization.\n Ipopt is released as open source code under the Eclipse Public License (EPL).\n         For more information visit https://github.com/coin-or/Ipopt\n******************************************************************************\n\nThis is Ipopt version 3.14.11, running with linear solver MUMPS 5.4.1.\n\nNumber of nonzeros in equality constraint Jacobian...:   869207\nNumber of nonzeros in inequality constraint Jacobian.:        0\nNumber of nonzeros in Lagrangian Hessian.............:        0\n\nTotal number of variables............................:    35475\n                     variables with only lower bounds:      132\n                variables with lower and upper bounds:      132\n                     variables with only upper bounds:        0\nTotal number of equality constraints.................:    35475\nTotal number of inequality constraints...............:        0\n        inequality constraints with only lower bounds:        0\n   inequality constraints with lower and upper bounds:        0\n        inequality constraints with only upper bounds:        0\n\niter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls\n   0  0.0000000e+00 7.23e+03 1.00e+00   0.0 0.00e+00    -  0.00e+00 0.00e+00   0\n   1  0.0000000e+00 3.73e+03 3.38e+04  -0.6 1.68e+00    -  9.93e-01 1.00e+00h  1\n   2  0.0000000e+00 4.38e+02 1.71e+04  -1.6 3.35e+00    -  1.00e+00 1.00e+00h  1\n   3  0.0000000e+00 8.22e+00 9.82e+02  -2.6 1.89e+00    -  1.00e+00 1.00e+00h  1\n   4  0.0000000e+00 4.33e-03 6.03e+01  -4.5 7.10e-03    -  1.00e+00 1.00e+00h  1\n   5  0.0000000e+00 2.21e-08 2.25e-03  -6.6 2.37e-05    -  1.00e+00 1.00e+00h  1\n\nNumber of Iterations....: 5\n\n                                   (scaled)                 (unscaled)\nObjective...............:   0.0000000000000000e+00    0.0000000000000000e+00\nDual infeasibility......:   0.0000000000000000e+00    0.0000000000000000e+00\nConstraint violation....:   2.2088170597025982e-08    2.2088170597025982e-08\nVariable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00\nComplementarity.........:   0.0000000000000000e+00    0.0000000000000000e+00\nOverall NLP error.......:   2.2088170597025982e-08    2.2088170597025982e-08\n\n\nNumber of objective function evaluations             = 6\nNumber of objective gradient evaluations             = 6\nNumber of equality constraint evaluations            = 6\nNumber of inequality constraint evaluations          = 0\nNumber of equality constraint Jacobian evaluations   = 6\nNumber of inequality constraint Jacobian evaluations = 0\nNumber of Lagrangian Hessian evaluations             = 0\nTotal seconds in IPOPT (w/o function evaluations)    =      0.829\nTotal seconds in NLP function evaluations            =     97.574\n\n\nTiming Statistics:\n\nOverallAlgorithm....................:     97.888 (sys:      0.236 wall:     98.403)\n PrintProblemStatistics.............:      0.000 (sys:      0.000 wall:      0.000)\n InitializeIterates.................:      0.007 (sys:      0.000 wall:      0.007)\n UpdateHessian......................:      0.009 (sys:      0.000 wall:      0.009)\n OutputIteration....................:      0.000 (sys:      0.000 wall:      0.000)\n UpdateBarrierParameter.............:      0.572 (sys:      0.066 wall:      0.650)\n ComputeSearchDirection.............:      0.087 (sys:      0.002 wall:      0.088)\n ComputeAcceptableTrialPoint........:      6.513 (sys:      0.150 wall:      6.689)\n AcceptTrialPoint...................:      0.000 (sys:      0.000 wall:      0.000)\n CheckConvergence...................:     90.658 (sys:      0.000 wall:     90.900)\nPDSystemSolverTotal.................:      0.657 (sys:      0.067 wall:      0.736)\n PDSystemSolverSolveOnce............:      0.626 (sys:      0.066 wall:      0.703)\n ComputeResiduals...................:      0.030 (sys:      0.002 wall:      0.031)\n StdAugSystemSolverMultiSolve.......:      0.663 (sys:      0.084 wall:      0.758)\n LinearSystemScaling................:      0.000 (sys:      0.000 wall:      0.000)\n LinearSystemSymbolicFactorization..:      0.169 (sys:      0.007 wall:      0.176)\n LinearSystemFactorization..........:      0.000 (sys:      0.000 wall:      0.000)\n LinearSystemBackSolve..............:      0.230 (sys:      0.001 wall:      0.231)\n LinearSystemStructureConverter.....:      0.000 (sys:      0.000 wall:      0.000)\n  LinearSystemStructureConverterInit:      0.000 (sys:      0.000 wall:      0.000)\nQualityFunctionSearch...............:      0.001 (sys:      0.000 wall:      0.001)\nTryCorrector........................:      0.000 (sys:      0.000 wall:      0.000)\nTask1...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask2...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask3...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask4...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask5...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask6...............................:      0.000 (sys:      0.000 wall:      0.000)\nFunction Evaluations................:     97.157 (sys:      0.150 wall:     97.574)\n Objective function.................:      0.000 (sys:      0.000 wall:      0.000)\n Objective function gradient........:      0.000 (sys:      0.000 wall:      0.000)\n Equality constraints...............:      6.610 (sys:      0.150 wall:      6.787)\n Inequality constraints.............:      0.000 (sys:      0.000 wall:      0.000)\n Equality constraint Jacobian.......:     90.546 (sys:      0.000 wall:     90.786)\n Inequality constraint Jacobian.....:      0.000 (sys:      0.000 wall:      0.000)\n Lagrangian Hessian.................:      0.000 (sys:      0.000 wall:      0.000)\n\nEXIT: Optimal Solution Found.\nCOLUMN_TIMING_JSON [{\"wall_s\": 98.44408612400002, \"cpu_s\": 98.164955599, \"native_before\": {\"liquid_solve\": {\"started\": 0, \"returned\": 0, \"failed\": 0, \"wall_s\": 0.0}, \"liquid_actions\": {\"started\": 0, \"returned\": 0, \"failed\": 0, \"wall_s\": 0.0}, \"vapor_actions\": {\"started\": 0, \"returned\": 0, \"failed\": 0, \"wall_s\": 0.0}, \"film_actions\": {\"started\": 0, \"returned\": 0, \"failed\": 0, \"wall_s\": 0.0}}, \"native_after\": {\"liquid_solve\": {\"started\": 1980, \"returned\": 1980, \"failed\": 0, \"wall_s\": 1.6432666480977787}, \"liquid_actions\": {\"started\": 1980, \"returned\": 1980, \"failed\": 0, \"wall_s\": 3.1053480709524592}, \"vapor_actions\": {\"started\": 7326, \"returned\": 7326, \"failed\": 0, \"wall_s\": 4.795234445635288}, \"film_actions\": {\"started\": 98802, \"returned\": 98802, \"failed\": 0, \"wall_s\": 82.97893399184977}}}]\n",
+    "worker_stderr": ""
+  },
+  "capture_error_pp": 0.0,
+  "capture_pass": true,
+  "status": "accepted",
+  "numerical_record": "numerical/6e265792fce901bdd8717799b50f964da719cce0fb0546f6aaa1c2ac5af4ae47.json.gz",
+  "numerical_record_sha256": "6e265792fce901bdd8717799b50f964da719cce0fb0546f6aaa1c2ac5af4ae47",
+  "attempt_id": "20261202T071135-a27cc9dc60c8",
+  "resolved_config": {
+    "acceptance": {
+      "boundary_residual_max": null,
+      "capture_error_max_pct": null,
+      "numerical": "conserved_original_equations",
+      "physical": "not_evaluated"
+    },
+    "case": {
+      "data_type": "mole",
+      "gas_flow_basis": "reported_total_wet",
+      "id": "corrected published 2017 3C",
+      "physical_input_file": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json",
+      "source": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json",
+      "vapor_composition_mode": "legacy_ratio"
+    },
+    "dependencies": {
+      "dataset": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11",
+      "input_hashes": {
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json": "d5d42e711e345db0b36da893e0129ba003f4319c7b06236298168d69452901be",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/species_film/results/runs/three_c_fit_a/transport.json": "9df289ab5c156654743ae804079c04c6f4794d13ca4f8c3a1ebe74c9c779d212",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Properties/Thermophysical_Properties.py": "b308550acf09d140a6348295cdad7d7653551877c92ee7cc888d94e69af2d749",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Properties/Transport_Properties.py": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Transport/Hydraulic_Variables_Correlations.py": "17c650879b88b98b53250d1fc392bb155db5c2382e7e9d6806d3dc57338a16fa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Transport/Pressure_Drop.py": "3c5e82117033a744032f7d7d64155e9175143134195fd926432f0e0e4abaa707",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Transport/Transfer_Coefficients.py": "e0fe29fe8c98d3c4ad8013865478e3c001bf7428e35a1733d8ef2552d10f43aa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/engine-reactions.json": "74f6ce36760cef4f36dbd9ef385f025d9fca9ea469079ba42d7227cc910d7362",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/parameters.json": "c046138b97c80da7a6d8eeefed2dc7da71d4d14c3eb8f239e8491803ab3717db",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json": "a5ff7a3a5865bfb6688e8e160f854886b9a740408281a3335388ad6c3299fd55"
+      },
+      "mobility_law": null,
+      "references": [
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json"
+      ],
+      "thermal_reference": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json",
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/three_c_fit_a/transport.json"
+    },
+    "engine": {
+      "commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "python": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/bin/python3",
+      "required": true,
+      "sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"
+    },
+    "execution": {
+      "cache_policy": "legacy_explicit",
+      "output_dir": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.tmp_local/issue21/callback_batches/matched-after/3C-33-2-species-1/column",
+      "process_isolation": false,
+      "resume": false,
+      "retry": false,
+      "threads": 1,
+      "wall_limit_s": 1000.0
+    },
+    "initialization": {
+      "policy": "case_declared_native_inputs",
+      "values": {
+        "retained_profile": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.tmp_local/issue21/callback_batches/matched-after/3C-33-reduced-seed.json"
+      }
+    },
+    "model": {
+      "coordinate": "physical_height",
+      "energy_model": "native_total_enthalpy",
+      "film_model": "species_film",
+      "formulation": "twelve_state_conserved",
+      "layout": "twelve_conserved",
+      "pressure_model": "hydraulic_pressure_drop",
+      "thermo_model": "reactive_epcsaft"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "end_clustering": 1.0,
+        "film_cells": 96,
+        "film_mobility_power": 0,
+        "film_rate_multiplier": 0.5902,
+        "liquid_density_source": "solved_state",
+        "max_iterations": 60,
+        "nodes": 33,
+        "quadrature_points": 9,
+        "tolerance": 1e-07
+      }
+    },
+    "preset": "twelve_state_conserved",
+    "resolved_config_sha256": "7eb61a609428657eb6731cdf5f613562b4335286b06a040254bb1b79475fb2c7",
+    "schema_version": 1
+  },
+  "source_identity": {
+    "commit": "dc5ecfbc231c3345ec65295183a80c66d6146cf0",
+    "dirty": false,
+    "dirty_patch": "",
+    "dirty_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "repository_root": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83",
+    "source_tree_sha256": "ff1aca848cdf877f90bc618c0d2ea6ba98b6c3d6b609186ae1a1ea1d9f7aaa11"
+  }
+}

@@ -1,0 +1,987 @@
+{
+  "case": "6C",
+  "nodes": 65,
+  "film": "seed",
+  "repetition": 1,
+  "retry": 1,
+  "retained_attempt": "analyses/species_film/results/runs/seven_case/6C/reduced_n65_seed.json",
+  "retained_attempt_sha256": "08e5b9af86a4d43f1c150a21c942aa850f22ea356b92efa49e463e06574b9455",
+  "retained_capture_percent": 69.07835925226273,
+  "retained_capture_source": "column capture formula applied to retained certificate flows",
+  "load_samples": [
+    {
+      "elapsed_s": 3.7099998735357076e-05,
+      "load_average": [
+        7.88134765625,
+        8.875,
+        5.564453125
+      ]
+    },
+    {
+      "elapsed_s": 2.0007086650002748,
+      "load_average": [
+        7.88134765625,
+        8.875,
+        5.564453125
+      ]
+    },
+    {
+      "elapsed_s": 4.000806722004199,
+      "load_average": [
+        7.650390625,
+        8.810546875,
+        5.56103515625
+      ]
+    },
+    {
+      "elapsed_s": 6.000905756998691,
+      "load_average": [
+        7.650390625,
+        8.810546875,
+        5.56103515625
+      ]
+    },
+    {
+      "elapsed_s": 8.00096671999927,
+      "load_average": [
+        7.650390625,
+        8.810546875,
+        5.56103515625
+      ]
+    },
+    {
+      "elapsed_s": 10.001072081002349,
+      "load_average": [
+        7.6787109375,
+        8.796875,
+        5.57421875
+      ]
+    },
+    {
+      "elapsed_s": 12.001163667999208,
+      "load_average": [
+        7.6787109375,
+        8.796875,
+        5.57421875
+      ]
+    },
+    {
+      "elapsed_s": 14.001256383002328,
+      "load_average": [
+        8.26513671875,
+        8.89990234375,
+        5.625
+      ]
+    },
+    {
+      "elapsed_s": 16.00135157600016,
+      "load_average": [
+        8.26513671875,
+        8.89990234375,
+        5.625
+      ]
+    },
+    {
+      "elapsed_s": 18.00144287600415,
+      "load_average": [
+        8.26513671875,
+        8.89990234375,
+        5.625
+      ]
+    },
+    {
+      "elapsed_s": 20.001531023001007,
+      "load_average": [
+        8.08349609375,
+        8.8515625,
+        5.62744140625
+      ]
+    },
+    {
+      "elapsed_s": 22.001621987001272,
+      "load_average": [
+        8.08349609375,
+        8.8515625,
+        5.62744140625
+      ]
+    },
+    {
+      "elapsed_s": 24.001718608000374,
+      "load_average": [
+        8.8779296875,
+        9.00390625,
+        5.6943359375
+      ]
+    },
+    {
+      "elapsed_s": 26.001817855998524,
+      "load_average": [
+        8.8779296875,
+        9.00390625,
+        5.6943359375
+      ]
+    },
+    {
+      "elapsed_s": 28.002194560001954,
+      "load_average": [
+        8.8779296875,
+        9.00390625,
+        5.6943359375
+      ]
+    },
+    {
+      "elapsed_s": 30.00228673100355,
+      "load_average": [
+        9.04833984375,
+        9.037109375,
+        5.72314453125
+      ]
+    },
+    {
+      "elapsed_s": 32.00237814999855,
+      "load_average": [
+        9.04833984375,
+        9.037109375,
+        5.72314453125
+      ]
+    },
+    {
+      "elapsed_s": 34.00247502600541,
+      "load_average": [
+        9.04443359375,
+        9.0361328125,
+        5.7412109375
+      ]
+    },
+    {
+      "elapsed_s": 36.00256505799916,
+      "load_average": [
+        9.04443359375,
+        9.0361328125,
+        5.7412109375
+      ]
+    },
+    {
+      "elapsed_s": 38.002666806998604,
+      "load_average": [
+        9.04443359375,
+        9.0361328125,
+        5.7412109375
+      ]
+    },
+    {
+      "elapsed_s": 40.00276284300344,
+      "load_average": [
+        9.04052734375,
+        9.03515625,
+        5.7587890625
+      ]
+    },
+    {
+      "elapsed_s": 42.0028583050007,
+      "load_average": [
+        9.04052734375,
+        9.03515625,
+        5.7587890625
+      ]
+    },
+    {
+      "elapsed_s": 44.002965473002405,
+      "load_average": [
+        9.11767578125,
+        9.05126953125,
+        5.78173828125
+      ]
+    },
+    {
+      "elapsed_s": 46.00305551799829,
+      "load_average": [
+        9.11767578125,
+        9.05126953125,
+        5.78173828125
+      ]
+    },
+    {
+      "elapsed_s": 48.00315119900188,
+      "load_average": [
+        9.11767578125,
+        9.05126953125,
+        5.78173828125
+      ]
+    },
+    {
+      "elapsed_s": 50.00324773600005,
+      "load_average": [
+        8.94775390625,
+        9.01708984375,
+        5.78857421875
+      ]
+    },
+    {
+      "elapsed_s": 52.003346919998876,
+      "load_average": [
+        8.94775390625,
+        9.01708984375,
+        5.78857421875
+      ]
+    },
+    {
+      "elapsed_s": 54.00344375900022,
+      "load_average": [
+        8.79150390625,
+        8.9833984375,
+        5.79541015625
+      ]
+    },
+    {
+      "elapsed_s": 56.00353763499879,
+      "load_average": [
+        8.79150390625,
+        8.9833984375,
+        5.79541015625
+      ]
+    },
+    {
+      "elapsed_s": 58.003647705998446,
+      "load_average": [
+        8.79150390625,
+        8.9833984375,
+        5.79541015625
+      ]
+    },
+    {
+      "elapsed_s": 60.003750224001124,
+      "load_average": [
+        8.80859375,
+        8.98388671875,
+        5.81298828125
+      ]
+    },
+    {
+      "elapsed_s": 62.003851177003526,
+      "load_average": [
+        8.80859375,
+        8.98388671875,
+        5.81298828125
+      ]
+    },
+    {
+      "elapsed_s": 64.00395832600043,
+      "load_average": [
+        8.82421875,
+        8.984375,
+        5.83056640625
+      ]
+    },
+    {
+      "elapsed_s": 66.0040587609983,
+      "load_average": [
+        8.82421875,
+        8.984375,
+        5.83056640625
+      ]
+    },
+    {
+      "elapsed_s": 68.00416589200177,
+      "load_average": [
+        8.82421875,
+        8.984375,
+        5.83056640625
+      ]
+    },
+    {
+      "elapsed_s": 70.00426588800474,
+      "load_average": [
+        8.99853515625,
+        9.01806640625,
+        5.8583984375
+      ]
+    },
+    {
+      "elapsed_s": 72.00436174900096,
+      "load_average": [
+        8.99853515625,
+        9.01806640625,
+        5.8583984375
+      ]
+    },
+    {
+      "elapsed_s": 74.00445490700076,
+      "load_average": [
+        8.91845703125,
+        9.0009765625,
+        5.8701171875
+      ]
+    },
+    {
+      "elapsed_s": 76.00455162900471,
+      "load_average": [
+        8.91845703125,
+        9.0009765625,
+        5.8701171875
+      ]
+    },
+    {
+      "elapsed_s": 78.00464360700425,
+      "load_average": [
+        8.91845703125,
+        9.0009765625,
+        5.8701171875
+      ]
+    },
+    {
+      "elapsed_s": 80.00793977600551,
+      "load_average": [
+        8.8447265625,
+        8.98388671875,
+        5.8818359375
+      ]
+    },
+    {
+      "elapsed_s": 82.0089761670024,
+      "load_average": [
+        8.8447265625,
+        8.98388671875,
+        5.8818359375
+      ]
+    },
+    {
+      "elapsed_s": 84.00908149099996,
+      "load_average": [
+        9.017578125,
+        9.017578125,
+        5.90966796875
+      ]
+    },
+    {
+      "elapsed_s": 86.00919060999877,
+      "load_average": [
+        9.017578125,
+        9.017578125,
+        5.90966796875
+      ]
+    },
+    {
+      "elapsed_s": 88.00927714400314,
+      "load_average": [
+        9.017578125,
+        9.017578125,
+        5.90966796875
+      ]
+    },
+    {
+      "elapsed_s": 90.00937120299932,
+      "load_average": [
+        8.93603515625,
+        9.00048828125,
+        5.9208984375
+      ]
+    },
+    {
+      "elapsed_s": 92.00948054600303,
+      "load_average": [
+        8.93603515625,
+        9.00048828125,
+        5.9208984375
+      ]
+    },
+    {
+      "elapsed_s": 94.00961223500053,
+      "load_average": [
+        9.982421875,
+        9.21630859375,
+        6.00732421875
+      ]
+    },
+    {
+      "elapsed_s": 96.00972125900444,
+      "load_average": [
+        9.982421875,
+        9.21630859375,
+        6.00732421875
+      ]
+    },
+    {
+      "elapsed_s": 98.00984390699887,
+      "load_average": [
+        9.982421875,
+        9.21630859375,
+        6.00732421875
+      ]
+    },
+    {
+      "elapsed_s": 100.00997356000153,
+      "load_average": [
+        9.9033203125,
+        9.21240234375,
+        6.0234375
+      ]
+    },
+    {
+      "elapsed_s": 102.01005987800454,
+      "load_average": [
+        9.9033203125,
+        9.21240234375,
+        6.0234375
+      ]
+    },
+    {
+      "elapsed_s": 104.01015780000307,
+      "load_average": [
+        9.67041015625,
+        9.17529296875,
+        6.02880859375
+      ]
+    },
+    {
+      "elapsed_s": 106.01025336699968,
+      "load_average": [
+        9.67041015625,
+        9.17529296875,
+        6.02880859375
+      ]
+    },
+    {
+      "elapsed_s": 108.01034084900311,
+      "load_average": [
+        9.67041015625,
+        9.17529296875,
+        6.02880859375
+      ]
+    },
+    {
+      "elapsed_s": 110.01043027500418,
+      "load_average": [
+        9.61669921875,
+        9.17236328125,
+        6.044921875
+      ]
+    },
+    {
+      "elapsed_s": 112.01052217500546,
+      "load_average": [
+        9.61669921875,
+        9.17236328125,
+        6.044921875
+      ]
+    },
+    {
+      "elapsed_s": 114.01061774000118,
+      "load_average": [
+        9.32666015625,
+        9.11962890625,
+        6.04443359375
+      ]
+    },
+    {
+      "elapsed_s": 116.01071631900413,
+      "load_average": [
+        9.32666015625,
+        9.11962890625,
+        6.04443359375
+      ]
+    },
+    {
+      "elapsed_s": 118.0139674480015,
+      "load_average": [
+        9.32666015625,
+        9.11962890625,
+        6.04443359375
+      ]
+    },
+    {
+      "elapsed_s": 120.01408057500521,
+      "load_average": [
+        9.4609375,
+        9.15087890625,
+        6.0712890625
+      ]
+    },
+    {
+      "elapsed_s": 122.01526734800427,
+      "load_average": [
+        9.4609375,
+        9.15087890625,
+        6.0712890625
+      ]
+    },
+    {
+      "elapsed_s": 124.01835137099988,
+      "load_average": [
+        12.22705078125,
+        9.7294921875,
+        6.275390625
+      ]
+    },
+    {
+      "elapsed_s": 126.02083014199889,
+      "load_average": [
+        12.22705078125,
+        9.7294921875,
+        6.275390625
+      ]
+    },
+    {
+      "elapsed_s": 128.0209399860032,
+      "load_average": [
+        12.22705078125,
+        9.7294921875,
+        6.275390625
+      ]
+    },
+    {
+      "elapsed_s": 130.02145662000112,
+      "load_average": [
+        11.96826171875,
+        9.71728515625,
+        6.2900390625
+      ]
+    },
+    {
+      "elapsed_s": 132.0215521210048,
+      "load_average": [
+        11.96826171875,
+        9.71728515625,
+        6.2900390625
+      ]
+    },
+    {
+      "elapsed_s": 134.02164719600114,
+      "load_average": [
+        13.01220703125,
+        9.97119140625,
+        6.390625
+      ]
+    },
+    {
+      "elapsed_s": 136.02284335600416,
+      "load_average": [
+        13.01220703125,
+        9.97119140625,
+        6.390625
+      ]
+    },
+    {
+      "elapsed_s": 138.0244878070007,
+      "load_average": [
+        13.01220703125,
+        9.97119140625,
+        6.390625
+      ]
+    },
+    {
+      "elapsed_s": 140.0279369780037,
+      "load_average": [
+        13.73193359375,
+        10.1708984375,
+        6.474609375
+      ]
+    },
+    {
+      "elapsed_s": 142.0283372949998,
+      "load_average": [
+        13.73193359375,
+        10.1708984375,
+        6.474609375
+      ]
+    },
+    {
+      "elapsed_s": 144.02860138600226,
+      "load_average": [
+        13.83349609375,
+        10.25146484375,
+        6.5205078125
+      ]
+    },
+    {
+      "elapsed_s": 146.02870530300424,
+      "load_average": [
+        13.83349609375,
+        10.25146484375,
+        6.5205078125
+      ]
+    },
+    {
+      "elapsed_s": 147.16398778800067,
+      "load_average": [
+        13.83349609375,
+        10.25146484375,
+        6.5205078125
+      ]
+    }
+  ],
+  "load_accepted": false,
+  "returncode": 0,
+  "process_wall_s": 147.17486727699725,
+  "request": {
+    "preset": "twelve_state_conserved",
+    "case": {
+      "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json"
+    },
+    "dependencies": {
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/seven_case/6C/transport.json"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "nodes": 65,
+        "quadrature_points": 9,
+        "tolerance": 1e-07,
+        "max_iterations": 60,
+        "liquid_density_source": "solved_state",
+        "end_clustering": 1.0
+      }
+    },
+    "initialization": {
+      "values": {}
+    },
+    "execution": {
+      "output_dir": "analyses/species_film/results/runs/seven_case/6C/reduced_n33",
+      "wall_limit_s": 450,
+      "threads": 1
+    },
+    "model": {
+      "film_model": "finite_rate_film",
+      "henry_basis": "epcsaft_free_co2"
+    }
+  },
+  "measurement": {
+    "wall_s": 146.0448901530035,
+    "cpu_s": 120.108114599,
+    "max_child_rss_kib": 633564,
+    "execution": {
+      "status": "completed",
+      "started_at_utc": "2026-12-02T07:07:46Z",
+      "runtime_s": 145.99607414600177
+    },
+    "failure": null,
+    "engine": {
+      "actual_sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "archive_hash_status": "verified_from_installed_contents",
+      "commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "commit_evidence": "not_available_from_installed_distribution",
+      "declared_archive_sha256": null,
+      "declared_commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "declared_wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+      "expected_commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "expected_sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "installed_artifact_members": 41,
+      "loaded_distribution_root": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/lib/python3.13/site-packages",
+      "loaded_module": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/lib/python3.13/site-packages/epcsaft/__init__.py",
+      "loaded_version": "0.1.2",
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "python": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/bin/python3",
+      "python_exec_prefix": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv",
+      "python_executable": "/home/tnnrpolley21/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/bin/python3.13",
+      "python_implementation": "cpython",
+      "python_prefix": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv",
+      "python_version": "3.13.13",
+      "required": true,
+      "status": "verified",
+      "verified_commit": null,
+      "wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"
+    },
+    "config_sha256": "f7da99e24aa3e75bd7d17543c4c3e79fa5cafb315a94e5c71cf68a85eb681618",
+    "numerical_acceptance": "accepted",
+    "physical_acceptance": "accepted",
+    "capture": {
+      "accepted": true,
+      "criterion": "0 <= outlet_vapor_co2_mol_s <= inlet_vapor_co2_mol_s",
+      "inlet_vapor_co2_mol_s": 1.849836243958282,
+      "outlet_vapor_co2_mol_s": 0.5719997161859832,
+      "percent": 69.07835933833702
+    },
+    "certification_scaled_residual_inf": {
+      "boundary": 5.684341886080802e-16,
+      "charge": 3.2602862740216924e-14,
+      "energy": 2.1332056151739407e-11,
+      "interface": 3.07308597333282e-08,
+      "material": 3.7264872349028065e-16
+    },
+    "result_status": "Solve_Succeeded",
+    "scaled_residual_inf": 3.07308597333282e-08,
+    "scaled_bound_violation_inf": 0.0,
+    "iterations": 7,
+    "casadi_statistics": {
+      "iter_count": 7,
+      "iterations": {
+        "alpha_du": [
+          0.0,
+          0.998558368302533,
+          1.0,
+          0.958963101704313,
+          0.9962599932198463,
+          0.998829797859601,
+          0.998099898478446,
+          1.0
+        ],
+        "alpha_pr": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "d_norm": [
+          0.0,
+          3.138692528913053,
+          2.9563995205795415,
+          0.8999098359723398,
+          0.4303498929093543,
+          0.17339304040439352,
+          0.029911374575728764,
+          0.00021239753114218348
+        ],
+        "inf_du": [
+          1.0,
+          430.8347589403272,
+          480.52052668379736,
+          244.3374333657045,
+          31.63943064155152,
+          2.7984443531718064,
+          1.0244072004001086,
+          6.681692213948189e-13
+        ],
+        "inf_pr": [
+          33.019899921548934,
+          10.01452671571162,
+          3.818693898874263,
+          0.8465562620385878,
+          0.19162144301006048,
+          0.02386773487099241,
+          0.00032626992817263935,
+          3.07308597333282e-08
+        ],
+        "mu": [
+          1.0,
+          3.1472632530431626,
+          8.354422352789452,
+          6.047671750504943,
+          1.019074714445401,
+          0.09415825729105219,
+          0.0033461779114252327,
+          2.840168539292476e-05
+        ],
+        "obj": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "regularization_size": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "n_call_callback_fun": 0,
+      "n_call_nlp_f": 8,
+      "n_call_nlp_g": 8,
+      "n_call_nlp_grad": 0,
+      "n_call_nlp_grad_f": 8,
+      "n_call_nlp_jac_g": 8,
+      "n_call_total": 1,
+      "return_status": "Solve_Succeeded",
+      "success": true,
+      "t_proc_callback_fun": 0.0,
+      "t_proc_nlp_f": 2.2e-05,
+      "t_proc_nlp_g": 50.602096,
+      "t_proc_nlp_grad": 0.0,
+      "t_proc_nlp_grad_f": 2.7000000000000002e-05,
+      "t_proc_nlp_jac_g": 63.570551,
+      "t_proc_total": 114.204911,
+      "t_wall_callback_fun": 0.0,
+      "t_wall_nlp_f": 2.196e-05,
+      "t_wall_nlp_g": 62.758842346,
+      "t_wall_nlp_grad": 0.0,
+      "t_wall_nlp_grad_f": 2.549e-05,
+      "t_wall_nlp_jac_g": 76.593367793,
+      "t_wall_total": 139.404491243,
+      "unified_return_status": "SOLVER_RET_SUCCESS"
+    },
+    "native_calls": {
+      "liquid_actions": {
+        "failed": 0,
+        "returned": 101243,
+        "started": 101243,
+        "wall_s": 122.9168332820118
+      },
+      "liquid_solve": {
+        "failed": 0,
+        "returned": 101243,
+        "started": 101243,
+        "wall_s": 52.16650689711241
+      },
+      "vapor_actions": {
+        "failed": 0,
+        "returned": 20068,
+        "started": 20068,
+        "wall_s": 16.818782974565693
+      }
+    },
+    "column_ipopt": [
+      {
+        "wall_s": 139.4047621619975,
+        "cpu_s": 114.205180696,
+        "native_before": {
+          "liquid_solve": {
+            "started": 298,
+            "returned": 298,
+            "failed": 0,
+            "wall_s": 0.5703504280390916
+          },
+          "liquid_actions": {
+            "started": 298,
+            "returned": 298,
+            "failed": 0,
+            "wall_s": 0.6970227139536291
+          },
+          "vapor_actions": {
+            "started": 48,
+            "returned": 48,
+            "failed": 0,
+            "wall_s": 0.015596205019392073
+          }
+        },
+        "native_after": {
+          "liquid_solve": {
+            "started": 94418,
+            "returned": 94418,
+            "failed": 0,
+            "wall_s": 52.15936984692962
+          },
+          "liquid_actions": {
+            "started": 94418,
+            "returned": 94418,
+            "failed": 0,
+            "wall_s": 119.61437794579979
+          },
+          "vapor_actions": {
+            "started": 19288,
+            "returned": 19288,
+            "failed": 0,
+            "wall_s": 16.61077157947875
+          }
+        }
+      }
+    ],
+    "initialization_seconds": {},
+    "film_pressure_state_cache": null,
+    "engine_liquid_linear_solver": null,
+    "worker_stdout": "\n******************************************************************************\nThis program contains Ipopt, a library for large-scale nonlinear optimization.\n Ipopt is released as open source code under the Eclipse Public License (EPL).\n         For more information visit https://github.com/coin-or/Ipopt\n******************************************************************************\n\nThis is Ipopt version 3.14.11, running with linear solver MUMPS 5.4.1.\n\nNumber of nonzeros in equality constraint Jacobian...:     8046\nNumber of nonzeros in inequality constraint Jacobian.:        0\nNumber of nonzeros in Lagrangian Hessian.............:        0\n\nTotal number of variables............................:      780\n                     variables with only lower bounds:      260\n                variables with lower and upper bounds:      260\n                     variables with only upper bounds:        0\nTotal number of equality constraints.................:      780\nTotal number of inequality constraints...............:        0\n        inequality constraints with only lower bounds:        0\n   inequality constraints with lower and upper bounds:        0\n        inequality constraints with only upper bounds:        0\n\niter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls\n   0  0.0000000e+00 3.30e+01 1.00e+00   0.0 0.00e+00    -  0.00e+00 0.00e+00   0\n   1  0.0000000e+00 1.00e+01 4.31e+02   0.5 3.14e+00    -  9.99e-01 1.00e+00f  1\n   2  0.0000000e+00 3.82e+00 4.81e+02   0.9 2.96e+00    -  1.00e+00 1.00e+00f  1\n   3  0.0000000e+00 8.47e-01 2.44e+02   0.8 9.00e-01    -  9.59e-01 1.00e+00h  1\n   4  0.0000000e+00 1.92e-01 3.16e+01   0.0 4.30e-01    -  9.96e-01 1.00e+00h  1\n   5  0.0000000e+00 2.39e-02 2.80e+00  -1.0 1.73e-01    -  9.99e-01 1.00e+00h  1\n   6  0.0000000e+00 3.26e-04 1.02e+00  -2.5 2.99e-02    -  9.98e-01 1.00e+00h  1\n   7  0.0000000e+00 3.07e-08 6.68e-13  -4.5 2.12e-04    -  1.00e+00 1.00e+00h  1\n\nNumber of Iterations....: 7\n\n                                   (scaled)                 (unscaled)\nObjective...............:   0.0000000000000000e+00    0.0000000000000000e+00\nDual infeasibility......:   0.0000000000000000e+00    0.0000000000000000e+00\nConstraint violation....:   3.0730859733328201e-08    3.0730859733328201e-08\nVariable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00\nComplementarity.........:   0.0000000000000000e+00    0.0000000000000000e+00\nOverall NLP error.......:   3.0730859733328201e-08    3.0730859733328201e-08\n\n\nNumber of objective function evaluations             = 8\nNumber of objective gradient evaluations             = 8\nNumber of equality constraint evaluations            = 8\nNumber of inequality constraint evaluations          = 0\nNumber of equality constraint Jacobian evaluations   = 8\nNumber of inequality constraint Jacobian evaluations = 0\nNumber of Lagrangian Hessian evaluations             = 0\nTotal seconds in IPOPT (w/o function evaluations)    =      0.049\nTotal seconds in NLP function evaluations            =    139.355\n\n\nTiming Statistics:\n\nOverallAlgorithm....................:    111.882 (sys:      2.322 wall:    139.404)\n PrintProblemStatistics.............:      0.000 (sys:      0.000 wall:      0.000)\n InitializeIterates.................:      0.000 (sys:      0.000 wall:      0.000)\n UpdateHessian......................:      0.001 (sys:      0.001 wall:      0.010)\n OutputIteration....................:      0.000 (sys:      0.000 wall:      0.000)\n UpdateBarrierParameter.............:      0.020 (sys:      0.002 wall:      0.029)\n ComputeSearchDirection.............:      0.002 (sys:      0.000 wall:      0.003)\n ComputeAcceptableTrialPoint........:     47.383 (sys:      2.279 wall:     61.807)\n AcceptTrialPoint...................:      8.863 (sys:      0.005 wall:     16.512)\n CheckConvergence...................:     55.613 (sys:      0.035 wall:     61.042)\nPDSystemSolverTotal.................:      0.020 (sys:      0.002 wall:      0.029)\n PDSystemSolverSolveOnce............:      0.019 (sys:      0.002 wall:      0.028)\n ComputeResiduals...................:      0.000 (sys:      0.000 wall:      0.000)\n StdAugSystemSolverMultiSolve.......:      0.020 (sys:      0.002 wall:      0.028)\n LinearSystemScaling................:      0.000 (sys:      0.000 wall:      0.000)\n LinearSystemSymbolicFactorization..:      0.003 (sys:      0.000 wall:      0.003)\n LinearSystemFactorization..........:      0.000 (sys:      0.000 wall:      0.000)\n LinearSystemBackSolve..............:      0.009 (sys:      0.000 wall:      0.010)\n LinearSystemStructureConverter.....:      0.000 (sys:      0.000 wall:      0.000)\n  LinearSystemStructureConverterInit:      0.000 (sys:      0.000 wall:      0.000)\nQualityFunctionSearch...............:      0.002 (sys:      0.000 wall:      0.002)\nTryCorrector........................:      0.000 (sys:      0.000 wall:      0.000)\nTask1...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask2...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask3...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask4...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask5...............................:      0.000 (sys:      0.000 wall:      0.000)\nTask6...............................:      0.000 (sys:      0.000 wall:      0.000)\nFunction Evaluations................:    111.855 (sys:      2.318 wall:    139.355)\n Objective function.................:      0.000 (sys:      0.000 wall:      0.000)\n Objective function gradient........:      0.000 (sys:      0.000 wall:      0.000)\n Equality constraints...............:     48.318 (sys:      2.284 wall:     62.759)\n Inequality constraints.............:      0.000 (sys:      0.000 wall:      0.000)\n Equality constraint Jacobian.......:     63.537 (sys:      0.034 wall:     76.596)\n Inequality constraint Jacobian.....:      0.000 (sys:      0.000 wall:      0.000)\n Lagrangian Hessian.................:      0.000 (sys:      0.000 wall:      0.000)\n\nEXIT: Optimal Solution Found.\nCOLUMN_TIMING_JSON [{\"wall_s\": 139.4047621619975, \"cpu_s\": 114.205180696, \"native_before\": {\"liquid_solve\": {\"started\": 298, \"returned\": 298, \"failed\": 0, \"wall_s\": 0.5703504280390916}, \"liquid_actions\": {\"started\": 298, \"returned\": 298, \"failed\": 0, \"wall_s\": 0.6970227139536291}, \"vapor_actions\": {\"started\": 48, \"returned\": 48, \"failed\": 0, \"wall_s\": 0.015596205019392073}}, \"native_after\": {\"liquid_solve\": {\"started\": 94418, \"returned\": 94418, \"failed\": 0, \"wall_s\": 52.15936984692962}, \"liquid_actions\": {\"started\": 94418, \"returned\": 94418, \"failed\": 0, \"wall_s\": 119.61437794579979}, \"vapor_actions\": {\"started\": 19288, \"returned\": 19288, \"failed\": 0, \"wall_s\": 16.61077157947875}}}]\n",
+    "worker_stderr": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=356.94 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=356.94 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=361.02 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=361.02 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=364.781 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=364.781 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=368.097 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=368.097 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=370.89 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=370.89 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=373.127 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=373.127 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=374.813 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=374.813 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=375.979 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=375.979 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.675 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.675 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.96 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.96 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.895 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.895 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.54 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.54 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=375.946 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=375.946 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=375.159 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=375.159 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=374.215 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=374.215 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=373.144 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=373.144 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=371.968 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=371.968 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=370.706 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=370.706 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=369.37 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=369.37 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=367.97 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=367.97 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=366.514 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=366.514 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=365.009 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=365.009 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=363.458 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=363.458 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=361.867 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=361.867 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=360.239 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=360.239 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=358.58 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=358.58 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=356.891 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=356.891 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.178 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.178 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=353.445 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=353.445 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=356.94 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=361.02 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=364.781 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=368.097 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=370.89 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=373.127 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=374.813 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=375.979 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.675 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.96 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.895 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=376.54 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=375.946 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=375.159 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=374.215 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=373.144 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=371.968 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=370.706 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=369.37 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=367.97 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=366.514 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=365.009 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=363.458 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=361.867 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=360.239 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=358.58 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=356.891 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.178 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=353.445 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=354.224 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=354.224 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.065 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.065 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.568 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.568 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.775 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.775 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.728 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.728 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.471 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.471 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.041 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.041 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=354.474 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=354.474 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=353.796 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=353.796 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.472 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.472 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=359.061 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=359.061 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=360.352 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=360.352 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=359.112 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=359.112 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.701 above 353.15 kelvin\n  result = self._q.solve_equilibrium(self.model, problem)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.701 above 353.15 kelvin\n  batch = self._q.solved_state_actions(compiled, central, request)\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=354.224 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.065 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.568 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.775 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.728 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.471 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.041 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=354.474 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=353.796 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.472 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=359.061 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=360.352 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=359.112 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:161: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=355.701 above 353.15 kelvin\n  batches = self._q.solved_state_first_actions(\n"
+  },
+  "capture_error_pp": 8.607429435869562e-08,
+  "capture_pass": true,
+  "status": "accepted",
+  "numerical_record": "numerical/055707ffae0d982d6affc9955c591136f0c4483ebc08c34b82bb94bf087d5e53.json.gz",
+  "numerical_record_sha256": "055707ffae0d982d6affc9955c591136f0c4483ebc08c34b82bb94bf087d5e53",
+  "attempt_id": "20261202T070746-86277f43995a",
+  "resolved_config": {
+    "acceptance": {
+      "boundary_residual_max": null,
+      "capture_error_max_pct": null,
+      "numerical": "conserved_original_equations",
+      "physical": "not_evaluated"
+    },
+    "case": {
+      "data_type": "mole",
+      "gas_flow_basis": "reported_total_wet",
+      "id": "corrected published 2017 6C",
+      "physical_input_file": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json",
+      "source": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json",
+      "vapor_composition_mode": "legacy_ratio"
+    },
+    "dependencies": {
+      "dataset": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11",
+      "input_hashes": {
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json": "d5d42e711e345db0b36da893e0129ba003f4319c7b06236298168d69452901be",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json": "384a26b9fd332045a872786866d561a5122bba05f2ba6f79c15677dce830f3a2",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/analyses/species_film/results/runs/seven_case/6C/transport.json": "7b2e4dc046f707243999c096b4c1692234a8eddb14406259525bbd2483a9223d",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Properties/Thermophysical_Properties.py": "b308550acf09d140a6348295cdad7d7653551877c92ee7cc888d94e69af2d749",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Properties/Transport_Properties.py": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Transport/Hydraulic_Variables_Correlations.py": "17c650879b88b98b53250d1fc392bb155db5c2382e7e9d6806d3dc57338a16fa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Transport/Pressure_Drop.py": "3c5e82117033a744032f7d7d64155e9175143134195fd926432f0e0e4abaa707",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/Transport/Transfer_Coefficients.py": "e0fe29fe8c98d3c4ad8013865478e3c001bf7428e35a1733d8ef2552d10f43aa",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/engine-reactions.json": "74f6ce36760cef4f36dbd9ef385f025d9fca9ea469079ba42d7227cc910d7362",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/parameters.json": "c046138b97c80da7a6d8eeefed2dc7da71d4d14c3eb8f239e8491803ab3717db",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json": "a5ff7a3a5865bfb6688e8e160f854886b9a740408281a3335388ad6c3299fd55"
+      },
+      "mobility_law": "harmonic_mean_onsager_v1",
+      "references": [
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_neutral_vapor/parameters.json",
+        "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json"
+      ],
+      "thermal_reference": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11/ideal-gas-thermochemistry.json",
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/seven_case/6C/transport.json"
+    },
+    "engine": {
+      "commit": "10b6a052768833e38cb6ee24ebe2098fa1dd5834",
+      "python": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.venv/bin/python3",
+      "required": true,
+      "sha256": "dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875",
+      "wheel": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"
+    },
+    "execution": {
+      "cache_policy": "legacy_explicit",
+      "output_dir": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83/.tmp_local/issue21/callback_batches/fresh-6C/6C-65-1-seed-1/column",
+      "process_isolation": false,
+      "resume": false,
+      "retry": false,
+      "threads": 1,
+      "wall_limit_s": 450.0
+    },
+    "initialization": {
+      "policy": "case_declared_native_inputs",
+      "values": {}
+    },
+    "model": {
+      "coordinate": "physical_height",
+      "energy_model": "native_total_enthalpy",
+      "film_model": "finite_rate_film",
+      "formulation": "twelve_state_conserved",
+      "henry_basis": "epcsaft_free_co2",
+      "layout": "twelve_conserved",
+      "pressure_model": "hydraulic_pressure_drop",
+      "thermo_model": "reactive_epcsaft"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "end_clustering": 1.0,
+        "liquid_density_source": "solved_state",
+        "max_iterations": 60,
+        "nodes": 65,
+        "quadrature_points": 9,
+        "tolerance": 1e-07
+      }
+    },
+    "preset": "twelve_state_conserved",
+    "resolved_config_sha256": "f7da99e24aa3e75bd7d17543c4c3e79fa5cafb315a94e5c71cf68a85eb681618",
+    "schema_version": 1
+  },
+  "source_identity": {
+    "commit": "dc5ecfbc231c3345ec65295183a80c66d6146cf0",
+    "dirty": false,
+    "dirty_patch": "",
+    "dirty_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dirty_paths": [],
+    "repository_root": "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-5cfb9b3a-2f6c53e851a7ce83",
+    "source_tree_sha256": "ff1aca848cdf877f90bc618c0d2ea6ba98b6c3d6b609186ae1a1ea1d9f7aaa11"
+  }
+}
