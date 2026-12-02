@@ -26,12 +26,13 @@ python3 src/mea_absorption_column/research.py --list-options
 python3 src/mea_absorption_column/research.py analyses/research_options/options.toml
 ```
 
-Set up a fresh checkout or worktree with one command. It downloads the private
-Engine wheel named in `integration/epcsaft_contract.json` into the ignored
-`build/engine-wheels/<tag>/` (the relative path pinned in `pyproject.toml`),
-checks the release digest, tag target and SHA-256 against the values recorded in
-that file, and runs
-`uv sync --frozen --group test`. Rerunning it only re-verifies the hash:
+Set up a fresh checkout or worktree with one command. It tries to download the
+private Engine wheel named in `integration/epcsaft_contract.json` into the
+ignored `build/engine-wheels/<tag>/`, the path pinned in `pyproject.toml`. For a
+published release it checks the release digest and tag target. For an unpublished
+release it looks for the wheel in the main checkout and then in the
+Amine-Thermodynamics checkout under `~/Workspaces/Engineering/`. Each run
+checks the wheel's SHA-256 against the contract before syncing the environment.
 
 ```bash
 bash scripts/setup_environment.sh

@@ -1,0 +1,69 @@
+{
+  "case": "1C",
+  "nodes": 33,
+  "film": "seed",
+  "repetition": 1,
+  "retry": 1,
+  "retained_attempt": "analyses/species_film/results/runs/seven_case/1C/reduced_n33/attempt.json",
+  "retained_attempt_sha256": "0d3435109b01a1dbeef0a91e34eb274ec0be7dc1e0fe532b0eed27b4fa5a2d95",
+  "retained_capture_percent": 98.36566078099025,
+  "retained_capture_source": "retained certificate percent",
+  "load_samples": [
+    {
+      "elapsed_s": 7.689900121476967e-05,
+      "load_average": [
+        8.95654296875,
+        8.2412109375,
+        18.0458984375
+      ]
+    },
+    {
+      "elapsed_s": 0.8678729550010758,
+      "load_average": [
+        8.95654296875,
+        8.2412109375,
+        18.0458984375
+      ]
+    }
+  ],
+  "load_limit_1m": 16.0,
+  "load_accepted": true,
+  "returncode": 1,
+  "process_wall_s": 0.8656148090012721,
+  "request": {
+    "preset": "twelve_state_conserved",
+    "case": {
+      "physical_input_file": "analyses/nccc_validation/inputs/joint_fit_f2/case_1c.json"
+    },
+    "dependencies": {
+      "thermodynamics_input": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+      "transport_input": "analyses/species_film/results/runs/seven_case/1C/transport.json"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "nodes": 33,
+        "quadrature_points": 9,
+        "tolerance": 1e-07,
+        "max_iterations": 60,
+        "liquid_density_source": "solved_state",
+        "end_clustering": 1.0
+      }
+    },
+    "initialization": {
+      "values": {}
+    },
+    "execution": {
+      "output_dir": "analyses/species_film/results/runs/seven_case/1C/reduced_n33",
+      "wall_limit_s": 1000,
+      "threads": 1,
+      "process_isolation": true
+    },
+    "model": {
+      "film_model": "finite_rate_film",
+      "henry_basis": "epcsaft_free_co2"
+    }
+  },
+  "status": "launcher_failed",
+  "launcher_output": "Traceback (most recent call last):\n  File \"/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py\", line 83, in __init__\n    self.validate()\n    ~~~~~~~~~~~~~^^\n  File \"/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py\", line 134, in validate\n    raise SolventRefusal('Solvent Engine identity differs from column pin')\nmea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent Engine identity differs from column pin\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py\", line 224, in <module>\n    worker(Path(sys.argv[2]), Path(sys.argv[3]))\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/analyses/solver_cost/scripts/benchmark.py\", line 83, in worker\n    attempt = _run_conserved_preparation(resolve_column_config(request), worker_args=worker_args)\n                                         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/config/column.py\", line 675, in resolve_column_config\n    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)\n  File \"/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-69ad59e0-ae5e4785fce61333/src/mea_absorption_column/Thermodynamics/solvent_inputs.py\", line 85, in __init__\n    raise SolventRefusal(f'Solvent declarations: {error}') from error\nmea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: Solvent Engine identity differs from column pin\n"
+}

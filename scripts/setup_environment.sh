@@ -10,17 +10,45 @@ print(i["release_tag"], i["engine_commit"], i["wheel_filename"], i["wheel_sha256
 dir="build/engine-wheels/$tag"
 wheel="$dir/$name"
 
+check_wheel_hash() {
+  echo "$sha  $1" | sha256sum --check --strict --quiet || { echo "wheel hash mismatch: $1" >&2; return 1; }
+}
+
 if [[ ! -f "$wheel" ]]; then
+  repo=tannerpolley/epcsaft-validation
+  release="repos/$repo/releases/tags/$tag"
   mkdir -p "$dir"
-  gh release download "$tag" --repo tannerpolley/epcsaft-validation --dir "$dir" \
-    --pattern '*.whl' --pattern '*.sha256' --pattern release.json
-  digest="$(gh api "repos/tannerpolley/epcsaft-validation/releases/tags/$tag" \
-    --jq '.assets[] | select(.name | endswith(".whl")) | .digest')"
-  target="$(gh api "repos/tannerpolley/epcsaft-validation/git/ref/tags/$tag" --jq .object.sha)"
-  [[ "$digest" == "sha256:$sha" ]] || { echo "release digest $digest != contract $sha" >&2; exit 1; }
-  [[ "$target" == "$commit" ]] || { echo "tag target $target != contract $commit" >&2; exit 1; }
+  download="$(mktemp -d "$dir/.download.XXXXXX")"
+  trap 'rm -f -- "$download/$name"; rmdir -- "$download"' EXIT
+  if download_error="$(gh release download "$tag" --repo "$repo" --dir "$download" --pattern "$name" 2>&1)"; then
+    digest="$(gh api "$release" --jq ".assets[] | select(.name == \"$name\") | .digest")"
+    target="$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)"
+    [[ "$digest" == "sha256:$sha" ]] || { echo "release digest $digest != contract $sha" >&2; exit 1; }
+    [[ "$target" == "$commit" ]] || { echo "tag target $target != contract $commit" >&2; exit 1; }
+  else
+    # Fallback is for unpublished releases. Keep other download failures visible.
+    if release_status="$(gh api "$release" --jq .tag_name 2>&1)" || [[ "$release_status" != *"(HTTP 404)"* ]]; then
+      printf '%s\n' "$download_error" "$release_status" >&2
+      exit 1
+    fi
+    IFS= read -r main_checkout < <(git worktree list --porcelain)
+    main_checkout="${main_checkout#worktree }"
+    amine_checkout="$HOME/Workspaces/Engineering/Amine-Thermodynamics"
+    for source in "$main_checkout/$wheel" "$amine_checkout/$wheel"; do
+      if [[ -f "$source" ]] && check_wheel_hash "$source"; then
+        cp -- "$source" "$download/$name"
+        echo "Using unpublished Engine wheel from $source"
+        break
+      fi
+    done
+    [[ -f "$download/$name" ]] || { echo "release $tag is unpublished and neither checkout has a matching $wheel" >&2; exit 1; }
+  fi
+  check_wheel_hash "$download/$name"
+  mv -- "$download/$name" "$wheel"
+  rmdir -- "$download"
+  trap - EXIT
 fi
-echo "$sha  $wheel" | sha256sum --check --strict --quiet || { echo "wheel hash mismatch: $wheel" >&2; exit 1; }
+check_wheel_hash "$wheel"
 
 read -r tag name sha < <(python3 -c '
 import json; i = json.load(open("integration/mea_enrtl.json"))

@@ -1,0 +1,7 @@
+PASS published wheel with matching tag and digest
+PASS bad_digest failure with local wheels available
+PASS bad_tag failure with local wheels available
+PASS network failure with local wheels available
+PASS 404 with verified wheel in main checkout
+PASS 404 with corrupt main wheel and verified Amine-Thermodynamics wheel
+PASS 404 with only corrupt local wheels and no partial installation
