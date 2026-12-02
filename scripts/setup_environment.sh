@@ -22,4 +22,14 @@ if [[ ! -f "$wheel" ]]; then
 fi
 echo "$sha  $wheel" | sha256sum --check --strict --quiet || { echo "wheel hash mismatch: $wheel" >&2; exit 1; }
 
+read -r tag name sha < <(python3 -c '
+import json; i = json.load(open("integration/mea_enrtl.json"))
+print(i["tag"], i["wheel"], i["sha256"])')
+dir="build/enrtl-wheels/$tag"
+if [[ ! -f "$dir/$name" ]]; then
+  mkdir -p "$dir"
+  gh release download "$tag" --repo tannerpolley/Amine-Thermodynamics --dir "$dir" --pattern "$name"
+fi
+echo "$sha  $dir/$name" | sha256sum --check --strict --quiet
+
 uv sync --frozen --group test

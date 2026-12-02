@@ -1,6 +1,7 @@
 import numpy as np
 import time
 
+from ..config.column import ENRTL_PRESETS
 from ..config.Constants import MWs_l, MWs_v
 from ..Properties.Thermophysical_Properties import (density, surface_tension, heat_capacity,
                                                       thermal_conductivity, henrys_law, enthalpy, vapor_pressure,
@@ -9,7 +10,7 @@ from ..Properties.Transport_Properties import viscosity, diffusivity
 from ..Thermodynamics.Fugacity import fugacity
 from ..Thermodynamics.Chemical_Equilibrium import chemical_equilibrium_with_model, record_coupled_result
 from ..Thermodynamics.reactive_bundle import (MODEL as REACTIVE_MODEL, reactive_liquid,
-                                              neutral_vapor_state, bulk_vapor_state, BULK_VAPOR)
+                                              neutral_vapor_state, bulk_vapor_state, wet_co2_fugacity, BULK_VAPOR)
 from ..Thermodynamics.thermo_models import neutral_vapor_composition
 from ..Transport.Hydraulic_Variables_Correlations import velocity, holdup, interfacial_area, flooding_fraction
 from ..Transport.Transfer_Coefficients import mass_transfer_coeff, heat_transfer_coeff
@@ -39,9 +40,11 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
     epcsaft_fugacity_blend = float(model_options.get('epcsaft_fugacity_blend', 1.0))
     chemical_equilibrium_model = model_options.get('chemical_equilibrium_model', 'legacy')
     co2_mass_transfer_model = model_options.get('co2_mass_transfer_model', 'enhancement_factor')
-    reactive = str(thermo_model).lower() == REACTIVE_MODEL
-    if reactive != (str(chemical_equilibrium_model).lower() == REACTIVE_MODEL):
-        raise ValueError("Coupled nine-species chemistry and fugacity must be selected together")
+    enrtl = thermo_model in ENRTL_PRESETS
+    reactive = enrtl or thermo_model == REACTIVE_MODEL
+    if ((reactive or chemical_equilibrium_model in (*ENRTL_PRESETS, REACTIVE_MODEL))
+            and chemical_equilibrium_model != thermo_model):
+        raise ValueError("Coupled liquid chemistry and fugacity must be selected together")
     engine_density = reactive and model_options.get('liquid_density_source') == 'epcsaft'
     engine_energy = reactive and model_options.get('energy_model') == 'epcsaft'
     engine_water = reactive and model_options.get('water_transfer_source') == 'epcsaft'
@@ -94,10 +97,20 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
     # region -- Chemical Equilibrium
     native_state = None
     wet_vapor = None
+    channels = model_options.get('enrtl_channels', 'both')
     if reactive:
-        liquid = model_options.get('reactive_liquid') or reactive_liquid()
+        liquid = model_options.get('reactive_liquid')
+        if liquid is None:
+            if enrtl:
+                raise ValueError('eNRTL requires its selected liquid evaluator')
+            liquid = reactive_liquid()
+    if enrtl:
+        enrtl_state = liquid.solve(Tl, tuple(Fl))
+    if reactive and (not enrtl or channels != 'both'):
+        engine = model_options['attribution_liquid'] if enrtl else liquid
         started = time.perf_counter()
-        native_state = liquid.solve(Tl, P, Fl, state_input_derivatives=True, caloric=engine_energy,
+        native_state = engine.solve(Tl, P, Fl, state_input_derivatives=jacobian is not None or
+                                   model_options.get('co2_vapor_basis') != 'wet_pcsaft', caloric=engine_energy,
                                    water=engine_water, caloric_jacobian=engine_energy and jacobian is not None)
         if engine_density or engine_energy or engine_water:
             wet_vapor = bulk_vapor_state(Tv, float(P), tuple(Fv), liquid.dataset, engine_energy,
@@ -106,7 +119,7 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
         x_true = native_state['composition']
         Cl_true = x_true * native_state['density_mol_m3']
         if solver_diagnostics is not None:
-            solver_diagnostics['reactive_evaluations'] = dict(liquid.stats)
+            solver_diagnostics['reactive_evaluations'] = dict(engine.stats)
 
     # region - Properties
 
@@ -128,6 +141,9 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
         rho_mol_l, rho_mass_l, volume = density(Tl, x, P, phase='liquid')
         rho_mol_v, rho_mass_v = density(Tv, y, P, phase='vapor')
     # endregion
+
+    if enrtl and channels != 'fugacity':
+        x_true, Cl_true = liquid.species_properties(enrtl_state, rho_mol_l)
 
     # region --- Surface Tension
     sigma = surface_tension(Tl, x, w_MEA, w_H2O)
@@ -198,11 +214,15 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
     # region -- Vapor-Liquid Equilibrium
 
     if reactive:
-        vapor_x = neutral_vapor_composition(y)
-        vapor_fugacity, vapor_derivatives = neutral_vapor_state(
-            float(Tv), float(P), tuple(vapor_x), liquid.dataset, liquid.kij_scale)
-        fl_CO2 = float(native_state['fugacities_pa'][0])
-        fv_CO2 = vapor_fugacity * y[0] / vapor_x[0]
+        if model_options.get('co2_vapor_basis') == 'wet_pcsaft':
+            fv_CO2 = wet_co2_fugacity(Tv, P, tuple(y))
+        else:
+            vapor_x = neutral_vapor_composition(y)
+            vapor_fugacity, vapor_derivatives = neutral_vapor_state(
+                float(Tv), float(P), tuple(vapor_x), liquid.dataset, liquid.kij_scale)
+            fv_CO2 = vapor_fugacity * y[0] / vapor_x[0]
+        fl_CO2 = (enrtl_state.fugacity_CO2_Pa if enrtl and channels != 'speciation'
+                  else float(native_state['fugacities_pa'][0]))
         if engine_water:
             fl_H2O, fv_H2O = native_state['fugacities_pa'][2], wet_vapor['fugacities'][1]
         else:
@@ -508,7 +528,8 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
             if wet_vapor is not None:
                 keys_dict['vapor_fugacity'] = ['f_CO2_Pa', 'f_H2O_Pa', 'f_N2_Pa', 'f_O2_Pa']
             if reactive:
-                species = ['CO2', 'MEA', 'H2O', 'MEAH', 'MEACOO', 'HCO3', 'CO3', 'H3O', 'OH']
+                # Column labels retain their published spelling for both species sets.
+                species = ['CO2', 'MEA', 'H2O', 'MEAH', 'MEACOO', 'HCO3', 'CO3', 'H3O', 'OH'][:len(x_true)]
                 for key in ['Fl', 'Cl', 'x']:
                     keys_dict[key] = [f'{key}_{s}' for s in species[:3]]
                     if key == 'Fl':

@@ -1,0 +1,34 @@
+Starting ('fit_a', 'both', '3C', 21) with 300 s wall limit
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/.venv/lib/python3.13/site-packages/pandas/core/indexes/range.py", line 521, in get_loc
+    return self._range.index(new_key)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^
+ValueError: -1 is not in range
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/run.py", line 118, in <module>
+    sys.exit(solve(arm, channel, case, int(n), OUT/'attempts'/label(*args.one)))
+             ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/run.py", line 54, in solve
+    initial, source = seed(case)
+                      ~~~~^^^^^^
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/run.py", line 43, in seed
+    hl_scale, hv_scale = scaling(t.Position, [0., 0., 0., 0.,
+                         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        get_liquid_enthalpy(bottom_guess, 325.)*bottom_guess.sum(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        get_vapor_enthalpy(vapor[0], t.Tv.iloc[0])*vapor[0].sum(), 0.])[4:6]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/src/mea_absorption_column/misc/Scaling.py", line 8, in scaling
+    z_2 = np.linspace(z[0], z[-1], 200)
+                            ~^^^^
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/.venv/lib/python3.13/site-packages/pandas/core/series.py", line 959, in __getitem__
+    return self._get_value(key)
+           ~~~~~~~~~~~~~~~^^^^^
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/.venv/lib/python3.13/site-packages/pandas/core/series.py", line 1046, in _get_value
+    loc = self.index.get_loc(label)
+  File "/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/.venv/lib/python3.13/site-packages/pandas/core/indexes/range.py", line 523, in get_loc
+    raise KeyError(key) from err
+KeyError: -1

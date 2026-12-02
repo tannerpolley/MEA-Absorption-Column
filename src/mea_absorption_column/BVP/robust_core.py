@@ -5,7 +5,7 @@ from typing import Callable
 
 import numpy as np
 
-from mea_absorption_column.config.column import CapabilityRefusal
+from mea_absorption_column.config.column import CapabilityRefusal, ENRTL_PRESETS
 
 
 STATE_SIZE = 7
@@ -225,7 +225,7 @@ def guard_column_rhs(
     model_options = parameters[6] if len(parameters) > 6 else {}
     # A rejected coupled EOS state must not become a finite penalty solution.
     reactive = any(
-        str(model_options.get(key, "")).lower() == "epcsaft_reactive_nine"
+        str(model_options.get(key, "")).lower() in (*ENRTL_PRESETS, "epcsaft_reactive_nine")
         for key in ("thermo_model", "chemical_equilibrium_model")
     )
     diagnostics = model_options.get("solver_diagnostics") if isinstance(model_options, dict) else None

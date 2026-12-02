@@ -203,6 +203,7 @@ dependencies = [
     { name = "casadi" },
     { name = "epcsaft" },
     { name = "matplotlib" },
+    { name = "mea-enrtl" },
     { name = "numpy" },
     { name = "openpyxl" },
     { name = "pandas" },
@@ -222,6 +223,7 @@ requires-dist = [
     { name = "casadi", specifier = "==3.7.2" },
     { name = "epcsaft", path = "build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl" },
     { name = "matplotlib", specifier = ">=3.8" },
+    { name = "mea-enrtl", path = "build/enrtl-wheels/mea-enrtl-v0.1.0/mea_enrtl-0.1.0-py3-none-any.whl" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "openpyxl", specifier = ">=3.1" },
     { name = "pandas", specifier = ">=2.1" },
@@ -231,6 +233,24 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8.0" }]
 test = [{ name = "pytest", specifier = ">=8.0" }]
+
+[[package]]
+name = "mea-enrtl"
+version = "0.1.0"
+source = { path = "build/enrtl-wheels/mea-enrtl-v0.1.0/mea_enrtl-0.1.0-py3-none-any.whl" }
+dependencies = [
+    { name = "casadi" },
+    { name = "numpy" },
+]
+wheels = [
+    { filename = "mea_enrtl-0.1.0-py3-none-any.whl", hash = "sha256:be59aa5d48300af1085cb5bee40241b85b9e1172be2c8daa7a3b4f7d02460e53" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "casadi", specifier = ">=3.7,<4" },
+    { name = "numpy", specifier = ">=1.26" },
+]
 
 [[package]]
 name = "numpy"

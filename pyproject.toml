@@ -13,6 +13,7 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
     "casadi==3.7.2",
     "epcsaft",
+    "mea-enrtl",
     "matplotlib>=3.8",
     "numpy>=1.26",
     "openpyxl>=3.1",
@@ -52,3 +53,4 @@ testpaths = ["tests"]
 
 [tool.uv.sources]
 epcsaft = { path = "build/engine-wheels/main-10b6a052768833e38cb6ee24ebe2098fa1dd5834/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl" }
+mea-enrtl = { path = "build/enrtl-wheels/mea-enrtl-v0.1.0/mea_enrtl-0.1.0-py3-none-any.whl" }

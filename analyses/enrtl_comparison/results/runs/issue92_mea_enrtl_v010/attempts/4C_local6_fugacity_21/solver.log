@@ -1,0 +1,9 @@
+Starting ('local6', 'fugacity', '4C', 21) with 300 s wall limit
+local6 fugacity 4C 21 initial nodes; seed 598c2a494c3cf697488247174fd3c21252070cbdb272ad865b2f310461b580eb
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/src/mea_absorption_column/Thermodynamics/reactive_bundle.py:288: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=353.156 above 353.15 kelvin
+  result = q.solve_equilibrium(self.model, problem, start)
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/src/mea_absorption_column/Thermodynamics/reactive_bundle.py:349: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=353.156 above 353.15 kelvin
+  root = self.model.state(temperature_k, P=pressure_pa, x=composition, phase='liquid')
+/home/tnnrpolley21/.t3/worktrees/MEA-Absorption-Column/t3-fb3ee6f0-cd68eb28347392d0/src/mea_absorption_column/Thermodynamics/reactive_bundle.py:352: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=353.156 above 353.15 kelvin
+  state = self.model.state(temperature_k, rho=density, x=composition)
+The algorithm converged to the desired accuracy. 90.72241578070643

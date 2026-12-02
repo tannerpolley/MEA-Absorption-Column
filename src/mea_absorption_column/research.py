@@ -15,9 +15,32 @@ import importlib.util
 from pathlib import Path
 import tomllib
 
+_COLUMN_API = None
+
+
+def _column_api():
+    global _COLUMN_API
+    if _COLUMN_API is not None:
+        return _COLUMN_API
+    if __package__:
+        from .config import column as module
+    else:
+        path = Path(__file__).with_name("config") / "column.py"
+        spec = importlib.util.spec_from_file_location("_mea_absorption_column_config", path)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Cannot load configuration module: {path}")
+        module = importlib.util.module_from_spec(spec)
+        import sys
+
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+    _COLUMN_API = module
+    return _COLUMN_API
+
+
 OPTIONS = {
     "formulation": ("seven_state", "conserved"),
-    "thermo_model": ("ideal_henry", "epcsaft_neutral", "epcsaft_ionic", "epcsaft_reactive_nine"),
+    "thermo_model": ("ideal_henry", "epcsaft_neutral", "epcsaft_ionic", "epcsaft_reactive_nine", *_column_api().ENRTL_PRESETS),
     "film_model": ("enhancement_factor", "reactive_film_linearization"),
     "method": ("single", "scipy-bvp", "finite"),
 }
@@ -30,32 +53,8 @@ LIMITATION = (
     "The twelve_state_conserved preset integrates reactive_epcsaft with native "
     "enthalpy and hydraulic pressure drop; its methods are trapezoidal, central "
     "and upwind CasADi/IPOPT. Reduced preset methods remain unavailable. "
-    "Built-in eNRTL and MDEA are unavailable."
+    "eNRTL uses the seven-state numerical-Jacobian enhancement-factor column. MDEA is unavailable."
 )
-
-_COLUMN_API = None
-
-
-def _column_api():
-    global _COLUMN_API
-    if _COLUMN_API is not None:
-        return _COLUMN_API
-    if __package__:
-        from .config.column import ColumnConfig, resolve_column_config
-    else:
-        path = Path(__file__).with_name("config") / "column.py"
-        spec = importlib.util.spec_from_file_location("_mea_absorption_column_config", path)
-        if spec is None or spec.loader is None:
-            raise ImportError(f"Cannot load configuration module: {path}")
-        module = importlib.util.module_from_spec(spec)
-        import sys
-
-        sys.modules[spec.name] = module
-        spec.loader.exec_module(module)
-        ColumnConfig, resolve_column_config = module.ColumnConfig, module.resolve_column_config
-    _COLUMN_API = (ColumnConfig, resolve_column_config)
-    return _COLUMN_API
-
 
 def _resolve_legacy_config(config):
     """Validate and copy a mapping without importing or evaluating any models."""
@@ -88,9 +87,11 @@ def _resolve_legacy_config(config):
         if keys is not None and set(value) - keys:
             raise ValueError(f"Unknown {table} keys: {sorted(set(value) - keys)}")
     solver = resolved["solver_settings"]
+    _column_api().check_enrtl_options(resolved["thermo_model"], resolved["method"], solver,
+                                     conserved=conserved, film=resolved["film_model"])
     if not conserved:
         ignored = set(solver) & {"energy_model", "pressure_model", "liquid_density_source", "density_source"}
-        if ignored:
+        if ignored and resolved["thermo_model"] not in _column_api().ENRTL_PRESETS:
             raise ValueError(f"Seven-state solver does not consume these model choices: {sorted(ignored)}; use a compatible column preset")
         if solver.get("enhancement_type", "explicit") not in {"explicit", "implicit"}:
             raise ValueError("enhancement_type must be explicit or implicit")
@@ -113,19 +114,17 @@ def _resolve_legacy_config(config):
 
 def resolve_config(config):
     """Resolve a new immutable preset or preserve the legacy mapping API."""
-    ColumnConfig, resolve_column_config = _column_api()
-    if isinstance(config, ColumnConfig):
+    if isinstance(config, _column_api().ColumnConfig):
         return config
     if isinstance(config, dict) and ("preset" in config or "case" in config):
-        return resolve_column_config(config)
+        return _column_api().resolve_column_config(config)
     return _resolve_legacy_config(config)
 
 
 def run_research(config):
     """Run one selection using the existing benchmark and retain its settings."""
     resolved = resolve_config(config)
-    ColumnConfig, _ = _column_api()
-    if isinstance(resolved, ColumnConfig):
+    if isinstance(resolved, _column_api().ColumnConfig):
         if resolved.execution.output_dir is None:
             raise ValueError("An explicit new output_dir is required for --run")
         from mea_absorption_column.column import run_column
@@ -212,8 +211,7 @@ def main(argv=None):
         parser.error("Provide a TOML config or --list-options")
     with args.config.open("rb") as stream:
         config = resolve_config(tomllib.load(stream))
-    ColumnConfig, _ = _column_api()
-    selection = config.as_dict() if isinstance(config, ColumnConfig) else config
+    selection = config.as_dict() if isinstance(config, _column_api().ColumnConfig) else config
     print(json.dumps({"selection": selection, "limitations": LIMITATION}, indent=2))
     if args.run:
         run_research(config)
