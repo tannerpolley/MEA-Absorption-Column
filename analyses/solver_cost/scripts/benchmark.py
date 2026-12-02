@@ -69,7 +69,7 @@ def inputs(case, nodes, film):
     return reduced, seed
 
 
-def worker(request_path, output):
+def worker(request_path, output, *, worker_script=WORKER):
     from mea_absorption_column.column import _run_conserved_preparation
     from mea_absorption_column.config.column import resolve_column_config
 
@@ -77,7 +77,7 @@ def worker(request_path, output):
     request["execution"]["output_dir"] = str(output)
     usage_start = resource.getrusage(resource.RUSAGE_CHILDREN)
     wall_start, cpu_start = time.perf_counter(), time.process_time()
-    worker_args = [str(WORKER)]
+    worker_args = [str(worker_script)]
     if request_path.stem.endswith("-profile"):
         worker_args = ["-m", "cProfile", "-o", str(output.parent / "python.pstats"), *worker_args]
     attempt = _run_conserved_preparation(resolve_column_config(request), worker_args=worker_args)
@@ -119,7 +119,7 @@ def worker(request_path, output):
     })
 
 
-def run(job, output, scratch, *, workload=None, launch_load_only=False):
+def run(job, output, scratch, *, workload=None, launch_load_only=False, launcher=SCRIPT):
     repetition, case, nodes, film = job
     request, reference = inputs(case, nodes, film) if workload is None else workload
     digest = hashlib.sha256(reference.read_bytes()).hexdigest()
@@ -153,7 +153,7 @@ def run(job, output, scratch, *, workload=None, launch_load_only=False):
         request_path = target / f"{tag}.json"
         write(request_path, request)
         wall_start = time.monotonic()
-        command = [sys.executable, str(SCRIPT), "worker", str(request_path), str(target / "column")]
+        command = [sys.executable, str(launcher), "worker", str(request_path), str(target / "column")]
         if film == "profile":
             command = ["perf", "record", "-F", "49", "-e", "cpu-clock:u", "--call-graph",
                        "dwarf,8192", "-o", str(target / "perf.data"), "--", *command]
