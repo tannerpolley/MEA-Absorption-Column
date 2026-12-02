@@ -222,8 +222,13 @@ class ActionCallback(ca.Callback):
     def eval_buffer(self, arguments, results):
         inputs = np.frombuffer(arguments[0]).reshape(self.points, self.size1_in(0))
         values = np.frombuffer(results[0]).reshape(self.points, self.size1_out(0))
-        for point, output in zip(inputs, values, strict=True):
-            output[:] = self.evaluate(point)
+        for index, (point, output) in enumerate(zip(inputs, values, strict=True)):
+            try:
+                output[:] = self.evaluate(point)
+            except Exception as exc:
+                if self.points > 1:
+                    _attach_point_context(exc, index, point)
+                raise
         return 0
 
     def has_jacobian(self):
@@ -286,9 +291,23 @@ class _ActionJacobian(ca.Callback):
         points, rows, columns = self.parent.points, self.parent.size1_out(0), self.parent.size1_in(0)
         inputs = np.frombuffer(arguments[0]).reshape(points, columns)
         blocks = np.frombuffer(results[0]).reshape(points, columns, rows)
-        for point, block in zip(inputs, blocks, strict=True):
-            block[:] = self._columns(point).T
+        for index, (point, block) in enumerate(zip(inputs, blocks, strict=True)):
+            try:
+                block[:] = self._columns(point).T
+            except Exception as exc:
+                if points > 1:
+                    _attach_point_context(exc, index, point)
+                raise
         return 0
+
+
+def _attach_point_context(exc, index, point):
+    state = tuple(float(value) for value in point)
+    exc.point_index = index
+    exc.point_state = state
+    detail = f"point {index} (T={state[0]!r}, P={state[1]!r}, composition={list(state[2:])!r})"
+    message = f"{detail}: {exc}"
+    exc.args = (message, *exc.args[1:]) if exc.args else (message,)
 
 
 def build_loading_path_function(liquid):

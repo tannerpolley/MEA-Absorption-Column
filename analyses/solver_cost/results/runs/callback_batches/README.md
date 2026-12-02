@@ -19,7 +19,7 @@ The baseline executable is `dc8d275cb10f219b5108df4818c15b0c9954e7ea`. The candi
 | Revision | Wall median and range (s) | CPU median and range (s) | Launch load range | Peak load range | IPOPT iterations |
 |---|---:|---:|---:|---:|---:|
 | Baseline | 123.0 [120.3, 163.3] | 120.8 [119.6, 128.0] | 4.82–7.91 | 7.92–17.47 | 5 |
-| Batched | 106.0 [105.0, 130.3] | 105.5 [104.6, 111.7] | 7.67–<8.00 | 7.67–12.23 | 5 |
+| Batched | 106.1 [105.0, 130.3] | 105.5 [104.6, 111.7] | 7.67–<8.00 | 7.67–12.23 | 5 |
 
 The three solves per revision reproduce the retained state matrix, capture and tap temperatures exactly. The wall median fell 13.8% and the CPU median fell 12.7%. The first pair encountered the highest load peaks. The second pair stayed below 8 throughout and went from 120.3 to 105.0 s wall and from 119.6 to 104.6 s CPU. Bulk liquid dispatch counts fell from 3,762 to 2,178, bulk vapor from 12,342 to 7,656 and film from 321,948 to 108,504. A dispatch can carry several first-action columns. [Matched medians and profile equality](summary.json).
 

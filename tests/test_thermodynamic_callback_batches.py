@@ -77,3 +77,37 @@ def test_grouped_film_values_and_sparse_jacobian_match_scalar_points(liquid):
     np.testing.assert_array_equal(np.asarray(actual.nonzeros()), expected.nonzeros())
     for j in (phase.water + 2, phase.meah + 2):
         assert all(np.all(np.asarray(block[:, j]) == 0.) for block in blocks)
+
+
+def test_grouped_film_value_and_jacobian_failures_identify_failed_point(liquid, monkeypatch):
+    phase = FilmPhase(liquid)
+    points = np.column_stack([
+        (temperature, 109500., *liquid.solve((temperature, 109500., co2, 10., 79.))[1].phase_mole_fractions(0))
+        for temperature, co2 in [(318.15, 2.5), (320.15, 3.)]
+    ])
+    callback = phase.property_callback(points.shape[1])
+
+    native_actions = phase.actions
+
+    def fail_second_value(inputs, observables, directions=()):
+        if np.isclose(inputs[0], 320.15) and not directions:
+            raise ActionUnavailable(phase.name, "value", (), "OutsideDomain", "injected value refusal")
+        return native_actions(inputs, observables, directions)
+
+    monkeypatch.setattr(phase, "actions", fail_second_value)
+    with pytest.raises(RuntimeError, match=r"point 1 \(T=320\.15, P=109500\.0, composition=\[.*injected value refusal"):
+        callback(ca.DM(points))
+
+    native_first = phase.first_actions
+
+    def fail_second_pressure_derivative(inputs, observables, directions):
+        if np.isclose(inputs[0], 320.15):
+            raise ActionUnavailable(phase.name, "pressure", (1,), "OutsideDomain", "injected pressure refusal")
+        return native_first(inputs, observables, directions)
+
+    monkeypatch.setattr(phase, "actions", native_actions)
+    monkeypatch.setattr(phase, "first_actions", fail_second_pressure_derivative)
+    sym = ca.MX.sym("film_points", *points.shape)
+    jacobian = ca.Function("film_fail_jacobian", [sym], [ca.jacobian(callback(sym), sym)])
+    with pytest.raises(RuntimeError, match=r"point 1 \(T=320\.15, P=109500\.0, composition=\[.*directions \(1,\).*injected pressure refusal"):
+        jacobian(points)
