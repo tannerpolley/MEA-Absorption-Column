@@ -1069,7 +1069,7 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
 
     def instrument(owner, name, label):
         original = getattr(owner, name)
-        counts = checkpoint["native_calls"][label] = {"started": 0, "returned": 0, "failed": 0, "wall_s": 0.0}
+        counts = checkpoint["native_calls"].setdefault(label, {"started": 0, "returned": 0, "failed": 0, "wall_s": 0.0})
         def observed(*args, **kwargs):
             counts["started"] += 1
             started = time.perf_counter()
@@ -1105,8 +1105,10 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
     phase_caches = (liquid.solve.cache_info, vapor.solve.cache_info) if config.design and not mathematical else ()
     if not mathematical:
         instrument(liquid, "solve", "liquid_solve")
-    instrument(liquid, "actions", "liquid_actions")
-    instrument(vapor, "actions", "vapor_actions")
+    for phase, label in ((liquid, "liquid_actions"), (vapor, "vapor_actions")):
+        instrument(phase, "actions", label)
+        if hasattr(phase, "first_actions"):
+            instrument(phase, "first_actions", label)
     if mathematical:
         instrument(liquid, 'check_domain', 'liquid_domain')
         instrument(vapor, 'check_domain', 'vapor_domain')
@@ -1125,6 +1127,7 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
         scaling["algebraic_scale"] = np.r_[np.asarray(scaling["algebraic_scale"])[[0]], 1.,
                                             scaling["algebraic_scale"][2:], np.ones(extra - 1)]
         instrument(diagnostics.species_phase, "actions", "film_actions")
+        instrument(diagnostics.species_phase, "first_actions", "film_actions")
         checkpoint.update(stage="global_solve", scaling=scaling, initial_profile=initial,
                           initialization={"accepted": True, "reduced_attempt_id": source["attempt_id"],
                                           "reduced_runtime_s": source["execution"]["runtime_s"],

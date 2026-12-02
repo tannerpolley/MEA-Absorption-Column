@@ -169,10 +169,10 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     neutral = ratios * (1 + positive * (cation_scale - 1))
     x = ca.vertcat(neutral[:water], 1., neutral[water:])
     x /= ca.sum1(x)
-    point = ca.Function("film_point", [v, tp], [phase.properties(ca.vertcat(tp, x)), x, net_charge])
-    properties, compositions, charges = point.map(cells + 2)(
-        ca.horzcat(y, bulk), ca.repmat(tp, 1, cells + 2),
-    )
+    point = ca.Function("film_point_composition", [v], [x, net_charge])
+    compositions, charges = point.map(cells + 2)(ca.horzcat(y, bulk))
+    callback = phase.property_callback(cells + 2)
+    properties = callback(ca.vertcat(ca.repmat(tp, 1, cells + 2), compositions))
     log_a = properties[:-1, :]
     concentrations = compositions * ca.repmat(properties[-1, :], nu.size2(), 1)
     offsets = log_a - ca.repmat(log_a[:, -1], 1, cells + 2)
@@ -236,7 +236,7 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
                            *additional_affinities)),
     )
     surface_fugacity_pa = ca.exp(log_a[0, 0]) * phase.liquid._gas_constant * tp[0]
-    return ca.Function(
+    film = ca.Function(
         "species_film",
         [y, sources, bulk, tp, diffusivities, thickness, reference_c, bulk_affinity, forward, surface_water_flux, *inputs],
         [residual, flux, surface_fugacity_pa, defects, scaled_defects, scaled_charge,
@@ -248,6 +248,8 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
          "scaled_charge", "current_over_faraday", "integrated_water_source", "finite_affinity", "finite_rates",
          "water_flux", "neutral_thermodynamic_factors"],
     )
+    film._thermodynamic_callbacks = (phase, callback)
+    return film
 
 
 def film_conservation(phase, values, flux_scale, surface_water_flux=0.):
