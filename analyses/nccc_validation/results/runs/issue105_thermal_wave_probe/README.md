@@ -8,23 +8,27 @@ This directory retains the 33-node reduced-film Case 7C probes testing whether (
 
 ## Retained outcomes
 
-Every computed attempt is retained under [attempts/](attempts/) and summarized in [summary.csv](summary.csv) and [summary.json](summary.json).
+All 18 attempts (including recovered timeout iterates `aronu_hot_full`, `aronu_lower_bulge`, `fit_a_lower_bulge`, and `jou_cool`, plus pre-iterate failures) are retained under [attempts/](attempts/) and summarized in [summary.csv](summary.csv) and [summary.json](summary.json).
 
 | Attempt | Status | Scaled residual | Capture (%) | Peak liquid T (°C) | Peak location (m) |
 |---|---|---:|---:|---:|---:|
 | `fit_a_hot` | Accepted (`Solve_Succeeded`) | `5.13e-11` | `70.46` | `76.62` | `5.12` |
 | `jou_hot_restart` | Accepted (`Solve_Succeeded`) | `5.43e-09` | `71.16` | `76.77` | `5.12` |
+| `aronu_hot_full` | Undecided (timeout callback iterate) | `0.0156` | `67.58` | `75.07` | `4.90` |
 | `aronu_hot` | Undecided (`User_Requested_Stop`) | `0.509` | `67.46` | `75.08` | `4.90` |
 | `aronu_hot_linear` | Undecided (`User_Requested_Stop`) | `0.319` | `69.54` | `76.32` | `5.12` |
 | `fit_a_cool` | Undecided (`User_Requested_Stop`) | `10.79` | `78.02` | `93.62` | `4.90` |
+| `fit_a_lower_bulge` | Undecided (timeout callback iterate) | `9.52` | `73.76` | `85.75` | `4.15` |
 | `aronu_cool` | Undecided (`User_Requested_Stop`) | `9.70` | `80.75` | `93.13` | `2.13` |
-| `jou_cool` | Undecided (process timeout) | `210.6` | `87.03` | `77.42` | `2.13` |
+| `aronu_lower_bulge` | Undecided (timeout callback iterate) | `21.86` | `69.56` | `119.45` | `3.00` |
+| `jou_cool` | Undecided (timeout callback iterate) | `210.6` | `87.03` | `77.42` | `2.13` |
 
 ## Interpretation and open limits
 
 1. **Accepted controls:** `fit_a_hot` reproduced the retained hot upper-bed solution (`53.75, 69.42, 73.01, 75.03, 76.33 °C` at `0.0–4.8 m` vs Morgan Table C2 `54.90, 51.40, 54.70, 58.20, 51.20 °C`). The Jou control (`jou_hot_restart`) also converged cleanly to a nearly identical hot upper bed (`+0.69 pp` capture, taps within `0.16 K`, hottest tap still at `4.8 m`). Both accepted solutions close terminal CO₂ and water within `1e-8 mol/s` and enthalpy within `0.001 kW`.
-2. **Undecided arms:** Aronu reversed the CO₂ driving force on the hot profile (`4.67–5.12 m` in log-pressure interpolation; `2.41–5.32 m` in linear-pressure interpolation), and the hot restart lowered the residual to `0.319–0.509` (and `0.016` on the final callback iterate retained under `attempts/aronu_hot_full/`), but did not converge within the bounded wall limit. All cool-seed starts stalled at wall/iteration limits with material equation defects (`1.44–1.61 mol/(m² s)` CO₂ film or `102 kW` gas energy).
-3. **Conclusion:** Jou confirms that a Fit-A-like hot-solvent CO₂ equilibrium keeps the hot upper bed intact. Both **Fit A branch multiplicity** and **whether converged Aronu shifts the thermal wave downward** remain **undecided** pending homotopy/continuation from Fit A to Aronu (or a converged PAS 7C solve) and testing interfacial liquid-side thermal resistance.
+2. **Aronu inverted-replicate knot finding:** The archived Aronu attempts passed Aronu Table 4's raw rows directly to `PchipInterpolator`, including an inverted 80 °C replicate pair (`α = 0.398, pCO2 = 8.3031 kPa` vs `α = 0.400, pCO2 = 7.9387 kPa`; plus a 40 °C pair `0.476 / 0.477`). That created a negative local slope (`∂ ln p / ∂ α = −27.7` at `α = 0.399`) inside the active 7C ramp and bowed the 80 °C curve up by up to `+15.4%` across `[0.347, 0.398]`, inflating the `log_pressure` driving-force reversal on the hot profile from `−5.2 Pa` at one node (`5.12 m`, within Aronu's `100 Pa` stability) under monotone replicate-merged knots to `−149.7 Pa` across `4.67–5.12 m` under raw knots. Under `linear_pressure`, reversal persists under monotone knots across `3.00–5.32 m` (`−577.9 Pa`, vs `2.41–5.32 m` / `−797.6 Pa` raw). `run.py` now merges inverted replicate knots by default (`merge_inverted=True`) for future runs, while the archived attempts remain intact as computed. Jou isotherms are strictly monotone and unaffected.
+3. **Undecided arms:** `aronu_hot_full` lowered the scaled residual to `0.0156` (still peaking at `75.07 °C` at `4.90 m`) before timeout. Cool-seed attempts with iterates stalled with material equation defects (`fit_a_cool` `1.61 mol/(m² s)` and `aronu_cool` `1.44 mol/(m² s)` CO₂ gas-film; `fit_a_lower_bulge` `1.66 mol/(m² s)` water gas-film / `17.7 kW` liquid energy; `aronu_lower_bulge` `3.80 mol/(m² s)` water gas-film / `29.9 kW` liquid energy; `jou_cool` `102 kW` gas energy), and five additional cool-seed starts (`fit_a_cool_matched`, `aronu_cool_matched`, `aronu_cool_matched_bracket`, `jou_cool_matched_bracket`, `fit_a_water_0.9`) failed or timed out before producing a column iterate.
+4. **Conclusion:** Jou confirms that a Fit-A-like hot-solvent CO₂ equilibrium keeps the hot upper bed intact. Both **Fit A branch multiplicity** and **whether a converged monotone Aronu (or PAS) CO₂ equilibrium shifts the thermal wave downward** remain **undecided**, alongside interfacial liquid-side thermal resistance.
 
 ## Replay
 

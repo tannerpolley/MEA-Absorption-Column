@@ -41,8 +41,28 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def isotherms():
-    """Load exact retained pressure rows, with no model-derived pressures."""
+def _merge_inverted_replicates(points):
+    """Merge adjacent inverted loading/pressure replicates so each isotherm is strictly monotone."""
+    blocks = [[x, y, 1] for x, y in sorted(points)]
+    i = 0
+    while i < len(blocks) - 1:
+        if blocks[i + 1][1] <= blocks[i][1] or blocks[i + 1][0] <= blocks[i][0]:
+            w1, w2 = blocks[i][2], blocks[i + 1][2]
+            w = w1 + w2
+            blocks[i] = [
+                (blocks[i][0] * w1 + blocks[i + 1][0] * w2) / w,
+                (blocks[i][1] * w1 + blocks[i + 1][1] * w2) / w,
+                w,
+            ]
+            del blocks[i + 1]
+            i = max(i - 1, 0)
+        else:
+            i += 1
+    return [(x, y) for x, y, _ in blocks]
+
+
+def isotherms(*, merge_inverted=True):
+    """Load retained pressure rows with strictly monotone PCHIP isotherms by default."""
     directory = OUTPUT / "inputs"
     provenance = read(directory / "vle_provenance.json")
     tables = {}
@@ -56,6 +76,8 @@ def isotherms():
         for t in TEMPERATURES_C:
             points = sorted((float(row["loading_mol_CO2_mol_MEA"]), float(row["pCO2_kPa"]) * 1000)
                             for row in rows if float(row["temperature_C"]) == t)
+            if merge_inverted:
+                points = _merge_inverted_replicates(points)
             loading, pressure = np.asarray(points).T
             tables[source].append(PchipInterpolator(loading, np.log(pressure), extrapolate=False))
     interpolators = [curve for table in tables.values() for curve in table]

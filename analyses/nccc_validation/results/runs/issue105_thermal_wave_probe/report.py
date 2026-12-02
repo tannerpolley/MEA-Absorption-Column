@@ -136,10 +136,11 @@ def plot(attempts, positions, measured, output):
     fig, axes = plt.subplots(3, 1, figsize=(7, 7), sharex=True, layout="constrained")
     for info in attempts:
         name = info["attempt"]
-        if name not in ("fit_a_hot", "aronu_hot", "jou_hot_restart", "aronu_hot_full"):
+        if name not in ("fit_a_hot", "aronu_hot_full", "jou_hot_restart"):
             continue
-        path = output / "attempts" / name / "result.json"
-        if not path.is_file() or (not info["accepted"] and name != "aronu_hot"):
+        folder = output / "attempts" / name
+        path = next((folder / fname for fname in ("result.json", "recovered_result.json") if (folder / fname).is_file()), None)
+        if path is None:
             continue
         record = read(path)
         z = np.asarray(record["result"]["grid"])
@@ -163,7 +164,9 @@ def plot(attempts, positions, measured, output):
 
 def main(output):
     positions, measured = taps()
-    folders = sorted(path for path in (output / "attempts").iterdir() if path.is_dir())
+    attempts_dir = output / "attempts"
+    names = sorted({p.name for p in attempts_dir.iterdir() if p.is_dir()} | {p.stem for p in attempts_dir.glob("*.log")})
+    folders = [attempts_dir / name for name in names]
     attempts = [summarize(folder, positions, measured) for folder in folders]
     write(output / "summary.json", dict(tap_z_m=positions, morgan_table_c2_c=measured, attempts=attempts))
     columns = list(dict.fromkeys(key for item in attempts for key in item))
