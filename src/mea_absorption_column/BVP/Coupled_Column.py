@@ -363,7 +363,8 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
 
     cells, multiplier = options["cells"], options["multiplier"]
     # Keep one axial sweep of cell centers, the interface, and the bulk.
-    phase = FilmPhase(liquid, pressure_state_capacity=len(options["grid"]) * (cells + 2))
+    surface_points = int(ti is not None and not interface_film_temperature)
+    phase = FilmPhase(liquid, pressure_state_capacity=len(options["grid"]) * (cells + 2 + surface_points))
     transport = FilmTransport(options["inputs"], phase)
     amounts = bulk[:len(liquid.component_ids)]
     concentrations = bulk[liquid.output_index["molar-density"]] * amounts / ca.sum1(amounts)

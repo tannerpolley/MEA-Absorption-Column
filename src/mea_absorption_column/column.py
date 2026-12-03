@@ -989,6 +989,17 @@ def _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, che
     if any(np.any(~np.isfinite(scale)) or np.any(scale <= 0) for scale in (state_scale, balance_scale, algebraic_scale, boundary_scale)):
         raise RuntimeError("Conserved state, balance, algebraic and boundary scales must be finite positive")
     lower, upper = _conserved_state_bounds(policy)
+    if settings.get("liquid_heat_resistance", 0.):
+        # The zero-jump guess above balances water and heat at bulk liquid T.
+        # Finite resistance couples both fluxes, total heat and surface loading.
+        from scipy.optimize import root as solve_interface
+
+        def coupled_residual(scaled_interface):
+            trial = np.r_[bulk, scaled_interface * state_scale[8:]]
+            return np.asarray(node(0., trial)[2]).ravel()[1:] / algebraic_scale[1:]
+
+        solution = solve_interface(coupled_residual, point[8:] / state_scale[8:], tol=tolerance)
+        point[8:] = solution.x * state_scale[8:]
     algebraic = np.asarray(node(0.0, point)[2]).ravel()
     initialized = bool(root.converged and np.max(abs(algebraic / algebraic_scale)) <= tolerance)
     checkpoint.update(stage="initialized", initialization={"state": point, "algebraic_residual": algebraic, "accepted": initialized},
