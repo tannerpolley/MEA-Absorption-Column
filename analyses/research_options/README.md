@@ -57,11 +57,13 @@ arguments and signature mismatches are refused. Python callers can directly use
 The result retains arrays and diagnostics; exceptions remain in `failure.json`.
 
 The copied independent method implementations are tested with an analytic DAE.
-The integrated `twelve_state_conserved` preset selects `reactive_epcsaft`,
-`equilibrium_manifold` or `enhancement_reference`, native total enthalpy,
-hydraulic pressure drop and trapezoidal, central or upwind CasADi/IPOPT.
+Column configurations default to `twelve_state_conserved` with the `trapezoidal`
+CasADi/IPOPT method. Use `numerics.method` to select `central` or `upwind`
+explicitly. The `species_film` closure requires `trapezoidal`.
+The preset defaults to `reactive_epcsaft`, `equilibrium_manifold`, native total
+enthalpy and hydraulic pressure drop.
 `numerics.solver_settings.liquid_density_source` selects `solved_state` (default)
-or `correlation`. Reduced shooting/collocation preset execution remains unavailable.
+or `correlation`.
 The earlier experiment is preserved at `archive/coupled-solver-2026-09-08`.
 Built-in eNRTL/MDEA column selections remain unavailable.
 

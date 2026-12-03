@@ -49,10 +49,9 @@ SETTING_KEYS = {"data_type", "staged_beds", "profile_pngs", "profile_csvs", "sub
 LIMITATION = (
     "Selections identify implemented paths, not a validated Cartesian product. "
     "Native derivative, chemistry and numerical compatibility checks still apply. "
-    "Legacy conserved mappings require a problem_factory owning the physics. "
-    "The twelve_state_conserved preset integrates reactive_epcsaft with native "
-    "enthalpy and hydraulic pressure drop; its methods are trapezoidal, central "
-    "and upwind CasADi/IPOPT. Reduced preset methods remain unavailable. "
+    "Conserved mappings with a problem_factory declare their own physics. "
+    "Preset configurations default to twelve_state_conserved with "
+    f"{_column_api().TWELVE_DEFAULT_METHOD} CasADi/IPOPT. "
     "eNRTL uses the seven-state numerical-Jacobian enhancement-factor column. MDEA is unavailable."
 )
 
@@ -205,7 +204,13 @@ def main(argv=None):
     parser.add_argument("--list-options", action="store_true")
     args = parser.parse_args(argv)
     if args.list_options:
-        print(json.dumps({"options": OPTIONS, "conserved_methods": ["trapezoidal", "central", "shooting", "collocation"], "conserved_physics": "Explicit thermo_model and film_model labels interpreted by problem_factory(config)", "limitations": LIMITATION}, indent=2))
+        print(json.dumps({
+            "options": OPTIONS,
+            "conserved_methods": ["trapezoidal", "central", "shooting", "collocation"],
+            "conserved_physics": "Explicit thermo_model and film_model labels interpreted by problem_factory(config)",
+            "twelve_state_methods": _column_api().TWELVE_METHODS,
+            "limitations": LIMITATION,
+        }, indent=2))
         return
     if args.config is None:
         parser.error("Provide a TOML config or --list-options")

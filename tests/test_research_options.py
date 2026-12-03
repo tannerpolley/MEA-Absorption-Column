@@ -35,6 +35,13 @@ def test_preview_does_not_execute(tmp_path, monkeypatch, capsys):
     assert json.loads(capsys.readouterr().out)["selection"]["method"] == "scipy-bvp"
 
 
+def test_cli_lists_methods_for_each_conserved_route(capsys):
+    research.main(["--list-options"])
+    choices = json.loads(capsys.readouterr().out)
+    assert choices["twelve_state_methods"] == ["trapezoidal", "central", "upwind"]
+    assert choices["conserved_methods"] == ["trapezoidal", "central", "shooting", "collocation"]
+
+
 def test_execution_forwards_and_retains_settings(tmp_path, monkeypatch):
     received = []
     Settings = make_dataclass("Settings", [(key, object) for key in ("methods", "thermo_models", "output_dir", "solver_settings")])

@@ -31,12 +31,12 @@ def test_new_preset_is_immutable_and_does_not_mutate_request():
         config.preset = "changed"
 
 
-def test_twelve_state_resolves_its_declared_native_dependencies():
+def test_default_column_resolves_twelve_state_trapezoidal_with_native_dependencies():
     config = resolve_column_config({
-        "preset": "twelve_state_conserved",
         "case": {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"},
-        "numerics": {"method": "trapezoidal", "nodes": 11},
     })
+    assert config.preset == "twelve_state_conserved"
+    assert config.numerics.method == "trapezoidal"
     assert config.model.layout == "twelve_conserved"
     assert config.dependencies.mobility_law == "harmonic_mean_onsager_v1"
     assert config.dependencies.references[-1].endswith("MEA_greenfield_exploratory/ideal-gas-thermochemistry.json")
@@ -86,17 +86,16 @@ def test_twelve_state_selects_only_implemented_film_closures():
 
 
 @pytest.mark.parametrize("method", ["shooting", "collocation"])
-def test_twelve_state_reduced_methods_remain_explicitly_unavailable(method):
-    config = resolve_column_config({
-        "preset": "twelve_state_conserved",
-        "case": {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"},
-        "numerics": {"method": method},
-    })
-    with pytest.raises(CapabilityRefusal, match="reduced-method controls have not been migrated"):
-        column_runner._run_conserved_column_in_process(config, {})
+def test_twelve_state_rejects_reduced_methods_during_resolution(method):
+    with pytest.raises(ConfigurationError, match=f"Unsupported twelve-state method: {method!r}"):
+        resolve_column_config({
+            "preset": "twelve_state_conserved",
+            "case": {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"},
+            "numerics": {"method": method},
+        })
 
 
-def test_twelve_state_run_column_retains_conserved_execution(monkeypatch):
+def test_default_run_column_retains_conserved_execution(monkeypatch):
     monkeypatch.setattr(column_runner, "execute_conserved_column", lambda config: {
         "resolved_inputs": {"case_id": "3C"}, "engine": {}, "assets": {}, "capabilities": {},
         "layout": {"states": 12, "conserved_balances": 7, "algebraic_equations": 5,
@@ -108,9 +107,10 @@ def test_twelve_state_run_column_retains_conserved_execution(monkeypatch):
         "initial_profile": [[1]], "native_calls": {"liquid_value_A1": {"started": 1}},
     })
     result = run_column({
-        "preset": "twelve_state_conserved",
         "case": {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"},
     })
+    assert result["preset"] == "twelve_state_conserved"
+    assert result["solver"]["method"] == "trapezoidal"
     assert result["execution"]["status"] == "completed"
     assert result["assembly"] == {
         "states": 12,
@@ -743,6 +743,8 @@ def test_run_column_retains_legacy_and_acceptance_outcomes(tmp_path, monkeypatch
         "case": {"source": "C_cases_data", "id": "3C"},
         "execution": {"output_dir": str(tmp_path / "attempt")},
     })
+    assert result["preset"] == "seven_state_legacy"
+    assert result["solver"]["method"] == "single"
     assert result["execution"]["status"] == "completed"
     assert result["legacy_outcome"] == {"success": True, "message": "solver terminated"}
     assert result["numerical_acceptance"] == "not_evaluated"

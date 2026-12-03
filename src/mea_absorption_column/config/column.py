@@ -20,6 +20,8 @@ from urllib.parse import unquote, urlparse
 SCHEMA_VERSION = 1
 SEVEN_PRESET = "seven_state_legacy"
 TWELVE_PRESET = "twelve_state_conserved"
+TWELVE_DEFAULT_METHOD = "trapezoidal"
+TWELVE_METHODS = ("trapezoidal", "central", "upwind")
 ENRTL_PRESETS = {"enrtl_zhang2011": "zhang_que_chen_2011", "enrtl_local6": "local_6param_packet_v1"}
 _ROOT = Path(__file__).resolve().parents[3]
 _REACTIVE_DATASET = "src/mea_absorption_column/data/epcsaft_datasets/MEA_greenfield_exploratory"
@@ -503,21 +505,15 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
     """Resolve only the settings consumed by the native conserved methods."""
     values = dict(request)
     settings = values.pop("solver_settings", values.pop("settings", {}))
-    method = values.pop("method", "trapezoidal")
+    method = values.pop("method", TWELVE_DEFAULT_METHOD)
     direct_nodes = values.pop("nodes", None)
     if values:
         raise ConfigurationError(f"Unknown numerics keys: {sorted(values)}")
-    if method not in {"trapezoidal", "central", "upwind", "shooting", "collocation"}:
+    if method not in TWELVE_METHODS:
         raise ConfigurationError(f"Unsupported twelve-state method: {method!r}")
     if not isinstance(settings, Mapping):
         raise ConfigurationError("numerics.solver_settings must be a table/mapping")
-    defaults = {
-        "trapezoidal": {"nodes": 11, "quadrature_points": 9, "tolerance": 1.0e-7, "max_iterations": 20},
-        "central": {"nodes": 11, "quadrature_points": 9, "tolerance": 1.0e-7, "max_iterations": 20},
-        "upwind": {"nodes": 11, "quadrature_points": 9, "tolerance": 1.0e-7, "max_iterations": 20},
-        "shooting": {"nodes": 11, "quadrature_points": 9, "tolerance": 1.0e-7, "boundary_tolerance": 1.0e-7, "max_nodes": 100},
-        "collocation": {"nodes": 11, "quadrature_points": 9, "tolerance": 1.0e-7, "boundary_tolerance": 1.0e-7, "max_nodes": 100},
-    }[method]
+    defaults = {"nodes": 11, "quadrature_points": 9, "tolerance": 1.0e-7, "max_iterations": 20}
     settings = dict(settings)
     homotopy = {"source_homotopy_initial_step", "source_homotopy_min_step"}
     configured_homotopy = homotopy & set(settings)
@@ -536,7 +532,7 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
         raise ConfigurationError(f"Unknown or irrelevant conserved solver settings: {sorted(unknown)}")
     resolved = dict(defaults)
     resolved.update(settings)
-    integer_keys = {"nodes", "quadrature_points", "max_iterations", "max_nodes", "reactive_max_loading_steps", "film_cells"}
+    integer_keys = {"nodes", "quadrature_points", "max_iterations", "reactive_max_loading_steps", "film_cells"}
     for key, value in resolved.items():
         if key == "film_gondal_enabled":
             if not isinstance(value, bool):
@@ -678,7 +674,7 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
         raise ConfigurationError(f"Unknown column configuration keys: {sorted(unknown)}")
     if request.get("schema_version", SCHEMA_VERSION) != SCHEMA_VERSION:
         raise ConfigurationError(f"Unsupported schema_version: {request.get('schema_version')!r}")
-    preset = request.get("preset", SEVEN_PRESET)
+    preset = request.get("preset", TWELVE_PRESET)
     if preset not in {SEVEN_PRESET, TWELVE_PRESET}:
         raise ConfigurationError(f"Unknown absorber preset: {preset!r}")
     case_values = dict(_section(request, "case"))
@@ -709,7 +705,8 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
                                    thermal_reference=str(solvent.paths["calorics"]),
                                    references=(str(solvent.paths["gas_parameters"]), str(solvent.paths["calorics"])))
     numerics_request = _section(request, "numerics")
-    check_enrtl_options(model_values.get("thermo_model"), numerics_request.get("method", "single"),
+    default_method = TWELVE_DEFAULT_METHOD if preset == TWELVE_PRESET else "single"
+    check_enrtl_options(model_values.get("thermo_model"), numerics_request.get("method", default_method),
                         numerics_request.get("solver_settings", numerics_request.get("settings", {})),
                         conserved=preset == TWELVE_PRESET,
                         film=model_values.get("film_model", "enhancement_factor"))
