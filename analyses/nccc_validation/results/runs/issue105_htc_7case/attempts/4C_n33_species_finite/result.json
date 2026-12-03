@@ -1,0 +1,78 @@
+{
+  "status": "Solve_Succeeded",
+  "iterations": 7,
+  "failure": null,
+  "scaled_residual_inf": 2.795892944839753e-08,
+  "scaled_bound_violation_inf": 0.0,
+  "case": "4C",
+  "nodes": 33,
+  "film": "species",
+  "arm": "finite",
+  "wall_s": 114.856910298,
+  "solver_accepted": true,
+  "accepted": true,
+  "observed_capture_pct": 88.9,
+  "capture_pct": 91.63577217149982,
+  "peak_liquid_c": 78.18335820659848,
+  "peak_liquid_m": 4.666710699058806,
+  "peak_gas_c": 78.18218882540515,
+  "peak_gas_m": 4.903179852490936,
+  "water_zero_m": [
+    4.85610615913207
+  ],
+  "tap_positions_m": [
+    0.0,
+    1.1999999999999997,
+    2.4000000000000004,
+    3.5999999999999996,
+    4.800000000000001
+  ],
+  "liquid_tap_c": [
+    54.075394637288696,
+    69.5804249230892,
+    74.85395928361419,
+    77.3259779706296,
+    78.10200720558669
+  ],
+  "gas_tap_c": [
+    43.30000000000001,
+    68.22483750611644,
+    74.22644816408462,
+    77.04098990707422,
+    78.16031961700219
+  ],
+  "observed_tap_c": [
+    59.1,
+    58.7,
+    68.7,
+    71.0,
+    70.5
+  ],
+  "liquid_rmse_k": 7.474088991456173,
+  "gas_rmse_k": 9.654824851029018,
+  "capture_error_pp": 2.7357721714998178,
+  "co2_gap_mol_s": 0.0,
+  "water_gap_mol_s": 5.773159728050814e-15,
+  "wall_heat_kw": 0.0,
+  "energy_gap_w": 8.149072527885437e-09,
+  "interface_defect_w_m2": 2.7910118660656735e-11,
+  "ti_minus_tl_min_k": -4.000387333833885,
+  "ti_minus_tl_max_k": 8.237881026763944,
+  "k_min": 0.4619354408683701,
+  "k_max": 0.4894258078697911,
+  "hl_min": 705.6039906993575,
+  "hl_max": 836.4523745307399,
+  "co2_heat_kw": 109.81140895734559,
+  "condensation_kw": 193.67996613382903,
+  "evaporation_kw": -234.6738225317612,
+  "film_element_scaled": 2.234402251681781e-09,
+  "film_elements_mol_m2_s": [
+    4.557083167853332e-10,
+    1.315643850807735e-09,
+    1.8732219521735462e-10,
+    3.516442907258027e-10
+  ],
+  "film_charge_scaled": 1.3409073861991358e-15,
+  "film_accepted": true,
+  "max_scaled_column_drift": 5.3740497488177104e-14
+}

@@ -530,6 +530,7 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
     override_keys = {"reactive_loading_anchor", "reactive_max_log_loading_step", "reactive_max_loading_steps", "end_clustering", "liquid_density_source"}
     override_keys.update({"liquid_viscosity_multiplier", "liquid_co2_diffusivity_multiplier", "liquid_co2_transfer_multiplier"})
     override_keys.update({"film_cells", "film_rate_multiplier", "film_mobility_power", "film_gondal_enabled"})
+    override_keys.update({"liquid_heat_resistance", "liquid_heat_film_temperature"})
     unknown = set(settings) - set(defaults) - override_keys - homotopy
     if unknown:
         raise ConfigurationError(f"Unknown or irrelevant conserved solver settings: {sorted(unknown)}")
@@ -543,6 +544,12 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
         elif key == "film_mobility_power":
             if isinstance(value, bool) or value not in (-1, 0, 1):
                 raise ConfigurationError("film_mobility_power must be -1, 0 or 1")
+        elif key == "liquid_heat_resistance":
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+                raise ConfigurationError("liquid_heat_resistance must be finite and nonnegative")
+        elif key == "liquid_heat_film_temperature":
+            if value not in ("bulk", "interface"):
+                raise ConfigurationError("liquid_heat_film_temperature must be bulk or interface")
         elif key == "liquid_density_source":
             if value not in ("solved_state", "correlation"):
                 raise ConfigurationError("liquid_density_source must be solved_state or correlation")
@@ -831,6 +838,15 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             raise ConfigurationError('Declared continuation/initialization policy cannot be overridden')
     if preset == TWELVE_PRESET:
         supplied = numerics.as_dict()["solver_settings"]
+        if supplied.get("liquid_heat_resistance", 0) and (
+            film_model not in ("finite_rate_film", "species_film") or mathematical or design
+            or (solvent and solvent.species[1] != "monoethanolamine")
+        ):
+            raise ConfigurationError("Finite liquid heat resistance requires the native aqueous MEA film")
+        if supplied.get("liquid_heat_film_temperature") == "interface" and (
+            film_model != "species_film" or not supplied.get("liquid_heat_resistance")
+        ):
+            raise ConfigurationError("Interface film properties require species film and finite heat resistance")
         film_keys = {k for k in supplied if k.startswith("film_")}
         if film_model == "species_film":
             if (numerics.method != "trapezoidal" or design or dependencies.mobility_law

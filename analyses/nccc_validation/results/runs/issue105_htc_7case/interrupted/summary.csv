@@ -1,0 +1,27 @@
+attempt,shell_exit,status,scaled_residual,interface_w_m2,cause
+1C_n33_species_finite,0,,,,Conserved execution worker exceeded its wall limit
+2C_n33_species_finite,0,User_Requested_Stop,2.6012594252072394,2449.4002974315736,Solver termination or original residual/bound checks failed
+3C_n33_species_finite,0,User_Requested_Stop,2.8073411794155887,1921.8304195104283,Solver termination or original residual/bound checks failed
+4C_n33_species_finite,0,User_Requested_Stop,3.059488531205253,1504.4563426265995,Solver termination or original residual/bound checks failed
+5C_n33_species_finite,0,User_Requested_Stop,1.8112273610591834,1160.6090639602135,Solver termination or original residual/bound checks failed
+6C_baseline_before_relocating,1,,,,"Species film seed must be a matched, accepted reduced-film profile"
+6C_n65_species_baseline,124,,,,Wall limit during solver execution
+6C_n65_species_finite,124,,,,Wall limit during solver execution
+7C_n33_reduced_absorption,1,,,,Prerequisite result missing: 7C_n33_reduced_finite/result.json
+7C_n33_reduced_ambient,124,,,,Wall limit during solver execution
+7C_n33_reduced_area_half,1,,,,Prerequisite result missing: 7C_n33_reduced_finite/result.json
+7C_n33_reduced_cool,1,,,,Prerequisite result missing: 7C_n33_reduced_finite/result.json
+7C_n33_reduced_finite,1,,,,Prerequisite result missing: 7C_n33_reduced_ambient/result.json
+7C_n33_reduced_hg_half,1,,,,Prerequisite result missing: 7C_n33_reduced_finite/result.json
+7C_n33_reduced_hl_double,1,,,,Prerequisite result missing: 7C_n33_reduced_finite/result.json
+7C_n33_reduced_hl_half,1,,,,Prerequisite result missing: 7C_n33_reduced_finite/result.json
+7C_n33_reduced_wall,1,,,,Prerequisite result missing: 7C_n33_reduced_finite/result.json
+7C_n33_species_ambient,124,,1.351584629363062,,Wall limit during solver execution
+7C_n33_species_finite,1,,,,Prerequisite result missing: 7C_n33_species_ambient/result.json
+7C_n65_reduced_ambient,124,,,,Wall limit during solver execution
+7C_n65_species_ambient,124,,,,Wall limit during solver execution
+7C_n65_species_cool,1,,,,Prerequisite result missing: 7C_n65_species_finite/result.json
+7C_n65_species_film_ti,1,,,,Prerequisite result missing: 7C_n65_species_finite/result.json
+7C_n65_species_finite,1,,,,Prerequisite result missing: 7C_n65_species_ambient/result.json
+7C_n65_species_cool_hot_flux,-15,Stopped by investigator,139073.45056215298,,Cold tap temperatures with hot film and mass profiles; native EOS trial composition had nonfinite mole fractions. The scaled residual rose above 1e5.
+7C_n65_species_cool_area_jump,-15,Stopped after divergent trials,1119574.4756018259,,Restoring full area in one step from the balanced half-area species endpoint produced nonfinite trial residuals and a scaled defect above 1e6.

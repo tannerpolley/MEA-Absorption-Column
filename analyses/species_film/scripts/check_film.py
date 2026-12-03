@@ -78,11 +78,12 @@ def reaction_off(cases, log):
     # added or removed. No speciation equations are solved for these states.
     x = bulk.concentrations / bulk.concentrations.sum()
     endpoints = []
+    property_at_point = phase.property_callback(1)
     for sign in (-1, 1):
         composition = x.copy()
         composition[0] *= 1 + sign * 1e-3
         composition /= composition.sum()
-        properties = np.asarray(phase.actions(np.r_[case["tp"], composition], ())).ravel()
+        properties = np.asarray(property_at_point(np.r_[case["tp"], composition])).ravel()
         endpoints.append([composition[0] * properties[-1], np.exp(properties[0])])
     delta_c, delta_a = np.subtract(*endpoints[::-1])
     henry = delta_a / delta_c * phase.liquid._gas_constant * case["tp"][0]

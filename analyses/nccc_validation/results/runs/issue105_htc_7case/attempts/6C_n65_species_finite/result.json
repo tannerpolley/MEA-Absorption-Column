@@ -1,0 +1,78 @@
+{
+  "status": "Solve_Succeeded",
+  "iterations": 6,
+  "failure": null,
+  "scaled_residual_inf": 9.871780880615378e-09,
+  "scaled_bound_violation_inf": 0.0,
+  "case": "6C",
+  "nodes": 65,
+  "film": "species",
+  "arm": "finite",
+  "wall_s": 211.33130080800038,
+  "solver_accepted": true,
+  "accepted": true,
+  "observed_capture_pct": 60.2,
+  "capture_pct": 73.993831127051,
+  "peak_liquid_c": 69.2820110869933,
+  "peak_liquid_m": 4.7870979134773,
+  "peak_gas_c": 69.3225609660766,
+  "peak_gas_m": 5.014676864541055,
+  "water_zero_m": [
+    4.976015023814921
+  ],
+  "tap_positions_m": [
+    0.0,
+    1.1999999999999997,
+    2.4000000000000004,
+    3.5999999999999996,
+    4.800000000000001
+  ],
+  "liquid_tap_c": [
+    49.25034352481464,
+    59.45888763595741,
+    64.38214175691076,
+    67.60729315845202,
+    69.27265999821856
+  ],
+  "gas_tap_c": [
+    43.39999999999998,
+    58.18421323996165,
+    63.61838142675265,
+    67.09979651248693,
+    69.23440495544463
+  ],
+  "observed_tap_c": [
+    52.4,
+    52.8,
+    58.0,
+    63.4,
+    62.6
+  ],
+  "liquid_rmse_k": 5.607469322934736,
+  "gas_rmse_k": 6.312840650871787,
+  "capture_error_pp": 13.793831127050993,
+  "co2_gap_mol_s": 0.0,
+  "water_gap_mol_s": 4.440892098500626e-16,
+  "wall_heat_kw": 0.0,
+  "energy_gap_w": -1.3271346688270569e-08,
+  "interface_defect_w_m2": 2.8990143619012088e-11,
+  "ti_minus_tl_min_k": -2.2392439593290305,
+  "ti_minus_tl_max_k": 7.741220955175947,
+  "k_min": 0.4708994980991393,
+  "k_max": 0.4865417098753509,
+  "hl_min": 715.6625504067702,
+  "hl_max": 836.7674622841749,
+  "co2_heat_kw": 113.78609069772443,
+  "condensation_kw": 160.15130859874492,
+  "evaporation_kw": -226.14837112003087,
+  "film_element_scaled": 2.7785079377123663e-09,
+  "film_elements_mol_m2_s": [
+    6.007975180723213e-10,
+    1.7572367762286323e-09,
+    2.5082260324705424e-10,
+    4.498665016894332e-10
+  ],
+  "film_charge_scaled": 2.1903981551680407e-13,
+  "film_accepted": true,
+  "max_scaled_column_drift": 8.994267488359353e-13
+}

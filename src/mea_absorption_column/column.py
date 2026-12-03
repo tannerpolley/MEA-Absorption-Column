@@ -478,7 +478,7 @@ def _dependency_path(value: str) -> Path:
     return path if path.is_absolute() else _ROOT / path
 
 
-def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str, Any], *, finite_rate_multiplier=1.):
+def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str, Any], *, finite_rate_multiplier=1., conductivity_law=None):
     """Build the native twelve-state graph and retain every callback owner."""
     import casadi as ca
 
@@ -578,6 +578,9 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         liquid_co2_diffusivity_multiplier=settings.get("liquid_co2_diffusivity_multiplier", 1.),
         liquid_co2_transfer_multiplier=settings.get("liquid_co2_transfer_multiplier", 1.),
         species_film_options=species_options,
+        liquid_heat_resistance=settings.get("liquid_heat_resistance", 0.),
+        interface_film_temperature=settings.get("liquid_heat_film_temperature", "bulk") == "interface",
+        conductivity_law=conductivity_law,
         co2_model={
             "equilibrium_manifold": "reactive_film",
             "enhancement_reference": "enhancement_reference",
@@ -861,6 +864,16 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
         raise ConfigurationError("Retained profile source solver settings are incomplete")
     current_settings = current_config["numerics"]["solver_settings"]
     seed_overrides = ("nodes", "end_clustering", "max_iterations")
+    optional_defaults = {"liquid_heat_resistance": 0.0, "liquid_heat_film_temperature": "bulk"}
+    def normalize_settings(values):
+        out = {}
+        for k, v in values.items():
+            if k in seed_overrides:
+                continue
+            if k in optional_defaults and v == optional_defaults[k]:
+                continue
+            out[k] = float(v) if k == "liquid_heat_resistance" else v
+        return out
     source_root = (source.get("source_identity") or {}).get("repository_root")
     def checkout_relative(value, root):
         if isinstance(value, Mapping):
@@ -882,8 +895,7 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
         and source_config.get("model") == current_config["model"]
         and checkout_relative(source_config.get("dependencies"), source_root) == checkout_relative(current_config["dependencies"], current_root)
         and source.get("config_sha256") == source_config.get("resolved_config_sha256")
-        and {k: v for k, v in source_settings.items() if k not in seed_overrides}
-        == {k: v for k, v in current_settings.items() if k not in seed_overrides}
+        and normalize_settings(source_settings) == normalize_settings(current_settings)
         and source_inputs.get("case_id") == current_inputs.get("case_id")
         and source_inputs.get("physical_input_sha256") == current_inputs.get("physical_input_sha256")
         and source_inputs.get("parameters") == current_inputs.get("parameters")
@@ -1001,6 +1013,17 @@ def _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, che
     if any(np.any(~np.isfinite(scale)) or np.any(scale <= 0) for scale in (state_scale, balance_scale, algebraic_scale, boundary_scale)):
         raise RuntimeError("Conserved state, balance, algebraic and boundary scales must be finite positive")
     lower, upper = _conserved_state_bounds(policy)
+    if settings.get("liquid_heat_resistance", 0.):
+        # The zero-jump guess above balances water and heat at bulk liquid T.
+        # Finite resistance couples both fluxes, total heat and surface loading.
+        from scipy.optimize import root as solve_interface
+
+        def coupled_residual(scaled_interface):
+            trial = np.r_[bulk, scaled_interface * state_scale[8:]]
+            return np.asarray(node(0., trial)[2]).ravel()[1:] / algebraic_scale[1:]
+
+        solution = solve_interface(coupled_residual, point[8:] / state_scale[8:], tol=tolerance)
+        point[8:] = solution.x * state_scale[8:]
     algebraic = np.asarray(node(0.0, point)[2]).ravel()
     initialized = bool(root.converged and np.max(abs(algebraic / algebraic_scale)) <= tolerance)
     checkpoint.update(stage="initialized", initialization={"state": point, "algebraic_residual": algebraic, "accepted": initialized},

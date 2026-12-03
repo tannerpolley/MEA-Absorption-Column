@@ -1,0 +1,78 @@
+{
+  "status": "Solve_Succeeded",
+  "iterations": 7,
+  "failure": null,
+  "scaled_residual_inf": 6.151420848638078e-08,
+  "scaled_bound_violation_inf": 0.0,
+  "case": "3C",
+  "nodes": 33,
+  "film": "species",
+  "arm": "finite",
+  "wall_s": 117.13654179800142,
+  "solver_accepted": true,
+  "accepted": true,
+  "observed_capture_pct": 89.5,
+  "capture_pct": 90.36543060233626,
+  "peak_liquid_c": 75.66001250131222,
+  "peak_liquid_m": 4.666710699058806,
+  "peak_gas_c": 75.66290822789739,
+  "peak_gas_m": 4.903179852490936,
+  "water_zero_m": [
+    4.782303260605099
+  ],
+  "tap_positions_m": [
+    0.0,
+    1.1999999999999997,
+    2.4000000000000004,
+    3.5999999999999996,
+    4.800000000000001
+  ],
+  "liquid_tap_c": [
+    53.142939887693615,
+    67.30489195720321,
+    72.37299041774082,
+    74.8426965705388,
+    75.50228704594889
+  ],
+  "gas_tap_c": [
+    43.60000000000002,
+    65.9124560707807,
+    71.71718734422285,
+    74.52696732937716,
+    75.6596947509774
+  ],
+  "observed_tap_c": [
+    57.0,
+    60.8,
+    68.7,
+    73.7,
+    74.9
+  ],
+  "liquid_rmse_k": 3.8039425818928145,
+  "gas_rmse_k": 6.573608409759745,
+  "capture_error_pp": 0.8654306023362608,
+  "co2_gap_mol_s": -2.220446049250313e-16,
+  "water_gap_mol_s": -2.886579864025407e-15,
+  "wall_heat_kw": 0.0,
+  "energy_gap_w": 5.471520125865936e-09,
+  "interface_defect_w_m2": 3.54702933691442e-11,
+  "ti_minus_tl_min_k": -3.722524602025942,
+  "ti_minus_tl_max_k": 7.844994789790746,
+  "k_min": 0.4619287254837546,
+  "k_max": 0.4887538285820439,
+  "hl_min": 754.9522081927684,
+  "hl_max": 884.4256461765324,
+  "co2_heat_kw": 125.82745165484148,
+  "condensation_kw": 215.2530933852344,
+  "evaporation_kw": -265.67243645398054,
+  "film_element_scaled": 3.473134324336458e-08,
+  "film_elements_mol_m2_s": [
+    7.81171164213057e-09,
+    2.316233814816937e-08,
+    3.303394885867568e-09,
+    5.732525602646088e-09
+  ],
+  "film_charge_scaled": 1.828106828103611e-15,
+  "film_accepted": true,
+  "max_scaled_column_drift": 5.872186353471082e-14
+}

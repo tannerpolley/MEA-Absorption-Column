@@ -1,0 +1,38 @@
+7C_n33_reduced_ambient 124
+7C_n65_reduced_ambient 124
+7C_n65_species_ambient 124
+7C_n33_species_ambient 124
+7C_n33_reduced_finite 1
+7C_n65_species_finite 1
+7C_n33_species_finite 1
+7C_n65_species_baseline 0
+6C_n65_species_finite 124
+6C_n65_species_baseline 124
+1C_n33_species_baseline 0
+1C_n33_species_finite 0
+2C_n33_species_baseline 0
+2C_n33_species_finite 0
+3C_n33_species_baseline 0
+3C_n33_species_finite 0
+4C_n33_species_baseline 0
+4C_n33_species_finite 0
+5C_n33_species_baseline 0
+5C_n33_species_finite 0
+7C_n65_species_cool 1
+7C_n33_reduced_cool 1
+7C_n65_species_film_ti 1
+7C_n33_reduced_hl_half 1
+7C_n33_reduced_hl_double 1
+7C_n33_reduced_wall 1
+7C_n33_reduced_hg_half 1
+7C_n33_reduced_area_half 1
+7C_n33_reduced_absorption 1
+{
+  "baseline": {
+    "cases": 6,
+    "taps": 30,
+    "capture_mae_pp": 1.8155477497570918,
+    "liquid_rmse_k": 9.590422388520357,
+    "gas_rmse_k": 10.855074687805407
+  }
+}

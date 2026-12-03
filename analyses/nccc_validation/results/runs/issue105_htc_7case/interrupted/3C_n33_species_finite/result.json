@@ -1,0 +1,78 @@
+{
+  "status": "User_Requested_Stop",
+  "iterations": 19,
+  "failure": "Solver termination or original residual/bound checks failed",
+  "scaled_residual_inf": 2.8073411794155887,
+  "scaled_bound_violation_inf": 0.0,
+  "case": "3C",
+  "nodes": 33,
+  "film": "species",
+  "arm": "finite",
+  "wall_s": 860.4936836870002,
+  "solver_accepted": false,
+  "accepted": false,
+  "observed_capture_pct": 89.5,
+  "capture_pct": 88.61772970227683,
+  "peak_liquid_c": 76.80107878738454,
+  "peak_liquid_m": 5.319031360088211,
+  "peak_gas_c": 76.86433106250621,
+  "peak_gas_m": 5.4944088369076365,
+  "water_zero_m": [
+    5.498431797680622
+  ],
+  "tap_positions_m": [
+    0.0,
+    1.1999999999999997,
+    2.4000000000000004,
+    3.5999999999999996,
+    4.800000000000001
+  ],
+  "liquid_tap_c": [
+    51.489329349849186,
+    67.99725320584082,
+    73.01645919812677,
+    75.49875326381675,
+    76.64898815007035
+  ],
+  "gas_tap_c": [
+    43.60000000000002,
+    67.35482381454386,
+    72.70681669096695,
+    75.34403501315217,
+    76.5885150857082
+  ],
+  "observed_tap_c": [
+    57.0,
+    60.8,
+    68.7,
+    73.7,
+    74.9
+  ],
+  "liquid_rmse_k": 4.628050077207261,
+  "gas_rmse_k": 6.987620904912579,
+  "capture_error_pp": -0.8822702977231671,
+  "co2_gap_mol_s": 0.0,
+  "water_gap_mol_s": -1.5543122344752192e-15,
+  "wall_heat_kw": 0.0,
+  "energy_gap_w": -0.006274770712479949,
+  "interface_defect_w_m2": 1921.8304195104283,
+  "ti_minus_tl_min_k": -5.793715447419231,
+  "ti_minus_tl_max_k": 20.253447391911834,
+  "k_min": 0.4619287254837546,
+  "k_max": 0.4888722897696068,
+  "hl_min": 749.883185846185,
+  "hl_max": 890.9908835680588,
+  "co2_heat_kw": 123.54786857990463,
+  "condensation_kw": 229.82802702217063,
+  "evaporation_kw": -290.2159431729291,
+  "film_element_scaled": 2.856628551162631e-06,
+  "film_elements_mol_m2_s": [
+    5.080950772461817e-07,
+    1.458779461477322e-06,
+    2.0605653081777822e-07,
+    4.0621243492522385e-07
+  ],
+  "film_charge_scaled": 2.2705538291419173e-07,
+  "film_accepted": false,
+  "max_scaled_column_drift": 3.725455074286585e-07
+}

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-deb7ee18-2fa6b383601dd3f7/analyses/nccc_validation/results/runs/issue105_htc_7case/solve.py", line 261, in <module>
+    solve(case, int(nodes), film, arm, HERE/"attempts"/label(case,nodes,film,arm))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-deb7ee18-2fa6b383601dd3f7/analyses/nccc_validation/results/runs/issue105_htc_7case/solve.py", line 131, in solve
+    seed = previous(case, nodes, film, "finite")
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-deb7ee18-2fa6b383601dd3f7/analyses/nccc_validation/results/runs/issue105_htc_7case/solve.py", line 45, in previous
+    if not json.loads((folder / "result.json").read_text())["accepted"]:
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/tnnrpolley21/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tnnrpolley21/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/tnnrpolley21/.local/share/uv/python/cpython-3.13.13-linux-x86_64-gnu/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-deb7ee18-2fa6b383601dd3f7/analyses/nccc_validation/results/runs/issue105_htc_7case/attempts/7C_n33_reduced_finite/result.json'
+exit_code=1
