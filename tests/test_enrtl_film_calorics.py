@@ -184,7 +184,11 @@ def test_recover_certify_enforces_enrtl_wheel_identity(monkeypatch, tmp_path):
     source = Path('analyses/enrtl_comparison/results/runs/issue115_species_film/previous_attempts/2C_zhang_33_seed_1796259919890485340/attempt.json')
     assert source.exists()
     record = json.loads(source.read_text())
+    root = str(Path.cwd().resolve())
+    old_root = str(Path(record['config']['dependencies']['dataset']).parents[4])
+    record = json.loads(json.dumps(record).replace(old_root, root))
     request = copy.deepcopy(record['config'])
+    request.pop('resolved_config_sha256', None)
     bad = copy.deepcopy(record)
     bad['enrtl_wheel_sha256'] = '0' * 64
     with pytest.raises(ValueError, match='eNRTL wheel identity differs'):
