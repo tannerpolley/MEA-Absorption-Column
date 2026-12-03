@@ -157,10 +157,9 @@ class EnrtlColumnPhase:
     kind = 'liquid'
     name = 'enrtl_column_liquid'
     charges = CHARGES
-    co2_input = 2
+    canonical_feeds = ('carbon-dioxide', 'monoethanolamine', 'water')
     component_ids = ('carbon-dioxide', 'monoethanolamine', 'water', 'protonated-monoethanolamine',
                      'carbamate-anion', 'bicarbonate-anion')
-    feed_ids = component_ids[:3]
     components = dict(zip(('co2', 'amine:monoethanolamine', 'water'), COMPONENTS, strict=True))
 
     def __init__(self, preset, solvent, thermal_reference):
@@ -173,7 +172,13 @@ class EnrtlColumnPhase:
 
         self.evaluator = EnrtlLiquid(preset)
         self.roles = solvent.roles
-        self.feed_index = {name:i for i, name in enumerate(self.feed_ids)}
+        self.feed_ids = tuple(solvent.feeds)
+        if len(self.feed_ids) != 3 or set(self.feed_ids) != set(self.canonical_feeds):
+            raise ValueError(f"Six-species eNRTL requires apparent feeds {self.canonical_feeds}, got {self.feed_ids}")
+        self.feed_index = {name: i for i, name in enumerate(self.feed_ids)}
+        self.co2_input = 2 + self.feed_index['carbon-dioxide']
+        self._to_wheel = tuple(self.feed_index[name] for name in self.canonical_feeds)
+        self._from_wheel_cols = [0, 1] + [2 + self.canonical_feeds.index(name) for name in self.feed_ids]
         self.molar_masses = formula_masses(solvent.thermo, self.component_ids, solvent.mapping)
         self.output_ids = tuple('amount:'+name for name in self.component_ids) + (
             'fugacity:carbon-dioxide', 'fugacity:water', 'molar-density', 'total-enthalpy')
@@ -182,9 +187,14 @@ class EnrtlColumnPhase:
         self.solve = lru_cache(maxsize=4096)(self._amounts)
         self.calorics = VleCalorics(self.evaluator)
         refs = json.loads(thermal_reference.read_text())['components']
-        self.formation = np.array([refs['carbon-dioxide']['formation_enthalpy_j_per_mol'], 0.,
-                                   refs['water']['formation_enthalpy_j_per_mol']])
-        self.r1, self.r5 = [row['correlation'] for row in solvent.reactions['reactions'] if row['name'] in ('R1','R5')]
+        self.formation = np.array([
+            refs[name]['formation_enthalpy_j_per_mol'] if name in ('carbon-dioxide', 'water') else 0.
+            for name in self.feed_ids
+        ])
+        reactions_by_name = {row['name']: row['correlation'] for row in solvent.reactions['reactions']}
+        if 'R1' not in reactions_by_name or 'R5' not in reactions_by_name:
+            raise KeyError("Six-species eNRTL hydroxide closure requires named reactions R1 and R5")
+        self.r1, self.r5 = reactions_by_name['R1'], reactions_by_name['R5']
         self._amount_callback = ActionCallback('enrtl_amounts', self, tuple(range(6)))
         self._enthalpy_callback = ActionCallback('enrtl_enthalpy', self, (6,))
         u = ca.MX.sym('bulk_inputs', 5)
@@ -199,35 +209,47 @@ class EnrtlColumnPhase:
     def __call__(self, inputs):
         return self._properties.call([inputs], True, False)[0]
 
+    def _wheel_feed(self, feed):
+        return tuple(feed[i] for i in self._to_wheel)
+
     def flow(self, co2, water, fixed):
         import casadi as ca
-        return ca.vertcat(co2, fixed[1], water)
+        by_name = {
+            'carbon-dioxide': co2,
+            'water': water,
+            'monoethanolamine': fixed[self.feed_index['monoethanolamine']],
+        }
+        return ca.vertcat(*[by_name[name] for name in self.feed_ids])
 
     def _amounts(self, inputs):
         t, _, *feed = inputs
-        state = self.evaluator.solve(t, tuple(feed))
-        return np.array([state.true_amounts[name] * sum(feed) for name in SPECIES])
+        wheel_feed = self._wheel_feed(feed)
+        state = self.evaluator.solve(t, wheel_feed)
+        return np.array([state.true_amounts[name] * sum(wheel_feed) for name in SPECIES])
 
     def actions(self, inputs, observables, directions=()):
         u = tuple(np.asarray(inputs).ravel())
         if directions:
             return self.first_actions(u, observables, directions).ravel()
         if observables == (6,):
-            return [self.calorics.enthalpy(u[0], u[2:], 0.)]
+            return [self.calorics.enthalpy(u[0], self._wheel_feed(u[2:]), 0.)]
         return self.solve(u)
 
     def first_actions(self, inputs, observables, indices):
         u = np.asarray(inputs).ravel()
         if observables == (6,):
-            h, cp, carbon, water = self.calorics.properties(u[0], tuple(u[2:]), 0.)
-            mea = (h - carbon*u[2] - water*u[4])/u[3]
-            return np.array([[cp, 0., carbon, mea, water]])[:,list(indices)]
+            wf = self._wheel_feed(u[2:])
+            h, cp, carbon, water = self.calorics.properties(u[0], wf, 0.)
+            mea = (h - carbon*wf[0] - water*wf[2])/wf[1]
+            partials = {'carbon-dioxide': carbon, 'monoethanolamine': mea, 'water': water}
+            row = [cp, 0., *[partials[name] for name in self.feed_ids]]
+            return np.array([row])[:, list(indices)]
         kp, _ = self.evaluator.constant_slopes(u[0])
-        derivative = self.evaluator.equilibrium_actions[1](u[0], np.log(self.solve(tuple(u))), kp)
-        return np.asarray(derivative)[:, list(indices)]
+        derivative = np.asarray(self.evaluator.equilibrium_actions[1](u[0], np.log(self.solve(tuple(u))), kp))
+        return derivative[:, self._from_wheel_cols][:, list(indices)]
 
     def enthalpy_temperature_derivative(self, inputs):
-        return self.calorics.properties(inputs[0], tuple(inputs[2:]), 0.)[1]
+        return self.calorics.properties(inputs[0], self._wheel_feed(inputs[2:]), 0.)[1]
 
     def trace_hydroxide(self, t, c):
         """Ideal-molality trace kinetic prefactor; OH is absent from the six-species balances."""

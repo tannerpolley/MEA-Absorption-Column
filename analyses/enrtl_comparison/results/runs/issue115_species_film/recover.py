@@ -5,11 +5,17 @@ from mea_absorption_column import column
 from mea_absorption_column.config.column import resolve_column_config
 from mea_absorption_column.Thermodynamics.enrtl import wheel_identity
 
-def certify(source, record, request):
+def certify(source, record, request, *, allow_unlabelled_recertification=False):
     cp = record['failure']['last_checkpoint']
     result = cp['result']
     cfg = resolve_column_config(request)
     prep = column._prepare_conserved_column_in_process(cfg)
+    current_wheel = wheel_identity()
+    recorded_wheel = cp.get('enrtl_wheel_sha256') or record.get('enrtl_wheel_sha256')
+    if recorded_wheel is not None and recorded_wheel != current_wheel:
+        raise ValueError(f"Saved endpoint eNRTL wheel identity differs: {recorded_wheel} != {current_wheel}")
+    if recorded_wheel is None and not allow_unlabelled_recertification:
+        raise ValueError("Saved endpoint lacks enrtl_wheel_sha256; pass allow_unlabelled_recertification=True to recertify against full discrete equations")
     if not (result['accepted'] and prep['engine']['actual_sha256']==cp['engine']['actual_sha256']
             and column._safe(prep['resolved_inputs']['parameters'])==cp['resolved_inputs']['parameters']
             and cfg.as_dict()['model']==record['config']['model']
@@ -27,6 +33,8 @@ def certify(source, record, request):
     return column._safe({**record,'failure':None,'result':result,'recovered_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
         'execution':{**record['execution'],'status':'completed'},'scaling':scale,
         'initialization':cp['initialization'],'resolved_inputs':cp['resolved_inputs'],
-        'engine':cp['engine'],'enrtl_wheel_sha256':wheel_identity(),'physical_certification':cert,
+        'engine':cp['engine'],'enrtl_wheel_sha256':current_wheel,
+        'enrtl_wheel_recertified_from_unlabelled':recorded_wheel is None,
+        'physical_certification':cert,
         'physical_acceptance':'accepted','numerical_acceptance':'accepted',
         'native_profile':{'available':True,'grid':result['grid'],'state_matrix':result['profile']}})

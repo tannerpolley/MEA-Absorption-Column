@@ -753,7 +753,7 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             "coordinate": "physical_height",
         }
         if model_values.get("thermo_model") in ENRTL_PRESETS:
-            if solvent is None or mathematical or tuple(solvent.species[:3]) != ("carbon-dioxide", "monoethanolamine", "water"):
+            if solvent is None or mathematical or set(solvent.feeds) != {"carbon-dioxide", "monoethanolamine", "water"}:
                 raise ConfigurationError("Six-species eNRTL requires declared MEA column inputs")
             expected.update(thermo_model=model_values["thermo_model"], energy_model="van_t_hoff")
         if film_model == "finite_rate_film":

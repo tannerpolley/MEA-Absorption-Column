@@ -104,3 +104,93 @@ def test_liquid_energy_chain_rule(liquid):
     plus=liquid.calorics.enthalpy(t+step,f,0.)
     minus=liquid.calorics.enthalpy(t-step,f,0.)
     assert cp == pytest.approx((plus-minus)/(2*step),rel=2e-6)
+
+
+def test_enrtl_reordered_feed_and_reversed_reactions(tmp_path):
+    import copy, json, hashlib
+    from mea_absorption_column.column import _prepare_conserved_column_in_process
+    from mea_absorption_column.config.column import resolve_column_config
+
+    base_solvent = SolventInputs(DECLARATIONS/'thermodynamics.json', DECLARATIONS/'3C.transport.json')
+    reordered = copy.deepcopy(base_solvent)
+    reordered.feeds = ('carbon-dioxide', 'water', 'monoethanolamine')
+    reordered.reactions = {'reactions': list(reversed(base_solvent.reactions['reactions']))}
+
+    p_ref = EnrtlColumnPhase('zhang_que_chen_2011', base_solvent, base_solvent.paths['calorics'])
+    p_alt = EnrtlColumnPhase('zhang_que_chen_2011', reordered, reordered.paths['calorics'])
+
+    t, p = 333.15, 109500.
+    u_ref = np.array([t, p, 0.25, 1.0, 7.91])
+    u_alt = np.array([t, p, 0.25, 7.91, 1.0])
+    np.testing.assert_allclose(p_ref(u_ref).full().ravel(), p_alt(u_alt).full().ravel(), rtol=1e-13, atol=1e-12)
+    j_ref = p_ref.first_actions(u_ref, tuple(range(6)), (0, 2, 3, 4))
+    j_alt = p_alt.first_actions(u_alt, tuple(range(6)), (0, 2, 4, 3))
+    np.testing.assert_allclose(j_ref, j_alt, rtol=1e-13, atol=1e-12)
+    jh_ref = p_ref.first_actions(u_ref, (6,), (0, 2, 3, 4))
+    jh_alt = p_alt.first_actions(u_alt, (6,), (0, 2, 4, 3))
+    np.testing.assert_allclose(jh_ref, jh_alt, rtol=1e-13, atol=1e-12)
+
+    state = p_ref.evaluator.solve(t, (0.25, 1.0, 7.91))
+    _, c = p_ref.evaluator.species_properties(state, density(t, np.array([0.25, 1.0, 7.91])/9.16, p)[0])
+    assert p_alt.trace_hydroxide(t, c) == pytest.approx(p_ref.trace_hydroxide(t, c), rel=1e-13)
+
+    # Full column preparation with explicit feed IDs in the case and reordered declaration (CO2, water, MEA).
+    thermo = json.loads((DECLARATIONS/'thermodynamics.json').read_text())
+    thermo['liquid_feed_order'] = ['carbon-dioxide', 'water', 'monoethanolamine']
+    tfile = tmp_path / 'thermodynamics.json'
+    tfile.write_text(json.dumps(thermo, indent=2))
+    case_payload = json.loads(base_solvent.case_path.read_text())
+    case_payload['physical_inputs']['liquid_feed_ids'] = ['carbon-dioxide', 'monoethanolamine', 'water']
+    cfile = tmp_path / 'case_3c_explicit.json'
+    cfile.write_text(json.dumps(case_payload, indent=2))
+    transport = json.loads((DECLARATIONS/'3C.transport.json').read_text())
+    transport['thermodynamic_input'] = str(tfile)
+    transport['thermodynamic_input_sha256'] = hashlib.sha256(tfile.read_bytes()).hexdigest()
+    transport['hydraulic_density'] = 'correlation'
+    transport['case'] = {'repository_path': str(cfile), 'sha256': hashlib.sha256(cfile.read_bytes()).hexdigest()}
+    trfile = tmp_path / '3C.transport.json'
+    trfile.write_text(json.dumps(transport, indent=2))
+
+    ref_req = json.loads(Path('analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/3C/3C-33-1-seed-1.json').read_text())['request']
+    ref_req['model'] = {'thermo_model': 'enrtl_zhang2011', 'film_model': 'enhancement_reference'}
+    ref_req['initialization'] = {'values': {}}
+    ref_req['numerics']['solver_settings'].update(nodes=9, liquid_density_source='correlation')
+    ref_req['dependencies']['transport_input'] = str(Path('analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/3C.transport.json'))
+    alt_req = copy.deepcopy(ref_req)
+    alt_req['case']['physical_input_file'] = str(cfile)
+    alt_req['dependencies']['thermodynamics_input'] = str(tfile)
+    alt_req['dependencies']['transport_input'] = str(trfile)
+    prep_ref = _prepare_conserved_column_in_process(resolve_column_config(ref_req))
+    prep_alt = _prepare_conserved_column_in_process(resolve_column_config(alt_req))
+    y_test = np.ones((12, 9))
+    y_test[0], y_test[1], y_test[2], y_test[3] = 2.43, 76.98, 1.65, 1.56
+    y_test[4], y_test[5], y_test[6] = 318.15, 316.75, 110900.0
+    y_test[7:11] = 0.01
+    y_test[11] = 0.1
+    b_ref = np.asarray(prep_ref['assembly']['boundary'](y_test[:, 0], y_test[:, -1])).ravel()
+    b_alt = np.asarray(prep_alt['assembly']['boundary'](y_test[:, 0], y_test[:, -1])).ravel()
+    np.testing.assert_allclose(b_alt, b_ref, rtol=1e-13, atol=1e-12)
+    n_ref = [np.asarray(v).ravel() for v in prep_ref['assembly']['node'](0.0, y_test[:, 0])]
+    n_alt = [np.asarray(v).ravel() for v in prep_alt['assembly']['node'](0.0, y_test[:, 0])]
+    for a, b in zip(n_alt, n_ref, strict=True):
+        np.testing.assert_allclose(a, b, rtol=1e-12, atol=1e-12)
+
+
+def test_recover_certify_enforces_enrtl_wheel_identity(monkeypatch, tmp_path):
+    import copy, json
+    monkeypatch.syspath_prepend(str(Path('analyses/enrtl_comparison/results/runs/issue115_species_film').resolve()))
+    from recover import certify
+
+    source = Path('analyses/enrtl_comparison/results/runs/issue115_species_film/previous_attempts/2C_zhang_33_seed_1796259919890485340/attempt.json')
+    assert source.exists()
+    record = json.loads(source.read_text())
+    request = copy.deepcopy(record['config'])
+    bad = copy.deepcopy(record)
+    bad['enrtl_wheel_sha256'] = '0' * 64
+    with pytest.raises(ValueError, match='eNRTL wheel identity differs'):
+        certify(source, bad, request)
+    with pytest.raises(ValueError, match='lacks enrtl_wheel_sha256'):
+        certify(source, record, request)
+    cert = certify(source, record, request, allow_unlabelled_recertification=True)
+    assert cert['physical_certification']['accepted'] is True
+    assert cert['enrtl_wheel_recertified_from_unlabelled'] is True

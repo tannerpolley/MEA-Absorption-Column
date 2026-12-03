@@ -1431,6 +1431,9 @@ def _run_conserved_preparation(config: ColumnConfig, *, worker_args=None) -> dic
         ],
         "failure": None,
     }
+    if config.model.thermo_model in ENRTL_PRESETS:
+        from .Thermodynamics.enrtl import wheel_identity
+        base["enrtl_wheel_sha256"] = wheel_identity()
     if config.solvent and config.solvent.mathematical:
         base['limitations'] = ['Mathematical numerical verification only; no physical validation or real second-solvent prediction',
                                'Prescribed mathematical closures and one-second reference amounts; immutable Engine identity identifies environment only']
