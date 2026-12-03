@@ -1,0 +1,83 @@
+{
+  "physical_inputs": {
+    "liquid_feed_mol_s": [
+      1.0186916321770147,
+      4.262308084422656,
+      32.0072168654716
+    ],
+    "vapor_feed_mol_s": [
+      1.9896046353101569,
+      1.8491247429959456,
+      15.918421992145664,
+      1.8203693865433297
+    ],
+    "liquid_temperature_k": 315.80999999999995,
+    "vapor_temperature_k": 318.02,
+    "area_m2": 0.3216990877275948,
+    "height_m": 18.0,
+    "packing": [
+      250.0,
+      0.97,
+      0.203,
+      0.35,
+      0.017,
+      0.292,
+      0.119
+    ],
+    "bottom_pressure_pa": 107490.0,
+    "liquid_branch_policy": {
+      "loading_anchor": 0.25,
+      "max_log_loading_step": 0.1,
+      "max_loading_steps": 32
+    },
+    "case_id": "K9",
+    "intercooler_draw_fractions": [
+      1.0,
+      0.6997512735990411
+    ],
+    "intercooler_return_temperatures_k": [
+      316.46,
+      313.17999999999995
+    ]
+  },
+  "model_input_row": {
+    "L": 0.8819444444444444,
+    "G": 0.625,
+    "alpha": 0.239,
+    "w_MEA": 0.311,
+    "y_CO2": 0.0922,
+    "Tl": 315.80999999999995,
+    "Tv": 318.02,
+    "P": 107490.0,
+    "Beds": 3,
+    "Intercoolers": 2,
+    "CO2  %": 55.48,
+    "lean_solvent_temp_imputed": false
+  },
+  "liquid_molar_masses_kg_mol": [
+    0.044009,
+    0.061084,
+    0.018015
+  ],
+  "vapor_molar_masses_kg_mol": [
+    0.04401,
+    0.01801528,
+    0.02801,
+    0.031999
+  ],
+  "initial_bulk_state": [
+    1.0186916321770147,
+    32.0072168654716,
+    1.9896046353101569,
+    1.8491247429959456,
+    315.80999999999995,
+    318.02,
+    107490.0,
+    0.052715134432693156
+  ],
+  "initial_interface_bracket": [
+    0.0,
+    0.9
+  ],
+  "physical_residual_tolerance": 1e-07
+}

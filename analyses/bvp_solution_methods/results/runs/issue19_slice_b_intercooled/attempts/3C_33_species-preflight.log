@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/run_study.py", line 124, in <module>
+    prepare() if label == "prepare" else run(label)
+                                         ~~~^^^^^^^
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/run_study.py", line 114, in run
+    attempt = run_column(request)
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/src/mea_absorption_column/column.py", line 1622, in run_column
+    config = resolve_column_config(config)
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/src/mea_absorption_column/config/column.py", line 919, in resolve_column_config
+    raise ConfigurationError("initialization.values.retained_profile must be an existing file path")
+mea_absorption_column.config.column.ConfigurationError: initialization.values.retained_profile must be an existing file path

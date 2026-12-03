@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/src/mea_absorption_column/Thermodynamics/solvent_inputs.py", line 83, in __init__
+    self.validate()
+    ~~~~~~~~~~~~~^^
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/src/mea_absorption_column/Thermodynamics/solvent_inputs.py", line 203, in validate
+    if (policy['branch_policy'] != physical['liquid_branch_policy'] or
+                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'liquid_branch_policy'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/run_study.py", line 122, in <module>
+    prepare() if label == "prepare" else run(label)
+                                         ~~~^^^^^^^
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/run_study.py", line 112, in run
+    attempt = run_column(request)
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/src/mea_absorption_column/column.py", line 1622, in run_column
+    config = resolve_column_config(config)
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/src/mea_absorption_column/config/column.py", line 724, in resolve_column_config
+    solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
+  File "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-031940ac-3cc7f081e985d5ab/src/mea_absorption_column/Thermodynamics/solvent_inputs.py", line 85, in __init__
+    raise SolventRefusal(f'Solvent declarations: {error}') from error
+mea_absorption_column.Thermodynamics.solvent_inputs.SolventRefusal: Solvent declarations: 'liquid_branch_policy'
