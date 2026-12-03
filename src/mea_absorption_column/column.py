@@ -849,6 +849,16 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
         raise ConfigurationError("Retained profile source solver settings are incomplete")
     current_settings = current_config["numerics"]["solver_settings"]
     seed_overrides = ("nodes", "end_clustering", "max_iterations")
+    optional_defaults = {"liquid_heat_resistance": 0.0, "liquid_heat_film_temperature": "bulk"}
+    def normalize_settings(values):
+        out = {}
+        for k, v in values.items():
+            if k in seed_overrides:
+                continue
+            if k in optional_defaults and v == optional_defaults[k]:
+                continue
+            out[k] = float(v) if k == "liquid_heat_resistance" else v
+        return out
     source_root = (source.get("source_identity") or {}).get("repository_root")
     def checkout_relative(value, root):
         if isinstance(value, Mapping):
@@ -870,8 +880,7 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
         and source_config.get("model") == current_config["model"]
         and checkout_relative(source_config.get("dependencies"), source_root) == checkout_relative(current_config["dependencies"], current_root)
         and source.get("config_sha256") == source_config.get("resolved_config_sha256")
-        and {k: v for k, v in source_settings.items() if k not in seed_overrides}
-        == {k: v for k, v in current_settings.items() if k not in seed_overrides}
+        and normalize_settings(source_settings) == normalize_settings(current_settings)
         and source_inputs.get("case_id") == current_inputs.get("case_id")
         and source_inputs.get("physical_input_sha256") == current_inputs.get("physical_input_sha256")
         and source_inputs.get("parameters") == current_inputs.get("parameters")

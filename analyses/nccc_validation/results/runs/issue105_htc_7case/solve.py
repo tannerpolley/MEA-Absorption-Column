@@ -212,7 +212,9 @@ def solve(case, nodes, film, arm, folder):
                     co2_heat_kw=np.trapezoid(area*terms["co2_latent_w_m2"],grid)/1000,
                     condensation_kw=np.trapezoid(area*np.maximum(0,terms["water_latent_w_m2"]),grid)/1000,
                     evaporation_kw=np.trapezoid(area*np.minimum(0,terms["water_latent_w_m2"]),grid)/1000)
-        np.savez_compressed(folder/"heat.npz", grid=grid, **terms)
+        np.savez_compressed(folder/"heat.npz", grid=grid,
+                            effective_gas_sensible_w_m2=gas_sensible,
+                            effective_area_per_length_m=area, **terms)
     if film == "species":
         cert = _species_film_certificate(assembly["diagnostics"], grid, state)
         info.update(film_element_scaled=max(cert["scaled_element_flux_defect_inf"]),

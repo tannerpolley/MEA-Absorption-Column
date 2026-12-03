@@ -68,3 +68,47 @@ def test_finite_resistance_feed_seed_balances_coupled_interface():
     assert checkpoint["initialization"]["accepted"]
     residual = np.asarray(assembly["node"](0., initial[:, 0])[2]).ravel()
     assert abs(residual[4]) < 1e-5
+
+
+def test_explicit_zero_resistance_defaults_accept_archived_restart(tmp_path):
+    import gzip
+    from mea_absorption_column.column import _prepare_conserved_column_in_process
+
+    archived = Path("analyses/nccc_validation/results/runs/issue105_htc_7case/seeds/7C_n65.json.gz")
+    seed_data = json.loads(gzip.decompress(archived.read_bytes()))
+    meta = json.loads(next(RUN.glob("*-seed-1.json")).read_text())
+    request = json.loads(json.dumps(meta["request"]))
+    seed_root = next(iter(seed_data["resolved_inputs"]["solvent_identity"])).split("/analyses/")[0]
+    origin_cfg = resolve_column_config(request)
+    seed_file = tmp_path / "7C_n65.json"
+    seed_file.write_text(json.dumps({
+        **seed_data,
+        "preset": origin_cfg.preset,
+        "formulation": origin_cfg.model.formulation,
+        "native_layout": origin_cfg.model.layout,
+        "coordinate": origin_cfg.model.coordinate,
+        "config": json.loads(json.dumps(origin_cfg.as_dict()).replace(str(Path.cwd().resolve()), seed_root)),
+        "config_sha256": origin_cfg.resolved_config_sha256,
+        "source_identity": {"repository_root": seed_root},
+        "physical_certification": {"accepted": True},
+    }))
+    request["initialization"] = {"values": {"retained_profile": str(seed_file)}}
+    base_cfg = resolve_column_config(request)
+    base_payload = _physical_payload(base_cfg)
+    base_prep = _prepare_conserved_column_in_process(base_cfg)
+    base_init, _, _ = _initialize_conserved_column(
+        base_cfg, base_prep,
+        base_payload["initial_bulk_state"], base_payload["initial_interface_bracket"],
+        base_payload["physical_residual_tolerance"], {},
+    )
+    request["numerics"]["solver_settings"]["liquid_heat_resistance"] = 0
+    request["numerics"]["solver_settings"]["liquid_heat_film_temperature"] = "bulk"
+    explicit_cfg = resolve_column_config(request)
+    explicit_payload = _physical_payload(explicit_cfg)
+    explicit_prep = _prepare_conserved_column_in_process(explicit_cfg)
+    explicit_init, _, _ = _initialize_conserved_column(
+        explicit_cfg, explicit_prep,
+        explicit_payload["initial_bulk_state"], explicit_payload["initial_interface_bracket"],
+        explicit_payload["physical_residual_tolerance"], {},
+    )
+    np.testing.assert_allclose(explicit_init, base_init, atol=0., rtol=0.)

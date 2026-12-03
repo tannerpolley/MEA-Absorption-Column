@@ -38,7 +38,7 @@ def profile_metrics(folder, row):
         z0 = row["water_zero_m"][-1]
         with np.load(folder/"heat.npz") as heat:
             z = np.r_[z0,grid[grid > z0]]
-            area = heat["area_per_length_m"] * AREA_FRACTION.get(row["arm"], 1.)
+            area = heat["effective_area_per_length_m"]
             for key in ("water_latent_w_m2", "co2_latent_w_m2"):
                 rate = area*heat[key]
                 row[key.replace("_w_m2", "_above_water_zero_kw")] = np.trapezoid(np.interp(z,grid,rate),z)/1000
