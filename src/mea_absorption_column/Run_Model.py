@@ -36,7 +36,9 @@ from mea_absorption_column.Thermodynamics.reactive_bundle import (
     CORRELATION_SOURCES, FIT_A, MODEL as REACTIVE_MODEL, ReactiveLiquid, reactive_property_sources,
 )
 
-from mea_absorption_column.config.column import ENRTL_PRESETS, check_enrtl_options
+from mea_absorption_column.config.column import (
+    ENRTL_PRESETS, check_enrtl_options, check_seven_state_staging, set_seven_state_thermal_default,
+)
 from mea_absorption_column.Thermodynamics.enrtl import EnrtlLiquid
 
 np.set_printoptions(suppress=True)
@@ -79,7 +81,6 @@ def run_model(df,
     if thermo_model == REACTIVE_MODEL:
         property_sources = reactive_property_sources(reactive_dataset, solver_settings_for_run)
         if property_sources['energy_model'] == 'epcsaft':
-            solver_settings_for_run.setdefault('thermal_state_mode', 'temperature')
             solver_settings_for_run.setdefault('reactive_reuse_states', True)
     else:
         property_sources = dict(CORRELATION_SOURCES)
@@ -87,10 +88,10 @@ def run_model(df,
         property_sources['inlet_humidity_source'] = solver_settings_for_run.get('inlet_humidity_source', 'correlation')
     if enrtl:
         property_sources['energy_model'] = solver_settings_for_run.get('energy_model', 'correlation')
+    set_seven_state_thermal_default(solver_settings_for_run, property_sources['energy_model'])
     if property_sources['energy_model'] == 'van_t_hoff':
         if not coupled or solver_settings_for_run.get('jacobian_mode', 'numerical') != 'numerical':
             raise ValueError('VLE-derived calorics require a coupled liquid and numerical Jacobian')
-        solver_settings_for_run.setdefault('thermal_state_mode', 'temperature')
         if solver_settings_for_run['thermal_state_mode'] != 'temperature':
             raise ValueError('VLE-derived calorics require temperature states')
     if any(value not in (('correlation', 'epcsaft', 'van_t_hoff') if key == 'energy_model'
@@ -132,15 +133,15 @@ def run_model(df,
     method = method_aliases.get(method, method)
     beds_count = int(case_metadata["beds"])
     intercoolers_count = int(case_metadata["intercoolers"])
-    use_staged_beds = (
-        bool(staged_beds)
-        if staged_beds != "auto"
-        else method == "scipy-bvp" and (beds_count > 1 or intercoolers_count > 0)
+    intercooler_settings = dict(intercooler_settings or {})
+    requested_intercooler_model = intercooler_settings.get(
+        "model",
+        solver_settings_for_run.get("intercooler_model", "liquid_temperature_reset"),
     )
-    if enrtl and use_staged_beds:
-        raise ValueError('eNRTL requires the unstaged seven-state column')
-    if use_staged_beds and solver_settings_for_run.get('co2_mass_transfer_model') == 'reactive_film_linearization':
-        raise ValueError('reactive_film_linearization requires unstaged beds; per-bed profile coordinates are not implemented')
+    use_staged_beds = check_seven_state_staging(
+        method, thermo_model, solver_settings_for_run, beds_count, intercoolers_count,
+        intercooler_model=requested_intercooler_model, staged_beds=staged_beds,
+    )
     if (thermo_model == REACTIVE_MODEL and vapor_basis == 'reduced' and property_sources['energy_model'] == 'epcsaft'
             and method == 'scipy-bvp' and not use_staged_beds
             and solver_settings_for_run.get('transform_mode', 'raw') in ('raw', 'bounded_guarded_raw_state')
@@ -149,25 +150,6 @@ def run_model(df,
             and solver_settings_for_run.get('co2_flux_mode', 'bidirectional') == 'bidirectional'
             and not solver_settings_for_run.get('gas_velocity_area_exponent', 0)):
         solver_settings_for_run.setdefault('jacobian_mode', 'native')
-    if solver_settings_for_run.get('jacobian_mode') == 'native' and (method != 'scipy-bvp' or use_staged_beds):
-        raise ValueError('Native Jacobian is implemented only for unstaged scipy-bvp')
-    intercooler_settings = dict(intercooler_settings or {})
-    requested_intercooler_model = intercooler_settings.get(
-        "model",
-        solver_settings_for_run.get("intercooler_model", "liquid_temperature_reset"),
-    )
-    if (
-        method == "scipy-bvp"
-        and use_staged_beds
-        and intercoolers_count > 0
-        and requested_intercooler_model == "pumparound_temperature_approach"
-        and solver_settings_for_run.get("thermal_state_mode") != "temperature"
-    ):
-        raise ValueError(
-            "pumparound_temperature_approach requires explicit thermal_state_mode='temperature'; "
-            "thermal_state_mode choices are 'enthalpy' and 'temperature', and 'enthalpy' "
-            "is unsupported with this staged intercooler"
-        )
     thermal_state_mode = solver_settings_for_run.get("thermal_state_mode", "enthalpy")
     if (
         method == "scipy-bvp"

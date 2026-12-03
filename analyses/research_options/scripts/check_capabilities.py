@@ -17,6 +17,8 @@ def cases():
     """Yield a case label, request, and expected refusal text (if any)."""
     twelve = {"case": {"physical_input_file": str(INPUTS / "case_3c.json")}}
     seven = {"preset": "seven_state_legacy", "case": {"source": "C_cases_data", "id": "3C"}}
+    staged = seven | {"case": {"source": "NCCC_2017_cases", "id": "3A"},
+                      "numerics": {"method": "scipy-bvp"}}
     yield "default", twelve, None
     for method in ("trapezoidal", "central", "upwind"):
         for film in ("equilibrium_manifold", "finite_rate_film", "enhancement_reference"):
@@ -85,6 +87,18 @@ def cases():
             "model": {"thermo_model": model}, "numerics": {"method": "scipy-bvp"},
         }, None
         yield f"seven/{model}/single", seven | {"model": {"thermo_model": model}}, "requires the seven-state scipy-bvp"
+
+        yield f"seven/staged/{model}", staged | {
+            "model": {"thermo_model": model},
+        }, "eNRTL requires the unstaged seven-state column"
+
+    yield "seven/staged/native Jacobian", staged | {
+        "model": {"thermo_model": "epcsaft_reactive_nine"},
+        "numerics": staged["numerics"] | {"solver_settings": {"jacobian_mode": "native", "energy_model": "epcsaft"}},
+    }, "Native Jacobian is implemented only for unstaged scipy-bvp"
+    yield "seven/staged/pumparound enthalpy", staged | {
+        "numerics": staged["numerics"] | {"solver_settings": {"intercooler_model": "pumparound_temperature_approach"}},
+    }, "requires explicit thermal_state_mode='temperature'"
 
     for method in ("single", "scipy-bvp", "finite"):
         for model in ("ideal_henry", "epcsaft_neutral", "epcsaft_ionic", "epcsaft_reactive_nine"):

@@ -102,6 +102,34 @@ def check_enrtl_options(thermo_model, method, settings, *, conserved=False, film
         raise ConfigurationError("enrtl_channels must select both, fugacity or speciation")
 
 
+def set_seven_state_thermal_default(settings, energy_model):
+    if energy_model in ("epcsaft", "van_t_hoff"):
+        settings.setdefault("thermal_state_mode", "temperature")
+
+
+def check_seven_state_staging(method, thermo_model, settings, beds, intercoolers, *,
+                              intercooler_model, staged_beds="auto"):
+    staged = (method == "scipy-bvp" and (beds > 1 or intercoolers > 0)
+              if staged_beds == "auto" else bool(staged_beds))
+    if staged and thermo_model in ENRTL_PRESETS:
+        raise ConfigurationError("eNRTL requires the unstaged seven-state column")
+    if staged and settings.get("co2_mass_transfer_model") == "reactive_film_linearization":
+        raise ConfigurationError(
+            "reactive_film_linearization requires unstaged beds; per-bed profile coordinates are not implemented"
+        )
+    if settings.get("jacobian_mode") == "native" and (method != "scipy-bvp" or staged):
+        raise ConfigurationError("Native Jacobian is implemented only for unstaged scipy-bvp")
+    if (method == "scipy-bvp" and staged and intercoolers > 0
+            and intercooler_model == "pumparound_temperature_approach"
+            and settings.get("thermal_state_mode") != "temperature"):
+        raise ConfigurationError(
+            "pumparound_temperature_approach requires explicit thermal_state_mode='temperature'; "
+            "thermal_state_mode choices are 'enthalpy' and 'temperature', and 'enthalpy' "
+            "is unsupported with this staged intercooler"
+        )
+    return staged
+
+
 class CapabilityRefusal(RuntimeError):
     """A resolved formulation cannot be prepared by the selected runtime."""
 
@@ -452,6 +480,34 @@ def _physical_bed_counts(payload):
             raise ConfigurationError(f"physical_inputs must declare a {requirement}")
         counts.append(int(value))
     return tuple(counts)
+
+
+def _check_seven_state_case(config):
+    settings = dict(config.numerics.settings)
+    thermo_model = config.model.thermo_model
+    intercooler_model = settings.get("intercooler_model")
+    if (config.numerics.method != "scipy-bvp"
+            or not (thermo_model in ENRTL_PRESETS or settings.get("jacobian_mode") == "native"
+                    or intercooler_model == "pumparound_temperature_approach")):
+        return
+    from mea_absorption_column.column import _case_frame, _physical_payload
+    from mea_absorption_column.misc.Convert_Data import _table_bed_counts
+
+    try:
+        payload = _physical_payload(config)
+        if payload is not None:
+            beds, intercoolers = _physical_bed_counts(payload)
+        else:
+            frame, _ = _case_frame(config)
+            beds, intercoolers = _table_bed_counts(frame.iloc[0])
+    except ConfigurationError:
+        raise
+    except (ValueError, TypeError, IndexError, OSError) as error:
+        raise ConfigurationError(f"Cannot read seven-state case bed counts: {error}") from error
+    if thermo_model == "epcsaft_reactive_nine":
+        set_seven_state_thermal_default(settings, settings.get("energy_model"))
+    check_seven_state_staging(config.numerics.method, thermo_model, settings, beds, intercoolers,
+                              intercooler_model=intercooler_model)
 
 
 def _conserved_intercooling(config, payload):
@@ -1069,6 +1125,8 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
     )
     if preset == TWELVE_PRESET:
         _conserved_intercooling(config, physical_payload)
+    else:
+        _check_seven_state_case(config)
     expected_fingerprint = request.get("resolved_config_sha256")
     if expected_fingerprint is not None:
         if not isinstance(expected_fingerprint, str) or expected_fingerprint != config.resolved_config_sha256:

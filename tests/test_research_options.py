@@ -66,7 +66,11 @@ def test_capability_matrix_checks_current_presets(tmp_path):
     ):
         assert rows[label]["resolution"] == "resolves"
         assert rows[label]["resolved_config_sha256"]
-    for label in ("3A_17/upwind", "enrtl_local6/solved density", "seven/case.intercooling", "central/design"):
+    for label in (
+        "3A_17/upwind", "enrtl_local6/solved density", "seven/case.intercooling", "central/design",
+        "seven/staged/enrtl_local6", "seven/staged/enrtl_zhang2011", "seven/staged/native Jacobian",
+        "seven/staged/pumparound enthalpy",
+    ):
         assert rows[label]["resolution"] == "refuses"
         assert rows[label]["reason"]
     assert rows["enrtl_local6/declared density"]["resolved_config_sha256"] == (

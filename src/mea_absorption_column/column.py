@@ -480,6 +480,45 @@ def _conserved_grid(height, settings, inputs):
                           for i, (phi, temp) in enumerate(zip(fractions, temperatures, strict=True))}
 
 
+def _retained_checkout_root(source):
+    identity = source.get("source_identity")
+    root = identity.get("repository_root") if isinstance(identity, Mapping) else None
+    return Path(os.path.normpath(root)) if isinstance(root, str) and Path(root).is_absolute() else None
+
+
+def _checkout_path(value, root):
+    if root is None or not isinstance(value, str):
+        return value
+    recorded = Path(value)
+    path = Path(os.path.normpath(root / recorded))
+    if path.is_relative_to(root):
+        return path.relative_to(root).as_posix()
+    return value if recorded.is_absolute() else str(path)
+
+
+def _checkout_hashes(hashes, root):
+    if not isinstance(hashes, Mapping):
+        return hashes
+    normalized = {_checkout_path(path, root): digest for path, digest in hashes.items()}
+    if len(normalized) != len(hashes):
+        raise ConfigurationError("Retained profile contains duplicate normalized paths")
+    return normalized
+
+
+def _dependency_identity(dependencies, root):
+    if not isinstance(dependencies, Mapping):
+        return dependencies
+    result = dict(dependencies)
+    for key in ("dataset", "thermal_reference", "thermodynamics_input", "transport_input"):
+        if key in result:
+            result[key] = _checkout_path(result[key], root)
+    if isinstance(result.get("references"), list):
+        result["references"] = [_checkout_path(path, root) for path in result["references"]]
+    if "input_hashes" in result:
+        result["input_hashes"] = _checkout_hashes(result["input_hashes"], root)
+    return result
+
+
 def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str, Any], *, finite_rate_multiplier=1., conductivity_law=None):
     """Build the native twelve-state graph and retain every callback owner."""
     import casadi as ca
@@ -545,6 +584,8 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         old_config, old_inputs = reference["config"], reference["resolved_inputs"]
         old_dependencies = {k: v for k, v in old_config["dependencies"].items() if k != "mobility_law"}
         selected_dependencies = {k: v for k, v in config.as_dict()["dependencies"].items() if k != "mobility_law"}
+        old_root = _retained_checkout_root(reference)
+        selected_root = _ROOT if old_root is not None else None
         enrtl = config.model.thermo_model in ENRTL_PRESETS
         if enrtl:
             from .Thermodynamics.enrtl import wheel_identity
@@ -557,7 +598,8 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
                 or reference["engine"]["actual_sha256"] != config.engine.sha256
                 or reference["engine"]["expected_commit"] != config.engine.commit
                 or _cooler_identity(old_inputs) != _cooler_identity(resolved_inputs)
-                or old_dependencies != selected_dependencies
+                or _dependency_identity(old_dependencies, old_root)
+                != _dependency_identity(selected_dependencies, selected_root)
                 or any(old_inputs[k] != _safe(resolved_inputs[k]) for k in ("case_id", "parameters", "raw_input", "conserved_policy"))):
             raise ConfigurationError("Species film seed must be a matched, accepted reduced-film profile")
         old_grid = np.asarray(reference["native_profile"]["grid"])
@@ -889,26 +931,16 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
                 continue
             out[k] = float(v) if k == "liquid_heat_resistance" else v
         return out
-    source_root = (source.get("source_identity") or {}).get("repository_root")
-    def checkout_relative(value, root):
-        if isinstance(value, Mapping):
-            pairs = [(checkout_relative(k, root), checkout_relative(v, root)) for k, v in value.items()]
-            if len({k for k, _ in pairs}) != len(pairs):
-                raise ConfigurationError("Retained profile contains duplicate normalized paths")
-            return sorted(pairs)
-        if isinstance(value, list):
-            return [checkout_relative(v, root) for v in value]
-        if root and isinstance(value, str) and os.path.normpath(value).startswith(str(root) + "/"):  # containment after resolving "..", so escaping paths stay exact
-            return os.path.normpath(value)[len(str(root)) + 1:]
-        return value
-    current_root = _ROOT if source_root else None
+    source_root = _retained_checkout_root(source)
+    current_root = _ROOT if source_root is not None else None
     identity_matches = (
         source.get("preset") == config.preset
         and source.get("formulation") == config.model.formulation
         and source.get("native_layout") == config.model.layout
         and source.get("coordinate") == config.model.coordinate
         and source_config.get("model") == current_config["model"]
-        and checkout_relative(source_config.get("dependencies"), source_root) == checkout_relative(current_config["dependencies"], current_root)
+        and _dependency_identity(source_config.get("dependencies"), source_root)
+        == _dependency_identity(current_config["dependencies"], current_root)
         and source.get("config_sha256") == source_config.get("resolved_config_sha256")
         and normalize_settings(source_settings) == normalize_settings(current_settings)
         and _cooler_identity(source_inputs) == _cooler_identity(current_inputs)
@@ -919,7 +951,8 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
         and (source_inputs.get("metadata") or {}).get("physical_input_basis")
         == (current_inputs.get("metadata") or {}).get("physical_input_basis")
         and source_inputs.get("conserved_policy") == current_inputs.get("conserved_policy")
-        and checkout_relative(source_inputs.get("solvent_identity"), source_root) == checkout_relative(current_inputs.get("solvent_identity"), current_root)
+        and _checkout_hashes(source_inputs.get("solvent_identity"), source_root)
+        == _checkout_hashes(current_inputs.get("solvent_identity"), current_root)
         and source_inputs.get("feed_ids") == current_inputs.get("feed_ids")
     )
     if not identity_matches:

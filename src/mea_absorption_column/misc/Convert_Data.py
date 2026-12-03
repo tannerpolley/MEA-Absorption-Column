@@ -26,6 +26,10 @@ def physical_input_fingerprint(parameters, *, data_type, vapor_composition_mode,
     return hashlib.sha256(encoded).hexdigest()
 
 
+def _table_bed_counts(row):
+    return int(row.iloc[8]), int(row.get("Intercoolers", 0))
+
+
 def convert_data(
         df,
         run=0,
@@ -36,9 +40,10 @@ def convert_data(
         inlet_humidity_source='correlation',
 ):
 
-    X = df.iloc[run, :].to_numpy()
+    row = df.iloc[run]
+    X = row.to_numpy()
     case_id = str(df.index[run])
-    intercoolers = int(df.iloc[run]["Intercoolers"]) if "Intercoolers" in df.columns else 0
+    beds_count, intercoolers = _table_bed_counts(row)
 
     if type == 'mole':
         L_G, Fv_T, alpha, w_MEA_unloaded, y_CO2, Tl_z, Tv_0, P, beds = X[:9]
@@ -222,7 +227,7 @@ def convert_data(
     if return_metadata:
         metadata = {
             "case_id": case_id,
-            "beds": int(beds),
+            "beds": beds_count,
             "intercoolers": intercoolers,
             "single_bed_height_m": float(single_bed_height),
             "total_packed_height_m": float(H),
