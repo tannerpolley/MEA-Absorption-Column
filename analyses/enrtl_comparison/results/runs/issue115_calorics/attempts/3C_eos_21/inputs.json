@@ -1,0 +1,30 @@
+{
+  "case": "3C",
+  "model": "epcsaft_reactive_nine",
+  "settings": {
+    "liquid_density_source": "correlation",
+    "energy_model": "epcsaft",
+    "water_transfer_source": "correlation",
+    "inlet_humidity_source": "correlation",
+    "thermal_state_mode": "temperature",
+    "transform_mode": "raw",
+    "co2_vapor_basis": "wet_pcsaft",
+    "vapor_composition_mode": "dry_saturated",
+    "gas_flow_basis": "reported_dry_mass",
+    "jacobian_mode": "numerical",
+    "reactive_reuse_states": true,
+    "reactive_dataset": "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11",
+    "mesh_points": 21,
+    "tol": 0.001,
+    "bc_tol": 0.0001,
+    "max_nodes": 1000,
+    "return_internal_profile": true,
+    "return_profiles": true,
+    "verbose": 0
+  },
+  "seed": "analyses/nccc_validation/results/runs/fitA_article_20261128/coarse",
+  "seed_sha256": "cf3f203cf1dd8559d4791669aeb321a780ca41b460091bc05c679ff73bbc25b8",
+  "execution": {
+    "wall_limit_s": 300
+  }
+}

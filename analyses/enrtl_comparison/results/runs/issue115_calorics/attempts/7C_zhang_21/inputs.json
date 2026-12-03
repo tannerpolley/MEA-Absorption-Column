@@ -1,0 +1,31 @@
+{
+  "case": "7C",
+  "model": "enrtl_zhang2011",
+  "settings": {
+    "liquid_density_source": "correlation",
+    "energy_model": "van_t_hoff",
+    "water_transfer_source": "correlation",
+    "inlet_humidity_source": "correlation",
+    "thermal_state_mode": "temperature",
+    "transform_mode": "raw",
+    "co2_vapor_basis": "wet_pcsaft",
+    "vapor_composition_mode": "dry_saturated",
+    "gas_flow_basis": "reported_dry_mass",
+    "jacobian_mode": "numerical",
+    "reactive_reuse_states": true,
+    "reactive_dataset": "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11",
+    "mesh_points": 21,
+    "tol": 0.001,
+    "bc_tol": 0.0001,
+    "max_nodes": 1000,
+    "return_internal_profile": true,
+    "return_profiles": true,
+    "verbose": 0,
+    "enrtl_channels": "both"
+  },
+  "seed": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-6b5d8594-3207e026f1e50829/analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/attempts/7C_zhang_both_21",
+  "seed_sha256": "d4e52b58315ab3d1b1268a8f95c7d01ad9d7e8293886309b5319dcc3e40d9528",
+  "execution": {
+    "wall_limit_s": 600
+  }
+}

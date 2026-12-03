@@ -37,7 +37,7 @@ class FilmTransport:
                           or (row["reaction"] == "OH" and row["E_over_R_K"] == "5090.9")]
 
     def coefficients(self, temperature, feed, concentrations, kl, ionic_factor=1., *,
-                     ionic_variant="md", sensitivity_power=0):
+                     ionic_variant="md", sensitivity_power=0, gondal_enabled=True):
         symbolic = isinstance(temperature, ca.MX)
         exp, sqrt = (ca.exp, ca.sqrt) if symbolic else (np.exp, np.sqrt)
         stack = ca.vertcat if symbolic else lambda *v: np.array(v)
@@ -53,7 +53,7 @@ class FilmTransport:
                   - mea_water["C_m3_per_kmol"] * analytical_mea)
         mea *= (eta_water / eta)**mea_mea["n"]
         mobilities = []
-        for ion in ION_ORDER:
+        for ion in ION_ORDER[:len(self.phase.solutes) - 2]:
             row = self.ions[ion]
             reference_t = row["reference_T_K"]
             if ionic_variant == "corrected_dilute" and "corrected_dilute_fit" in row:
@@ -75,7 +75,11 @@ class FilmTransport:
             factor = ionic_factor * row["sensitivity_factor"]**sensitivity_power
             mobilities.append(factor * ref_d * (temperature / reference_t) * eta_ref / eta)
         diffusion = stack(co2, mea, *mobilities)
-        c_co2, c_mea, c_water, c_oh = (concentrations[i] for i in (0, 1, 2, 8))
+        c_co2, c_mea, c_water = (concentrations[i] for i in (0, 1, 2))
+        c_oh = (self.phase.liquid.trace_hydroxide(temperature, concentrations)
+                if hasattr(self.phase.liquid, "trace_hydroxide") else concentrations[8])
+        if not gondal_enabled:
+            c_oh = 0.
         kinetic = [float(row["A"]) * exp(-float(row["E_over_R_K"]) / temperature) for row in self.rates]
         forward = c_co2 * stack(kinetic[0] * c_mea**2 * 1e-6,
                                 kinetic[1] * c_mea * c_water * 1e-6,
@@ -144,11 +148,16 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     charge = ca.DM(phase.charge[solutes])
     balanced = [j for j, species in enumerate(solutes) if species != meah]
     nu = ca.DM(phase.stoichiometry)
-    nu_finite = ca.DM(FINITE) @ nu
+    instantaneous = getattr(phase, "instantaneous", INSTANTANEOUS)
+    projection = ca.DM(getattr(phase, "finite_projection", FINITE))
+    nu_finite = projection @ nu
     reactants = ca.fmax(-nu_finite, 0)
 
+    if hasattr(phase, "reactants"):
+        reactants = ca.DM(phase.reactants)
+
     y = ca.MX.sym("log_ratios", len(solutes), cells + 1)
-    source_count = 5 if equilibrium or finite_rate_sources else len(INSTANTANEOUS)
+    source_count = len(instantaneous) + (2 if equilibrium or finite_rate_sources else 0)
     sources = ca.MX.sym("instantaneous_sources", source_count, cells)
     bulk = ca.MX.sym("bulk_log_ratios", len(solutes))
     tp = ca.MX.sym("temperature_pressure", 2)
@@ -178,7 +187,7 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     offsets = log_a - ca.repmat(log_a[:, -1], 1, cells + 2)
     cell_offsets = offsets[:, 1:-1]
     affinity = nu @ cell_offsets + ca.repmat(bulk_affinity, 1, cells)
-    finite_affinity = ca.DM(FINITE) @ affinity
+    finite_affinity = projection @ affinity
     forward_rate = ca.repmat(forward, 1, cells) * ca.exp(reactants @ cell_offsets)
     finite_sources = -forward_rate * ca.expm1(finite_affinity)
     flux_scale = diffusivities * reference_c / thickness
@@ -187,8 +196,8 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     hydroxide_source = finite_sources[2, :]
     additional_affinities = []
     if equilibrium or finite_rate_sources:
-        carbamate_source = sources[3, :] * rate_scale
-        hydroxide_source = sources[4, :] * rate_scale
+        carbamate_source = sources[len(instantaneous), :] * rate_scale
+        hydroxide_source = sources[len(instantaneous) + 1, :] * rate_scale
         if equilibrium:
             # Two independent directions complete the instantaneous basis.
             additional_affinities = [finite_affinity[[0, 2], :]]
@@ -210,7 +219,7 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     # R5 rate is sources[2] * rate_scale - finite_sources[1].
     production = (nu_finite[0, :].T @ carbamate_source
                   + nu_finite[2, :].T @ hydroxide_source
-                  + nu[INSTANTANEOUS, :].T @ (sources[:3, :] * rate_scale))
+                  + nu[instantaneous, :].T @ (sources[:len(instantaneous), :] * rate_scale))
     neutral_factors = phase.thermodynamic_factors(ca.vertcat(tp, compositions[:, -1]))
     mobility_diffusivities = ca.vertcat(diffusivities[:2] / neutral_factors, diffusivities[2:])
     flux = face_flux(concentrations[solutes, :], offsets[solutes, :], mobility_diffusivities,
@@ -232,10 +241,13 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     scaled_charge = charges[:-1] * ca.sum1(reference_c) / (ca.fabs(charge).T @ reference_c)
     residual = ca.vertcat(
         flux[balanced[1:], 0] / flux_scale[balanced[1:]], scaled_charge[0],
-        ca.vec(ca.vertcat(scaled_defects[balanced, :], scaled_charge[1:cells + 1], affinity[INSTANTANEOUS, :],
+        ca.vec(ca.vertcat(scaled_defects[balanced, :], scaled_charge[1:cells + 1], affinity[instantaneous, :],
                            *additional_affinities)),
     )
-    surface_fugacity_pa = ca.exp(log_a[0, 0]) * phase.liquid._gas_constant * tp[0]
+    if hasattr(phase, "surface_fugacity"):
+        surface_fugacity_pa = phase.surface_fugacity(ca.vertcat(tp, compositions[:, 0]))
+    else:
+        surface_fugacity_pa = ca.exp(log_a[0, 0]) * phase.liquid._gas_constant * tp[0]
     film = ca.Function(
         "species_film",
         [y, sources, bulk, tp, diffusivities, thickness, reference_c, bulk_affinity, forward, surface_water_flux, *inputs],
@@ -256,7 +268,7 @@ def film_conservation(phase, values, flux_scale, surface_water_flux=0.):
     """Check omitted balance, charge, current and water-inclusive elemental flux."""
     flux_scale = np.asarray(flux_scale).ravel()
     flux = np.array(values[1])
-    elemental = ELEMENTS @ np.insert(flux, phase.water, surface_water_flux + np.asarray(values[7]).ravel(), axis=0)
+    elemental = ELEMENTS[:, :len(phase.feed_ids)] @ np.insert(flux, phase.water, surface_water_flux + np.asarray(values[7]).ravel(), axis=0)
     element_defect = elemental - elemental[:, :1]
     element_scale = ELEMENTS[:, phase.solutes] @ flux_scale
     gas_transfer_scale = abs(flux[0, 0]) * np.maximum(1, ELEMENTS[:, 0])

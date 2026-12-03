@@ -85,7 +85,16 @@ def run_model(df,
         property_sources = dict(CORRELATION_SOURCES)
         # A Henry initialization uses the same inlet conditions and scales.
         property_sources['inlet_humidity_source'] = solver_settings_for_run.get('inlet_humidity_source', 'correlation')
-    if set(property_sources.values()) - {'correlation', 'epcsaft'}:
+    if enrtl:
+        property_sources['energy_model'] = solver_settings_for_run.get('energy_model', 'correlation')
+    if property_sources['energy_model'] == 'van_t_hoff':
+        if not coupled or solver_settings_for_run.get('jacobian_mode', 'numerical') != 'numerical':
+            raise ValueError('VLE-derived calorics require a coupled liquid and numerical Jacobian')
+        solver_settings_for_run.setdefault('thermal_state_mode', 'temperature')
+        if solver_settings_for_run['thermal_state_mode'] != 'temperature':
+            raise ValueError('VLE-derived calorics require temperature states')
+    if any(value not in (('correlation', 'epcsaft', 'van_t_hoff') if key == 'energy_model'
+                         else ('correlation', 'epcsaft')) for key, value in property_sources.items()):
         raise ValueError(f"Unknown nine-species property sources: {property_sources}")
     resolved_inputs = solver_settings_for_run.pop("_resolved_inputs", None)
     if resolved_inputs is None:
@@ -332,6 +341,9 @@ def run_model(df,
     if enrtl:
         model_options['reactive_liquid'] = EnrtlLiquid(ENRTL_PRESETS[thermo_model])
         model_options['enrtl_channels'] = channels
+    if enrtl and property_sources['energy_model'] == 'van_t_hoff':
+        from .Thermodynamics.vle_calorics import VleCalorics
+        model_options['vle_calorics'] = VleCalorics(model_options['reactive_liquid'])
     parameters = scales, eq_scales, const_flow, H, A, packing, model_options
     stack_spec = build_bed_stack_spec(
         beds=beds_count if use_staged_beds else 1,
@@ -641,7 +653,7 @@ Run #{run + 1:03d}:
         result = {
             **({**property_sources, 'inlet_humidity_source': case_metadata.get('inlet_humidity_source', 'specified'),
                 'water_vaporization_enthalpy': (model_options.get('water_vaporization_enthalpy', WATER_VAPORIZATION_ENTHALPY)
-                                               if property_sources['energy_model'] == 'correlation' else None),
+                                               if property_sources['energy_model'] in ('correlation', 'van_t_hoff') else None),
                 'resolved_feeds_mol_s': inlet_feeds,
                 'co2_vapor_fugacity_basis': ('four-component wet PC-SAFT' if vapor_basis == 'wet_pcsaft' else
                     'CO2/MEA/H2O reduced composition, rescaled to wet CO2 mole fraction')}

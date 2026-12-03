@@ -200,7 +200,11 @@ def build_coupled_column_functions(
     vp = [vf[s] for s in (roles["co2"], roles["water"], *roles["inert_gases"])]
     n, li, vi = len(liquid.component_ids), liquid.output_index, vapor.output_index
     vapor_caloric = build_caloric_flow_function(vapor, partial_enthalpy_indices=tuple(vp[:2]))
-    count = 19 + 11 * species_film_options["cells"] if resolved_film else 12
+    count = 12
+    if resolved_film:
+        solutes = n - 1
+        instantaneous = len(liquid.film_phase.instantaneous) if hasattr(liquid, "film_phase") else 3
+        count = 11 + solutes + (solutes + instantaneous) * species_film_options["cells"]
     state, z = ca.MX.sym("coupled", count), ca.MX.sym("z")
     fl, fv = column_inputs["liquid_feed_mol_s"], column_inputs["vapor_feed_mol_s"]
     inlet_args = [] if inlet is None else [inlet]
@@ -330,7 +334,10 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
 
     cells, multiplier = options["cells"], options["multiplier"]
     # Keep one axial sweep of cell centers, the interface, and the bulk.
-    phase = FilmPhase(liquid, pressure_state_capacity=len(options["grid"]) * (cells + 2))
+    phase = getattr(liquid, "film_phase", None) or FilmPhase(liquid, pressure_state_capacity=len(options["grid"]) * (cells + 2))
+    solutes = len(phase.solutes)
+    instantaneous = getattr(phase, "instantaneous", INSTANTANEOUS)
+    source_start = 11 + solutes * (cells + 1)
     transport = FilmTransport(options["inputs"], phase)
     amounts = bulk[:len(liquid.component_ids)]
     concentrations = bulk[liquid.output_index["molar-density"]] * amounts / ca.sum1(amounts)
@@ -338,6 +345,7 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
     log_ratios = ca.log(amounts[phase.solutes] / amounts[phase.water])
     diffusion, thickness, forward, hatta = transport.coefficients(
         state[4], feed, concentrations, kl, sensitivity_power=options["mobility_power"],
+        gondal_enabled=options.get("gondal_enabled", True),
     )
     hatta *= np.sqrt(multiplier)
     reference = ca.Function("film_reference", [state], [log_ratios, hatta, liquid_inputs,
@@ -359,19 +367,23 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
         x_path = []
         for fraction in knots:
             path[liquid.co2_input] = bulk_co2_flow * np.exp(options["reduced"][11, i] * fraction)
-            _, solution = liquid.solve(tuple(path))
-            x_path.append(np.asarray(solution.phase_mole_fractions(0)))
+            if hasattr(liquid, "film_phase"):
+                amounts = liquid.solve(tuple(path))
+                x_path.append(amounts / sum(amounts))
+            else:
+                _, solution = liquid.solve(tuple(path))
+                x_path.append(np.asarray(solution.phase_mole_fractions(0)))
         interface_f = float(liquid(path)[liquid.output_index["fugacity:carbon-dioxide"]])
         x = np.array([np.interp(1 - points, knots, row) for row in np.array(x_path).T])
         guesses = np.log(x[phase.solutes] / x[phase.water])
         guesses[0] += np.log(float(surface_f) / interface_f) * np.exp(-float(ha) * points)
-        seed[11:11 + 8 * (cells + 1), i] = (guesses - np.asarray(ratios)).ravel(order="F")
+        seed[11:source_start, i] = (guesses - np.asarray(ratios)).ravel(order="F")
 
     seed_s = perf_counter() - seed_started
     positions = ca.interpolant("film_faces_on_reference_grid", "linear", [options["grid"]], np.ravel(meshes))(z).T
     film = species_film(phase, cells)
-    log_compositions = ca.reshape(state[11:11 + 8 * (cells + 1)], 8, -1) + ca.repmat(log_ratios, 1, cells + 1)
-    rates = ca.reshape(state[11 + 8 * (cells + 1):], 3, cells)
+    log_compositions = ca.reshape(state[11:source_start], solutes, -1) + ca.repmat(log_ratios, 1, cells + 1)
+    rates = ca.reshape(state[source_start:], len(instantaneous), cells)
     # Measure affinities relative to the equilibrated bulk. Its exact
     # equilibrium constants cancel the base composition at the same T and P.
     args = [log_compositions, rates, log_ratios, state[[4, 6]], diffusion, thickness, c_solutes,
@@ -380,11 +392,10 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
     flux_scale = diffusion * c_solutes / thickness
     # Project the initial per-cell transport defects onto instantaneous
     # stoichiometry in the same scaled rows used by the film.
-    source_start = 11 + 8 * (cells + 1)
     source_fit = ca.Function("film_source_fit", [z, state], [outputs[4], flux_scale])
-    stoichiometry = phase.stoichiometry[INSTANTANEOUS][:, phase.solutes].T
+    stoichiometry = phase.stoichiometry[instantaneous][:, phase.solutes].T
     seed_started = perf_counter()
-    for i, u in enumerate(seed.T):
+    for i, u in enumerate(seed.T if instantaneous else []):
         residual, scale = source_fit(options["grid"][i], u)
         scale = np.asarray(scale)
         action = -stoichiometry * (scale.max() / scale)

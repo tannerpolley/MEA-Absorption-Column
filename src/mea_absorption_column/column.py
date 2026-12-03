@@ -18,6 +18,7 @@ import pandas as pd
 
 from .benchmark import BenchmarkSettings
 from .config.column import (
+    ENRTL_PRESETS,
     CapabilityRefusal,
     ColumnConfig,
     ConfigurationError,
@@ -438,10 +439,10 @@ def _record(path: Path | None, name: str, value: Any) -> None:
 def _settings(config: ColumnConfig, output_dir: Path | None, resolved_inputs: dict[str, Any] | None = None) -> BenchmarkSettings:
     solver = dict(config.numerics.as_dict()["solver_settings"])
     if config.preset == "seven_state_legacy" and config.model.thermo_model == "epcsaft_reactive_nine":
-        from .Thermodynamics.reactive_bundle import CORRELATION_SOURCES, DATASET
+        from .Thermodynamics.reactive_bundle import CORRELATION_SOURCES, DATASET, FIT_A
 
-        solver.update(CORRELATION_SOURCES)
-        solver.setdefault("reactive_dataset", str(DATASET))
+        solver = {**CORRELATION_SOURCES, **solver}
+        solver.setdefault("reactive_dataset", str(FIT_A if solver["energy_model"] != "correlation" else DATASET))
     init_values = dict(config.initialization.as_dict()["values"])
     solver.update(init_values)
     if config.acceptance.boundary_residual_max is not None:
@@ -501,12 +502,16 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
     else:
         dataset = _dependency_path(config.dependencies.dataset)
         liquid_reference_path = _dependency_path(config.dependencies.thermal_reference)
-        liquid = engine_liquid(dataset, liquid_reference_path, "column_liquid", loading_policy=policy,
-                               declarations=solvent.thermo if solvent else None,
-                               reaction_path=solvent.paths["reactions"] if solvent else None, domain=domain,
-                               parameter_path=solvent.paths["parameters"] if solvent else None)
-        if solvent:
-            liquid.film_constraints = solvent.constraints
+        if config.model.thermo_model in ENRTL_PRESETS:
+            from .Thermodynamics.enrtl import EnrtlColumnPhase
+            liquid = EnrtlColumnPhase(ENRTL_PRESETS[config.model.thermo_model], solvent, liquid_reference_path)
+        else:
+            liquid = engine_liquid(dataset, liquid_reference_path, "column_liquid", loading_policy=policy,
+                                   declarations=solvent.thermo if solvent else None,
+                                   reaction_path=solvent.paths["reactions"] if solvent else None, domain=domain,
+                                   parameter_path=solvent.paths["parameters"] if solvent else None)
+            if solvent:
+                liquid.film_constraints = solvent.constraints
         neutral_parameters = _dependency_path(config.dependencies.references[0])
         neutral_reference_path = _dependency_path(config.dependencies.references[1])
         vapor = engine_vapor(neutral_parameters, neutral_reference_path, "column_vapor",
@@ -537,8 +542,14 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         old_config, old_inputs = reference["config"], reference["resolved_inputs"]
         old_dependencies = {k: v for k, v in old_config["dependencies"].items() if k != "mobility_law"}
         selected_dependencies = {k: v for k, v in config.as_dict()["dependencies"].items() if k != "mobility_law"}
+        enrtl = config.model.thermo_model in ENRTL_PRESETS
+        if enrtl:
+            from .Thermodynamics.enrtl import wheel_identity
+            if reference.get("enrtl_wheel_sha256") != wheel_identity():
+                raise ConfigurationError("Species film seed eNRTL wheel identity differs")
         if (reference["numerical_acceptance"] != "accepted" or reference["physical_acceptance"] != "accepted"
-                or old_config["model"]["film_model"] != "finite_rate_film"
+                or old_config["model"]["thermo_model"] != config.model.thermo_model
+                or old_config["model"]["film_model"] != ("enhancement_reference" if enrtl else "finite_rate_film")
                 or old_config["numerics"]["method"] != config.numerics.method
                 or reference["engine"]["actual_sha256"] != config.engine.sha256
                 or reference["engine"]["expected_commit"] != config.engine.commit
@@ -553,7 +564,8 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         film_assets = [source, *(film_inputs / name for name in TRANSPORT_INPUTS)]
         species_options = {"inputs": film_inputs, "cells": settings["film_cells"],
                            "multiplier": settings["film_rate_multiplier"], "grid": grid, "reduced": reduced,
-                           "mobility_power": settings.get("film_mobility_power", 0)}
+                           "mobility_power": settings.get("film_mobility_power", 0),
+                           "gondal_enabled": settings.get("film_gondal_enabled", True)}
     node, boundary, diagnostics = build_coupled_column_functions(
         liquid,
         vapor,
@@ -744,7 +756,10 @@ def _equilibrium_physical_certification(
         for state in profile.T:
             for fraction in np.linspace(0.0, 1.0, quadrature_points):
                 inputs = np.r_[state[4], state[6], np.asarray(liquid.flow(state[0] * np.exp(fraction * state[11]), state[1], liquid_feed)).ravel()]
-                amounts = np.asarray(liquid(inputs)).ravel()[:len(liquid.component_ids)] / sum(inputs[2:])
+                if hasattr(liquid, "film_phase"):
+                    amounts = liquid.solve(tuple(inputs)) / sum(inputs[2:])
+                else:
+                    amounts = np.asarray(liquid(inputs)).ravel()[:len(liquid.component_ids)] / sum(inputs[2:])
                 charges.append(float(amounts @ np.asarray(liquid.charges)))
     boundary = np.asarray(assembly["boundary"](profile[:, 0], profile[:, -1])).ravel()
     residuals = {
@@ -1126,8 +1141,9 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
         scaling["state_scale"] = np.r_[scaling["state_scale"][:11], np.ones(extra)]
         scaling["algebraic_scale"] = np.r_[np.asarray(scaling["algebraic_scale"])[[0]], 1.,
                                             scaling["algebraic_scale"][2:], np.ones(extra - 1)]
-        instrument(diagnostics.species_phase, "actions", "film_actions")
-        instrument(diagnostics.species_phase, "first_actions", "film_actions")
+        if not hasattr(liquid, "film_phase"):
+            instrument(diagnostics.species_phase, "actions", "film_actions")
+            instrument(diagnostics.species_phase, "first_actions", "film_actions")
         checkpoint.update(stage="global_solve", scaling=scaling, initial_profile=initial,
                           initialization={"accepted": True, "reduced_attempt_id": source["attempt_id"],
                                           "reduced_runtime_s": source["execution"]["runtime_s"],
@@ -1230,7 +1246,7 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
             liquid_feed = np.asarray(inlets).ravel()[:len(liquid_feed)]
             assembly = {**assembly, "node": lambda z, state: node(z, state, inlets),
                         "boundary": lambda bottom, top: boundary(bottom, top, inlets)}
-        if config.model.film_model != "enhancement_reference":
+        if config.model.film_model != "enhancement_reference" or config.model.thermo_model in ENRTL_PRESETS:
             physical = _equilibrium_physical_certification(
                 result, assembly, liquid_feed, lower, upper, checkpoint["scaling"],
                 tolerance, settings["quadrature_points"],
@@ -1263,7 +1279,7 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
         native = phase._accepted[1] if phase._accepted else None
         result.setdefault("engine_cost", {})[phase.kind] = dict(phase.stats, cache=cache()._asdict(), linear_solver=getattr(native, "linear_solver", None))
     result_record = {key: value for key, value in prepared.items() if key != "assembly"}
-    if source is not None:
+    if source is not None and not hasattr(liquid, "film_phase"):
         result["film_pressure_state_cache"] = diagnostics.species_phase._states.cache_info()._asdict()
         native = liquid._accepted[1] if liquid._accepted else None
         result["engine_liquid_linear_solver"] = getattr(native, "linear_solver", None)
@@ -1274,6 +1290,8 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
              for name, value in zip(names, diagnostics(state)[8:13], strict=True)}
             for state in profile.T
         ]
+    if hasattr(liquid, "film_phase"):
+        result["enrtl_statistics"] = dict(liquid.evaluator.stats)
     if mathematical:
         result_record['mathematical_calls'] = checkpoint['mathematical_calls']
     result_record.update(stage="finished", execution_status="completed", initialization=checkpoint["initialization"],
@@ -1452,6 +1470,9 @@ def _run_conserved_preparation(config: ColumnConfig, *, worker_args=None) -> dic
                 "success": bool((prepared.get("result", {}).get("solver_statistics") or {}).get("success", False)),
                 "status": prepared.get("result", {}).get("status")}}},
         })
+        if config.model.thermo_model in ENRTL_PRESETS:
+            from .Thermodynamics.enrtl import wheel_identity
+            base["enrtl_wheel_sha256"] = wheel_identity()
         if "finite_rate_film" in prepared:
             base["diagnostics"]["finite_rate_film"] = prepared["finite_rate_film"]
     except CapabilityRefusal as error:
