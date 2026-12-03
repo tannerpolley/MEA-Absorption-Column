@@ -1,0 +1,264 @@
+{
+  "summary": [
+    {
+      "model": "fit_a",
+      "gondal": true,
+      "cases": 7,
+      "taps": 35,
+      "capture_mae_pp": 3.3374385373581674,
+      "bias_pp": 2.2661827865070654,
+      "liquid_rmse_K": 9.19883040405583,
+      "vapor_rmse_K": 10.395983275399365,
+      "species_wall_s": 829.3571261399993
+    },
+    {
+      "model": "local6",
+      "gondal": false,
+      "cases": 7,
+      "taps": 35,
+      "capture_mae_pp": 13.971168945180889,
+      "bias_pp": -13.971168945180889,
+      "liquid_rmse_K": 7.662654830300102,
+      "vapor_rmse_K": 8.986917439393634,
+      "species_wall_s": 127.1425565999998
+    },
+    {
+      "model": "local6",
+      "gondal": true,
+      "cases": 7,
+      "taps": 35,
+      "capture_mae_pp": 13.970466015849285,
+      "bias_pp": -13.970466015849285,
+      "liquid_rmse_K": 7.662723302744055,
+      "vapor_rmse_K": 8.986974152988736,
+      "species_wall_s": 136.65774879799935
+    },
+    {
+      "model": "zhang",
+      "gondal": false,
+      "cases": 7,
+      "taps": 35,
+      "capture_mae_pp": 11.916031880364107,
+      "bias_pp": -11.916031880364107,
+      "liquid_rmse_K": 7.685443197815152,
+      "vapor_rmse_K": 8.921898451639526,
+      "species_wall_s": 146.74249222999788
+    },
+    {
+      "model": "zhang",
+      "gondal": true,
+      "cases": 7,
+      "taps": 35,
+      "capture_mae_pp": 11.915274702115296,
+      "bias_pp": -11.915274702115296,
+      "liquid_rmse_K": 7.685512652941051,
+      "vapor_rmse_K": 8.921955946436055,
+      "species_wall_s": 186.09509865400105
+    }
+  ],
+  "sensitivities": [
+    {
+      "case": "1C",
+      "model": "local6",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0005358838703983,
+      "max_liquid_tap_change_K": 8.229933848724613e-05,
+      "max_vapor_tap_change_K": 8.214157185193471e-05
+    },
+    {
+      "case": "1C",
+      "model": "zhang",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0005418657444664,
+      "max_liquid_tap_change_K": 9.465850769174722e-05,
+      "max_vapor_tap_change_K": 9.356181880093573e-05
+    },
+    {
+      "case": "2C",
+      "model": "local6",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0005689869840779,
+      "max_liquid_tap_change_K": 7.483303613753378e-05,
+      "max_vapor_tap_change_K": 7.449527919334287e-05
+    },
+    {
+      "case": "2C",
+      "model": "zhang",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0006003317478757,
+      "max_liquid_tap_change_K": 8.281915245333948e-05,
+      "max_vapor_tap_change_K": 8.242538910963049e-05
+    },
+    {
+      "case": "3C",
+      "model": "local6",
+      "nodes": 33,
+      "cells": 192,
+      "rate": 0.5902,
+      "gondal": true,
+      "delta_capture_pp": 0.0099970732281065,
+      "max_liquid_tap_change_K": 0.0012747686367333,
+      "max_vapor_tap_change_K": 0.0012704683906008
+    },
+    {
+      "case": "3C",
+      "model": "local6",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0007137791502316,
+      "max_liquid_tap_change_K": 9.829337989231136e-05,
+      "max_vapor_tap_change_K": 9.778925920045368e-05
+    },
+    {
+      "case": "3C",
+      "model": "local6",
+      "nodes": 65,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": true,
+      "delta_capture_pp": 0.0089946220277141,
+      "max_liquid_tap_change_K": 0.0123312418427872,
+      "max_vapor_tap_change_K": 0.0133481306099838
+    },
+    {
+      "case": "3C",
+      "model": "zhang",
+      "nodes": 33,
+      "cells": 192,
+      "rate": 0.5902,
+      "gondal": true,
+      "delta_capture_pp": 0.0090968589121303,
+      "max_liquid_tap_change_K": 0.0012465772924201,
+      "max_vapor_tap_change_K": 0.0012444499279808
+    },
+    {
+      "case": "3C",
+      "model": "zhang",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0007720021037869,
+      "max_liquid_tap_change_K": 0.0001094593652624,
+      "max_vapor_tap_change_K": 0.0001087409385149
+    },
+    {
+      "case": "3C",
+      "model": "zhang",
+      "nodes": 65,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": true,
+      "delta_capture_pp": 0.009291550461512,
+      "max_liquid_tap_change_K": 0.0155559506870872,
+      "max_vapor_tap_change_K": 0.0166866381297268
+    },
+    {
+      "case": "4C",
+      "model": "local6",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0009541829340093,
+      "max_liquid_tap_change_K": 0.0001499014488217,
+      "max_vapor_tap_change_K": 0.0001498722847941
+    },
+    {
+      "case": "4C",
+      "model": "zhang",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0010363785899016,
+      "max_liquid_tap_change_K": 0.0001698321411822,
+      "max_vapor_tap_change_K": 0.0001696040512797
+    },
+    {
+      "case": "5C",
+      "model": "local6",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0006299813975516,
+      "max_liquid_tap_change_K": 9.338619980781004e-05,
+      "max_vapor_tap_change_K": 9.357527255815512e-05
+    },
+    {
+      "case": "5C",
+      "model": "zhang",
+      "nodes": 33,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0006494402488783,
+      "max_liquid_tap_change_K": 0.0001031547777188,
+      "max_vapor_tap_change_K": 0.0001034083063586
+    },
+    {
+      "case": "6C",
+      "model": "local6",
+      "nodes": 65,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0004499430652771,
+      "max_liquid_tap_change_K": 6.911104571827309e-05,
+      "max_vapor_tap_change_K": 6.847626741546264e-05
+    },
+    {
+      "case": "6C",
+      "model": "zhang",
+      "nodes": 65,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0004690092584311,
+      "max_liquid_tap_change_K": 7.150881367579132e-05,
+      "max_vapor_tap_change_K": 7.074739721701917e-05
+    },
+    {
+      "case": "7C",
+      "model": "local6",
+      "nodes": 65,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0010677479196843,
+      "max_liquid_tap_change_K": 0.0002110660383891,
+      "max_vapor_tap_change_K": 0.0002113189922852
+    },
+    {
+      "case": "7C",
+      "model": "zhang",
+      "nodes": 65,
+      "cells": 96,
+      "rate": 0.5902,
+      "gondal": false,
+      "delta_capture_pp": -0.0012312200483464,
+      "max_liquid_tap_change_K": 0.000215434363838,
+      "max_vapor_tap_change_K": 0.0002162883894811
+    }
+  ],
+  "max_absolute_Gondal_off_change": {
+    "delta_capture_pp": 0.0012312200483464,
+    "max_liquid_tap_change_K": 0.000215434363838,
+    "max_vapor_tap_change_K": 0.0002162883894811
+  }
+}

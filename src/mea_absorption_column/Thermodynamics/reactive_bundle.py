@@ -304,6 +304,37 @@ class ReactiveLiquid:
         direction = _action_directions(len(self.model.component_ids), len(apparent_amounts))[0]
         return _system_enthalpy(compiled, result, observable, direction), result.linear_solver
 
+    @lru_cache(maxsize=4096)
+    def unloaded_enthalpy(self, t, pressure, mea, water):
+        """Unloaded extensive H and its T and water actions on the zero-carbon support."""
+        from epcsaft import equilibrium as q
+        problem = self._problem(t, pressure, (0., mea, water))
+        result = self._solve(problem)
+        compiled = q.compile_problem(self.model, problem)
+        obs = q.SolvedStateObservable(q.SolvedStateObservableKind.SystemEnthalpy)
+        directions = _action_directions(9, 3)
+        value = _system_enthalpy(compiled, result, obs, directions[0])
+        actions = q.solved_state_first_actions(compiled, result, [obs], [directions[0], directions[4]])
+        return value, *(_action_values(batch.results, "action")[0] for batch in actions)
+
+    def loading_calorics(self, t, pressure, feed, loaded):
+        """Evaluate the VLE integral by its exact Gibbs–Helmholtz primitive."""
+        from ..Properties.Thermophysical_Properties import enthalpy, heat_capacity
+        carbon, mea, water = feed
+        total = sum(feed)
+        h0, cp0, hw0 = self.unloaded_enthalpy(t, pressure, mea, water)
+        cp, hc, hw = loaded["enthalpy_partials"]
+        pure = _pure_vapor_component("carbon-dioxide", self.dataset).state(t, P=1., phase="vapor")
+        x = np.asarray(feed) / total
+        hl = enthalpy(t,x)[0]
+        cl = heat_capacity(t,x)[0]
+        hv = enthalpy(t,[1.,0.,0.,0.],phase="vapor")[0][0]
+        cv = heat_capacity(t,[1.,0.,0.,0.],phase="vapor")[0][0]
+        shift = hv - pure.ideal_enthalpy
+        h = loaded["enthalpy"]*total - h0 + carbon*shift + mea*hl[1] + water*hl[2]
+        capacity = cp*total - cp0 + carbon*(cv-pure.ideal_isobaric_heat_capacity) + mea*cl[1] + water*cl[2]
+        return h, capacity, hc + shift, hw - hw0 + hl[2]
+
     def solve(self, temperature_k, pressure_pa, apparent_amounts, *, state_input_derivatives=False, caloric=False, water=False, caloric_jacobian=False):
         from epcsaft import equilibrium as q
 

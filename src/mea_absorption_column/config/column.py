@@ -67,6 +67,10 @@ class ConfigurationError(ValueError):
 def check_enrtl_options(thermo_model, method, settings, *, conserved=False, film="enhancement_factor"):
     if thermo_model not in ENRTL_PRESETS:
         return
+    if conserved and method == "trapezoidal" and film in ("enhancement_reference", "species_film"):
+        if settings.get("liquid_density_source") != "correlation":
+            raise ConfigurationError("Six-species eNRTL films require correlation density")
+        return
     if conserved or method not in ("scipy-bvp", "collocation") or film != "enhancement_factor":
         raise ConfigurationError("eNRTL requires the seven-state scipy-bvp enhancement-factor column")
     if not isinstance(settings, Mapping):
@@ -75,6 +79,8 @@ def check_enrtl_options(thermo_model, method, settings, *, conserved=False, film
         raise ConfigurationError("eNRTL requires a numerical Jacobian")
     for name in ("liquid_density_source", "energy_model", "water_transfer_source", "inlet_humidity_source",
                  "density_source", "enthalpy_source", "cp_source", "water_fugacity_source"):
+        if name == "energy_model" and settings.get(name) == "van_t_hoff":
+            continue
         if settings.get(name, "correlation") != "correlation":
             raise ConfigurationError(f"eNRTL requires correlation properties for {name}")
     if settings.get("co2_vapor_basis", "wet_pcsaft") != "wet_pcsaft":
@@ -422,7 +428,7 @@ def _numeric(request: Mapping[str, Any], thermo_model: str) -> NumericConfig:
         raise ConfigurationError("numerics.solver_settings must be a table/mapping")
     settings = dict(settings)
     enrtl_settings = {"liquid_density_source", "energy_model", "water_transfer_source", "inlet_humidity_source",
-                      "water_vaporization_enthalpy"} if thermo_model in ENRTL_PRESETS else set()
+                      "water_vaporization_enthalpy"} if thermo_model in (*ENRTL_PRESETS, "epcsaft_reactive_nine") else set()
     unknown = set(settings) - set(_METHOD_DEFAULTS[method]) - _COMMON_NUMERIC_KEYS - enrtl_settings
     if unknown:
         raise ConfigurationError(f"Unknown or irrelevant solver settings: {sorted(unknown)}")
@@ -431,7 +437,8 @@ def _numeric(request: Mapping[str, Any], thermo_model: str) -> NumericConfig:
     settings.setdefault("co2_mass_transfer_model", "enhancement_factor")
     if settings.get("jacobian_mode") == "native" and method != "scipy-bvp":
         raise ConfigurationError("native seven-state Jacobian is supported only by unstaged scipy-bvp")
-    if settings.get("thermal_state_mode", "enthalpy") != "enthalpy":
+    if (settings.get("thermal_state_mode", "enthalpy") != "enthalpy"
+            and settings.get("energy_model") not in ("van_t_hoff", "epcsaft")):
         raise ConfigurationError("seven_state_legacy uses its enthalpy state layout")
     if settings.get("transform_mode") not in {None, "raw", "bounded_guarded_raw_state"}:
         raise ConfigurationError("Unsupported seven-state transform_mode")
@@ -522,7 +529,7 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
         settings["nodes"] = direct_nodes
     override_keys = {"reactive_loading_anchor", "reactive_max_log_loading_step", "reactive_max_loading_steps", "end_clustering", "liquid_density_source"}
     override_keys.update({"liquid_viscosity_multiplier", "liquid_co2_diffusivity_multiplier", "liquid_co2_transfer_multiplier"})
-    override_keys.update({"film_cells", "film_rate_multiplier", "film_mobility_power"})
+    override_keys.update({"film_cells", "film_rate_multiplier", "film_mobility_power", "film_gondal_enabled"})
     unknown = set(settings) - set(defaults) - override_keys - homotopy
     if unknown:
         raise ConfigurationError(f"Unknown or irrelevant conserved solver settings: {sorted(unknown)}")
@@ -530,7 +537,10 @@ def _conserved_numeric(request: Mapping[str, Any]) -> NumericConfig:
     resolved.update(settings)
     integer_keys = {"nodes", "quadrature_points", "max_iterations", "max_nodes", "reactive_max_loading_steps", "film_cells"}
     for key, value in resolved.items():
-        if key == "film_mobility_power":
+        if key == "film_gondal_enabled":
+            if not isinstance(value, bool):
+                raise ConfigurationError("film_gondal_enabled must be boolean")
+        elif key == "film_mobility_power":
             if isinstance(value, bool) or value not in (-1, 0, 1):
                 raise ConfigurationError("film_mobility_power must be -1, 0 or 1")
         elif key == "liquid_density_source":
@@ -742,6 +752,10 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             "layout": "twelve_conserved",
             "coordinate": "physical_height",
         }
+        if model_values.get("thermo_model") in ENRTL_PRESETS:
+            if solvent is None or mathematical or set(solvent.feeds) != {"carbon-dioxide", "monoethanolamine", "water"}:
+                raise ConfigurationError("Six-species eNRTL requires declared MEA column inputs")
+            expected.update(thermo_model=model_values["thermo_model"], energy_model="van_t_hoff")
         if film_model == "finite_rate_film":
             basis = model_values.get("henry_basis", "n2o_analogy")
             if basis not in ("n2o_analogy", "epcsaft_free_co2"):
@@ -754,13 +768,15 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
         thermo_model = model_values.get("thermo_model", "ideal_henry")
         if thermo_model not in {"ideal_henry", "epcsaft_neutral", "epcsaft_ionic", "epcsaft_reactive_nine", *ENRTL_PRESETS}:
             raise ConfigurationError(f"Unsupported seven-state thermodynamic model: {thermo_model!r}")
+        energy = numerics_request.get("solver_settings", numerics_request.get("settings", {})).get("energy_model")
+        native_energy = energy in ("van_t_hoff", "epcsaft")
         expected = {
             "formulation": "seven_state",
             "thermo_model": thermo_model,
             "film_model": "enhancement_factor",
-            "energy_model": "empirical_enthalpy",
+            "energy_model": energy if native_energy else "empirical_enthalpy",
             "pressure_model": "constant",
-            "layout": "seven_enthalpy",
+            "layout": "seven_temperature" if native_energy else "seven_enthalpy",
             "coordinate": "normalized_height",
         }
     for name, value in model_values.items():

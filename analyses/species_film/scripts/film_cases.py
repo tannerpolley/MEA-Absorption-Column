@@ -41,13 +41,15 @@ class FilmSolve:
         bulk = case["bulk"]
         self.flux_scale = case["diffusion"] * bulk.concentrations[phase.solutes] / case["thickness"]
         source_count = self.film.size1_in("instantaneous_sources")
-        u = ca.MX.sym("state", 8 + (8 + source_count) * cells)
+        count = len(phase.solutes)
+        self.composition_count = count * (cells + 1)
+        u = ca.MX.sym("state", self.composition_count + source_count * cells)
         rates = ca.MX.sym("rates", 3)
         gas_pressure = ca.MX.sym("gas_pressure")
         kg = ca.MX.sym("gas_coefficient")
         # Use deviations from the exact same bulk log ratios at all points.
-        y = ca.reshape(u[:8 * (cells + 1)], 8, -1) + ca.repmat(bulk.log_ratios, 1, cells + 1)
-        instant = ca.reshape(u[8 * (cells + 1):], source_count, -1)
+        y = ca.reshape(u[:self.composition_count], count, -1) + ca.repmat(bulk.log_ratios, 1, cells + 1)
+        instant = ca.reshape(u[self.composition_count:], source_count, cells)
         outputs = self.film(y, instant, bulk.log_ratios, case["tp"], case["diffusion"],
                             case["thickness"], bulk.concentrations[phase.solutes],
                             bulk.native_affinities, rates, surface_water_flux)
@@ -78,7 +80,7 @@ class FilmSolve:
                 if monotonic() - start >= wall_limit_s:
                     break
                 trial = u + length * step
-                if np.max(abs(trial[:8 * (self.cells + 1)])) > 12:
+                if np.max(abs(trial[:self.composition_count])) > 12:
                     continue
                 try:
                     trial_residual = np.asarray(self.evaluate(trial, *args)[0]).ravel()

@@ -47,6 +47,7 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
         raise ValueError("Coupled liquid chemistry and fugacity must be selected together")
     engine_density = reactive and model_options.get('liquid_density_source') == 'epcsaft'
     engine_energy = reactive and model_options.get('energy_model') == 'epcsaft'
+    fit_a_loading_heat = not enrtl and model_options.get('energy_model') == 'van_t_hoff'
     engine_water = reactive and model_options.get('water_transfer_source') == 'epcsaft'
     if engine_energy and thermal_state_mode != 'temperature':
         raise ValueError("ePC-SAFT phase enthalpies require temperature states")
@@ -110,7 +111,7 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
         engine = model_options['attribution_liquid'] if enrtl else liquid
         started = time.perf_counter()
         native_state = engine.solve(Tl, P, Fl, state_input_derivatives=jacobian is not None or
-                                   model_options.get('co2_vapor_basis') != 'wet_pcsaft', caloric=engine_energy,
+                                   model_options.get('co2_vapor_basis') != 'wet_pcsaft', caloric=engine_energy or fit_a_loading_heat,
                                    water=engine_water, caloric_jacobian=engine_energy and jacobian is not None)
         if engine_density or engine_energy or engine_water:
             wet_vapor = bulk_vapor_state(Tv, float(P), tuple(Fv), liquid.dataset, engine_energy,
@@ -170,6 +171,14 @@ def abs_column(zi, Y_scaled, parameters, run_type='simulating', column_names=Fal
             Hlf = Hl_T * Fl_T
             Hvf = Hv_T * Fv_T
         dHl_dT = f_dHl_dT(Tl, x)
+        if fit_a_loading_heat:
+            Hlf, capacity, Hl_CO2, Hl_H2O = liquid.loading_calorics(Tl, P, Fl, native_state)
+            dHl_dT = capacity / Fl_T
+            Hl_T = Hlf / Fl_T
+        if 'vle_calorics' in model_options:
+            Hlf, capacity, Hl_CO2, Hl_H2O = model_options['vle_calorics'].properties(Tl, tuple(Fl), P)
+            dHl_dT = capacity / Fl_T
+            Hl_T = Hlf / Fl_T
 
     P_sat_H2O = np.nan if engine_water else vapor_pressure(Tl)
 
