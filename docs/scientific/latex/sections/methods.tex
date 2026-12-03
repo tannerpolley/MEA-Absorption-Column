@@ -92,7 +92,9 @@ Two eNRTL models replace ePC-SAFT as the source of liquid speciation and fugacit
 The first is a six-species reduction of the model of Zhang et al.\ \cite{Zhang2011}; the second, the six-parameter eNRTL, has six refitted reaction parameters.
 The activity coefficients of the six-parameter eNRTL hold permittivity, molar volume and ionic charge fractions constant in the composition derivatives, which leaves a Gibbs--Duhem residual of up to 0.10 and limits the interpretation of its absorption heat as a Gibbs-derived enthalpy.
 
-The liquids are compared first in the earlier column, where feeds, vapor, enhancement factor, density and transport are common, the gas flow is read as dry mass and the gas enters saturated.
+The liquids are compared first in the earlier column, where feeds, vapor, enhancement factor, hydraulic density and transport correlations are common.
+For species concentrations, fit A uses its solved true molar density and the eNRTL liquids use the correlated apparent molar density.
+The gas flow is read as dry mass and the gas enters saturated.
 The calculations use one set of empirical enthalpy correlations for all liquids, and then the differential heat of absorption derived from the temperature dependence of each liquid's \COtwo{} fugacity.
 A third calculation with fit A uses the ePC-SAFT and PC-SAFT enthalpies of both phases.
 Two further calculations replace only the \COtwo{} fugacity or only the speciation and concentrations of fit A.
@@ -118,7 +120,7 @@ The half-area calculation is repeated with the species-resolved film.
 
 % E17: exploratory rich-loading parameters and independent data
 An exploratory ePC-SAFT parameter set tests the effect of the low equilibrium pressures at rich loading.
-It was refitted with added static \COtwo{} pressures at loadings 0.35--0.50 and \qtyrange{313}{333}{K} and at \qtyrange{373}{393}{K}, with unchanged reaction constants.
+It was refitted with added static \COtwo{} pressures at loadings of 0.35--0.50 mol \COtwo{} per mol MEA at \qtyrange{313}{333}{K} and 0.00333--0.941 mol \COtwo{} per mol MEA at \qtyrange{373}{393}{K}, with unchanged reaction constants.
 Three of its interaction coefficients lie on their bounds, and its convergence to a minimum and its phase stability have not been established, so it is not adopted and fit A remains the parameter set of this article.
 With $\kappa$ refitted to the same wetted-wall slopes, 0.643, it is applied to the seven cases.
 Both sets are also compared with molecular \COtwo{} concentrations measured by Raman spectroscopy \cite{wongSituMeasurementPhysical2016}, with \NtwoO{}-analogy solubilities \cite{Hartono2014,versteegSolubilityDiffusivityAcid1988} and with wetted-wall measurements in 5 M MEA \cite{Luo2015,puxtyComparisonRateCO22010}.

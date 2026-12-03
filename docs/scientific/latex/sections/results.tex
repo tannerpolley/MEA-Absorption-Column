@@ -89,7 +89,7 @@ The two Henry coefficients differ in mean absolute error by \num{0.07} points, s
 On identical feeds and vapor parameters, the earlier enhancement-factor column \cite{polleyReactiveEPCSAFTModeling2026} gives a mean absolute capture error of \num{6.26} points and temperature errors of \qty{9.75}{K} for the liquid and \qty{11.01}{K} for the vapor, against \num{3.34} points, \qty{9.20}{K} and \qty{10.40}{K} for the species-resolved column.
 The species-resolved column predicts lower capture in all seven cases, by \num{3.99} points on average and by up to \num{7.64} points in Case 6C.
 The inputs do not explain this difference.
-In the earlier column, the change of vapor parameters moves capture by at most \num{0.001} points, the gas-inlet pressure by \num{-0.06} points on average and the humidity correlation by \num{+0.01} points.
+In the earlier column, the change of vapor parameters moves capture by at most \num{0.0011} points, the gas-inlet pressure by \num{-0.06} points on average and the humidity correlation by \num{+0.01} points.
 The difference belongs to the complete column formulation, since the film, pressure, energy, water and interface equations were not exchanged one at a time.
 
 \begin{figure}[pos=htbp]
@@ -115,7 +115,7 @@ In Case 6C the error falls from \num{+18.74} points with fit A to \num{+5.85} po
 
 % N2: origin of the difference
 The separation comes from the predicted phase equilibrium and speciation rather than from the calorics.
-Replacing the common empirical enthalpies by the absorption heat derived from each liquid's \COtwo{} fugacity raises mean capture by \num{+0.19} to \num{+0.35} points, although the heats differ: at \qty{333.15}{K} and loadings 0.25 and 0.50 they are \num{-84.5} and \qty{-69.1}{kJ.mol^{-1}} for fit A, \num{-91.4} and \qty{-67.7}{kJ.mol^{-1}} for the Zhang model, and \num{-89.4} and \qty{-63.6}{kJ.mol^{-1}} for the six-parameter eNRTL.
+Replacing the common empirical enthalpies by the absorption heat derived from each liquid's \COtwo{} fugacity raises mean capture by \num{+0.19} to \num{+0.35} points, although the heats differ: at \qty{333.15}{K} and loadings 0.25 and 0.50 they are \num{-84.4} and \qty{-69.1}{kJ.mol^{-1}} for fit A, \num{-91.4} and \qty{-67.7}{kJ.mol^{-1}} for the Zhang model, and \num{-89.4} and \qty{-63.6}{kJ.mol^{-1}} for the six-parameter eNRTL.
 The change of liquid from fit A to the Zhang model lowers mean capture by \num{7.53} points, of which the \COtwo{} fugacity alone gives \num{2.61} points, speciation and concentrations alone \num{3.94} points and their interaction \num{0.99} points.
 At the same bulk states the Zhang model has a median \num{0.49} times the free \COtwo{} concentration of fit A and \num{1.21} times its fugacity, which raises the liquid-side resistance and lowers the driving force.
 
@@ -123,7 +123,7 @@ At the same bulk states the Zhang model has a median \num{0.49} times the free \
 In the species-resolved column the order reverses.
 Both eNRTL liquids underpredict capture in all seven cases, with mean absolute errors of \num{11.92} and \num{13.97} points against \num{3.34} points for fit A, while their temperature errors are lower.
 This result does not rank the thermodynamic models, because the rate multiplier was calibrated with fit A and the calculations differ together in speciation, density and calorics.
-Switching off the trace hydroxide reaction F3 in the eNRTL films changes capture by at most \num{0.0012} points and tap temperatures by at most \qty{0.0002}{K}, so the treatment of hydroxide in the six-species film does not affect the comparison.
+Switching off the trace hydroxide reaction F3 in the eNRTL films keeps capture changes below \num{0.0013} points and tap-temperature changes below \qty{0.0003}{K}, so the treatment of hydroxide in the six-species film does not affect the comparison.
 A wetted-wall calibration of $\kappa$ for each eNRTL liquid is needed before the capture errors of this column can be compared between the liquids.
 \FloatBarrier
 
@@ -182,7 +182,7 @@ With its refitted multiplier it lowers capture in all seven cases, by \num{0.41}
 The mean absolute capture error changes from \num{3.34} to \num{3.49} points and the liquid temperature error from \num{9.20} to \qty{8.89}{K}, so the NCCC cases do not favor either set.
 
 Both sets also have large errors against measurements outside the column.
-For the 17 Raman measurements at loadings of 0.75 and above \cite{wongSituMeasurementPhysical2016}, the mean absolute deviation of the ratio of \COtwo{} fugacity to molecular concentration is \qty{74.6}{\percent} with fit A and \qty{57.9}{\percent} with the exploratory set, both below every measurement; the samples contained sodium perchlorate, which the models omit.
+For the 17 Raman measurements at loadings of 0.75 and above \cite{wongSituMeasurementPhysical2016}, the mean absolute relative deviation of the ratio of \COtwo{} fugacity to molecular concentration is \qty{74.6}{\percent} with fit A and \qty{57.9}{\percent} with the exploratory set, both below every measurement; the samples contained sodium perchlorate, which the models omit.
 For the loaded \NtwoO{}-analogy data at \qty{30}{\percent} MEA by mass \cite{Hartono2014} the deviations are \num{70.5} and \qty{69.9}{\percent}.
 For the 55 loaded 5 M wetted-wall fluxes of Luo et al.\ \cite{Luo2015}, from a study that also supplied data for the forward rates of Putta et al.\ \cite{Putta2016}, they are \num{19.9} and \qty{18.2}{\percent} with the calibrated multipliers.
 For the ten wetted-wall transfer coefficients of Puxty et al.\ \cite{puxtyComparisonRateCO22010}, whose gas-side coefficients were estimated, they are \num{37.8} and \qty{38.4}{\percent} with the calibrated multipliers and \num{30.7} and \qty{32.4}{\percent} with $\kappa=1$, and every coefficient is underpredicted.
