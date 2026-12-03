@@ -286,3 +286,37 @@ Record abbreviations, relative to the repository root:
 Generated displays: `tables/twelve_state_capture.tex` and `figures/twelve-state-capture-temperatures.pdf` come from `analyses/nccc_validation/figures/twelve_state/scripts/render.py` (species column added from SF7); `figures/species-film-capture-temperature.pdf` comes from `analyses/species_film/scripts/plot_nccc.py`. `tables/dugas_group_multipliers.tex`, `tables/case3c_sensitivity.tex` and the two appendix C tables are hand-set from the records listed.
 
 Left out as untraced: a carbamate-route rate ratio "near 10⁴" from discussion notes. Open: the data behind the vapor CO₂–water kij are not recorded; the article gives it as an input kept from the earlier parameter set. Linear solvers are traced in the E3b row.
+
+## Integrated comparison studies — 2026-12-02
+
+This pass adds the completed comparison studies on `main` (`35db78dc`) to the twelve-state article. Fit A, κ = 0.590 and the 3.34 pp baseline are unchanged. It supersedes these statements of the 2026-11-30 section: T3/C2 (Case 7C water and heat transfer "not tested"; the T3 gas-side resistance of Case 6C is no longer printed), R16/C5 (eNRTL comparison as future work) and the T4 cost total, which is now given beside the retained 117–280 s medians. Article names differ from record names: "earlier enhancement-factor column" is the nine-species (seven-state) column, "six-parameter eNRTL" is `local_6param_packet_v1`, "exploratory set" is PAS, and the three enthalpy treatments of `tables/enrtl_comparison.tex` are arms A0, A1 and A2.
+
+Record abbreviations, relative to the repository root:
+- **#107**: `analyses/nccc_validation/results/runs/issue107_common_basis/` — `README.md`, `parity.csv`, `captures.csv`, `metrics.csv`, `delta_metrics.csv`.
+- **#92**: `analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/` — `README.md`, `attribution.csv`, `fixed_state.csv.gz`.
+- **#115C**: `analyses/enrtl_comparison/results/runs/issue115_calorics/` — `README.md`, `summary.csv`, `cases.csv`, `attribution.csv`, `differential_heats.csv`.
+- **#115F**: `analyses/enrtl_comparison/results/runs/issue115_species_film/` — `README.md`, `summary.csv`, `cases.csv`, `sensitivities.csv`.
+- **#105**: `analyses/nccc_validation/results/runs/issue105_htc_7case/` — `README.md`, `summary.csv`, `summary.json`, `tap_errors.csv`.
+- **#114D / #114N / #114X / #114P**: `analyses/species_film/results/runs/` `issue114_pas_dugas/`, `issue114_pas_nccc_7case/`, `issue114_independent_crosschecks/`, `issue114_puxty2010/` — each `README.md` and its CSV files.
+- **#21**: `analyses/solver_cost/results/runs/issue21_38fba6d4_7case/` — `README.md`, `measurements.csv`, `parity.csv`.
+- **#102**: `analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/` — `README.md`, `summary.csv`.
+
+| Article location | Values | Record |
+|---|---|---|
+| `main.tex` abstract | 6.26 pp earlier column on the wet basis; fit A 5.66 pp and eNRTL about 4 pp (3.98, 4.05) in the earlier column, dry basis; 12 and 14 pp (11.92, 13.97) in the species-resolved column, κ not refitted | #107 `metrics.csv`; #92; #115F `summary.csv` |
+| `sections/methods.tex` E3b, `sections/results.tex` T4 (batched derivatives) | summed CPU 1082.0 → 821.0 s, wall 1167.7 → 823.5 s; one run per case and setting on a shared host; reduced seeds excluded; capture and taps unchanged at printed precision | #21 `measurements.csv`, `parity.csv` |
+| `sections/methods.tex` E14 | ten shared feed quantities, 7 wet and 7 dry pairs; remaining formulation differences | #107 `parity.csv`, `README.md` |
+| `sections/results.tex` T8 | earlier column 6.26 pp, 9.75/11.01 K; species 3.34 pp, 9.20/10.40 K; species lower by 3.99 pp mean, 7.64 pp in 6C; vapor parameters ≤ 0.0011 pp, inlet pressure −0.055 pp, humidity +0.014 pp (means) | #107 `metrics.csv`, `delta_metrics.csv` |
+| `sections/results.tex` S4 (dry reading) | species 3.20 pp, 8.75/9.95 K, mean shift 0.789 pp; earlier column 5.70 pp, 9.36/10.62 K. Morgan et al. (2020), Table A1 gives no moisture basis for the gas mass flow, and the basis of tag FI-1001 was not found | #107 `metrics.csv`, `delta_metrics.csv`, `README.md` |
+| `sections/methods.tex` E15 | six species; Gibbs–Duhem residual up to 0.10; dry-mass saturated feeds; shared correlations; κ = 0.5902 inherited from the fit-A calibration | #92, #115C, #115F `README.md` |
+| `tables/enrtl_comparison.tex` | MAE, bias and RMSE of the ten calculations (Zhang A0: MAE 3.98497, vapor RMSE 9.5948) | #115C `summary.csv`, `cases.csv`; #115F `summary.csv`, `cases.csv` |
+| `sections/results.tex` N1 | 6C +18.74 → +5.85 pp; 7C −0.40 → −11.77 pp (fit A → Zhang, A0) | #92 `README.md` |
+| `sections/results.tex` N2 | A1−A0 mean capture +0.23 (fit A), +0.35 (Zhang), +0.19 (six-parameter) pp; heats at 333.15 K and loadings 0.25/0.50: −84.45/−69.11, −91.43/−67.67, −89.36/−63.63 kJ mol⁻¹; Zhang − fit A −7.53 = −2.61 − 3.94 − 0.99 pp; median ratios 0.49 (free CO₂) and 1.21 (fugacity) at 707 states | #115C `attribution.csv`, `differential_heats.csv`; #92 `attribution.csv`, `fixed_state.csv.gz` |
+| `sections/results.tex` N3 | 11.92/13.97 pp, all seven cases low; F3 (Gondal channel) off ≤ 0.0012 pp and 0.0002 K | #115F `summary.csv`, `sensitivities.csv` |
+| `sections/methods.tex` E16, `eq:liquid-heat` | interface energy balance and penetration-theory coefficient; wall probe 9.39 kW; 10 kJ mol⁻¹; half area; the production column keeps T_i = T_L | #105 `README.md`; `src/mea_absorption_column/Transport/Liquid_Heat.py` |
+| `sections/results.tex` T7 | liquid RMSE 9.20 → 8.12 K, vapor 10.40 → 9.55 K, MAE 3.34 → 4.46 pp; 7C at 3.6 m +17.78 → +16.47 K; reversal 4.26 m, 137 kW vs 19 kW; reduced-film probes (33 nodes) +15.60 K, others +12.69 to +16.24 K, half area −1.34 K; species half area (65 nodes) 2.25 m, 66 kW, 75.89 %, errors +0.17/−1.37 K at 3.6/4.8 m and +12.46/+9.69 K at 1.2/2.4 m | #105 `README.md`, `summary.csv`, `tap_errors.csv` |
+| `sections/methods.tex` E17 | added static pressures, three bounds, open gradient and phase checks, κ = 0.6430; Amine-Thermodynamics #450 remains open and the set is not adopted | #114D, #114N `README.md`; Amine-Thermodynamics #450 |
+| `sections/results.tex` R14c | capture lower by 0.41–5.10 pp; 6C +12.47 → +7.83; 7C −2.74 → −7.83; MAE 3.34 → 3.49; liquid RMSE 9.20 → 8.89 K; Wong, 17 rows at loading ≥ 0.75, 74.6/57.9 %; Hartono loaded 30 mass %, concentration basis, 70.5/69.9 %; Luo 55 loaded 5 M rows 19.9/18.2 %; Puxty ten coefficients 37.8/38.4 % (calibrated κ) and 30.7/32.4 % (κ = 1) | #114N, #114X (`solubility_comparison.csv`, `flux_comparison.csv`), #114P (`kg_comparison.csv`) |
+| `sections/conclusion.tex` C2, C2b, C5 | restates T7, T8, N1–N3; MDEA run R2 of Shahid et al.: 45.33 % adiabatic, 54.39 % with an assumed 15 W m⁻² K⁻¹ wall coefficient, 55.8 % measured | as above; #102 `summary.csv`, `README.md` |
+
+The bibliography snapshot was refreshed by the build's own sync from the Zotero export; it adds `puxtyComparisonRateCO22010`, which the export holds twice (the duplicate key ends in `a`). Left out of the article: the conductivity data behind `eq:liquid-heat` and the MDEA kinetic and transport sensitivities, which do not change a printed conclusion.

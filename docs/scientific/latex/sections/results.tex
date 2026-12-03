@@ -54,9 +54,20 @@ At $\zeta=0$ the calculated vapor temperature is the gas-feed temperature, so th
 
 Case 7C dominates the temperature error: with the reduced finite-rate film its liquid error is \qty{17.75}{K}, against \qty{5.76}{K} for the other 30 taps.
 At the four upper Case 7C taps the reduced finite-rate film calculates \qtyrange{342.6}{349.5}{K} where \qtyrange{324.35}{331.35}{K} is reported, \qtyrange{16.83}{25.12}{K} too high, and the species-resolved film is \qtyrange{17.78}{25.79}{K} too high (\cref{fig:species-film}b).
-The higher species-film flux lower in the bed warms the calculated profile.
-For \COtwo{}, the gas-side resistance is a median \qty{2.4}{\percent} of the total transfer resistance of the reduced finite-rate film in Case 6C and \qty{3.0}{\percent} in Case 7C, but coupled vapor-side water and heat transfer, with the calculated Case 7C vapor reaching \qtyrange{35}{36}{\percent} water by mole, was not tested as a cause.
-All tested films overpredict the four upper taps, and the cause of the discrepancy remains unresolved.
+The higher species-film flux lower in the bed warms the calculated profile, and the gas-side resistance to \COtwo{} is small, a median \qty{3.0}{\percent} of the total for the reduced finite-rate film.
+
+% T7: liquid-side heat resistance and Case 7C perturbations
+The calculated bulge is sustained by water.
+With the liquid-side heat resistance of \cref{eq:liquid-heat}, water evaporates from the solvent below \qty{4.26}{m} and condenses above it, where condensation releases \qty{137}{kW} against \qty{19}{kW} from \COtwo{} uptake, and the descending solvent returns this heat to the lower bed.
+Over the seven cases the resistance lowers the liquid and vapor temperature errors from \num{9.20} to \qty{8.12}{K} and from \num{10.40} to \qty{9.55}{K}, but it raises capture in every case and the mean absolute capture error from \num{3.34} to \num{4.46} points.
+In Case 7C it lowers the error at the \qty{3.6}{m} tap from \num{+17.8} to \qty{+16.5}{K}.
+The seven-case results of this article keep the interface at the bulk liquid temperature.
+
+Among the Case 7C perturbations, only the effective interfacial area removes the error at \qty{3.6}{m}.
+With the reduced finite-rate film and liquid-side resistance this error is \qty{+15.6}{K}; halving or doubling $U^{\liq}_T$, halving $U_T$, wall cooling and the less exothermic absorption leave it between \num{+12.7} and \qty{+16.2}{K}, and half the area gives \qty{-1.3}{K}.
+With the species-resolved film, half the area moves the onset of condensation down to \qty{2.25}{m}, reduces the condensation heat to \qty{66}{kW} and gives liquid-temperature errors of \num{+0.2} and \qty{-1.4}{K} at \num{3.6} and \qty{4.8}{m}, with \qty{75.9}{\percent} capture against \qty{76.4}{\percent} observed.
+The taps at \num{1.2} and \qty{2.4}{m} remain \num{12.5} and \qty{9.7}{K} too high.
+The area reduction is an imposed sensitivity: the contact area was not measured, and the physical origin of the Case 7C discrepancy remains open.
 
 % T4: numerical resolution and solution checks
 Axial refinement changes the predicted capture and tap temperatures by much less than their discrepancies from the measurements.
@@ -66,10 +77,20 @@ The film mesh was refined in Case 3C only, where doubling the film cells changes
 Starting from the converged reduced finite-rate profile on the same mesh, the species-resolved film takes a median of \qtyrange{117}{280}{s} of single-thread wall time for Cases 3C and 7C on 33 and 65 nodes, against \qtyrange{37}{179}{s} to obtain that reduced profile.
 About \qty{85}{\percent} of the species-film time is spent in ePC-SAFT evaluations, chiefly pressure derivatives along film composition directions, and less than \qty{1}{\percent} in the sparse linear solver.
 
+Evaluating these derivatives in batches lowers the processor time summed over the seven species-film solves from \num{1082} to \qty{821}{s} and the wall time from \num{1168} to \qty{824}{s}, with capture and tap temperatures unchanged at the printed precision.
+These totals are single runs on a shared computer and exclude the reduced starting profiles.
+
 % T5: reduced comparison films
 Among the reduced films, the \NtwoO{}-analogy Henry coefficient gives lower capture than the ePC-SAFT Henry coefficient in every case, by \num{1.10} to \num{5.33} points (\cref{fig:twelve-state}).
 It reduces the Case 6C error to \num{+3.54} points but increases the Case 3C and 4C underpredictions to \num{-7.30} and \num{-5.01} points.
 The two Henry coefficients differ in mean absolute error by \num{0.07} points, so these cases do not distinguish them.
+
+% T8: matched comparison with the earlier column
+On identical feeds and vapor parameters, the earlier enhancement-factor column \cite{polleyReactiveEPCSAFTModeling2026} gives a mean absolute capture error of \num{6.26} points and temperature errors of \qty{9.75}{K} for the liquid and \qty{11.01}{K} for the vapor, against \num{3.34} points, \qty{9.20}{K} and \qty{10.40}{K} for the species-resolved column.
+The species-resolved column predicts lower capture in all seven cases, by \num{3.99} points on average and by up to \num{7.64} points in Case 6C.
+The inputs do not explain this difference.
+In the earlier column, the change of vapor parameters moves capture by at most \num{0.001} points, the gas-inlet pressure by \num{-0.06} points on average and the humidity correlation by \num{+0.01} points.
+The difference belongs to the complete column formulation, since the film, pressure, energy, water and interface equations were not exchanged one at a time.
 
 \begin{figure}[pos=htbp]
 \centering
@@ -82,6 +103,28 @@ The two Henry coefficients differ in mean absolute error by \num{0.07} points, s
 The joint ion-mobility perturbation moves Case 3C capture of the species-resolved film over \qtyrange{86.05}{89.23}{\percent}, a span of \num{3.18} points, and Case 7C over \qtyrange{71.62}{74.39}{\percent}, a span of \num{2.77} points.
 These spans exceed the axial-mesh effects and are comparable with the difference between the species-resolved and reduced finite-rate predictions, \num{1.67} points in Case 3C and \num{3.18} points in Case 7C.
 The NCCC comparison therefore tests the species-resolved film together with its mobility estimates; it does not identify individual ionic mobilities.
+\FloatBarrier
+
+\subsection{Comparison with eNRTL liquids}\label{sec:enrtl-results}
+% N1: enhancement-factor column
+In the earlier enhancement-factor column, both eNRTL liquids lower the mean absolute capture error, from \num{5.66} points with fit A to \num{3.98} points with the Zhang model and \num{4.05} points with the six-parameter eNRTL (\cref{tab:enrtl-comparison}).
+Fit A overpredicts capture on average, whereas the eNRTL liquids underpredict it.
+In Case 6C the error falls from \num{+18.74} points with fit A to \num{+5.85} points with the Zhang model, and in Case 7C it changes from \num{-0.40} to \num{-11.77} points.
+
+\input{tables/enrtl_comparison}
+
+% N2: origin of the difference
+The separation comes from the predicted phase equilibrium and speciation rather than from the calorics.
+Replacing the common empirical enthalpies by the absorption heat derived from each liquid's \COtwo{} fugacity raises mean capture by \num{+0.19} to \num{+0.35} points, although the heats differ: at \qty{333.15}{K} and loadings 0.25 and 0.50 they are \num{-84.5} and \qty{-69.1}{kJ.mol^{-1}} for fit A, \num{-91.4} and \qty{-67.7}{kJ.mol^{-1}} for the Zhang model, and \num{-89.4} and \qty{-63.6}{kJ.mol^{-1}} for the six-parameter eNRTL.
+The change of liquid from fit A to the Zhang model lowers mean capture by \num{7.53} points, of which the \COtwo{} fugacity alone gives \num{2.61} points, speciation and concentrations alone \num{3.94} points and their interaction \num{0.99} points.
+At the same bulk states the Zhang model has a median \num{0.49} times the free \COtwo{} concentration of fit A and \num{1.21} times its fugacity, which raises the liquid-side resistance and lowers the driving force.
+
+% N3: species-resolved column
+In the species-resolved column the order reverses.
+Both eNRTL liquids underpredict capture in all seven cases, with mean absolute errors of \num{11.92} and \num{13.97} points against \num{3.34} points for fit A, while their temperature errors are lower.
+This result does not rank the thermodynamic models, because the rate multiplier was calibrated with fit A and the calculations differ together in speciation, density and calorics.
+Switching off the trace hydroxide reaction F3 in the eNRTL films changes capture by at most \num{0.0012} points and tap temperatures by at most \qty{0.0002}{K}, so the treatment of hydroxide in the six-species film does not affect the comparison.
+A wetted-wall calibration of $\kappa$ for each eNRTL liquid is needed before the capture errors of this column can be compared between the liquids.
 \FloatBarrier
 
 \subsection{Case 3C sensitivity and gas-flow basis}\label{sec:sensitivity-results}
@@ -106,6 +149,9 @@ At the 1.1 multiplier the median manifold resistance rises by \qty{7.9}{\percent
 The correlation density in place of the solved-state density raises capture by \num{0.004} to \num{0.101} points across Cases 1C--7C, and PC-SAFT inlet saturation in place of the correlation humidity changes it by \num{-0.0046} to \num{+0.0016} points.
 Reading the reported gas flow as dry mass instead raises the inlet dry-gas flow by about \qty{5}{\percent} and lowers capture in all seven cases, by \num{0.048} to \num{1.831} points, most in Case 7C.
 In Case 3C it lowers capture by \num{1.28} points to \qty{85.54}{\percent}.
+These values are for the reduced finite-rate film.
+For the species-resolved column the dry reading lowers capture by \num{0.79} points on average, and the mean absolute capture error becomes \num{3.20} points with temperature errors of \qty{8.75}{K} for the liquid and \qty{9.95}{K} for the vapor.
+The earlier enhancement-factor column then gives \num{5.70} points, \qty{9.36}{K} and \qty{10.62}{K}, so the species-resolved column has the lower capture error on either reading.
 Because the NCCC report leaves the moisture basis unspecified, the two readings bound a sensitivity to an unreported experimental input that is comparable with the film-to-film differences above.
 \FloatBarrier
 
@@ -130,7 +176,18 @@ Where the column solvent is similarly rich, the underpredicted fugacity can rais
 The forward rates of Putta et al.\ were fitted up to loading 0.4 and \qty{343}{K}, and the ion mobilities are estimates; with $\kappa$ fixed, the specified joint mobility perturbation moves Case 3C capture by \num{3.18} points.
 The gas-flow moisture basis changes capture by up to \num{1.83} points, and no film reproduces the Case 7C temperature profile.
 
+% R14c: exploratory rich-loading parameters
+The exploratory rich-loading parameter set of \cref{subsec:studies} shows how far the equilibrium limitation can act on the column, and it is not a replacement for fit A.
+With its refitted multiplier it lowers capture in all seven cases, by \num{0.41} to \num{5.10} points, which reduces the Case 6C overprediction from \num{12.47} to \num{7.83} points and increases the Case 7C underprediction from \num{2.74} to \num{7.83} points.
+The mean absolute capture error changes from \num{3.34} to \num{3.49} points and the liquid temperature error from \num{9.20} to \qty{8.89}{K}, so the NCCC cases do not favor either set.
+
+Both sets also have large errors against measurements outside the column.
+For the 17 Raman measurements at loadings of 0.75 and above \cite{wongSituMeasurementPhysical2016}, the mean absolute deviation of the ratio of \COtwo{} fugacity to molecular concentration is \qty{74.6}{\percent} with fit A and \qty{57.9}{\percent} with the exploratory set, both below every measurement; the samples contained sodium perchlorate, which the models omit.
+For the loaded \NtwoO{}-analogy data at \qty{30}{\percent} MEA by mass \cite{Hartono2014} the deviations are \num{70.5} and \qty{69.9}{\percent}.
+For the 55 loaded 5 M wetted-wall fluxes of Luo et al.\ \cite{Luo2015}, from a study that also supplied data for the forward rates of Putta et al.\ \cite{Putta2016}, they are \num{19.9} and \qty{18.2}{\percent} with the calibrated multipliers.
+For the ten wetted-wall transfer coefficients of Puxty et al.\ \cite{puxtyComparisonRateCO22010}, whose gas-side coefficients were estimated, they are \num{37.8} and \qty{38.4}{\percent} with the calibrated multipliers and \num{30.7} and \qty{32.4}{\percent} with $\kappa=1$, and every coefficient is underpredicted.
+
 % R16: remaining outlook
 Rich-solvent equilibrium measurements and ionic diffusivities measured in loaded MEA would constrain two inputs that affect the predicted capture.
-A matched comparison of ePC-SAFT and eNRTL in this column model, with fixed configuration, inlet conditions and transport assumptions and internally consistent parameterizations \cite{Akula2023a,Zhang2011}, would quantify the calibration data and effort each model requires.
+Wetted-wall calibrations of the rate multiplier for each eNRTL liquid, with internally consistent parameterizations \cite{Akula2023a,Zhang2011}, would complete the comparison of \cref{sec:enrtl-results}, and a measured effective area would test the Case 7C sensitivity.
 Tests with diethanolamine (DEA), methyldiethanolamine (MDEA), 2-amino-2-methyl-1-propanol (AMP), piperazine (PZ) and blends would show which component, association and ionic inputs transfer and which require solvent-specific calibration.

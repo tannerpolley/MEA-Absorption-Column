@@ -1,0 +1,36 @@
+% Source: analyses/enrtl_comparison/results/runs/issue115_calorics/summary.csv and cases.csv (earlier column);
+% analyses/enrtl_comparison/results/runs/issue115_species_film/summary.csv (species-resolved column).
+\begin{table}[pos=htbp]
+\centering
+\small
+\caption{Seven-case errors with ePC-SAFT (fit A) and eNRTL liquids.
+The earlier enhancement-factor column uses the dry-mass reading of the gas flow and the species-resolved column the wet-mass reading, so errors are compared within a column.
+The eNRTL liquids in the species-resolved column use the rate multiplier calibrated with fit A.
+Bias is the mean signed capture error; temperature root-mean-square errors (RMSE) cover 35 packing taps.}
+\label{tab:enrtl-comparison}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l S[table-format=2.2] S[table-format=+2.2] S[table-format=2.2] S[table-format=2.2]@{}}
+\toprule
+ & \multicolumn{2}{c}{Capture (percentage points)} & \multicolumn{2}{c}{Temperature RMSE (K)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Liquid model & {MAE} & {Bias} & {Liquid} & {Vapor} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Earlier column, common empirical enthalpies}} \\
+Fit A & 5.66 & +5.54 & 9.33 & 10.61 \\
+Zhang eNRTL & 3.98 & -1.99 & 8.26 & 9.59 \\
+Six-parameter eNRTL & 4.05 & -3.19 & 8.03 & 9.38 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Earlier column, absorption heat from each liquid's \COtwo{} fugacity}} \\
+Fit A & 5.77 & +5.77 & 9.20 & 10.49 \\
+Zhang eNRTL & 4.05 & -1.64 & 8.15 & 9.43 \\
+Six-parameter eNRTL & 4.08 & -3.00 & 7.96 & 9.29 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Earlier column, equation-of-state enthalpies}} \\
+Fit A & 5.67 & +5.67 & 9.27 & 10.57 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Species-resolved column}} \\
+Fit A & 3.34 & +2.27 & 9.20 & 10.40 \\
+Zhang eNRTL & 11.92 & -11.92 & 7.69 & 8.92 \\
+Six-parameter eNRTL & 13.97 & -13.97 & 7.66 & 8.99 \\
+\bottomrule
+\end{tabular*}
+\end{table}
