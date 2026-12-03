@@ -225,7 +225,7 @@ def main():
     parser.add_argument('--sigma', type=float, default=1.0)
     parser.add_argument('--mobility', type=int, choices=[-1, 0, 1], default=0)
     parser.add_argument('--cation', choices=['walden', 'stokes'], default='walden')
-    parser.add_argument('--packing', choices=['tsai', 'bx'], default='tsai')
+    parser.add_argument('--packing', choices=['tsai', 'bx', 'bx_area_only'], default='tsai')
     parser.add_argument('--bx-fraction', type=float, default=1.0)
     parser.add_argument('--equilibrium', action='store_true')
     parser.add_argument('--output', type=Path, default=HERE / 'attempts')

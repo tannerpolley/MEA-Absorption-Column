@@ -37,10 +37,11 @@ Changes are relative to Versteeg + OH⁻, Weiland, unloaded Alvarez surface tens
 | Low ionic mobilities | 52.82 | -1.57 | 2.16 | 3.34 |
 | High ionic mobilities | 54.99 | +0.60 | 1.44 | 4.95 |
 | MDEAH⁺ neutral Stokes reference | 54.06 | -0.32 | 0.62 | 4.10 |
+| BX wetted area only | 54.55 | +0.16 | 0.36 | 4.50 |
 | BX geometry and wetted area | 54.67 | +0.28 | 0.56 | 4.59 |
 | BX geometry, wetted area and transfer | 58.01 | +3.62 | 11.11 | 8.09 |
 
-Pinto lowers cooled removal by 1.64 points. The full BX proxy raises it by 3.62 points and worsens the six-tap RMSE to 8.09 points. Geometry and wetted area alone account for 0.28 points of the change. The two ionic-mobility bounds span 52.82–54.99% removal. These shifts exceed the outlet response to the measured kinetic laws and to the surface-tension analogue.
+Pinto lowers cooled removal by 1.64 points. The full BX proxy raises it by 3.62 points and worsens the six-tap RMSE to 8.09 points. Swapping only wetted area to Rocha BX (holding Tsai packing geometry fixed for transfer, holdup and pressure drop) accounts for +0.16 points (54.55%), while changing both packing geometry and wetted area accounts for +0.28 points (54.67%, a 0.122 pp removal / 0.202 pp tap difference at 1.36 m). The two ionic-mobility bounds span 52.82–54.99% removal. These shifts exceed the outlet response to the measured kinetic laws and to the surface-tension analogue.
 
 ### Mesh and conservation
 
@@ -53,7 +54,7 @@ Pinto lowers cooled removal by 1.64 points. The full BX proxy raises it by 3.62 
 | Cooled | 35×48 → 35×96 | 0.0009 | 0.001 / 0.001 |
 | Cooled | 35×96 → 69×96 | 0.0017 | 0.008 / 0.008 |
 
-From the coarsest to the finest mesh, the largest changes across both wall scenarios were 0.0063 pp in removal and 0.017 pp at a tap, within the 0.05 and 0.1 pp limits. All 25 final column cases passed their physical checks. Across them, the largest material span or cell defect was 2.8e-17 mol/s (limit 10⁻¹²), and the largest energy span or cell defect was 5.1e-10 W (limit 10⁻⁵). The maximum scaled film equation was 8.2e-07, and the worst omitted-cation, charge, current or elemental-flux check was 4.1e-09 (limit 10⁻⁶). The [final profiles and per-case logs](final/) preserve the full composition/source unknowns, grid, film faces, physical balance errors and wall limits. [Machine-readable summary](summary.csv)
+From the coarsest to the finest mesh, the largest changes across both wall scenarios were 0.0063 pp in removal and 0.017 pp at a tap, within the 0.05 and 0.1 pp limits. All 26 final column cases passed their physical checks. Across them, the largest material span or cell defect was 2.8e-17 mol/s (limit 10⁻¹²), and the largest energy span or cell defect was 5.1e-10 W (limit 10⁻⁵). The maximum scaled film equation was 8.2e-07, and the worst omitted-cation, charge, current or elemental-flux check was 4.1e-09 (limit 10⁻⁶). The [final profiles and per-case logs](final/) preserve the full composition/source unknowns, grid, film faces, physical balance errors and wall limits. [Machine-readable summary](summary.csv)
 
 ## Comparison basis
 

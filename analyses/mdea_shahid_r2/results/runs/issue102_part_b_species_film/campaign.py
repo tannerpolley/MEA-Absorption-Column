@@ -4,8 +4,10 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+import time
 
 HERE = Path(__file__).resolve().parent
 
@@ -13,27 +15,38 @@ HERE = Path(__file__).resolve().parent
 def run(output, label, flags, seed, limit):
     if seed is not None:
         flags = [*flags, '--seed', str(seed)]
+    attempt_dir = output / '_attempts' / f'{label}_{time.time_ns()}'
+    attempt_dir.mkdir(parents=True, exist_ok=False)
     cmd = [
         sys.executable,
         str(HERE / 'run_species.py'),
         label,
         '--output',
-        str(output),
+        str(attempt_dir),
         '--wall-limit-s',
         str(limit),
         *flags,
     ]
-    with (output / (label + '.log')).open('w') as log:
+    log_path = attempt_dir / (label + '.log')
+    with log_path.open('w') as log:
         try:
             outcome = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=limit + 10)
         except subprocess.TimeoutExpired:
             log.write(f'Process exceeded {limit + 10} s.\n')
             return None
-    result = output / (label + '.json')
+    if outcome.returncode != 0:
+        print(label, 'exit', outcome.returncode, 'see log', log_path, flush=True)
+        return None
+    result = attempt_dir / (label + '.json')
     if not result.exists():
-        print(label, 'exit', outcome.returncode, 'see log', flush=True)
+        print(label, 'exit', outcome.returncode, 'missing result; see log', log_path, flush=True)
         return None
     record = json.loads(result.read_text())
+    shutil.copy2(log_path, output / (label + '.log'))
+    shutil.copy2(result, output / (label + '.json'))
+    npz = attempt_dir / (label + '.npz')
+    if npz.exists():
+        shutil.copy2(npz, output / (label + '.npz'))
     print(label, record.get('dry_removal'), record['status'], record['elapsed_s'], flush=True)
     return output / (label + '.npz') if record.get('physical_checks_pass') else None
 
@@ -96,6 +109,7 @@ def main():
     ]:
         groups['column'].append((name, flags, a.warm_starts / (source + '.npz')))
     groups['packing'] = [
+        ('bx_area_only', ['--packing', 'bx_area_only'], a.warm_starts / 'cooled35.npz'),
         ('bx_geometry', ['--packing', 'bx', '--bx-fraction', '0'], HERE / 'qualification/bx_geometry.npz'),
         ('bx', ['--packing', 'bx'], HERE / 'qualification/bx_stage_final.npz'),
     ]

@@ -234,3 +234,36 @@ def test_common_shahid_hydraulics_and_gas_transfer():
             rtol=1e-10,
             atol=1e-15,
         )
+
+
+def test_bx_area_only_isolates_wetted_area_and_campaign_rejects_failed_replay(monkeypatch, tmp_path):
+    import json
+    from mea_absorption_column.Transport.shahid_transport import ShahidTransport
+
+    packing = np.array([500.0, 0.97, 0.203, 0.35, 0.017, 0.292, 0.119])
+    bx_packing = packing.copy()
+    bx_packing[:2] = 492.0, 0.90
+    area = np.pi * (0.046**2) / 4.0
+    state = np.array([0.002, 0.05, 0.01, 1e-6, 320.0, 320.0, 40e5, 0.08, 0.0, 0.0, 0.0, 0.0])
+    lf = np.array([0.002, 0.05, 0.005])
+    vf = np.array([0.01, 1e-6, 0.02])
+    tsai = ShahidTransport("weiland", "tsai", 1.0)
+    bx_only = ShahidTransport("weiland", "bx_area_only", 1.0)
+    bx = ShahidTransport("weiland", "bx", 1.0)
+    h_tsai = [float(v) for v in tsai.hydraulics(state, lf, vf, 1.6e-6, 5e-4, 1020.0, 28.0, area, packing)]
+    h_only = [float(v) for v in bx_only.hydraulics(state, lf, vf, 1.6e-6, 5e-4, 1020.0, 28.0, area, packing)]
+    h_bx = [float(v) for v in bx.hydraulics(state, lf, vf, 1.6e-6, 5e-4, 1020.0, 28.0, area, bx_packing)]
+    assert h_only[0] == pytest.approx(h_tsai[0], rel=1e-13)
+    assert h_only[2] == pytest.approx(h_tsai[2], rel=1e-13)
+    assert h_only[1] == pytest.approx(h_bx[1], rel=1e-13)
+
+    monkeypatch.syspath_prepend(str(Path("analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film").resolve()))
+    import campaign
+
+    stale = tmp_path / "pinto.json"
+    stale.write_text(json.dumps({"dry_removal": 54.39, "status": "Solve_Succeeded", "physical_checks_pass": True}))
+    out = campaign.run(tmp_path, "pinto", ["--viscosity", "pinto"], tmp_path / "missing_seed.npz", 30)
+    assert out is None
+    assert json.loads(stale.read_text())["dry_removal"] == 54.39
+    logs = list((tmp_path / "_attempts").glob("pinto_*/pinto.log"))
+    assert len(logs) == 1 and "FileNotFoundError" in logs[0].read_text()

@@ -176,6 +176,41 @@
       "max_wet_tap_shift_pp": 10.849212475669422
     },
     {
+      "case": "bx_area_only",
+      "wall": 15,
+      "nodes": 35,
+      "cells": 24,
+      "kinetics": "versteeg",
+      "no_oh": false,
+      "viscosity": "weiland",
+      "mobility": 0,
+      "cation": "walden",
+      "sigma": 1.0,
+      "packing": "bx_area_only",
+      "equilibrium": false,
+      "film": "finite_rate",
+      "amine_loading_power": 0.6,
+      "bx_transfer_fraction": null,
+      "status": "Solve_Succeeded",
+      "solver_target_met": true,
+      "elapsed_s": 24.43884065399834,
+      "dry_removal_pct": 54.55078498523047,
+      "wet_removal_pct": 54.61048915745277,
+      "dry_tap_rmse_pp": 4.504465373397741,
+      "peak_liquid_K": 336.71559462815077,
+      "wall_W": 129.8268301589504,
+      "energy_span_W": 2.874003257602453e-10,
+      "material_span_mol_s": 2.0816681711721685e-17,
+      "material_cell_mol_s": 2.7321894746634712e-17,
+      "energy_cell_W": 2.7688429327099584e-10,
+      "film_conservation_max": 3.849207453234817e-10,
+      "film_equation_max": 2.7373478325779158e-08,
+      "physical_checks_pass": true,
+      "delta_removal_pp": 0.16274327370953046,
+      "max_dry_tap_shift_pp": 0.35622073854661807,
+      "max_wet_tap_shift_pp": 0.348090275588234
+    },
+    {
       "case": "bx_geometry",
       "wall": 15,
       "nodes": 35,
@@ -1038,6 +1073,26 @@
         36.90428473389525,
         37.47184346112236,
         37.92797611508105,
+        38.499961500000005
+      ]
+    },
+    "bx_area_only": {
+      "dry_taps": [
+        17.49794778068627,
+        24.68952338412348,
+        31.23508872751914,
+        35.357588851163385,
+        37.10782313227064,
+        37.938572036151704,
+        38.5
+      ],
+      "wet_taps": [
+        17.47494419941901,
+        24.62883001130613,
+        31.08877466910062,
+        35.13064317436376,
+        36.87536426981755,
+        37.729966442574366,
         38.499961500000005
       ]
     },

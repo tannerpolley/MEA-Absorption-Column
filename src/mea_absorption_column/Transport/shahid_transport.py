@@ -95,9 +95,10 @@ class ShahidTransport:
             t_c = tl - 273.15
             sigma = ((1 - fraction) * (55.9114 - 0.1531 * t_c) + fraction * (53.7714 - 0.1525 * t_c)) * 0.001
             ae = interfacial_area_expression(rho_l, self.sigma_multiplier * sigma, ul, area, packing)[1]
-        elif self.packing_model == "bx":
-            # Rocha 1996 eq. 14, Sulzer BX corrugation-side analogue (8.9 mm).
-            ae = area * packing[0] * (1 - 1.203 * (ul**2 / (0.0089 * g)) ** 0.111)
+        elif self.packing_model in ("bx", "bx_area_only"):
+            # Rocha 1996 eq. 14, Sulzer BX corrugation-side analogue (8.9 mm, 492 m²/m³).
+            specific_area = 492.0 if self.packing_model == "bx_area_only" else packing[0]
+            ae = area * specific_area * (1 - 1.203 * (ul**2 / (0.0089 * g)) ** 0.111)
         else:
             raise ValueError(f"Unknown R2 packing model {self.packing_model}")
         gradient = pressure_drop_expression(state[7], rho_l, rho_v, mu, mu_v, area, ul, uv, packing)
