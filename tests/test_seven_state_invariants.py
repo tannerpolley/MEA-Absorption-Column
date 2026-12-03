@@ -17,7 +17,7 @@ def column_state(request):
     data = pd.read_csv('src/mea_absorption_column/data/C_cases_campaign_inputs.csv', index_col=0)
     inputs, _, _ = convert_data(data, run=data.index.get_loc('3C'), return_metadata=True)
     liquid, vapor, tl, tv, _, height, area, pressure, packing = inputs
-    config = resolve_column_config(dict(case=dict(source='C_cases_data', id='3C'),
+    config = resolve_column_config(dict(preset='seven_state_legacy', case=dict(source='C_cases_data', id='3C'),
                                         model=dict(thermo_model=request.param)))
     config = resolve_column_config(config.as_dict())
     assert config.engine.required

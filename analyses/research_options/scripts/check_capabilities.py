@@ -5,6 +5,7 @@ import itertools
 import json
 from pathlib import Path
 
+from mea_absorption_column.config.column import TWELVE_METHODS
 from mea_absorption_column.research import resolve_config, run_research
 
 ROOT = Path('analyses/research_options/results/runs/capability_20261029')
@@ -14,7 +15,7 @@ AXES = {
     'film': ['explicit', 'implicit', 'reactive_film_linearization', 'equilibrium_manifold', 'enhancement_reference', 'differential_finite_rate'],
     'energy': ['empirical_enthalpy', 'native_total_enthalpy', 'isothermal'],
     'pressure': ['constant', 'hydraulic_pressure_drop'],
-    'method': ['single', 'scipy-bvp', 'finite', 'trapezoidal', 'central', 'upwind', 'shooting', 'collocation', 'casadi-ipopt'],
+    'method': ['single', 'scipy-bvp', 'finite', *TWELVE_METHODS, 'casadi-ipopt'],
     'density': ['default', 'solved_state', 'correlation'],
 }
 
@@ -30,7 +31,7 @@ def request(values):
         settings['liquid_density_source'] = density
     if seven and method == 'scipy-bvp':
         settings.update(mesh_points=11, transform_mode='raw', jacobian_mode='numerical')
-    if not seven and method in ('trapezoidal', 'central', 'upwind', 'shooting', 'collocation'):
+    if not seven and method in TWELVE_METHODS:
         settings.update(nodes=11)
     return dict(preset=preset,
                 case={'source': 'C_cases_data', 'id': '3C'} if seven else

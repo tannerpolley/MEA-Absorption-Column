@@ -1049,11 +1049,6 @@ def _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, che
 
 def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design_check=None) -> dict[str, Any]:
     """Run the case-owned twelve-state collocation path in the verified worker."""
-    if config.numerics.method not in {"trapezoidal", "central", "upwind"}:
-        raise CapabilityRefusal(
-            f"Conserved method {config.numerics.method!r} is configured but unavailable: "
-            "the reduced-method controls have not been migrated to this execution boundary"
-        )
     payload = _physical_payload(config)
     physical = payload["physical_inputs"] if payload is not None else None
     if not isinstance(physical, Mapping):
@@ -1536,7 +1531,7 @@ def _run_conserved_preparation(config: ColumnConfig, *, worker_args=None) -> dic
     return base
 
 def run_column(config: ColumnConfig | Mapping[str, Any]) -> dict[str, Any]:
-    """Run one resolved seven-state case and retain stage/failure provenance."""
+    """Run one column case and retain stage and failure provenance."""
     if not isinstance(config, ColumnConfig):
         if hasattr(config, "as_dict"):
             config = config.as_dict()

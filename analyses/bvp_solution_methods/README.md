@@ -345,9 +345,9 @@ on the current Engine interface): one verified worker per attempt with its wall 
 the case-owned scaling and interface initialization, and the K1 native-grid physical
 certification. `--initial-profile` admits one accepted attempt with matching model,
 inputs, Engine identity and solver settings and interpolates its twelve states; it
-remains an uncertified numerical guess. The reduced shooting/collocation methods and
-the earlier `--stage` probes used the retired Engine callbacks and are not migrated;
-the public path refuses them with a typed capability refusal.
+remains an uncertified numerical guess. The twelve-state preset rejects `shooting`
+and `collocation` during configuration resolution with `ConfigurationError`.
+The earlier `--stage` probes used retired Engine callbacks.
 `input/initial_3c_newton_predictor.json` is a half-step Newton predictor derived
 from the retained two-node Jacobian, not a column result. The undamped step
 predicts negative outlet CO2 and is retained as rejected initialization evidence.
