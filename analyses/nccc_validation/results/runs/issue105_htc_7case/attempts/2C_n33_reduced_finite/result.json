@@ -1,0 +1,69 @@
+{
+  "status": "Solve_Succeeded",
+  "iterations": 5,
+  "failure": null,
+  "scaled_residual_inf": 1.3579030440629496e-10,
+  "scaled_bound_violation_inf": 0.0,
+  "case": "2C",
+  "nodes": 33,
+  "film": "reduced",
+  "arm": "finite",
+  "wall_s": 55.534249467000336,
+  "solver_accepted": true,
+  "accepted": true,
+  "observed_capture_pct": 92.3,
+  "capture_pct": 95.88034189075894,
+  "peak_liquid_c": 73.4607518107889,
+  "peak_liquid_m": 4.666710699058806,
+  "peak_gas_c": 73.46537229186794,
+  "peak_gas_m": 4.903179852490936,
+  "water_zero_m": [
+    4.8114958156886285
+  ],
+  "tap_positions_m": [
+    0.0,
+    1.1999999999999997,
+    2.4000000000000004,
+    3.5999999999999996,
+    4.800000000000001
+  ],
+  "liquid_tap_c": [
+    51.36226656237909,
+    64.59665292298689,
+    69.87989479785381,
+    72.59602860873264,
+    73.33287374642441
+  ],
+  "gas_tap_c": [
+    43.10000000000002,
+    63.16221499793102,
+    69.15011714618203,
+    72.24277511639184,
+    73.45607831452196
+  ],
+  "observed_tap_c": [
+    54.8,
+    58.6,
+    67.7,
+    72.7,
+    73.9
+  ],
+  "liquid_rmse_k": 3.25153013316226,
+  "gas_rmse_k": 5.660614215472123,
+  "capture_error_pp": 3.5803418907589446,
+  "co2_gap_mol_s": 0.0,
+  "water_gap_mol_s": -4.440892098500626e-16,
+  "wall_heat_kw": 0.0,
+  "energy_gap_w": 1.5599653124809265e-08,
+  "interface_defect_w_m2": 1.8712853488977998e-10,
+  "ti_minus_tl_min_k": -3.199996779614821,
+  "ti_minus_tl_max_k": 8.378936510322205,
+  "k_min": 0.46304026394529313,
+  "k_max": 0.484212127664478,
+  "hl_min": 771.8582295200229,
+  "hl_max": 908.7297425431462,
+  "co2_heat_kw": 138.93213502922433,
+  "condensation_kw": 209.12697156679135,
+  "evaporation_kw": -280.77509695742856,
+  "max_scaled_column_drift": 1.1276115880355744e-12
+}

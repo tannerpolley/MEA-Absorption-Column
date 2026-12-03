@@ -23,3 +23,5 @@ attempt,shell_exit,status,scaled_residual,interface_w_m2,cause
 7C_n65_species_cool,1,,,,Prerequisite result missing: 7C_n65_species_finite/result.json
 7C_n65_species_film_ti,1,,,,Prerequisite result missing: 7C_n65_species_finite/result.json
 7C_n65_species_finite,1,,,,Prerequisite result missing: 7C_n65_species_ambient/result.json
+7C_n65_species_cool_hot_flux,-15,Stopped by investigator,139073.45056215298,,Cold tap temperatures with hot film and mass profiles; native EOS trial composition had nonfinite mole fractions. The scaled residual rose above 1e5.
+7C_n65_species_cool_area_jump,-15,Stopped after divergent trials,1119574.4756018259,,Restoring full area in one step from the balanced half-area species endpoint produced nonfinite trial residuals and a scaled defect above 1e6.

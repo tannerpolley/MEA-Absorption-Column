@@ -1,0 +1,78 @@
+{
+  "status": "Solve_Succeeded",
+  "iterations": 3,
+  "failure": null,
+  "scaled_residual_inf": 1.4622952341063475e-08,
+  "scaled_bound_violation_inf": 0.0,
+  "case": "7C",
+  "nodes": 65,
+  "film": "species",
+  "arm": "ambient",
+  "wall_s": 146.59852836799837,
+  "solver_accepted": true,
+  "accepted": true,
+  "observed_capture_pct": 76.4,
+  "capture_pct": 80.46095560754593,
+  "peak_liquid_c": 74.92278664346429,
+  "peak_liquid_m": 4.01066956017666,
+  "peak_gas_c": 74.93891981091872,
+  "peak_gas_m": 4.282665280290845,
+  "water_zero_m": [
+    4.2435663498558815
+  ],
+  "tap_positions_m": [
+    0.0,
+    1.1999999999999997,
+    2.4000000000000004,
+    3.5999999999999996,
+    4.800000000000001
+  ],
+  "liquid_tap_c": [
+    55.107530648321585,
+    68.91283751354308,
+    72.7265281616825,
+    74.64332974754268,
+    72.19562419990694
+  ],
+  "gas_tap_c": [
+    43.30000000000001,
+    67.9555444833502,
+    72.29092503291048,
+    74.43096855361625,
+    73.84728627340809
+  ],
+  "observed_tap_c": [
+    54.9,
+    51.4,
+    54.7,
+    58.2,
+    51.2
+  ],
+  "liquid_rmse_k": 16.388395852186548,
+  "gas_rmse_k": 17.288323298642013,
+  "capture_error_pp": 4.060955607545921,
+  "co2_gap_mol_s": 0.0,
+  "water_gap_mol_s": -5.10702591327572e-15,
+  "wall_heat_kw": 0.0,
+  "energy_gap_w": -1.7811544239521027e-08,
+  "interface_defect_w_m2": 9.686118573881686e-11,
+  "ti_minus_tl_min_k": -4.1148519874295175,
+  "ti_minus_tl_max_k": 3.7516942322314435,
+  "k_min": 0.4693536965556506,
+  "k_max": 0.4739432012312486,
+  "hl_min": 668.1319134510347,
+  "hl_max": 759.4441577006841,
+  "co2_heat_kw": 57.76403962184601,
+  "condensation_kw": 136.87901928280866,
+  "evaporation_kw": -135.45508411481626,
+  "film_element_scaled": 2.9524394449408563e-09,
+  "film_elements_mol_m2_s": [
+    4.804816813516744e-10,
+    1.3992054286038336e-09,
+    2.0008974549933986e-10,
+    3.599827311240311e-10
+  ],
+  "film_charge_scaled": 3.0207203532283837e-13,
+  "film_accepted": true,
+  "max_scaled_column_drift": 1.138738607224238e-12
+}

@@ -1,0 +1,12 @@
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/film_phase.py:54: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=354.91 above 353.15 kelvin
+  return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
+3C_n33_species_finite: graph and seed ready after 3.2 s
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Solve_Succeeded capture 90.365%, residual 6.15e-08, interface defect 3.55e-11 W/m2
+exit_code=0

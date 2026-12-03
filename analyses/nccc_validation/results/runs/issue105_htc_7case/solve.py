@@ -23,6 +23,7 @@ from mea_absorption_column.column import (
 
 TAPS = ROOT / "analyses/nccc_validation/figures/reactive_parallel/inputs/morgan2020_table_c2.csv"
 CAPTURES = ROOT / "analyses/species_film/results/runs/seven_case/capture.csv"
+AREA_FRACTION = {"area_half": .5, "area_0625": .625, "area_075": .75, "area_0875": .875}
 SCALES = ("state_scale", "algebraic_scale", "balance_scale", "boundary_scale")
 
 
@@ -68,8 +69,8 @@ def wrap_probe(assembly, arm, inputs):
     if arm == "wall":
         perimeter = np.pi * 0.641
         s[4] += 20 * perimeter * (u[4] - 298.15)
-    elif arm == "area_half":
-        s[:6] *= .5
+    elif arm in AREA_FRACTION:
+        s[:6] *= AREA_FRACTION[arm]
     elif arm == "hg_half":
         fields = assembly["diagnostics"].liquid_heat(state=u)
         a[4] += .5 * fields["gas_sensible_w_m2"]
@@ -97,7 +98,7 @@ def solve(case, nodes, film, arm, folder):
     tic = monotonic()
     assembly = _build_conserved_assembly(config, inputs, conductivity_law=(
         (lambda t, w, a: filippov(w)) if arm.startswith("ambient") else None))
-    if arm in ("wall", "area_half", "hg_half", "absorption"):
+    if arm in AREA_FRACTION or arm in ("wall", "hg_half", "absorption"):
         wrap_probe(assembly, arm, inputs)
     grid = assembly["coordinate"]
     scale = {k: np.asarray(reduced["scaling"][k]) for k in SCALES}
@@ -139,7 +140,19 @@ def solve(case, nodes, film, arm, folder):
         # The reduced endpoint changes the initial guess only. Film faces stay fixed.
         reduced_finite = previous(case, nodes, "reduced", arm)
         seed[:11] += reduced_finite[:11] - np.asarray(reduced["native_profile"]["state_matrix"])[:11]
-    if arm == "cool":
+    if arm == "area_0625":
+        seed = previous(case, nodes, film, "area_half")
+    elif arm in ("area_075", "area_0875", "cool_continued"):
+        # Secant prediction along the area continuation from the cool endpoint.
+        path = ("area_half", "area_0625", "area_075", "area_0875", "cool_continued")
+        idx = path.index(arm)
+        older, recent = (previous(case, nodes, film, a) for a in path[idx-2:idx])
+        seed = 2 * recent - older
+    if arm == "cool" and film == "species":
+        # This cold solution has mutually consistent flows, temperatures and 96-cell
+        # film states. Restoring the full area changes only column balance sources.
+        seed = previous(case, nodes, film, "area_half")
+    elif arm == "cool":
         # Bring the two phase profiles close to Morgan's tap envelope. Preserve both inlet temperatures.
         pos, obs, _ = observations(case)
         target = np.interp(grid, np.r_[pos, grid[-1]], np.r_[obs+273.15, seed[4,-1]])
@@ -191,7 +204,7 @@ def solve(case, nodes, film, arm, folder):
         hg_factor = .5 if arm == "hg_half" else 1.
         gas_sensible = hg_factor * terms["gas_sensible_w_m2"]
         closure = terms["liquid_h_w_m2_k"] * jump / r - gas_sensible - terms["co2_latent_w_m2"] - terms["water_latent_w_m2"]
-        area = terms["area_per_length_m"]*(.5 if arm=="area_half" else 1.)
+        area = terms["area_per_length_m"]*AREA_FRACTION.get(arm,1.)
         info.update(ti_minus_tl_min_k=jump.min(), ti_minus_tl_max_k=jump.max(),
                     k_min=terms["conductivity_w_m_k"].min(), k_max=terms["conductivity_w_m_k"].max(),
                     hl_min=terms["liquid_h_w_m2_k"].min()/r, hl_max=terms["liquid_h_w_m2_k"].max()/r,

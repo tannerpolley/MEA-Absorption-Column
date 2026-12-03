@@ -1,0 +1,46 @@
+7C_n65_species_area_half: graph and seed ready after 10.3 s
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/film_phase.py:54: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=312.958 below 313.15 kelvin
+  return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=312.958 below 313.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=312.958 below 313.15 kelvin
+  batch = self._q.solved_state_actions(compiled, central, request)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/film_phase.py:54: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.068 below 313.15 kelvin
+  return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.068 below 313.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.068 below 313.15 kelvin
+  batch = self._q.solved_state_actions(compiled, central, request)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/film_phase.py:54: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.063 below 313.15 kelvin
+  return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.063 below 313.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.063 below 313.15 kelvin
+  batch = self._q.solved_state_actions(compiled, central, request)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/film_phase.py:54: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=312.968 below 313.15 kelvin
+  return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=312.968 below 313.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=312.968 below 313.15 kelvin
+  batch = self._q.solved_state_actions(compiled, central, request)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/film_phase.py:54: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=312.999 below 313.15 kelvin
+  return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=312.999 below 313.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=312.999 below 313.15 kelvin
+  batch = self._q.solved_state_actions(compiled, central, request)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/film_phase.py:54: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.116 below 313.15 kelvin
+  return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:108: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.116 below 313.15 kelvin
+  result = self._q.solve_equilibrium(self.model, problem)
+/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-dd41627a-b8fa587a3cc33dbd/src/mea_absorption_column/Thermodynamics/casadi_reactive.py:155: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.116 below 313.15 kelvin
+  batch = self._q.solved_state_actions(compiled, central, request)
+Solve_Succeeded capture 75.893%, residual 3.28e-08, interface defect 3.93e-10 W/m2
+exit_code=0

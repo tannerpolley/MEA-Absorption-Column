@@ -8,8 +8,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from inputs import HERE, write
-from solve import label
+from inputs import HERE, archive, write
+from solve import AREA_FRACTION, label
 
 
 def profile_metrics(folder, row):
@@ -17,8 +17,10 @@ def profile_metrics(folder, row):
     with np.load(folder/"profile.npz") as data:
         grid, state = data["grid"], data["state"]
     if row["arm"] == "baseline":
-        with np.load(folder/"initial.npz") as original:
-            row["isothermal_max_state_change"] = float(np.max(np.abs(state - original["state"])))
+        receipt, reference = archive(row["case"], "species")
+        np.testing.assert_array_equal(grid, reference["native_profile"]["grid"])
+        row["isothermal_reference_sha256"] = receipt["numerical_record_sha256"]
+        row["isothermal_max_state_change"] = float(np.max(np.abs(state - reference["native_profile"]["state_matrix"])))
     request = json.loads((folder/"input.json").read_text())["request"]
     case = json.loads(Path(request["case"]["physical_input_file"]).read_text())
     inlet = case["physical_inputs"]["liquid_feed_mol_s"]
@@ -36,7 +38,7 @@ def profile_metrics(folder, row):
         z0 = row["water_zero_m"][-1]
         with np.load(folder/"heat.npz") as heat:
             z = np.r_[z0,grid[grid > z0]]
-            area = heat["area_per_length_m"] * (.5 if row["arm"] == "area_half" else 1.)
+            area = heat["area_per_length_m"] * AREA_FRACTION.get(row["arm"], 1.)
             for key in ("water_latent_w_m2", "co2_latent_w_m2"):
                 rate = area*heat[key]
                 row[key.replace("_w_m2", "_above_water_zero_kw")] = np.trapezoid(np.interp(z,grid,rate),z)/1000
