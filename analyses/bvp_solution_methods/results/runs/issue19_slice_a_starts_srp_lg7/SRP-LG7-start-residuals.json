@@ -1,0 +1,40 @@
+{
+  "SRP-LG7-n33": {
+    "balance_scaled_inf": {
+      "liquid_co2": 1.327354561210352,
+      "liquid_water": 0.41524078975535295,
+      "vapor_co2": 2.6073331311678367,
+      "vapor_water": 26.806757610161284,
+      "liquid_energy": 11.590376279409897,
+      "vapor_energy": 231.42181586655946,
+      "pressure": 0.009015123165213617
+    },
+    "algebraic_scaled_inf": {
+      "holdup": 0.0,
+      "film_integral": 1.3502504161814078e-14,
+      "co2_flux": 1.321720646906218e-16,
+      "water_flux": 0.0,
+      "heat_flux": 0.0
+    },
+    "boundary_scaled_inf": 0.0
+  },
+  "SRP-LG7-n33-linear": {
+    "balance_scaled_inf": {
+      "liquid_co2": 0.8472984267076407,
+      "liquid_water": 0.42034056180584795,
+      "vapor_co2": 1.664355044613511,
+      "vapor_water": 27.13598430608689,
+      "liquid_energy": 12.27353146847133,
+      "vapor_energy": 222.09221105403478,
+      "pressure": 0.009423036232527805
+    },
+    "algebraic_scaled_inf": {
+      "holdup": 0.009515957237133277,
+      "film_integral": 0.04917785132554141,
+      "co2_flux": 0.6402589879992167,
+      "water_flux": 2.872687934329338,
+      "heat_flux": 0.002433717509133871
+    },
+    "boundary_scaled_inf": 0.0
+  }
+}

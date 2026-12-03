@@ -18,10 +18,13 @@ import pandas as pd
 
 from .benchmark import BenchmarkSettings
 from .config.column import (
+    DEFAULT_CONSERVED_TEMPERATURE_BOUNDS_K,
     ENRTL_PRESETS,
     CapabilityRefusal,
     ColumnConfig,
     ConfigurationError,
+    _column_grid,
+    _linear_absorption_temperatures,
     resolve_column_config,
     TWELVE_PRESET,
     verify_engine,
@@ -621,17 +624,6 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
     }
 
 
-def _column_grid(height, nodes, clustering=None):
-    """Uniform nodes, or blended toward cosine (Chebyshev-Gauss-Lobatto) nodes that resolve the
-    inlet layers (gas at the bottom, liquid at the top); halving the parameter step nests grids."""
-    xi = np.linspace(0.0, 1.0, nodes)
-    if clustering is None:
-        return height * xi
-    grid = height * ((1 - clustering) * xi + clustering * (1 - np.cos(np.pi * xi)) / 2)
-    grid[0], grid[-1] = 0.0, height
-    return grid
-
-
 def _prepare_conserved_column_in_process(config: ColumnConfig) -> dict[str, Any]:
     """Internal/test seam; callers use the configured worker wrapper below."""
     frame, source = _case_frame(config)
@@ -943,7 +935,7 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
 def _conserved_execution_policy(config):
     if config.solvent:
         return config.solvent.transport["execution_policy"]
-    return dict(id="case_declared_native_inputs", temperature_bounds_k=[293.15, 393.15],
+    return dict(id="case_declared_native_inputs", temperature_bounds_k=list(DEFAULT_CONSERVED_TEMPERATURE_BOUNDS_K),
                 temperature_scale_k=300.0, temperature_span_k=100.0, void_fraction=.97)
 
 
@@ -954,6 +946,20 @@ def _conserved_state_bounds(policy):
     lower = np.r_[[0.0] * 4, minimum, minimum, 1.0, margin, [-np.inf] * 4]
     upper = np.r_[[np.inf] * 4, maximum, maximum, 1e7, void-margin, [np.inf] * 4]
     return lower, upper
+
+
+def _linear_absorption_profile(point, xi, values, lower, upper):
+    profile = np.tile(point[:, None], (1, len(xi)))
+    capture = values["capture_fraction"]
+    profile[0] += capture * point[2] * (1.0 - xi)
+    profile[2] = point[2] * (1.0 - capture * xi)
+    profile[4:6] = _linear_absorption_temperatures(
+        xi, point[4], point[5], values["temperature_bulge_k"], (lower[4], upper[4]),
+    )
+    profile[11] = 0.0
+    if not np.all(np.isfinite(profile) & (profile >= lower[:, None]) & (profile <= upper[:, None])):
+        raise ConfigurationError("linear_absorption generated a state outside the conserved column bounds")
+    return profile
 
 
 def _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, checkpoint):
@@ -1033,8 +1039,12 @@ def _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, che
     if not initialized:
         raise RuntimeError("Full original algebraic initialization check failed")
     grid = assembly["coordinate"]
-    initial = np.tile(point[:, None], (1, len(grid)))
-    retained = config.initialization.as_dict()["values"].get("retained_profile")
+    values = config.initialization.as_dict()["values"]
+    if config.initialization.policy == "linear_absorption":
+        initial = _linear_absorption_profile(point, grid / height, values, lower, upper)
+    else:
+        initial = np.tile(point[:, None], (1, len(grid)))
+    retained = values.get("retained_profile")
     homotopy_step = settings.get("source_homotopy_initial_step")
     if retained is not None and homotopy_step is not None:
         raise ConfigurationError("Retained profiles cannot replace the exact source-homotopy start")
