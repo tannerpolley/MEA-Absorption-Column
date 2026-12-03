@@ -9,7 +9,8 @@ def solve_conservative_collocation(
     node, boundary, grid, initial, lower, upper, *, state_scale,
     balance_scale, algebraic_scale, boundary_scale, tolerance=1e-8,
     max_iterations=200, iteration_callback=None, scheme="trapezoidal", boundary_slots=None, source_multiplier=None,
-    cell_sources=None, design=None,
+    cell_sources=None, design=None, coolers: dict[int, tuple[float, float]] | None = None,
+    node_coordinates=None,
 ):
     """Solve dB(z,u)/dz=R(z,u), a(z,u)=0 with countercurrent boundaries.
 
@@ -44,6 +45,11 @@ def solve_conservative_collocation(
     invariant exact on the grid. Nodes keep their own algebraic equations.
     First order in h.
 
+    A cooler replaces the liquid enthalpy equation at a repeated height with a
+    liquid temperature blend. The other six conserved quantities are continuous.
+    Cooler indices identify the lower side. Optional node_coordinates select the
+    film reference at each node independently of its physical elevation.
+
     With design, node and boundary also take inlets(decision, parameters).
     Minimize objective(decision, parameters) subject to the column equations
     and rows(bottom, top, decision, parameters) / row_scale <= 0.
@@ -52,8 +58,17 @@ def solve_conservative_collocation(
     """
     grid = np.asarray(grid, dtype=float)
     initial = np.asarray(initial, dtype=float)
-    if grid.ndim != 1 or grid.size < 2 or np.any(~np.isfinite(grid)) or np.any(np.diff(grid) <= 0):
+    if grid.ndim != 1 or grid.size < 2 or np.any(~np.isfinite(grid)):
         raise ValueError("Collocation grid must be finite and strictly increasing")
+    coolers = coolers or {}
+    widths = np.diff(grid)
+    if grid[-1] <= grid[0] or np.any(widths < 0) or set(np.flatnonzero(widths == 0)) != coolers.keys():
+        raise ValueError("Collocation grid must be strictly increasing except at declared cooler interfaces")
+    if coolers and (scheme != "trapezoidal" or design is not None or source_multiplier is not None):
+        raise ValueError("Coolers require trapezoidal collocation without design or source homotopy")
+    coordinates = grid if node_coordinates is None else np.asarray(node_coordinates, dtype=float)
+    if coordinates.shape != grid.shape or not np.isfinite(coordinates).all():
+        raise ValueError("Expected one finite coordinate per node")
     arity = 2 if design is None else 3
     if node.n_in() != arity or node.n_out() != 3 or boundary.n_in() != arity or boundary.n_out() != 1:
         raise ValueError("Expected node(z,u)->(B,R,a) and boundary(bottom,top)")
@@ -109,7 +124,7 @@ def solve_conservative_collocation(
 
     variables = ca.MX.sym("scaled_nodes", n, grid.size)
     physical = ca.repmat(ca.DM(state_scale), 1, grid.size) * variables
-    evaluated = [node.call([ca.MX(float(z)), physical[:, k], *inlet_args], False, False) for k, z in enumerate(grid)]
+    evaluated = [node.call([ca.MX(float(z)), physical[:, k], *inlet_args], False, False) for k, z in enumerate(coordinates)]
     cell_rows = [i for i, v in enumerate(cell_sources or ()) if v == "cell"]
     cells = ca.MX.sym("scaled_cells", len(cell_rows), grid.size - 1)
     cell_algebraic = []
@@ -131,6 +146,10 @@ def solve_conservative_collocation(
                else source_multiplier * (evaluated[k + 1][1] + evaluated[k][1]))
             for k, h in enumerate(np.diff(grid))])
         balance_denominator = balance_scale[:, None] * np.diff(grid)[None, :]
+        for k, (phi, temperature) in coolers.items():
+            balance_denominator[:, k] = balance_scale * (grid[-1] - grid[0])
+            balance_denominator[4, k] = boundary_scale[4]
+            defects[4, k] = physical[4, k] - ((1 - phi) * physical[4, k+1] + phi * temperature)
         balance_constraints = ca.vec(defects / balance_denominator)
     else:
         derivative = [(evaluated[1][0]-evaluated[0][0])/(grid[1]-grid[0])]
@@ -225,8 +244,16 @@ def solve_conservative_collocation(
             result["failure"] = "Solver returned a non-finite candidate"
             return result
         defect, alg, bc, scaled_value = (np.asarray(v) for v in residuals(solution, *parameter_values))
-        result.update(defects=defect, algebraic_residual=alg, boundary_residual=bc,
-                      balance_residual_per_length=defect if scheme == "central" else defect / np.diff(grid)[None, :],
+        differential = defect
+        if coolers:
+            # Interface jumps are point conditions. Only finite-width intervals have a derivative.
+            interface_indices = sorted(coolers)
+            result["interface_indices"] = interface_indices
+            result["cooler_temperature_residual_K"] = defect[4, interface_indices].copy()
+            result["interface_continuity_residuals"] = np.delete(defect[:, interface_indices], 4, axis=0)
+            differential = defect[:, widths > 0]
+        result.update(defects=differential, algebraic_residual=alg, boundary_residual=bc,
+                      balance_residual_per_length=defect if scheme == "central" else differential / widths[widths > 0][None, :],
                       scaled_residual_inf=float(np.max(np.abs(scaled_value))))
         if design is not None:
             result["scaled_residual_inf"] = float(np.max(np.r_[np.abs(scaled_value).ravel(), scaled_rows]))

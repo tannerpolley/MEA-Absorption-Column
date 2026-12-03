@@ -972,3 +972,86 @@ def test_thermodynamic_choice_preserves_unrelated_resolved_choices():
             assert changed[section] == baseline[section]
         assert {k: v for k, v in changed["model"].items() if k != "thermo_model"} == {
             k: v for k, v in baseline["model"].items() if k != "thermo_model"}
+
+
+def _cooled_case(tmp_path, physical=None, row=None, **request):
+    payload = json.loads(Path("analyses/bvp_solution_methods/input/case_3c.json").read_text())
+    payload["model_input_row"].update(Beds=3, Intercoolers=2)
+    payload["model_input_row"].update(row or {})
+    payload["physical_inputs"].update(physical or {})
+    path = tmp_path / "case.json"
+    path.write_text(json.dumps(payload))
+    case = {"physical_input_file": str(path), **request.pop("case", {})}
+    config = resolve_column_config({"preset": "twelve_state_conserved", "case": case, **request})
+    return config, column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
+
+
+_COOLERS = {"intercooler_draw_fractions": [1., .6], "intercooler_return_temperatures_k": [312., 322.]}
+
+
+def test_top_first_cooler_order_and_optional_override(tmp_path):
+    config, inputs = _cooled_case(tmp_path, _COOLERS, case={"intercooling": {"intercooler_draw_fractions": [.7, .3]}})
+    assert config.as_dict()["case"]["intercooling"] == {"intercooler_draw_fractions": [.7, .3]}
+    grid, cooler_map = column_runner._conserved_grid(17.2, {"nodes": 5, "end_clustering": 1.}, inputs)
+    assert grid[-1] == 17.2
+    assert grid[4] == grid[5] and grid[9] == grid[10]
+    assert cooler_map == {9: (.7, 312.), 4: (.3, 322.)}
+    config, inputs = _cooled_case(tmp_path, row={"Intercoolers": 0})
+    assert "intercooling" not in config.case.as_dict()
+    grid, cooler_map = column_runner._conserved_grid(17.2, {"nodes": 5}, inputs)
+    np.testing.assert_array_equal(grid, 17.2*np.linspace(0, 1, 5))
+    assert cooler_map == {}
+
+
+@pytest.mark.parametrize("physical,row,request_data,match", [
+    ({}, {}, {}, "one value per cooler"),
+    (_COOLERS | {"intercooler_return_temperatures_k": [310.]}, {}, {}, "one value per cooler"),
+    (_COOLERS | {"intercooler_draw_fractions": [-.1, 1.]}, {}, {}, "physical bounds"),
+    (_COOLERS | {"intercooler_draw_fractions": [1.1, 1.]}, {}, {}, "physical bounds"),
+    (_COOLERS | {"intercooler_return_temperatures_k": [280., 313.]}, {}, {}, "physical bounds"),
+    (_COOLERS | {"intercooler_return_temperatures_k": [313., 393.15]}, {}, {}, "physical bounds"),
+    (_COOLERS, {"Beds": 4}, {}, "Beds - 1"),
+    *[(_COOLERS, {}, {"numerics": {"method": method}}, "Coolers require") for method in ("upwind", "central")],
+    (_COOLERS, {}, {"numerics": {"solver_settings": {"source_homotopy_initial_step": .5,
+                                                      "source_homotopy_min_step": .25}}}, "Coolers require"),
+    (_COOLERS, {}, {"design": {"capture_target": .75, "scale_bounds": [.5, 2.], "initial_scale": 1.}}, "Coolers require"),
+])
+def test_intercooling_refusals(tmp_path, physical, row, request_data, match):
+    with pytest.raises(ConfigurationError, match=match):
+        _cooled_case(tmp_path, physical, row, **request_data)
+
+
+def test_split_bed_seed_preserves_both_interface_states(tmp_path):
+    config, prepared, scaling, lower, upper, _, path = _retained_profile_context(tmp_path)
+    source = json.loads(path.read_text())
+    metadata = dict(beds=2, intercooler_return_temperatures_k=[315.], intercooler_draw_fractions=[.8])
+    for inputs in (source["resolved_inputs"], prepared["resolved_inputs"]):
+        inputs["metadata"].update(metadata)
+    profile = np.array(source["native_profile"]["state_matrix"]).repeat(2, axis=1)
+    profile[4] = [320., 315., 340., 330.]
+    source["native_profile"].update(grid=[0., 3., 3., 6.], state_matrix=profile.tolist())
+    path.write_text(json.dumps(source))
+    prepared["assembly"]["coordinate"] = [0., 1.5, 3., 3., 4.5, 6.]
+    initial, prov = column_runner._retained_initial_profile(path, config, prepared, scaling, lower, upper)
+    np.testing.assert_allclose(initial[4], [320., 317.5, 315., 340., 335., 330.])
+    assert prov["intercooler_draw_fractions"] == [.8]
+    prepared["resolved_inputs"]["metadata"]["intercooler_draw_fractions"] = [.9]
+    with pytest.raises(ConfigurationError, match="do not match"):
+        column_runner._retained_initial_profile(path, config, prepared, scaling, lower, upper)
+
+
+def test_species_seed_checks_cooler_override_on_identical_grid(tmp_path):
+    seed = tmp_path / "reduced.json"
+    seed.write_text("{}")
+    config, inputs = _cooled_case(tmp_path, _COOLERS, model={"film_model": "species_film"},
+                                  numerics={"solver_settings": {"film_cells": 96, "film_rate_multiplier": .5902}},
+                                  initialization={"values": {"retained_profile": str(seed)}})
+    old_config = config.as_dict()
+    old_config["model"]["film_model"] = "finite_rate_film"
+    original = json.loads(json.dumps(inputs))
+    original["metadata"]["intercooler_draw_fractions"] = [.7, .6]
+    seed.write_text(json.dumps({"numerical_acceptance": "accepted", "physical_acceptance": "accepted",
+                                "config": old_config, "resolved_inputs": original,
+                                "engine": {"actual_sha256": config.engine.sha256, "expected_commit": config.engine.commit}}))
+    with pytest.raises(ConfigurationError, match="matched, accepted reduced-film"):
+        column_runner._build_conserved_assembly(config, inputs)

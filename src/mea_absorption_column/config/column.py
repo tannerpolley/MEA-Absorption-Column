@@ -150,6 +150,7 @@ class CaseRequest:
     vapor_composition_mode: str = "legacy_ratio"
     gas_flow_basis: str = "reported_total_wet"
     physical_input_file: str | None = None
+    intercooling: tuple[tuple[str, tuple[float, ...]], ...] | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -159,6 +160,7 @@ class CaseRequest:
             "vapor_composition_mode": self.vapor_composition_mode,
             "gas_flow_basis": self.gas_flow_basis,
             "physical_input_file": self.physical_input_file,
+            **({"intercooling": {k: list(v) for k, v in self.intercooling}} if self.intercooling is not None else {}),
         }
 
 
@@ -373,7 +375,7 @@ def _case(request: Mapping[str, Any]) -> CaseRequest:
     values = dict(request)
     unknown = set(values) - {
         "source", "dataset", "id", "case_id", "data_type", "vapor_composition_mode",
-        "gas_flow_basis", "physical_input_file",
+        "gas_flow_basis", "physical_input_file", "intercooling",
     }
     if unknown:
         raise ConfigurationError(f"Unknown case keys: {sorted(unknown)}")
@@ -416,7 +418,15 @@ def _case(request: Mapping[str, Any]) -> CaseRequest:
                 case_id = None
     if not isinstance(case_id, str) or not case_id.strip():
         raise ConfigurationError("case.id is required")
-    return CaseRequest(source, case_id.strip(), data_type, vapor_mode, gas_basis, physical)
+    intercooling = None
+    if "intercooling" in values:
+        override = _section(values, "intercooling")
+        if set(override) - {"intercooler_return_temperatures_k", "intercooler_draw_fractions"}:
+            raise ConfigurationError("Unknown case.intercooling key")
+        if any(not isinstance(v, (list, tuple)) for v in override.values()):
+            raise ConfigurationError("case.intercooling values must be lists")
+        intercooling = _freeze(override)
+    return CaseRequest(source, case_id.strip(), data_type, vapor_mode, gas_basis, physical, intercooling)
 
 
 def _numeric(request: Mapping[str, Any], thermo_model: str) -> NumericConfig:
@@ -736,6 +746,8 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
                         numerics_request.get("solver_settings", numerics_request.get("settings", {})),
                         conserved=preset == TWELVE_PRESET,
                         film=model_values.get("film_model", "enhancement_factor"))
+    if preset != TWELVE_PRESET and "intercooling" in case_values:
+        raise ConfigurationError("case.intercooling requires twelve_state_conserved")
     case = _case(case_values)
     if preset == TWELVE_PRESET:
         film_model = model_values.get("film_model", "equilibrium_manifold")

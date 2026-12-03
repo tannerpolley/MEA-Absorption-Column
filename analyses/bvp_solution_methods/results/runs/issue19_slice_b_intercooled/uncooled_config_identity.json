@@ -1,0 +1,43 @@
+{
+  "default": {
+    "base_sha256": "fa5cb0c513d3669e15a0d9876e5773f2e27b02af1865c12e1501f8d020b6a188",
+    "current_sha256": "fa5cb0c513d3669e15a0d9876e5773f2e27b02af1865c12e1501f8d020b6a188",
+    "entire_config_equal": true,
+    "request": {
+      "case": {
+        "physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"
+      }
+    }
+  },
+  "declared": {
+    "base_sha256": "495f5f5cefb8fa5b2b3050cf3ae328db7e3dcc71ff7576292ff8f7e174226acb",
+    "current_sha256": "495f5f5cefb8fa5b2b3050cf3ae328db7e3dcc71ff7576292ff8f7e174226acb",
+    "entire_config_equal": true,
+    "request": {
+      "preset": "twelve_state_conserved",
+      "dependencies": {
+        "thermodynamics_input": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json",
+        "transport_input": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/3C.transport.json"
+      },
+      "model": {
+        "film_model": "finite_rate_film",
+        "henry_basis": "epcsaft_free_co2"
+      },
+      "numerics": {
+        "method": "trapezoidal",
+        "solver_settings": {
+          "nodes": 33,
+          "tolerance": 1e-07,
+          "quadrature_points": 9,
+          "max_iterations": 60,
+          "end_clustering": 1.0
+        }
+      },
+      "execution": {
+        "threads": 1,
+        "wall_limit_s": 600,
+        "output_dir": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/3C-default_33"
+      }
+    }
+  }
+}

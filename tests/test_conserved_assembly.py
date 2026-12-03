@@ -286,3 +286,58 @@ def test_design_nlp_minimum_liquid_and_parameter_multipliers_match_root_find():
     # Physical capture multiplier: d s*/d eta = lam_c * y_in with lam_c = lam_g(capture) / row_scale.
     capture_multiplier = result["design"]["lam_g"][-1] / row_scale
     np.testing.assert_allclose(capture_multiplier * design["parameters"][2], sensitivity[3], rtol=1e-6)
+
+
+def test_equal_capacity_countercurrent_exchange_with_partial_draw():
+    from mea_absorption_column.BVP.Methods.Casadi_Collocation import solve_conservative_collocation
+    from types import SimpleNamespace
+    from mea_absorption_column.column import _conservation_drift, _equilibrium_physical_certification
+
+    # Equal capacity rates C give constant TL-TV = D per bed and slope U*D/C.
+    # Two unit-height beds, U/C = 1/2, half draw at 305 K.
+    capacity = 240.
+    phi, temperature = .5, 305.
+    z = ca.MX.sym("z")
+    u = ca.MX.sym("u", 12)
+    b = ca.vertcat(u[:4], capacity*u[4:6], u[6])
+    heat = .5*capacity*(u[4]-u[5])
+    source = ca.vertcat(ca.MX.zeros(4), heat, heat, 0)
+    node = ca.Function("heat_exchange", [z, u], [b, source, u[7:]])
+    lo, hi = ca.MX.sym("lo", 12), ca.MX.sym("hi", 12)
+    bc = ca.Function("feeds", [lo, hi], [ca.vertcat(hi[:2]-1, lo[2:4]-1, hi[4]-345, lo[5]-300, lo[6]-1)])
+    grid = np.array([0., .5, 1., 1., 1.5, 2.])
+    initial = np.zeros((12, 6))
+    initial[:7] = np.array([1, 1, 1, 1, 320, 310, 1])[:, None]
+    coolers = {2: (phi, temperature)}
+    result = solve_conservative_collocation(
+        node, bc, grid, initial, np.full(12, -1e4), np.full(12, 1e4),
+        state_scale=np.ones(12), balance_scale=np.ones(7),
+        algebraic_scale=np.ones(5), boundary_scale=np.ones(7), coolers=coolers)
+    assert result["accepted"]
+    lower_d, upper_d = np.linalg.solve([[1.25, -.5], [.5, 1.5]], [2.5, 45.])
+    expected_v = np.r_[300+.5*grid[:3]*lower_d, 300+.5*lower_d+.5*(grid[3:]-1)*upper_d]
+    expected_l = expected_v + np.repeat([lower_d, upper_d], 3)
+    profile = result["profile"]
+    np.testing.assert_allclose(profile[4:6], [expected_l, expected_v], atol=1e-8, rtol=0.)
+    conserved = np.column_stack([np.asarray(node(h, x)[0]).ravel() for h, x in zip(grid, profile.T)])
+    drift, checks = _conservation_drift(conserved, profile, result, {"coolers": coolers}, 1., 1e-8)
+    duty = checks["coolers"][0]["Q_W"]
+    assert duty == pytest.approx(capacity*(expected_l[3]-expected_l[2])) and duty > 0.
+    np.testing.assert_allclose(drift, 0., atol=1e-8)
+    assert checks["cooler_temperature_accepted"]
+    assert result["balance_residual_per_length"].shape == (7, 4)
+    # A mis-specified return can still close H_V-H_L + cumulative duty exactly.
+    drift, checks = _conservation_drift(conserved, profile, result, {"coolers": {2: (phi, temperature+2.)}}, 1., 1e-8)
+    np.testing.assert_allclose(drift, 0., atol=1e-8)
+    assert not checks["cooler_temperature_accepted"]
+    assert checks["cooler_temperature_max_error_K"] == pytest.approx(1.)
+
+    # The full column certificate must also reject this independently detected jump error.
+    liquid = SimpleNamespace(film_phase=True, charges=[0.], flow=lambda co2, water, feed: [co2, water],
+                             solve=lambda inputs: np.array([sum(inputs[2:])]))
+    assembly = {"coolers": coolers, "height_m": 2., "liquid": liquid, "node": node, "boundary": bc}
+    scales = {"balance_scale": np.ones(7), "boundary_scale": np.ones(7), "algebraic_scale": np.ones(5)}
+    args = (np.ones(3), np.full(12, -1e4), np.full(12, 1e4), scales, 1e-8, 2)
+    assert _equilibrium_physical_certification(result, assembly, *args)["accepted"]
+    assembly["coolers"] = {2: (phi, temperature + 2.)}
+    assert not _equilibrium_physical_certification(result, assembly, *args)["accepted"]

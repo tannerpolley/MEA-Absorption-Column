@@ -1,0 +1,39 @@
+{
+  "preset": "twelve_state_conserved",
+  "dependencies": {
+    "thermodynamics_input": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json",
+    "transport_input": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C-split.transport.json"
+  },
+  "model": {
+    "film_model": "species_film"
+  },
+  "numerics": {
+    "method": "trapezoidal",
+    "solver_settings": {
+      "nodes": 17,
+      "tolerance": 1e-07,
+      "quadrature_points": 9,
+      "max_iterations": 60,
+      "film_cells": 96,
+      "film_rate_multiplier": 0.5902,
+      "film_mobility_power": 0
+    }
+  },
+  "execution": {
+    "threads": 1,
+    "wall_limit_s": 600,
+    "output_dir": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/3C-split_17_cooled_species"
+  },
+  "case": {
+    "intercooling": {
+      "intercooler_draw_fractions": [
+        1.0
+      ]
+    }
+  },
+  "initialization": {
+    "values": {
+      "retained_profile": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/3C-split_17_cooled/attempt.json"
+    }
+  }
+}

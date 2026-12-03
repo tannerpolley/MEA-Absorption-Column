@@ -275,6 +275,24 @@ def _resolved_inputs(config: ColumnConfig, frame: pd.DataFrame) -> dict[str, Any
         physical_payload = _physical_payload(config)
         if physical_payload is None:
             raise ConfigurationError("twelve_state_conserved requires a physical_input_file")
+        override = config.case.as_dict().get("intercooling", {})
+        count = metadata["intercoolers"]
+        if count or override:
+            if count != metadata["beds"] - 1 or count == 0:
+                raise ConfigurationError("Intercoolers must equal Beds - 1 for an intercooled column")
+            settings = config.numerics.as_dict()["solver_settings"]
+            if config.numerics.method != "trapezoidal" or "source_homotopy_initial_step" in settings or config.design:
+                raise ConfigurationError("Coolers require trapezoidal collocation without source homotopy or design")
+            low, high = _conserved_execution_policy(config)["temperature_bounds_k"]
+            for key in ("intercooler_draw_fractions", "intercooler_return_temperatures_k"):
+                values = override.get(key, physical_payload["physical_inputs"].get(key))
+                if not isinstance(values, (list, tuple)) or len(values) != count:
+                    raise ConfigurationError(f"{key} needs one value per cooler, top first")
+                for v in values:
+                    if (isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+                            or not (0 <= v <= 1 if key == "intercooler_draw_fractions" else low < v < high)):
+                        raise ConfigurationError(f"{key} contains a value outside its physical bounds")
+                metadata[key] = list(values)
         payload["conserved_policy"] = (_conserved_case_policy(config, physical_payload) if solvent is None else
                                        {**solvent.transport["execution_policy"]["branch_policy"],
                                         "species_diffusivity_model": solvent.transport["species_diffusivities"]})
@@ -481,6 +499,28 @@ def _dependency_path(value: str) -> Path:
     return path if path.is_absolute() else _ROOT / path
 
 
+def _cooler_identity(inputs):
+    metadata = inputs.get("metadata") or {}
+    raw = inputs.get("raw_input", [])
+    beds = metadata.get("beds", int(raw[8]) if len(raw) > 8 else 1)
+    return (beds, metadata.get("intercooler_draw_fractions", []),
+            metadata.get("intercooler_return_temperatures_k", []))
+
+
+def _conserved_grid(height, settings, inputs):
+    beds, fractions, temperatures = _cooler_identity(inputs)
+    nodes = settings["nodes"]
+    if not fractions:
+        return _column_grid(height, nodes, settings.get("end_clustering")), {}
+    edges = np.linspace(0, height, beds + 1)
+    grid = np.empty((beds, nodes))
+    for b in range(beds):
+        grid[b] = edges[b] + _column_grid(height / beds, nodes, settings.get("end_clustering"))
+        grid[b, [0, -1]] = edges[b:b+2]
+    return grid.ravel(), {(beds-i-1)*nodes-1: (phi, temp)
+                          for i, (phi, temp) in enumerate(zip(fractions, temperatures, strict=True))}
+
+
 def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str, Any], *, finite_rate_multiplier=1., conductivity_law=None):
     """Build the native twelve-state graph and retain every callback owner."""
     import casadi as ca
@@ -535,7 +575,8 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
     if config.design:
         inlet_values = np.r_[liquid_feed, vapor_feed, liquid_temperature, vapor_temperature, pressure]
         inlet = ca.MX.sym("inlets", inlet_values.size)
-    grid = _column_grid(float(height), settings["nodes"], settings.get("end_clustering"))
+    grid, coolers = _conserved_grid(float(height), settings, resolved_inputs)
+    coordinates = np.arange(grid.size, dtype=float) if coolers and config.model.film_model == "species_film" else grid
     species_options, reference, film_assets = None, None, []
     if config.model.film_model == "species_film":
         from .Transport.Species_Film import TRANSPORT_INPUTS
@@ -556,6 +597,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
                 or old_config["numerics"]["method"] != config.numerics.method
                 or reference["engine"]["actual_sha256"] != config.engine.sha256
                 or reference["engine"]["expected_commit"] != config.engine.commit
+                or _cooler_identity(old_inputs) != _cooler_identity(resolved_inputs)
                 or old_dependencies != selected_dependencies
                 or any(old_inputs[k] != _safe(resolved_inputs[k]) for k in ("case_id", "parameters", "raw_input", "conserved_policy"))):
             raise ConfigurationError("Species film seed must be a matched, accepted reduced-film profile")
@@ -566,7 +608,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         film_inputs = _ROOT / "analyses/rigorous_film_inputs"
         film_assets = [source, *(film_inputs / name for name in TRANSPORT_INPUTS)]
         species_options = {"inputs": film_inputs, "cells": settings["film_cells"],
-                           "multiplier": settings["film_rate_multiplier"], "grid": grid, "reduced": reduced,
+                           "multiplier": settings["film_rate_multiplier"], "grid": coordinates, "reduced": reduced,
                            "mobility_power": settings.get("film_mobility_power", 0),
                            "gondal_enabled": settings.get("film_gondal_enabled", True)}
     node, boundary, diagnostics = build_coupled_column_functions(
@@ -617,7 +659,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         "state_count": int(node.size1_in(1)),
         "boundary_count": int(boundary.size1_out(0)),
         "height_m": float(height),
-        "coordinate": grid,
+        "coordinate": grid, "node_coordinates": coordinates, "coolers": coolers,
         "film_reference": reference,
         "diffusion_model": diffusion,
         "asset_paths": list(solvent.hashes) if mathematical else [str(dataset), str(liquid_reference_path), str(neutral_parameters), str(neutral_reference_path), *map(str, film_assets)],
@@ -638,6 +680,8 @@ def _prepare_conserved_column_in_process(config: ColumnConfig) -> dict[str, Any]
     engine.update(worker_identity)
     try:
         assembly = _build_conserved_assembly(config, resolved_inputs)
+    except ConfigurationError:
+        raise
     except (ValueError, KeyError, TypeError, RuntimeError) as error:
         if config.solvent:
             raise SolventRefusal(f"Native declarations/graph construction refused: {error}") from error
@@ -728,6 +772,26 @@ def prepare_conserved_column(config: ColumnConfig | Mapping[str, Any]) -> dict[s
         return result
 
 
+def _conservation_drift(conserved, profile, result, assembly, temperature_scale, tolerance):
+    drift = conserved[[2, 3, 5]] - conserved[[0, 1, 4]]
+    drift -= drift[:, :1]
+    coolers = assembly.get("coolers", {})
+    if not coolers:
+        return drift, {}
+    records = []
+    for k, (phi, temperature) in sorted(coolers.items(), reverse=True):
+        inlet, outlet = profile[4, k+1], profile[4, k]
+        duty = conserved[4, k+1] - conserved[4, k]
+        drift[2, k+1:] += duty
+        records.append({"elevation_m": result["grid"][k], "phi": phi, "T_return_K": temperature,
+                        "T_L_in_K": inlet, "T_L_out_K": outlet, "Q_W": duty,
+                        "temperature_residual_K": outlet - ((1 - phi)*inlet + phi*temperature)})
+    error = max(abs(record["temperature_residual_K"]) for record in records)
+    return drift, {"coolers": records, "global_energy_residual_W": drift[2, -1],
+                   "cooler_temperature_max_error_K": error, "cooler_temperature_tolerance_K": tolerance*temperature_scale,
+                   "cooler_temperature_accepted": bool(error <= tolerance*temperature_scale)}
+
+
 def _equilibrium_physical_certification(
     result, assembly, liquid_feed, lower, upper, scaling, tolerance, quadrature_points,
 ) -> dict[str, Any]:
@@ -735,17 +799,16 @@ def _equilibrium_physical_certification(
     profile = np.asarray(result["profile"], dtype=float)
     evaluated = [
         tuple(np.asarray(value).ravel() for value in assembly["node"](z, state))
-        for z, state in zip(result["grid"], profile.T)
+        for z, state in zip(assembly.get("node_coordinates", result["grid"]), profile.T)
     ]
     conserved = np.column_stack([value[0] for value in evaluated])
     interface = np.column_stack([value[2] for value in evaluated])
-    drift = conserved[[2, 3, 5]] - conserved[[0, 1, 4]]
-    drift -= drift[:, :1]
+    drift, cooling = _conservation_drift(conserved, profile, result, assembly, scaling["boundary_scale"][4], tolerance)
     charges = []
     liquid = assembly["liquid"]
     film = None
     if assembly.get("film_reference") is not None:
-        film = _species_film_certificate(assembly["diagnostics"], result["grid"], profile)
+        film = _species_film_certificate(assembly["diagnostics"], assembly.get("node_coordinates", result["grid"]), profile)
         charges = film["scaled_charge"]
     else:
         for state in profile.T:
@@ -784,10 +847,11 @@ def _equilibrium_physical_certification(
     }
     accepted = bool(
         all(math.isfinite(value) and value <= tolerance for value in scaled.values())
+        and cooling.get("cooler_temperature_accepted", True)
         and bounds["accepted"] and capture["accepted"] and (film is None or film["accepted"])
     )
     return {
-        "accepted": accepted, "original_residuals": residuals, "scaled_residual_inf": scaled,
+        "accepted": accepted, **cooling, "original_residuals": residuals, "scaled_residual_inf": scaled,
         "criteria": {name: tolerance for name in scaled}, "original_bounds": bounds,
         "capture": capture | {"percent": 100 * (1 - outlet / inlet)},
         **({"species_film": film} if film is not None else {}),
@@ -888,6 +952,7 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
         and checkout_relative(source_config.get("dependencies"), source_root) == checkout_relative(current_config["dependencies"], current_root)
         and source.get("config_sha256") == source_config.get("resolved_config_sha256")
         and normalize_settings(source_settings) == normalize_settings(current_settings)
+        and _cooler_identity(source_inputs) == _cooler_identity(current_inputs)
         and source_inputs.get("case_id") == current_inputs.get("case_id")
         and source_inputs.get("physical_input_sha256") == current_inputs.get("physical_input_sha256")
         and source_inputs.get("parameters") == current_inputs.get("parameters")
@@ -908,17 +973,27 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
     profile = np.asarray(native.get("state_matrix"), dtype=float)
     target_grid = np.asarray(prepared["assembly"]["coordinate"], dtype=float)
     height = prepared["assembly"]["height_m"]
+    beds, fractions, temperatures = _cooler_identity(current_inputs)
+    segments = beds if fractions else 1
+    source_nodes = source_settings.get("nodes")
     if (native.get("available") is not True or source_grid.ndim != 1 or len(source_grid) < 2
-            or np.any(~np.isfinite(source_grid)) or np.any(np.diff(source_grid) <= 0)
+            or np.any(~np.isfinite(source_grid))
             or source_grid[0] != 0.0 or source_grid[-1] != height
             or profile.shape != (12, len(source_grid)) or np.any(~np.isfinite(profile))
-            or source_settings.get("nodes") != len(source_grid) or current_settings["nodes"] != len(target_grid)
+            or source_nodes != len(source_grid) / segments or current_settings["nodes"] != len(target_grid) / segments
             or target_grid[0] != 0.0 or target_grid[-1] != height):
         raise ConfigurationError("Retained profile grid or state matrix is invalid for the current domain")
     scale_keys = ("state_scale", "balance_scale", "algebraic_scale", "boundary_scale")
     if any(not np.array_equal(np.asarray(source_scaling.get(key)), scaling[key]) for key in scale_keys):
         raise ConfigurationError("Retained profile scales do not match")
-    initial = np.array([np.interp(target_grid, source_grid, row) for row in profile])
+    source_beds = source_grid.reshape(segments, -1)
+    target_beds = target_grid.reshape(segments, -1)
+    if (np.any(np.diff(source_beds) <= 0) or not np.array_equal(source_beds[:, [0, -1]], target_beds[:, [0, -1]])):
+        raise ConfigurationError("Retained profile has invalid bed endpoints or non-increasing coordinates")
+    initial = np.concatenate([
+        [np.interp(target_z, source_z, row) for row in states]
+        for source_z, target_z, states in zip(source_beds, target_beds, np.split(profile, segments, axis=1), strict=True)
+    ], axis=1)
     if (initial.shape != (12, len(target_grid)) or np.any(~np.isfinite(initial))
             or np.any(initial < lower[:, None]) or np.any(initial > upper[:, None])):
         raise ConfigurationError("Retained profile interpolation violates current bounds")
@@ -927,7 +1002,10 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
         "source_file": str(source_path), "source_file_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
         "engine_identity": {key: source_engine[key] for key in engine_keys},
         "source_grid": source_grid.tolist(), "target_grid": target_grid.tolist(),
-        "interpolation": "numpy.interp row-wise in physical state basis", "accepted_source": accepted,
+        **({"beds": beds, "intercooler_draw_fractions": fractions, "intercooler_return_temperatures_k": temperatures} if fractions else {}),
+        "interpolation": ("numpy.interp per bed and row in physical state basis" if fractions
+                          else "numpy.interp row-wise in physical state basis"),
+        "accepted_source": accepted,
     }
     return initial, provenance
 
@@ -1176,6 +1254,9 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
                           initialization={"accepted": True, "reduced_attempt_id": source["attempt_id"],
                                           "reduced_runtime_s": source["execution"]["runtime_s"],
                                           "preparation_s": preparation_s,
+                                          **({k: inputs["metadata"][k] for k in ("beds", "intercooler_draw_fractions",
+                                                                                  "intercooler_return_temperatures_k")}
+                                             if assembly["coolers"] else {}),
                                           "film_initialization_s": diagnostics.species_seed_s})
     state_scale, balance_scale, algebraic_scale, boundary_scale = (np.asarray(checkpoint['scaling'][k]) for k in
         ('state_scale','balance_scale','algebraic_scale','boundary_scale'))
@@ -1214,7 +1295,8 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
             algebraic_scale=algebraic_scale, boundary_scale=boundary_scale, tolerance=settings["tolerance"],
             max_iterations=settings["max_iterations"], scheme=config.numerics.method,
             boundary_slots=[(0, -1), (1, -1), (2, 0), (3, 0), (4, -1), (5, 0), (6, 0)] if config.numerics.method == "central" else None,
-            source_multiplier=multiplier, design=design,
+            source_multiplier=multiplier, design=design, coolers=assembly.get("coolers"),
+            node_coordinates=assembly.get("node_coordinates"),
             # Liquid flows down (leaves a cell at its lower node), gas and its pressure up.
             cell_sources=("lower", "lower", "upper", "upper", "lower", "upper", "upper", *["cell"] * 5)
             if config.numerics.method == "upwind" else None,
@@ -1280,11 +1362,10 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
                 tolerance, settings["quadrature_points"],
             )
         else:
-            evaluated = [tuple(np.asarray(value).ravel() for value in node(z, state)) for z, state in zip(result["grid"], profile.T)]
+            evaluated = [tuple(np.asarray(value).ravel() for value in node(z, state)) for z, state in zip(assembly.get("node_coordinates", result["grid"]), profile.T)]
             conserved = np.column_stack([value[0] for value in evaluated])
             interface = np.column_stack([value[2] for value in evaluated])
-            drift = conserved[[2, 3, 5]] - conserved[[0, 1, 4]]
-            drift -= drift[:, :1]
+            drift, cooling = _conservation_drift(conserved, profile, result, assembly, boundary_scale[4], tolerance)
             residual = {
                 "material": drift[:2], "energy": drift[2], "interface": interface,
                 "boundary": np.asarray(boundary(profile[:, 0], profile[:, -1])).ravel(),
@@ -1295,7 +1376,12 @@ def _run_conserved_column_in_process(config: ColumnConfig, checkpoint, *, design
                 "interface": float(np.max(abs(interface / algebraic_scale[:, None]))),
                 "boundary": float(np.max(abs(residual["boundary"] / boundary_scale))),
             }
-            physical = {"accepted": False,
+            if cooling:
+                scaled["cooler_temperature"] = cooling["cooler_temperature_max_error_K"] / boundary_scale[4]
+                cooling["subset_accepted"] = bool(
+                    all(math.isfinite(v) and v <= tolerance for v in scaled.values())
+                    and np.all(profile >= lower[:, None]) and np.all(profile <= upper[:, None]))
+            physical = {"accepted": False, **cooling,
                 "original_residuals": residual, "scaled_residual_inf": scaled,
                 "criteria": {key: tolerance for key in scaled},
                 "scope": (
