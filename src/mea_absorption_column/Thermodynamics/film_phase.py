@@ -1,4 +1,4 @@
-"""Fixed-composition fit-A liquid properties for the species film."""
+"""Fixed-composition reactive liquid properties for the species film."""
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -26,13 +26,36 @@ class FilmPhase:
         self.model = liquid.model
         self.name = "film_liquid"
         self.feed_ids = liquid.component_ids
-        if self.feed_ids != (
-            "carbon-dioxide", "monoethanolamine", "water", "protonated-monoethanolamine",
-            "carbamate-anion", "bicarbonate-anion", "carbonate-anion", "hydronium-cation", "hydroxide-anion",
-        ):
-            raise ValueError("Species film requires the fit-A MEA species order")
+        amine, = liquid.roles["amines"]
+        mdea = amine == "methyldiethanolamine"
+        required = {"carbon-dioxide", "water", "hydronium-cation", "hydroxide-anion",
+                    "bicarbonate-anion", "carbonate-anion", amine, "protonated-" + amine}
+        if amine == "monoethanolamine":
+            required.add("carbamate-anion")
+            if self.feed_ids != ("carbon-dioxide", amine, "water", "protonated-" + amine, "carbamate-anion",
+                                 "bicarbonate-anion", "carbonate-anion", "hydronium-cation", "hydroxide-anion"):
+                raise ValueError("MEA film transport requires the fit-A MEA species order")
+        elif not mdea:
+            raise ValueError(f"Species film has no reaction topology for {amine}")
+        if set(self.feed_ids) != required:
+            raise ValueError(f"Species film requires the complete {amine} species set")
         self.water = self.feed_ids.index("water")
-        self.meah = self.feed_ids.index("protonated-monoethanolamine")
+        self.co2 = self.feed_ids.index("carbon-dioxide")
+        self.amine = self.feed_ids.index(amine)
+        self.meah = self.feed_ids.index("protonated-" + amine)
+        self.neutrals = [self.co2, self.amine]
+        self.elements = np.array([[liquid.formulas[s].get(e, 0) for s in self.feed_ids]
+                                  for e in ("C", "H", "N", "O")])
+        if mdea:
+            names = [reaction.name for reaction in liquid.reactions]
+            r1, r2, r3, r4 = (names.index(s) for s in ("R1", "R2", "R3", "MDEA-dissociation"))
+            basis = np.eye(4, dtype=int)
+            self.instantaneous = [r1, r3, r4]
+            self.finite_projection = np.array([basis[r2] - basis[r4], basis[r2] - basis[r1]])
+            self.forward_partners = [self.amine, self.feed_ids.index("hydroxide-anion")]
+            self.common_row = r2
+        else:
+            self.common_row = 4
         self.charge = np.array(liquid.charges)
         self.solutes = [j for j in range(len(self.feed_ids)) if j != self.water]
         self.stoichiometry = np.array([
@@ -145,7 +168,7 @@ class FilmPhase:
         return item.action, drho
 
     def bulk(self, temperature, pressure, feed):
-        """Fit-A bulk and equilibrium constants on the common molality standard."""
+        """Bulk state and equilibrium constants on one system-pressure molality standard."""
         _, state = self.liquid.solve((temperature, pressure, *feed))
         x = np.array(state.phase_mole_fractions(0))
         self._anchor = self.model.state(temperature, rho=state.molar_densities[0], x=x)
@@ -157,22 +180,20 @@ class FilmPhase:
         if any(row.log_quotient is None for row in native):
             raise ValueError([row.cause for row in native])
         native_affinities = np.array([row.log_quotient for row in native]) - source_k
-        # The R5 species readout is already on the common molality standard.
-        # Transfer R1 and R3 from the raw mole-fraction source standard by
-        # applying the same stoichiometric species factors to K as to Q.
-        common = np.array(native[4].species.log_activities)
-        log_constants = source_k.copy()
-        for j in (0, 2):
-            log_constants[j] += self.stoichiometry[j] @ (common - native[j].species.log_activities)
+        # Map each source quotient and its constant to one system-pressure
+        # species standard. B1 dissociation uses a fixed 1 bar reference.
+        common = np.array(native[self.common_row].species.log_activities)
+        log_constants = np.array([k + nu @ (common - row.species.log_activities)
+                                  for k, nu, row in zip(source_k, self.stoichiometry, native, strict=True)])
         fugacity = np.exp(self.liquid.actions((temperature, pressure, *feed),
-                                             (self.liquid.log_activities[0],))[0])
+                                             (self.liquid.log_activities[self.co2],))[0])
         return FilmBulk(np.log(x[self.solutes] / x[self.water]), x * state.molar_densities[0],
                         common, log_constants, native_affinities,
                         fugacity * epcsaft.GAS_CONSTANT_J_PER_MOL_K * temperature)
 
 
 class NeutralThermodynamicFactors:
-    """Fixed-background d ln(f)/d ln(c) for molecular CO₂ and MEA."""
+    """Fixed-background d ln(f)/d ln(c) for molecular CO₂ and the free amine."""
 
     def __init__(self, phase):
         self.phase = phase
@@ -182,8 +203,9 @@ class NeutralThermodynamicFactors:
         phase = self.phase
         u = tuple(np.asarray(inputs).ravel())
         rho = phase._states(u).molar_density
-        x = np.asarray(u[2:4])
-        dphi, drho = np.array([phase._neutral_addition_actions(u, i) for i in range(2)]).T
+        idx = phase.neutrals
+        x = np.asarray(u[2:])[idx]
+        dphi, drho = np.array([phase._neutral_addition_actions(u, i) for i in idx]).T
         ideal = 1. / x - 1.
         dlog_f, dlog_c = ideal + dphi, ideal + drho / rho
         factor = dlog_f / dlog_c
@@ -193,11 +215,11 @@ class NeutralThermodynamicFactors:
         if j in (phase.water + 2, phase.meah + 2):
             return np.zeros(2)
         direction = phase._direction(j)
-        dx = np.asarray(direction.composition)[:2]
+        dx = np.asarray(direction.composition)[idx]
         w = phase.actions(u, (), directions)
-        mixed_phi, mixed_rho = np.array([phase._neutral_addition_actions(u, i, j) for i in range(2)]).T
+        mixed_phi, mixed_rho = np.array([phase._neutral_addition_actions(u, i, j) for i in idx]).T
         # The addition direction e_i - x also varies as composition moves.
-        dphi_direction = w[:2] - dx / x if j >= 2 else 0.
+        dphi_direction = w[idx] - dx / x if j >= 2 else 0.
         drho_direction = w[-1] if j >= 2 else 0.
         ideal_w = -dx / x**2
         f_w = ideal_w + mixed_phi - dphi_direction

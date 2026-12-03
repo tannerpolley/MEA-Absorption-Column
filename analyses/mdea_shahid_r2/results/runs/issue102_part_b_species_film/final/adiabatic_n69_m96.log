@@ -1,0 +1,9 @@
+solving adiabatic_n69_m96 69 96 seed_extent 10.571110356158147
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{'status': 'Solve_Succeeded', 'iterations': 3, 'scaled_residual_inf': 5.384212067969641e-07, 'dry_removal': np.float64(45.33053432167391), 'energy_span_W': np.float64(5.093170329928398e-10), 'film_max': {'scaled_omitted_balance_inf': 2.821608733281386e-09, 'scaled_charge': 1.1220561281282196e-13, 'scaled_current_inf': 1.9652170214392648e-14, 'scaled_element_flux_defect_inf': 1.8114958658752806e-10}, 'failure': None}

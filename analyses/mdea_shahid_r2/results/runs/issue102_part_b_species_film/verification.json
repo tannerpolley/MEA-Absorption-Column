@@ -1,0 +1,107 @@
+{
+  "baseline": "ccec6d5c9dc3d64cea68fcff360869517d3a6f9b",
+  "pytest": {
+    "suites": [
+      "test_mdea_species_film.py",
+      "test_seven_state_invariants.py",
+      "test_epcsaft_contract.py",
+      "test_solvent_declarations.py",
+      "test_enrtl_film_calorics.py"
+    ],
+    "result": "67 passed in 245.67s (0:04:05)",
+    "b1": "24 passed in 4.75s",
+    "assembly": "86 passed in 17.45s",
+    "enrtl_fixture_source": "c05eb0cefd2b7ce5711fbc8e1af0435d2c714db6",
+    "enrtl_fixture_note": "Portable test fixture from main, executed against this checkout. The ccec6d5c fixture references another checkout."
+  },
+  "engine_final": [
+    "contract mode: final",
+    "epcsaft version: 0.1.2",
+    "epcsaft source kind: local_file",
+    "epcsaft wheel SHA-256: 9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+    "Engine commit: 38fba6d496b64f932c3235359f86fc4ffa7393cf",
+    "Nine-species CO2 fugacity [Pa]: 35.328943619143864",
+    "Nine-species liquid density [mol/m3]: 48710.8356541166"
+  ],
+  "mea_standalone_maximum_absolute_change": {
+    "analytic.json": 0.0,
+    "phase_properties.json": 0.0,
+    "reaction_off_solves.jsonl": 0.0,
+    "three_c.json": 0.0,
+    "three_c_solves.jsonl": 0.0
+  },
+  "mea_3c": {
+    "axial_nodes": 33,
+    "film_cells": 96,
+    "case_basis": "Tracked #21 candidate reduced inputs and solution",
+    "field_count": 27,
+    "maximum_absolute_difference_all_fields": 0.0,
+    "profile_shape": [
+      1075,
+      33
+    ],
+    "capture_pct": 88.4886912311597,
+    "solve": "capture 88.4886912311597 delta from #21 candidate 0.0 iterations 6 scaled residual 5.226561747031463e-08"
+  },
+  "standalone_mdea_40bar": {
+    "declared": {
+      "zero_drive_flux": 0.0,
+      "nonzero_surface_flux": 6.332051475525368e-05,
+      "finite_rates_first_cell": [
+        9.204596622920365,
+        0.005362522518923852
+      ],
+      "equilibrium_flux": 7.017034103165284e-05,
+      "fast_flux": 7.009951403361596e-05,
+      "fast_relative_difference": 0.001009358042095454,
+      "native_affinity_max_abs_by_row": [
+        7.105427357601002e-15,
+        1.7763568394002505e-15,
+        3.552713678800501e-15,
+        3.552713678800501e-15
+      ],
+      "slab_flux": 6.626738743536036e-08,
+      "linear_two_resistance_flux": 6.6267384229229e-08,
+      "slab_relative_error": 4.838173994770045e-08
+    },
+    "permuted": {
+      "zero_drive_flux": 0.0,
+      "nonzero_surface_flux": 6.332051475326512e-05,
+      "finite_rates_first_cell": [
+        9.20459662297954,
+        0.005362522518949386
+      ],
+      "equilibrium_flux": 7.017034103179266e-05,
+      "fast_flux": 7.00995140371707e-05,
+      "fast_relative_difference": 0.0010093579934272734,
+      "native_affinity_max_abs_by_row": [
+        7.105427357601002e-15,
+        1.7763568394002505e-15,
+        3.552713678800501e-15,
+        3.552713678800501e-15
+      ],
+      "slab_flux": 6.626738892113055e-08,
+      "linear_two_resistance_flux": 6.62673842292471e-08,
+      "slab_relative_error": 7.080230357559003e-08
+    }
+  },
+  "r2": {
+    "cases": 25,
+    "all_accepted": true,
+    "all_physical_checks_pass": true,
+    "max_scaled_film_equation": 8.186903950788166e-07,
+    "max_scaled_film_conservation_defect": 4.062972461220005e-09,
+    "coarse_35x24_to_fine_69x96": {
+      "adiabatic": {
+        "delta_removal_pp": 4.020835707763126e-05,
+        "max_dry_tap_shift_pp": 0.016668457738816755,
+        "max_wet_tap_shift_pp": 0.0161539494281584
+      },
+      "cooled": {
+        "delta_removal_pp": 0.006293749105147128,
+        "max_dry_tap_shift_pp": 0.01249516060947542,
+        "max_wet_tap_shift_pp": 0.01222662879322911
+      }
+    }
+  }
+}

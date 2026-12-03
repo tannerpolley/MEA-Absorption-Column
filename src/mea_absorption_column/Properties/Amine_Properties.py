@@ -229,14 +229,33 @@ def _mdea_viscosity(
         amine_mass_fraction + water_mass_fraction, 1.0e-30
     )
     loading = x[0] / max(x[1], 1.0e-30)
-    water = 1.002e-3 * 10 ** (
+    return float(weiland_mdea_viscosity(T, omega / 100, loading)), float(water_viscosity(T))
+
+
+def water_viscosity(T):
+    return 1.002e-3 * 10 ** (
         1.3272 * (293.15 - T - 0.001053 * (T - 293.15) ** 2) / (T - 168.15)
     )
+
+
+def weiland_mdea_viscosity(T, amine_mass_fraction, loading):
+    """Eq. 5, Table 7. CO₂-free MDEA mass fraction; result in Pa s."""
+    omega = 100 * amine_mass_fraction
     a, b, c, d, e, f, g = -0.1944, 0.4315, 80.684, 2889.1, 0.0106, 0.0, -0.2141
     exponent = omega * ((a * omega + b) * T + c * omega + d) * (
         loading * (e * omega + f * T + g) + 1.0
     ) / T**2
-    return float(water * np.exp(np.clip(exponent, -50.0, 50.0))), float(water)
+    return water_viscosity(T) * np.exp(np.fmin(50., np.fmax(-50., exponent)))
+
+
+def mdea_co2_diffusivity(temperature, viscosity_pa_s):
+    water_value = 2.35e-6 * np.exp(-2119.0 / temperature)
+    return water_value * (water_viscosity(temperature) / viscosity_pa_s) ** 0.8
+
+
+def snijder_mdea_diffusivity(temperature, analytical_mdea_mol_m3):
+    """Snijder et al. (1993), Eq. 12, 298–348 K and 8–4010 mol/m³."""
+    return np.exp(-13.088 - 2360.7 / temperature - 24.727e-5 * analytical_mdea_mol_m3)
 
 
 def _mdea_diffusivity(
@@ -250,11 +269,8 @@ def _mdea_diffusivity(
     T = float(temperature_K)
     x = np.asarray(liquid_mole_fractions, dtype=float)
     c_mdea = float(molar_density_mol_m3) * x[1]
-    water_viscosity = _mdea_viscosity(T, x, 0.0, 1.0)[0]
-    d_co2_water = 2.35e-6 * np.exp(-2119.0 / T)
-    d_co2 = d_co2_water * (water_viscosity / max(float(viscosity_Pa_s), 1.0e-30)) ** 0.8
-    # Snijder et al. (1993), Eq. 12; 298--348 K and 8--4010 mol/m3.
-    d_mdea = np.exp(-13.088 - 2360.7 / T - 24.727e-5 * c_mdea)
+    d_co2 = mdea_co2_diffusivity(T, max(float(viscosity_Pa_s), 1.0e-30))
+    d_mdea = snijder_mdea_diffusivity(T, c_mdea)
     d_ion = np.exp(-22.64 - 1000.0 / T - 0.7 * np.log(max(viscosity_Pa_s, 1.0e-30)))
     return float(d_co2), float(d_mdea), float(d_ion)
 

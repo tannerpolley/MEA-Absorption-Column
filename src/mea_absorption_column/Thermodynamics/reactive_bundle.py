@@ -118,6 +118,7 @@ def engine_liquid(dataset: str | Path, thermochemistry_path: str | Path, name="r
                         reactions=reactions, neutral_reference=neutral_reference,
                         loading_policy=loading_policy, roles=declarations["roles"], support=declarations["liquid_support"], domain=domain,
                         component_order=ids, row_tolerance=row_tolerance)
+    phase.formulas = declarations.get("formulas", _FORMULAS)
     phase.components = dict(zip(declarations["components"]["order"], declarations["components"]["rows"], strict=True))
     phase.film_constraints = [phase.charges, *[row for key, row in phase.components.items() if key != "co2"]]
     return phase
