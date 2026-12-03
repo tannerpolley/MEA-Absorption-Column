@@ -1,0 +1,32 @@
+{
+  "preset": "twelve_state_conserved",
+  "dependencies": {
+    "thermodynamics_input": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json",
+    "transport_input": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/3C.transport.json"
+  },
+  "model": {
+    "film_model": "finite_rate_film",
+    "henry_basis": "epcsaft_free_co2"
+  },
+  "numerics": {
+    "method": "trapezoidal",
+    "solver_settings": {
+      "nodes": 33,
+      "quadrature_points": 9,
+      "tolerance": 1e-07,
+      "max_iterations": 60,
+      "end_clustering": 1.0
+    }
+  },
+  "execution": {
+    "threads": 1,
+    "wall_limit_s": 600
+  },
+  "initialization": {
+    "policy": "linear_absorption",
+    "values": {
+      "capture_fraction": 0.0,
+      "temperature_bulge_k": 0.0
+    }
+  }
+}

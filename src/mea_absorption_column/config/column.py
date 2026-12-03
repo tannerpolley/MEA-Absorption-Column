@@ -16,12 +16,15 @@ from pathlib import Path
 from typing import Any, Mapping
 from urllib.parse import unquote, urlparse
 
+import numpy as np
+
 
 SCHEMA_VERSION = 1
 SEVEN_PRESET = "seven_state_legacy"
 TWELVE_PRESET = "twelve_state_conserved"
 TWELVE_DEFAULT_METHOD = "trapezoidal"
 TWELVE_METHODS = ("trapezoidal", "central", "upwind")
+DEFAULT_CONSERVED_TEMPERATURE_BOUNDS_K = (293.15, 393.15)
 ENRTL_PRESETS = {"enrtl_zhang2011": "zhang_que_chen_2011", "enrtl_local6": "local_6param_packet_v1"}
 _ROOT = Path(__file__).resolve().parents[3]
 _REACTIVE_DATASET = "src/mea_absorption_column/data/epcsaft_datasets/MEA_greenfield_exploratory"
@@ -656,6 +659,29 @@ def _dependencies(request: Mapping[str, Any]) -> DependencyConfig:
                             values.get("thermodynamics_input"), values.get("transport_input"), tuple(sorted(values.get("input_hashes", {}).items())))
 
 
+def _column_grid(height, nodes, clustering=None):
+    """Uniform nodes, or blended toward cosine nodes to resolve inlet layers."""
+    xi = np.linspace(0.0, 1.0, nodes)
+    if clustering is None:
+        return height * xi
+    grid = height * ((1 - clustering) * xi + clustering * (1 - np.cos(np.pi * xi)) / 2)
+    grid[0], grid[-1] = 0.0, height
+    return grid
+
+
+def _linear_absorption_temperatures(xi, liquid_feed_k, vapor_feed_k, bulge_k, bounds):
+    bulge = (4.0 * xi * (1.0 - xi)) * bulge_k
+    liquid = liquid_feed_k + bulge
+    vapor = (1.0 - xi) * vapor_feed_k + xi * liquid_feed_k + bulge
+    minimum, maximum = bounds
+    if not np.all((minimum < liquid) & (liquid < maximum) & (minimum < vapor) & (vapor < maximum)):
+        raise ConfigurationError(
+            f"linear_absorption temperature_bulge_k requires both temperatures strictly inside "
+            f"{minimum:g}–{maximum:g} K at every node"
+        )
+    return liquid, vapor
+
+
 def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
     """Resolve declarations before native evaluation or solver construction.
 
@@ -822,8 +848,17 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
     if not isinstance(init_payload, Mapping):
         raise ConfigurationError("initialization.values must be a table/mapping")
     init_payload = dict(init_payload)
+    default_policy = "case_declared_native_inputs" if preset == TWELVE_PRESET else "legacy_capture_temperature_guesses"
+    policy = init_values.get("policy", default_policy)
+    linear_keys = {"capture_fraction", "temperature_bulge_k"}
+    linear = policy == "linear_absorption"
+    supplied = numerics.as_dict()["solver_settings"]
+    if preset == TWELVE_PRESET and linear:
+        if "retained_profile" in init_payload or film_model == "species_film" or "source_homotopy_initial_step" in supplied:
+            raise ConfigurationError("linear_absorption cannot be combined with retained_profile, species_film, or source homotopy")
+        if not linear_keys <= set(init_payload):
+            raise ConfigurationError("linear_absorption requires capture_fraction and temperature_bulge_k")
     if solvent:
-        supplied = numerics.as_dict()['solver_settings']
         density = solvent.transport['hydraulic_density']
         if density == 'correlation' and 'liquid_density_source' not in supplied:
             supplied['liquid_density_source'] = density
@@ -831,10 +866,10 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
         if (supplied['quadrature_points'] != solvent.transport['quadrature_points'] or
                 supplied.get('liquid_density_source', 'solved_state') != density):
             raise SolventRefusal('Numerical quadrature/density selection disagrees with declared inputs')
-        if any(k.startswith('reactive_') for k in supplied) or set(init_payload) - {'retained_profile'}:
+        declared_init_keys = linear_keys if linear else {"retained_profile"}
+        if any(k.startswith('reactive_') for k in supplied) or set(init_payload) - declared_init_keys:
             raise ConfigurationError('Declared continuation/initialization policy cannot be overridden')
     if preset == TWELVE_PRESET:
-        supplied = numerics.as_dict()["solver_settings"]
         if supplied.get("liquid_heat_resistance", 0) and (
             film_model not in ("finite_rate_film", "species_film") or mathematical or design
             or (solvent and solvent.species[1] != "monoethanolamine")
@@ -853,12 +888,11 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
                 raise ConfigurationError("Species film requires film cells, a frozen rate multiplier, and a matched reduced profile")
         elif film_keys:
             raise ConfigurationError("Species film settings require model.film_model=species_film")
-    default_policy = "case_declared_native_inputs" if preset == TWELVE_PRESET else "legacy_capture_temperature_guesses"
-    policy = init_values.get("policy", default_policy)
     if preset == TWELVE_PRESET:
-        if policy != "case_declared_native_inputs":
-            raise ConfigurationError("Only case_declared_native_inputs is implemented for twelve_state_conserved")
-        unknown_init = set(init_payload) - {"interface_bracket", "loading_anchor", "max_log_loading_step", "max_loading_steps", "retained_profile"}
+        if policy not in ("case_declared_native_inputs", "linear_absorption"):
+            raise ConfigurationError("twelve_state_conserved initialization requires case_declared_native_inputs or linear_absorption")
+        controls = {"interface_bracket", "loading_anchor", "max_log_loading_step", "max_loading_steps"}
+        unknown_init = set(init_payload) - controls - (linear_keys if linear else {"retained_profile"})
     else:
         if policy != "legacy_capture_temperature_guesses":
             raise ConfigurationError("Only legacy_capture_temperature_guesses is implemented")
@@ -881,10 +915,26 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             continue
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ConfigurationError(f"initialization.values.{key} must be finite numeric")
+        if key == "capture_fraction" and not 0 <= value < 1:
+            raise ConfigurationError("initialization.values.capture_fraction must be in [0, 1)")
         if key in {"loading_anchor", "max_log_loading_step"} and value <= 0:
             raise ConfigurationError(f"initialization.values.{key} must be positive")
         if key == "max_loading_steps" and (not isinstance(value, int) or value < 1):
             raise ConfigurationError("initialization.values.max_loading_steps must be a positive integer")
+    if linear:
+        try:
+            physical = json.loads(Path(case.physical_input_file).read_text(encoding="utf-8"))["physical_inputs"]
+            height = float(physical["height_m"])
+            liquid_feed_k = float(physical["liquid_temperature_k"])
+            vapor_feed_k = float(physical["vapor_temperature_k"])
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            raise ConfigurationError("linear_absorption requires physical input JSON with packed height and feed temperatures") from error
+        if not math.isfinite(height) or height <= 0:
+            raise ConfigurationError("linear_absorption requires a finite positive packed height")
+        bounds = (solvent.transport["execution_policy"]["temperature_bounds_k"] if solvent
+                  else DEFAULT_CONSERVED_TEMPERATURE_BOUNDS_K)
+        xi = _column_grid(height, supplied["nodes"], supplied.get("end_clustering")) / height
+        _linear_absorption_temperatures(xi, liquid_feed_k, vapor_feed_k, init_payload["temperature_bulge_k"], bounds)
     initialization = InitializationConfig(policy, _freeze(init_payload))
     engine_request = _section(request, "engine")
     execution = _execution(_section(request, "execution"))

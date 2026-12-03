@@ -43,6 +43,104 @@ def test_default_column_resolves_twelve_state_trapezoidal_with_native_dependenci
     assert config.engine.required is True
 
 
+@pytest.fixture
+def fit_a_column_request():
+    declarations = Path("analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs")
+    return {
+        "dependencies": {
+            "thermodynamics_input": str(declarations / "thermodynamics.json"),
+            "transport_input": str(declarations / "3C.transport.json"),
+        },
+        "model": {"film_model": "finite_rate_film", "henry_basis": "epcsaft_free_co2"},
+    }
+
+
+def test_default_fit_a_initialization_preserves_config_identity(fit_a_column_request):
+    config = resolve_column_config(fit_a_column_request)
+    wire = config.as_dict()
+    assert wire["initialization"] == {"policy": "case_declared_native_inputs", "values": {}}
+    assert resolve_column_config(wire).as_dict() == wire
+    assert resolve_column_config(fit_a_column_request | {
+        "initialization": {"policy": "case_declared_native_inputs"},
+    }).resolved_config_sha256 == config.resolved_config_sha256
+
+    # Compare against the pre-change digest with checkout and Engine identities normalized.
+    wire.pop("resolved_config_sha256")
+    wire["execution"].pop("resume")
+    wire["execution"].pop("retry")
+    wire["engine"].update(python="<python>", wheel="<wheel>", sha256="<sha256>", commit="<engine_commit>")
+    normalized = json.dumps(wire, sort_keys=True, separators=(",", ":")).replace(str(column_config._ROOT), "<repo>")
+    assert hashlib.sha256(normalized.encode()).hexdigest() == "62a6280e0f66c7cad16f2be1f09d10e7c50e98d43b35971cd88c40939c7b3339"
+
+
+@pytest.mark.parametrize(("capture", "bulge"), [(0.0, 0.0), (0.5, 30.0), (0.99, -5.0)])
+def test_linear_absorption_resolves_with_declared_fit_a(fit_a_column_request, capture, bulge):
+    initialization = {"policy": "linear_absorption", "values": {
+        "capture_fraction": capture, "temperature_bulge_k": bulge,
+    }}
+    config = resolve_column_config(fit_a_column_request | {"initialization": initialization})
+    assert config.initialization.as_dict() == initialization
+    assert resolve_column_config(config.as_dict()).resolved_config_sha256 == config.resolved_config_sha256
+
+
+@pytest.mark.parametrize(("values", "error"), [
+    ({"capture_fraction": -0.01, "temperature_bulge_k": 0.0}, "capture_fraction"),
+    ({"capture_fraction": 1.0, "temperature_bulge_k": 0.0}, "capture_fraction"),
+    ({"capture_fraction": True, "temperature_bulge_k": 0.0}, "capture_fraction"),
+    ({"capture_fraction": float("nan"), "temperature_bulge_k": 0.0}, "capture_fraction"),
+    ({"capture_fraction": float("inf"), "temperature_bulge_k": 0.0}, "capture_fraction"),
+    ({"capture_fraction": 0.5, "temperature_bulge_k": float("inf")}, "temperature_bulge_k"),
+    ({"capture_fraction": 0.5, "temperature_bulge_k": 75.0}, "strictly inside"),
+    ({"capture_fraction": 0.5, "temperature_bulge_k": -30.0}, "strictly inside"),
+    ({"capture_fraction": 0.5}, "requires capture_fraction and temperature_bulge_k"),
+    ({"temperature_bulge_k": 0.0}, "requires capture_fraction and temperature_bulge_k"),
+    ({"capture_fraction": 0.5, "temperature_bulge_k": 0.0, "loading_anchor": 0.3}, "cannot be overridden"),
+])
+def test_linear_absorption_refuses_invalid_values(fit_a_column_request, values, error):
+    with pytest.raises(ConfigurationError, match=error):
+        resolve_column_config(fit_a_column_request | {
+            "initialization": {"policy": "linear_absorption", "values": values},
+        })
+
+
+@pytest.mark.parametrize(("overrides", "extra_values", "error"), [
+    ({}, {"retained_profile": "unused.json"}, "retained_profile"),
+    ({"model": {"film_model": "species_film"}}, {}, "species_film"),
+    ({"numerics": {"solver_settings": {
+        "source_homotopy_initial_step": 0.25, "source_homotopy_min_step": 0.03125,
+    }}}, {}, "source homotopy"),
+])
+def test_linear_absorption_refuses_incompatible_starts(fit_a_column_request, overrides, extra_values, error):
+    request = fit_a_column_request | overrides | {"initialization": {
+        "policy": "linear_absorption",
+        "values": {"capture_fraction": 0.5, "temperature_bulge_k": 30.0, **extra_values},
+    }}
+    with pytest.raises(ConfigurationError, match=f"linear_absorption.*{error}"):
+        resolve_column_config(request)
+
+
+@pytest.mark.parametrize("capture", [0.0, 0.5, 0.99])
+def test_linear_absorption_profile_preserves_co2_and_boundary_feeds(capture):
+    xi = np.array([0.0, 0.125, 0.5, 0.8, 1.0])
+    feed = np.array([2.4, 77.0, 1.6, 1.55, 318.0, 316.0, 110900.0, .05, .01, .02, -10., .2])
+    lower, upper = column_runner._conserved_state_bounds({
+        "temperature_bounds_k": [298.0, 393.15], "void_fraction": .97,
+    })
+    profile = column_runner._linear_absorption_profile(
+        feed, xi, {"capture_fraction": capture, "temperature_bulge_k": 30.0}, lower, upper,
+    )
+    # The inlet/outlet gas imbalance is the same as the liquid gain.
+    expected_net_flow = 1.6 * (1.0 - capture) - 2.4
+    np.testing.assert_allclose(profile[2] - profile[0], expected_net_flow, rtol=0., atol=1e-15)
+    np.testing.assert_allclose(profile[0, [0, 2, -1]], [2.4 + 1.6 * capture, 2.4 + .8 * capture, 2.4])
+    np.testing.assert_allclose(profile[2, [0, -1]], [1.6, 1.6 * (1.0 - capture)])
+    np.testing.assert_allclose(profile[4:6, [0, 2, -1]], [[318., 348., 318.], [316., 347., 318.]])
+    steady = [1, 3, 6, 7, 8, 9, 10]
+    np.testing.assert_array_equal(profile[steady], np.repeat(feed[steady, None], len(xi), axis=1))
+    np.testing.assert_array_equal(profile[11], 0.)
+    assert np.all((lower[:, None] < profile) & (profile < upper[:, None]))
+
+
 def test_source_homotopy_configuration_is_paired_and_trapezoidal():
     request = {
         "preset": "twelve_state_conserved",
