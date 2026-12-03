@@ -1,87 +1,126 @@
-"""Resolve the option product and retain bounded Case 3C capability attempts."""
+"""Check preset resolution against supported requests and declared refusals."""
+import argparse
 import csv
-import gzip
-import itertools
 import json
+from collections import Counter
 from pathlib import Path
 
-from mea_absorption_column.config.column import TWELVE_METHODS
-from mea_absorption_column.research import resolve_config, run_research
+from mea_absorption_column.config.column import CapabilityRefusal, ConfigurationError, ENRTL_PRESETS
+from mea_absorption_column.research import resolve_config
 
-ROOT = Path('analyses/research_options/results/runs/capability_20261029')
-AXES = {
-    'preset': ['seven_state_legacy', 'twelve_state_conserved'],
-    'thermo': ['ideal_henry', 'epcsaft_neutral', 'epcsaft_ionic', 'epcsaft_reactive_nine', 'reactive_epcsaft', 'enrtl', 'mdea'],
-    'film': ['explicit', 'implicit', 'reactive_film_linearization', 'equilibrium_manifold', 'enhancement_reference', 'differential_finite_rate'],
-    'energy': ['empirical_enthalpy', 'native_total_enthalpy', 'isothermal'],
-    'pressure': ['constant', 'hydraulic_pressure_drop'],
-    'method': ['single', 'scipy-bvp', 'finite', *TWELVE_METHODS, 'casadi-ipopt'],
-    'density': ['default', 'solved_state', 'correlation'],
-}
+INPUTS = Path("analyses/bvp_solution_methods/input")
+INTERCOOLED = Path("analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled")
+ENRTL = Path("analyses/enrtl_comparison/results/runs/issue115_species_film")
 
 
-def request(values):
-    preset, thermo, film, energy, pressure, method, density = values
-    seven = preset == 'seven_state_legacy'
-    settings = {}
-    if film in ('explicit', 'implicit'):
-        settings['enhancement_type'] = film
-        film = 'enhancement_factor'
-    if density != 'default':
-        settings['liquid_density_source'] = density
-    if seven and method == 'scipy-bvp':
-        settings.update(mesh_points=11, transform_mode='raw', jacobian_mode='numerical')
-    if not seven and method in TWELVE_METHODS:
-        settings.update(nodes=11)
-    return dict(preset=preset,
-                case={'source': 'C_cases_data', 'id': '3C'} if seven else
-                {'physical_input_file': 'analyses/bvp_solution_methods/input/case_3c.json'},
-                model=dict(thermo_model=thermo, film_model=film, energy_model=energy, pressure_model=pressure),
-                numerics=dict(method=method, solver_settings=settings),
-                execution=dict(process_isolation=True, wall_limit_s=180 if not seven else 60))
+def cases():
+    """Yield a case label, request, and expected refusal text (if any)."""
+    twelve = {"case": {"physical_input_file": str(INPUTS / "case_3c.json")}}
+    seven = {"preset": "seven_state_legacy", "case": {"source": "C_cases_data", "id": "3C"}}
+    yield "default", twelve, None
+    for method in ("trapezoidal", "central", "upwind"):
+        for film in ("equilibrium_manifold", "finite_rate_film", "enhancement_reference"):
+            yield f"{method}/{film}", twelve | {
+                "model": {"film_model": film}, "numerics": {"method": method},
+            }, None
+    for method in ("shooting", "collocation", "finite"):
+        yield f"twelve/{method}", twelve | {"numerics": {"method": method}}, "Unsupported twelve-state method"
+    for choice, value in (
+        ("thermo_model", "mdea"),
+        ("film_model", "reactive_film_linearization"),
+        ("energy_model", "isothermal"),
+        ("pressure_model", "constant"),
+    ):
+        yield f"twelve/{value}", twelve | {"model": {choice: value}}, f"model.{choice}"
+    yield "correlation density", twelve | {"numerics": {"solver_settings": {"liquid_density_source": "correlation"}}}, None
+    yield "linear_absorption", twelve | {"initialization": {
+        "policy": "linear_absorption", "values": {"capture_fraction": .5, "temperature_bulge_k": 10.},
+    }}, None
+    yield "linear_absorption without a profile specification", twelve | {
+        "initialization": {"policy": "linear_absorption"},
+    }, "requires capture_fraction and temperature_bulge_k"
+    yield "mathematical_neutral", {
+        "dependencies": {f"{name}_input": str(INPUTS / f"issue85/column/{name}.json")
+                         for name in ("thermodynamics", "transport")},
+        "numerics": {"method": "upwind", "solver_settings": {"quadrature_points": 129}},
+    }, None
+    for method in ("trapezoidal", "upwind", "central"):
+        yield f"{method}/design", twelve | {
+            "design": {"capture_target": .8, "scale_bounds": [.5, 2.]}, "numerics": {"method": method},
+        }, "Design requires" if method == "central" else None
+
+    for label in ("3C_33_species", "3A_17", "3C-split_17_cooled_species"):
+        request = json.loads((INTERCOOLED / "inputs" / f"{label}.request.json").read_text())
+        yield label, request, None
+        yield f"{label}/upwind", request | {
+            "numerics": request["numerics"] | {"method": "upwind"},
+        }, "Species film requires" if label.endswith("species") else "Coolers require"
+    yield "cooler override on uncooled case", twelve | {
+        "case": twelve["case"] | {"intercooling": {"intercooler_draw_fractions": [.5]}},
+    }, "Intercoolers must equal Beds - 1"
+
+    for model, name in ENRTL_PRESETS.items():
+        label = "zhang" if name == "zhang_que_chen_2011" else "local6"
+        seed = ENRTL / "attempts" / f"3C_{label}_33_seed" / "attempt.json"
+        reference = json.loads(seed.read_text())["config"]
+        explicit = {key: reference[key] for key in ("model", "numerics")}
+        explicit["dependencies"] = {key: reference["dependencies"][key] for key in (
+            "thermodynamics_input", "transport_input",
+        )}
+        settings = explicit["numerics"]["solver_settings"]
+        implicit = explicit | {"numerics": explicit["numerics"] | {
+            "solver_settings": {key: value for key, value in settings.items() if key != "liquid_density_source"},
+        }}
+        yield f"{model}/declared density", implicit, None
+        yield f"{model}/explicit density", explicit, None
+        yield f"{model}/species_film", explicit | {
+            "model": reference["model"] | {"film_model": "species_film"},
+            "initialization": {"values": {"retained_profile": str(seed)}},
+            "numerics": {"solver_settings": settings | {"film_cells": 96, "film_rate_multiplier": .5902}},
+        }, None
+        yield f"{model}/solved density", explicit | {
+            "numerics": {"solver_settings": settings | {"liquid_density_source": "solved_state"}},
+        }, "require correlation density"
+        yield f"seven/{model}", seven | {
+            "model": {"thermo_model": model}, "numerics": {"method": "scipy-bvp"},
+        }, None
+        yield f"seven/{model}/single", seven | {"model": {"thermo_model": model}}, "requires the seven-state scipy-bvp"
+
+    for method in ("single", "scipy-bvp", "finite"):
+        for model in ("ideal_henry", "epcsaft_neutral", "epcsaft_ionic", "epcsaft_reactive_nine"):
+            yield f"seven/{method}/{model}", seven | {
+                "model": {"thermo_model": model}, "numerics": {"method": method},
+            }, None
+    yield "seven/case.intercooling", seven | {
+        "case": seven["case"] | {"intercooling": {"intercooler_draw_fractions": [.5]}},
+    }, "case.intercooling requires twelve_state_conserved"
 
 
-def main():
-    ROOT.mkdir(parents=True, exist_ok=True)
-    accepted = {}
-    counts = {}
-    with gzip.open(ROOT/'resolution.csv.gz', 'wt') as stream:
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="New directory for the resolution matrix")
+    args = parser.parse_args(argv)
+    args.output.mkdir(parents=True, exist_ok=False)
+    counts = Counter()
+    with (args.output / "resolution.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow([*AXES, 'resolution', 'reason', 'attempt'])
-        for values in itertools.product(*AXES.values()):
+        writer.writerow(("case", "expected_refusal", "resolution", "reason", "resolved_config_sha256", "matches"))
+        for label, request, expected in cases():
             try:
-                config = resolve_config(request(values))
-                key = config.resolved_config_sha256
-                if key not in accepted:
-                    accepted[key] = (f'cell_{len(accepted):02d}', request(values))
-                label = accepted[key][0]
-                outcome, reason = 'resolves', ''
-            except ValueError as exc:
-                outcome, reason, label = 'refuses', str(exc), ''
-            counts[outcome] = counts.get(outcome, 0) + 1
-            writer.writerow([*values, outcome, reason, label])
-    (ROOT/'resolution_summary.json').write_text(json.dumps(dict(axes=AXES, counts=counts, distinct_attempts=len(accepted)), indent=2)+'\n')
-    rows = []
-    for label, config in accepted.values():
-        output = ROOT/label
-        config['execution']['output_dir'] = str(output)
-        (ROOT/f'{label}_request.json').write_text(json.dumps(config, indent=2)+'\n')
-        print(label, config['model'], config['numerics'], flush=True)
-        if (output/'attempt.json').exists():
-            result = json.loads((output/'attempt.json').read_text())
-        else:
-            result = run_research(config)
-        capture = result.get('observables', {}).get('capture', {}).get('value')
-        profile = result.get('native_profile', {}).get('state_matrix')
-        if capture is None and profile is not None and profile[2][0] > 0:
-            capture = 100 * (1 - profile[2][-1] / profile[2][0])
-        rows.append(dict(label=label, request=config, execution=result['execution'],
-                         capture=capture,
-                         numerical_acceptance=result.get('numerical_acceptance'),
-                         failure=result.get('failure'), diagnostics=result.get('diagnostics')))
-        (ROOT/'runs.json').write_text(json.dumps(rows, indent=2)+'\n')
-        print(rows[-1]['execution'], rows[-1]['capture'], rows[-1]['failure'], flush=True)
+                fingerprint = resolve_config(request).resolved_config_sha256
+                outcome, reason, matches = "resolves", "", expected is None
+            except (ConfigurationError, CapabilityRefusal) as exc:
+                fingerprint = ""
+                outcome, reason = "refuses", str(exc)
+                matches = expected is not None and expected in reason
+            counts[outcome] += 1
+            counts["unexpected"] += not matches
+            writer.writerow((label, expected, outcome, reason, fingerprint, matches))
+    summary = json.dumps(dict(counts), indent=2)
+    (args.output / "resolution_summary.json").write_text(summary + "\n")
+    print(summary)
+    return int(counts["unexpected"] != 0)
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    raise SystemExit(main())

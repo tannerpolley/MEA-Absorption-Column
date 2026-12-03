@@ -6,10 +6,12 @@ from pathlib import Path
 
 import numpy as np
 
+from ..config.column import ConfigurationError
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
-class SolventRefusal(ValueError):
+class SolventRefusal(ConfigurationError):
     kind = 'preflight_refusal'
 
 

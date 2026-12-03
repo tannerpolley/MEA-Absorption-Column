@@ -388,13 +388,35 @@ def test_conserved_initialization_loading_overrides_reach_resolved_policy():
     assert policy["max_loading_steps"] == 12
 
 
-def test_conserved_initialization_interface_bracket_is_refused_before_assembly():
+def test_conserved_initialization_interface_bracket_is_refused_during_resolution():
     with pytest.raises(ConfigurationError, match="interface_bracket is not consumed"):
-        column_runner.prepare_conserved_column({
+        resolve_column_config({
             "preset": "twelve_state_conserved",
             "case": {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"},
             "initialization": {"values": {"interface_bracket": [.1, .5]}},
         })
+
+
+@pytest.mark.parametrize(("overrides", "message"), [
+    ({"case": {"source": "C_cases_data", "id": "3C"}}, "requires a physical_input_file JSON"),
+    ({"execution": {"threads": 2}}, "only serial"),
+    ({"execution": {"process_isolation": True, "cache_policy": "disabled"}}, "does not support disabling native caches"),
+    ({"execution": {"resume": True, "retry": True}}, "does not support resume or retry"),
+    ({"acceptance": {"capture_error_max_pct": 5.}}, "does not consume acceptance.capture_error_max_pct"),
+    ({"numerics": {"solver_settings": {"liquid_co2_transfer_multiplier": 1.2}}}, "multipliers require the finite-rate film"),
+    ({
+        "model": {"film_model": "species_film"},
+        "dependencies": {"mobility_law": "harmonic_mean_onsager_v1"},
+    }, "species_film does not consume dependencies.mobility_law"),
+    ({
+        "initialization": {"values": {"retained_profile": "unused.json"}},
+        "numerics": {"solver_settings": {"source_homotopy_initial_step": .5, "source_homotopy_min_step": .25}},
+    }, "Retained profiles cannot replace the exact source-homotopy start"),
+])
+def test_conserved_declared_limits_refuse_during_resolution(overrides, message):
+    request = {"case": {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"}}
+    with pytest.raises(ConfigurationError, match=message):
+        resolve_column_config(request | overrides)
 
 
 def _retained_profile_context(tmp_path, mismatch=None, *, max_iterations=20):
@@ -974,7 +996,7 @@ def test_thermodynamic_choice_preserves_unrelated_resolved_choices():
             k: v for k, v in baseline["model"].items() if k != "thermo_model"}
 
 
-def _cooled_case(tmp_path, physical=None, row=None, **request):
+def _cooled_request(tmp_path, physical=None, row=None, **request):
     payload = json.loads(Path("analyses/bvp_solution_methods/input/case_3c.json").read_text())
     payload["model_input_row"].update(Beds=3, Intercoolers=2)
     payload["model_input_row"].update(row or {})
@@ -982,21 +1004,24 @@ def _cooled_case(tmp_path, physical=None, row=None, **request):
     path = tmp_path / "case.json"
     path.write_text(json.dumps(payload))
     case = {"physical_input_file": str(path), **request.pop("case", {})}
-    config = resolve_column_config({"preset": "twelve_state_conserved", "case": case, **request})
-    return config, column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
+    return {"preset": "twelve_state_conserved", "case": case, **request}
 
 
 _COOLERS = {"intercooler_draw_fractions": [1., .6], "intercooler_return_temperatures_k": [312., 322.]}
 
 
 def test_top_first_cooler_order_and_optional_override(tmp_path):
-    config, inputs = _cooled_case(tmp_path, _COOLERS, case={"intercooling": {"intercooler_draw_fractions": [.7, .3]}})
+    config = resolve_column_config(_cooled_request(
+        tmp_path, _COOLERS, case={"intercooling": {"intercooler_draw_fractions": [.7, .3]}},
+    ))
+    inputs = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
     assert config.as_dict()["case"]["intercooling"] == {"intercooler_draw_fractions": [.7, .3]}
     grid, cooler_map = column_runner._conserved_grid(17.2, {"nodes": 5, "end_clustering": 1.}, inputs)
     assert grid[-1] == 17.2
     assert grid[4] == grid[5] and grid[9] == grid[10]
     assert cooler_map == {9: (.7, 312.), 4: (.3, 322.)}
-    config, inputs = _cooled_case(tmp_path, row={"Intercoolers": 0})
+    config = resolve_column_config(_cooled_request(tmp_path, row={"Intercoolers": 0}))
+    inputs = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
     assert "intercooling" not in config.case.as_dict()
     grid, cooler_map = column_runner._conserved_grid(17.2, {"nodes": 5}, inputs)
     np.testing.assert_array_equal(grid, 17.2*np.linspace(0, 1, 5))
@@ -1017,8 +1042,9 @@ def test_top_first_cooler_order_and_optional_override(tmp_path):
     (_COOLERS, {}, {"design": {"capture_target": .75, "scale_bounds": [.5, 2.], "initial_scale": 1.}}, "Coolers require"),
 ])
 def test_intercooling_refusals(tmp_path, physical, row, request_data, match):
+    request = _cooled_request(tmp_path, physical, row, **request_data)
     with pytest.raises(ConfigurationError, match=match):
-        _cooled_case(tmp_path, physical, row, **request_data)
+        resolve_column_config(request)
 
 
 def test_split_bed_seed_preserves_both_interface_states(tmp_path):
@@ -1043,9 +1069,12 @@ def test_split_bed_seed_preserves_both_interface_states(tmp_path):
 def test_species_seed_checks_cooler_override_on_identical_grid(tmp_path):
     seed = tmp_path / "reduced.json"
     seed.write_text("{}")
-    config, inputs = _cooled_case(tmp_path, _COOLERS, model={"film_model": "species_film"},
-                                  numerics={"solver_settings": {"film_cells": 96, "film_rate_multiplier": .5902}},
-                                  initialization={"values": {"retained_profile": str(seed)}})
+    config = resolve_column_config(_cooled_request(
+        tmp_path, _COOLERS, model={"film_model": "species_film"},
+        numerics={"solver_settings": {"film_cells": 96, "film_rate_multiplier": .5902}},
+        initialization={"values": {"retained_profile": str(seed)}},
+    ))
+    inputs = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
     old_config = config.as_dict()
     old_config["model"]["film_model"] = "finite_rate_film"
     original = json.loads(json.dumps(inputs))

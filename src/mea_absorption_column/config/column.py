@@ -24,6 +24,9 @@ SEVEN_PRESET = "seven_state_legacy"
 TWELVE_PRESET = "twelve_state_conserved"
 TWELVE_DEFAULT_METHOD = "trapezoidal"
 TWELVE_METHODS = ("trapezoidal", "central", "upwind")
+TWELVE_FILMS = ("equilibrium_manifold", "finite_rate_film", "enhancement_reference", "species_film")
+TWELVE_INITIALIZATIONS = ("case_declared_native_inputs", "linear_absorption")
+SEVEN_THERMO_MODELS = ("ideal_henry", "epcsaft_neutral", "epcsaft_ionic", "epcsaft_reactive_nine")
 DEFAULT_CONSERVED_TEMPERATURE_BOUNDS_K = (293.15, 393.15)
 ENRTL_PRESETS = {"enrtl_zhang2011": "zhang_que_chen_2011", "enrtl_local6": "local_6param_packet_v1"}
 _ROOT = Path(__file__).resolve().parents[3]
@@ -72,14 +75,19 @@ class ConfigurationError(ValueError):
 def check_enrtl_options(thermo_model, method, settings, *, conserved=False, film="enhancement_factor"):
     if thermo_model not in ENRTL_PRESETS:
         return
-    if conserved and method == "trapezoidal" and film in ("enhancement_reference", "species_film"):
+    if not isinstance(settings, Mapping):
+        raise ConfigurationError("numerics.solver_settings must be a table/mapping")
+    if conserved:
+        if method != "trapezoidal" or film not in ("enhancement_reference", "species_film"):
+            raise ConfigurationError(
+                "eNRTL requires twelve-state trapezoidal enhancement_reference or species_film, "
+                "or the seven-state scipy-bvp enhancement-factor column"
+            )
         if settings.get("liquid_density_source") != "correlation":
             raise ConfigurationError("Six-species eNRTL films require correlation density")
         return
-    if conserved or method not in ("scipy-bvp", "collocation") or film != "enhancement_factor":
+    if method not in ("scipy-bvp", "collocation") or film != "enhancement_factor":
         raise ConfigurationError("eNRTL requires the seven-state scipy-bvp enhancement-factor column")
-    if not isinstance(settings, Mapping):
-        raise ConfigurationError("numerics.solver_settings must be a table/mapping")
     if settings.get("jacobian_mode", "numerical") != "numerical":
         raise ConfigurationError("eNRTL requires a numerical Jacobian")
     for name in ("liquid_density_source", "energy_model", "water_transfer_source", "inlet_humidity_source",
@@ -413,7 +421,9 @@ def _case(request: Mapping[str, Any]) -> CaseRequest:
         if case_id is None and physical_path.is_file():
             try:
                 payload = json.loads(physical_path.read_text(encoding="utf-8"))
-                case_id = (payload.get("physical_inputs") or {}).get("case_id")
+                physical_inputs = payload.get("physical_inputs") if isinstance(payload, Mapping) else None
+                if isinstance(physical_inputs, Mapping):
+                    case_id = physical_inputs.get("case_id")
             except (OSError, json.JSONDecodeError):
                 case_id = None
     if not isinstance(case_id, str) or not case_id.strip():
@@ -427,6 +437,45 @@ def _case(request: Mapping[str, Any]) -> CaseRequest:
             raise ConfigurationError("case.intercooling values must be lists")
         intercooling = _freeze(override)
     return CaseRequest(source, case_id.strip(), data_type, vapor_mode, gas_basis, physical, intercooling)
+
+
+def _physical_bed_counts(payload):
+    physical = payload["physical_inputs"]
+    row = payload.get("model_input_row") or {}
+    if not isinstance(row, Mapping):
+        raise ConfigurationError("model_input_row must be a mapping")
+    counts = []
+    for key, field, default, minimum in (("Beds", "beds", None, 1), ("Intercoolers", "intercoolers", 0, 0)):
+        value = row.get(key, physical.get(field, default))
+        if type(value) not in (int, float) or not math.isfinite(value) or int(value) != value or value < minimum:
+            requirement = "positive integer bed count" if minimum else "nonnegative integer intercooler count"
+            raise ConfigurationError(f"physical_inputs must declare a {requirement}")
+        counts.append(int(value))
+    return tuple(counts)
+
+
+def _conserved_intercooling(config, payload):
+    beds, count = _physical_bed_counts(payload)
+    override = config.case.as_dict().get("intercooling")
+    if not count and not override:
+        return {}
+    if count != beds - 1 or count == 0:
+        raise ConfigurationError("Intercoolers must equal Beds - 1 for an intercooled column")
+    if (config.numerics.method != "trapezoidal" or config.design
+            or "source_homotopy_initial_step" in dict(config.numerics.settings)):
+        raise ConfigurationError("Coolers require trapezoidal collocation without source homotopy or design")
+    low, high = (config.solvent.transport["execution_policy"]["temperature_bounds_k"] if config.solvent
+                 else DEFAULT_CONSERVED_TEMPERATURE_BOUNDS_K)
+    coolers = {}
+    for key in ("intercooler_draw_fractions", "intercooler_return_temperatures_k"):
+        values = (override or {}).get(key, payload["physical_inputs"].get(key))
+        if not isinstance(values, (list, tuple)) or len(values) != count:
+            raise ConfigurationError(f"{key} needs one value per cooler, top first")
+        if any(type(v) not in (int, float) or not math.isfinite(v)
+               or not (0 <= v <= 1 if key == "intercooler_draw_fractions" else low < v < high) for v in values):
+            raise ConfigurationError(f"{key} contains a value outside its physical bounds")
+        coolers[key] = list(values)
+    return coolers
 
 
 def _numeric(request: Mapping[str, Any], thermo_model: str) -> NumericConfig:
@@ -450,8 +499,18 @@ def _numeric(request: Mapping[str, Any], thermo_model: str) -> NumericConfig:
     if settings.get("co2_mass_transfer_model", "enhancement_factor") != "enhancement_factor":
         raise ConfigurationError("seven_state_legacy requires co2_mass_transfer_model='enhancement_factor'")
     settings.setdefault("co2_mass_transfer_model", "enhancement_factor")
-    if settings.get("jacobian_mode") == "native" and method != "scipy-bvp":
-        raise ConfigurationError("native seven-state Jacobian is supported only by unstaged scipy-bvp")
+    if settings.get("jacobian_mode") == "native":
+        if method != "scipy-bvp" or thermo_model != "epcsaft_reactive_nine":
+            raise ConfigurationError("native seven-state Jacobian requires unstaged scipy-bvp and nine-species ePC-SAFT")
+        if settings.get("enhancement_type", "explicit") != "explicit":
+            raise ConfigurationError("native seven-state Jacobian requires explicit enhancement")
+        if (settings.get("energy_model") != "epcsaft" or settings.get("thermal_state_mode", "temperature") != "temperature"
+                or settings.get("co2_flux_mode", "bidirectional") != "bidirectional"
+                or settings.get("co2_vapor_basis", "reduced") != "reduced" or settings.get("gas_velocity_area_exponent")):
+            raise ConfigurationError(
+                "native seven-state preset Jacobian requires ePC-SAFT energy, temperature states, "
+                "bidirectional flux, reduced vapor fugacity and no gas-velocity area tuning"
+            )
     if (settings.get("thermal_state_mode", "enthalpy") != "enthalpy"
             and settings.get("energy_model") not in ("van_t_hoff", "epcsaft")):
         raise ConfigurationError("seven_state_legacy uses its enthalpy state layout")
@@ -641,10 +700,9 @@ def _conserved_acceptance(request: Mapping[str, Any]) -> AcceptanceConfig:
     if physical not in {"not_evaluated", "exploratory_not_evaluated"}:
         raise ConfigurationError("Conserved physical acceptance is exploratory and cannot be marked implemented")
     for name in ("boundary_residual_max", "capture_error_max_pct"):
-        value = values.get(name)
-        if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0):
-            raise ConfigurationError(f"acceptance.{name} must be finite and nonnegative")
-    return AcceptanceConfig(numerical, physical, values.get("boundary_residual_max"), values.get("capture_error_max_pct"))
+        if values.get(name) is not None:
+            raise ConfigurationError(f"twelve_state_conserved does not consume acceptance.{name}")
+    return AcceptanceConfig(numerical, physical)
 
 
 def _dependencies(request: Mapping[str, Any]) -> DependencyConfig:
@@ -720,9 +778,13 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
     if dependencies.thermodynamics_input and preset != TWELVE_PRESET:
         raise ConfigurationError("Declared inputs require the twelve-state route")
     if dependencies.thermodynamics_input:
-        from ..Thermodynamics.solvent_inputs import SolventInputs, SolventRefusal
+        from mea_absorption_column.Thermodynamics.solvent_inputs import SolventInputs, SolventRefusal
         solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
         case_values.setdefault('physical_input_file', str(solvent.case_path))
+        if not isinstance(case_values['physical_input_file'], str) or (
+            (_ROOT / case_values['physical_input_file']).resolve() != solvent.case_path.resolve()
+        ):
+            raise ConfigurationError("Case input differs from the transport declaration")
         if solvent.mathematical:
             if any((dependencies.dataset, dependencies.thermal_reference, dependencies.references)):
                 raise SolventRefusal('Mathematical phase cannot consume native parameter/caloric dependencies')
@@ -734,32 +796,38 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             selected = {'dataset': solvent.paths['parameters'].parent, 'thermal_reference': solvent.paths['calorics']}
             if any(getattr(dependencies, k) and Path(getattr(dependencies, k)).resolve() != v.resolve() for k, v in selected.items()):
                 raise SolventRefusal('Conflicting thermodynamic asset selections')
+            references = (solvent.paths["gas_parameters"], solvent.paths["calorics"])
+            if dependencies.references and tuple(Path(path).resolve() for path in dependencies.references) != tuple(
+                path.resolve() for path in references
+            ):
+                raise SolventRefusal("Conflicting reference assets in the solvent declarations")
             hashes = tuple(sorted(solvent.hashes.items()))
             if dependencies.input_hashes and dependencies.input_hashes != hashes:
                 raise SolventRefusal("Resolved solvent inputs changed before execution")
             dependencies = replace(dependencies, input_hashes=hashes, dataset=str(solvent.paths["parameters"].parent),
                                    thermal_reference=str(solvent.paths["calorics"]),
-                                   references=(str(solvent.paths["gas_parameters"]), str(solvent.paths["calorics"])))
+                                   references=tuple(map(str, references)))
     numerics_request = _section(request, "numerics")
-    default_method = TWELVE_DEFAULT_METHOD if preset == TWELVE_PRESET else "single"
-    check_enrtl_options(model_values.get("thermo_model"), numerics_request.get("method", default_method),
-                        numerics_request.get("solver_settings", numerics_request.get("settings", {})),
-                        conserved=preset == TWELVE_PRESET,
-                        film=model_values.get("film_model", "enhancement_factor"))
+    if model_values.get("thermo_model") in ENRTL_PRESETS:
+        default_method = TWELVE_DEFAULT_METHOD if preset == TWELVE_PRESET else "single"
+        enrtl_settings = numerics_request.get("solver_settings", numerics_request.get("settings", {}))
+        if preset == TWELVE_PRESET and solvent and isinstance(enrtl_settings, Mapping):
+            enrtl_settings = {"liquid_density_source": solvent.transport["hydraulic_density"], **enrtl_settings}
+        check_enrtl_options(model_values.get("thermo_model"), numerics_request.get("method", default_method),
+                            enrtl_settings, conserved=preset == TWELVE_PRESET,
+                            film=model_values.get("film_model", "enhancement_factor"))
     if preset != TWELVE_PRESET and "intercooling" in case_values:
         raise ConfigurationError("case.intercooling requires twelve_state_conserved")
     case = _case(case_values)
     if preset == TWELVE_PRESET:
         film_model = model_values.get("film_model", "equilibrium_manifold")
-        if film_model not in {"equilibrium_manifold", "enhancement_reference", "finite_rate_film", "species_film"}:
+        if film_model not in TWELVE_FILMS:
             raise ConfigurationError(
                 "twelve_state_conserved model.film_model must be "
                 "'equilibrium_manifold', 'enhancement_reference', 'finite_rate_film', or 'species_film'"
             )
-        if film_model == "enhancement_reference" and dependencies.mobility_law is not None:
-            raise ConfigurationError(
-                "enhancement_reference does not consume dependencies.mobility_law"
-            )
+        if film_model in ("enhancement_reference", "species_film") and dependencies.mobility_law is not None:
+            raise ConfigurationError(f"{film_model} does not consume dependencies.mobility_law")
         mathematical = solvent is not None and solvent.mathematical
         if solvent and not mathematical and film_model == "enhancement_reference" and solvent.species[:5] != [
             "carbon-dioxide", "monoethanolamine", "water", "protonated-monoethanolamine", "carbamate-anion",
@@ -808,9 +876,12 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             expected["mea_diffusivity_anchors"] = model_values.get("mea_diffusivity_anchors", False)
     else:
         thermo_model = model_values.get("thermo_model", "ideal_henry")
-        if thermo_model not in {"ideal_henry", "epcsaft_neutral", "epcsaft_ionic", "epcsaft_reactive_nine", *ENRTL_PRESETS}:
+        if thermo_model not in (*SEVEN_THERMO_MODELS, *ENRTL_PRESETS):
             raise ConfigurationError(f"Unsupported seven-state thermodynamic model: {thermo_model!r}")
-        energy = numerics_request.get("solver_settings", numerics_request.get("settings", {})).get("energy_model")
+        seven_settings = numerics_request.get("solver_settings", numerics_request.get("settings", {}))
+        if not isinstance(seven_settings, Mapping):
+            raise ConfigurationError("numerics.solver_settings must be a table/mapping")
+        energy = seven_settings.get("energy_model")
         native_energy = energy in ("van_t_hoff", "epcsaft")
         expected = {
             "formulation": "seven_state",
@@ -882,6 +953,16 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
         if any(k.startswith('reactive_') for k in supplied) or set(init_payload) - declared_init_keys:
             raise ConfigurationError('Declared continuation/initialization policy cannot be overridden')
     if preset == TWELVE_PRESET:
+        if "interface_bracket" in init_payload:
+            raise ConfigurationError("initialization.values.interface_bracket is not consumed by conserved preparation")
+        if "retained_profile" in init_payload and "source_homotopy_initial_step" in supplied:
+            raise ConfigurationError("Retained profiles cannot replace the exact source-homotopy start")
+        if film_model != "finite_rate_film" and any(supplied.get(key, 1.) != 1. for key in (
+            "liquid_viscosity_multiplier", "liquid_co2_diffusivity_multiplier", "liquid_co2_transfer_multiplier",
+        )):
+            raise ConfigurationError("Liquid transport multipliers require the finite-rate film")
+        if film_model in ("finite_rate_film", "species_film") and solvent and tuple(solvent.roles["amines"]) != ("monoethanolamine",):
+            raise ConfigurationError(f"{film_model} requires the supported aqueous MEA transport")
         if supplied.get("liquid_heat_resistance", 0) and (
             film_model not in ("finite_rate_film", "species_film") or mathematical or design
             or (solvent and solvent.species[1] != "monoethanolamine")
@@ -893,17 +974,16 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             raise ConfigurationError("Interface film properties require species film and finite heat resistance")
         film_keys = {k for k in supplied if k.startswith("film_")}
         if film_model == "species_film":
-            if (numerics.method != "trapezoidal" or design or dependencies.mobility_law
-                    or "source_homotopy_initial_step" in supplied):
+            if numerics.method != "trapezoidal" or design or "source_homotopy_initial_step" in supplied:
                 raise ConfigurationError("Species film requires a matched native MEA trapezoidal column")
             if not {"film_cells", "film_rate_multiplier"} <= film_keys or "retained_profile" not in init_payload:
                 raise ConfigurationError("Species film requires film cells, a frozen rate multiplier, and a matched reduced profile")
         elif film_keys:
             raise ConfigurationError("Species film settings require model.film_model=species_film")
     if preset == TWELVE_PRESET:
-        if policy not in ("case_declared_native_inputs", "linear_absorption"):
+        if policy not in TWELVE_INITIALIZATIONS:
             raise ConfigurationError("twelve_state_conserved initialization requires case_declared_native_inputs or linear_absorption")
-        controls = {"interface_bracket", "loading_anchor", "max_log_loading_step", "max_loading_steps"}
+        controls = {"loading_anchor", "max_log_loading_step", "max_loading_steps"}
         unknown_init = set(init_payload) - controls - (linear_keys if linear else {"retained_profile"})
     else:
         if policy != "legacy_capture_temperature_guesses":
@@ -921,10 +1001,6 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
                 raise ConfigurationError("initialization.values.retained_profile must be an existing file path")
             init_payload[key] = str(path)
             continue
-        if key == "interface_bracket":
-            if not isinstance(value, (list, tuple)) or len(value) != 2 or any(isinstance(item, bool) or not isinstance(item, (int, float)) or not math.isfinite(item) for item in value) or value[0] >= value[1]:
-                raise ConfigurationError("initialization.values.interface_bracket must be an increasing finite pair")
-            continue
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise ConfigurationError(f"initialization.values.{key} must be finite numeric")
         if key == "capture_fraction" and not 0 <= value < 1:
@@ -933,9 +1009,18 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
             raise ConfigurationError(f"initialization.values.{key} must be positive")
         if key == "max_loading_steps" and (not isinstance(value, int) or value < 1):
             raise ConfigurationError("initialization.values.max_loading_steps must be a positive integer")
+    if preset == TWELVE_PRESET:
+        if case.physical_input_file is None or Path(case.physical_input_file).suffix.lower() != ".json":
+            raise ConfigurationError("twelve_state_conserved requires a physical_input_file JSON")
+        try:
+            physical_payload = solvent.case if solvent else json.loads(Path(case.physical_input_file).read_text(encoding="utf-8"))
+            physical = physical_payload["physical_inputs"]
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise ConfigurationError("twelve_state_conserved requires readable physical_inputs JSON") from error
+        if not isinstance(physical, Mapping):
+            raise ConfigurationError("twelve_state_conserved requires a physical_inputs mapping")
     if linear:
         try:
-            physical = json.loads(Path(case.physical_input_file).read_text(encoding="utf-8"))["physical_inputs"]
             height = float(physical["height_m"])
             liquid_feed_k = float(physical["liquid_temperature_k"])
             vapor_feed_k = float(physical["vapor_temperature_k"])
@@ -950,6 +1035,11 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
     initialization = InitializationConfig(policy, _freeze(init_payload))
     engine_request = _section(request, "engine")
     execution = _execution(_section(request, "execution"))
+    if preset == TWELVE_PRESET:
+        if execution.cache_policy != "legacy_explicit":
+            raise ConfigurationError("twelve_state_conserved does not support disabling native caches")
+        if execution.resume or execution.retry:
+            raise ConfigurationError("twelve_state_conserved does not support resume or retry")
     default_engine_record = _default_engine().as_dict()
     wire_roundtrip_default = (
         request.get("resolved_config_sha256") is not None
@@ -977,6 +1067,8 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
         solvent=solvent,
         design=_freeze(design),
     )
+    if preset == TWELVE_PRESET:
+        _conserved_intercooling(config, physical_payload)
     expected_fingerprint = request.get("resolved_config_sha256")
     if expected_fingerprint is not None:
         if not isinstance(expected_fingerprint, str) or expected_fingerprint != config.resolved_config_sha256:

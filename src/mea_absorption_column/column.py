@@ -24,7 +24,9 @@ from .config.column import (
     ColumnConfig,
     ConfigurationError,
     _column_grid,
+    _conserved_intercooling,
     _linear_absorption_temperatures,
+    _physical_bed_counts,
     resolve_column_config,
     TWELVE_PRESET,
     verify_engine,
@@ -58,10 +60,6 @@ def _conserved_case_policy(config: ColumnConfig, payload: Mapping[str, Any]) -> 
         raise ConfigurationError("Conserved physical inputs must declare branch and diffusivity policies")
     settings = dict(config.numerics.as_dict()["solver_settings"])
     initialization = dict(config.initialization.as_dict()["values"])
-    if "interface_bracket" in initialization:
-        raise ConfigurationError(
-            "initialization.values.interface_bracket is not consumed by conserved preparation"
-        )
     anchor = settings.get("reactive_loading_anchor", initialization.get("loading_anchor", branch.get("loading_anchor")))
     step = settings.get(
         "reactive_max_log_loading_step",
@@ -272,27 +270,9 @@ def _resolved_inputs(config: ColumnConfig, frame: pd.DataFrame) -> dict[str, Any
         payload["solvent_identity"] = solvent.hashes
         payload["feed_ids"] = {"liquid": solvent.feeds, "vapor": solvent.gas}
     if config.preset == "twelve_state_conserved":
-        physical_payload = _physical_payload(config)
         if physical_payload is None:
             raise ConfigurationError("twelve_state_conserved requires a physical_input_file")
-        override = config.case.as_dict().get("intercooling", {})
-        count = metadata["intercoolers"]
-        if count or override:
-            if count != metadata["beds"] - 1 or count == 0:
-                raise ConfigurationError("Intercoolers must equal Beds - 1 for an intercooled column")
-            settings = config.numerics.as_dict()["solver_settings"]
-            if config.numerics.method != "trapezoidal" or "source_homotopy_initial_step" in settings or config.design:
-                raise ConfigurationError("Coolers require trapezoidal collocation without source homotopy or design")
-            low, high = _conserved_execution_policy(config)["temperature_bounds_k"]
-            for key in ("intercooler_draw_fractions", "intercooler_return_temperatures_k"):
-                values = override.get(key, physical_payload["physical_inputs"].get(key))
-                if not isinstance(values, (list, tuple)) or len(values) != count:
-                    raise ConfigurationError(f"{key} needs one value per cooler, top first")
-                for v in values:
-                    if (isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
-                            or not (0 <= v <= 1 if key == "intercooler_draw_fractions" else low < v < high)):
-                        raise ConfigurationError(f"{key} contains a value outside its physical bounds")
-                metadata[key] = list(values)
+        metadata.update(_conserved_intercooling(config, physical_payload))
         payload["conserved_policy"] = (_conserved_case_policy(config, physical_payload) if solvent is None else
                                        {**solvent.transport["execution_policy"]["branch_policy"],
                                         "species_diffusivity_model": solvent.transport["species_diffusivities"]})
@@ -328,37 +308,16 @@ def _resolved_inputs(config: ColumnConfig, frame: pd.DataFrame) -> dict[str, Any
 def _direct_physical_inputs(payload: Mapping[str, Any], config: ColumnConfig):
     values = payload["physical_inputs"]
     solvent = config.solvent
-    row = payload.get("model_input_row") or {}
     liquid = np.asarray(values.get("liquid_feed_mol_s"), dtype=float)
     vapor = np.asarray(values.get("vapor_feed_mol_s"), dtype=float)
     if solvent:
-        if Path(config.case.physical_input_file).resolve() != solvent.case_path.resolve():
-            raise SolventRefusal("Case input differs from the transport declaration")
         liquid_ids = values.get("liquid_feed_ids", solvent.feeds)
         vapor_ids = values.get("vapor_feed_ids", solvent.gas)
         if set(liquid_ids) != set(solvent.feeds) or set(vapor_ids) != set(solvent.gas):
             raise SolventRefusal("Case feed IDs disagree with declared analytical feeds")
         liquid = liquid[[liquid_ids.index(s) for s in solvent.feeds]]
         vapor = vapor[[vapor_ids.index(s) for s in solvent.gas]]
-    beds = row.get("Beds", values.get("beds"))
-    intercoolers = row.get("Intercoolers", values.get("intercoolers", 0))
-    if (
-        isinstance(beds, bool)
-        or not isinstance(beds, (int, float))
-        or not math.isfinite(float(beds))
-        or int(beds) != float(beds)
-        or int(beds) < 1
-    ):
-        raise ConfigurationError("physical_inputs must declare a positive integer bed count")
-    beds = int(beds)
-    if (
-        isinstance(intercoolers, bool)
-        or not isinstance(intercoolers, (int, float))
-        or not math.isfinite(float(intercoolers))
-        or int(intercoolers) != float(intercoolers)
-        or int(intercoolers) < 0
-    ):
-        raise ConfigurationError("physical_inputs must declare a nonnegative integer intercooler count")
+    beds, intercoolers = _physical_bed_counts(payload)
     if liquid.shape != (len(solvent.feeds) if solvent else 3,) or vapor.shape != (len(solvent.gas) if solvent else 4,):
         raise ConfigurationError("physical_inputs must provide three liquid and four vapor molar feeds")
     lp = [solvent.feeds.index(s) for s in (solvent.roles["co2"], *solvent.roles["amines"], solvent.roles["water"])] if solvent else [0, 1, 2]
@@ -1123,9 +1082,6 @@ def _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, che
     else:
         initial = np.tile(point[:, None], (1, len(grid)))
     retained = values.get("retained_profile")
-    homotopy_step = settings.get("source_homotopy_initial_step")
-    if retained is not None and homotopy_step is not None:
-        raise ConfigurationError("Retained profiles cannot replace the exact source-homotopy start")
     if retained is not None:
         initial, provenance = _retained_initial_profile(
             retained, config, prepared, checkpoint["scaling"], lower, upper,
