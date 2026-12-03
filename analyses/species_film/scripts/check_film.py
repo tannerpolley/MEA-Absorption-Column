@@ -186,6 +186,10 @@ def column_states(cases, log, output):
     source = ROOT / "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/3C"
     attempt = json.loads((source / "n129/attempt.json").read_text())
     request = json.loads((source / "n129.request.json").read_text())
+    inputs = ROOT / "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs"
+    request["case"].pop("physical_input_file")
+    request["dependencies"].update(thermodynamics_input=str(inputs / "thermodynamics.json"),
+                                   transport_input=str(inputs / "3C.transport.json"))
     assembly = _prepare_conserved_column_in_process(resolve_column_config(request))["assembly"]
     records = []
     feed = np.array(attempt["resolved_inputs"]["parameters"][0])

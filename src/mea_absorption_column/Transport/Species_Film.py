@@ -157,7 +157,9 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
         reactants = ca.DM(phase.reactants)
 
     y = ca.MX.sym("log_ratios", len(solutes), cells + 1)
-    source_count = len(instantaneous) + (2 if equilibrium or finite_rate_sources else 0)
+    mdea = hasattr(phase, "forward_partners")
+    independent = 1 if mdea else 2
+    source_count = len(instantaneous) + (independent if equilibrium or finite_rate_sources else 0)
     sources = ca.MX.sym("instantaneous_sources", source_count, cells)
     bulk = ca.MX.sym("bulk_log_ratios", len(solutes))
     tp = ca.MX.sym("temperature_pressure", 2)
@@ -166,7 +168,7 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     surface_water_flux = ca.MX.sym("surface_water_flux")
     reference_c = ca.MX.sym("bulk_concentrations", len(solutes))
     bulk_affinity = ca.MX.sym("bulk_affinities", nu.size1())
-    forward = ca.MX.sym("forward_bulk_rate", len(FINITE))
+    forward = ca.MX.sym("forward_bulk_rate", projection.size1())
     v = ca.MX.sym("point_log_ratios", len(solutes))
     ratios = ca.exp(v)
     positive = ca.DM(np.maximum(phase.charge[solutes], 0))
@@ -175,7 +177,8 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     # The Engine pressure chart requires neutrality even at trial iterates.
     # Rescale the cations together, retaining their ratio and all positivity.
     cation_scale = -(negative.T @ ratios) / (positive.T @ ratios)
-    neutral = ratios * (1 + positive * (cation_scale - 1))
+    neutral = ratios * (ca.if_else(positive, cation_scale, 1.) if mdea else
+                        (1 + positive * (cation_scale - 1)))
     x = ca.vertcat(neutral[:water], 1., neutral[water:])
     x /= ca.sum1(x)
     point = ca.Function("film_point_composition", [v], [x, net_charge])
@@ -188,40 +191,68 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     cell_offsets = offsets[:, 1:-1]
     affinity = nu @ cell_offsets + ca.repmat(bulk_affinity, 1, cells)
     finite_affinity = projection @ affinity
-    forward_rate = ca.repmat(forward, 1, cells) * ca.exp(reactants @ cell_offsets)
+    if mdea:
+        # Pacheco & Rochelle Eqs. 7 and 10: true concentrations in each
+        # cell. Reaction stoichiometry enters the reversible affinity only.
+        relative_c = concentrations[:, 1:-1] / ca.repmat(concentrations[:, -1], 1, cells)
+        mass_action = ca.repmat(relative_c[phase.co2, :], 2, 1) * relative_c[phase.forward_partners, :]
+    else:
+        mass_action = ca.exp(reactants @ cell_offsets)
+    forward_rate = ca.repmat(forward, 1, cells) * mass_action
     finite_sources = -forward_rate * ca.expm1(finite_affinity)
     flux_scale = diffusivities * reference_c / thickness
     rate_scale = ca.mmax(flux_scale) / thickness
-    carbamate_source = finite_sources[0, :] + finite_sources[1, :]
-    hydroxide_source = finite_sources[2, :]
     additional_affinities = []
-    if equilibrium or finite_rate_sources:
-        carbamate_source = sources[len(instantaneous), :] * rate_scale
-        hydroxide_source = sources[len(instantaneous) + 1, :] * rate_scale
-        if equilibrium:
-            # Two independent directions complete the instantaneous basis.
-            additional_affinities = [finite_affinity[[0, 2], :]]
+    if mdea:
+        if equilibrium or finite_rate_sources:
+            # On the instantaneous manifold both channels have one affinity.
+            # Their stoichiometric difference is in the proton-transfer span.
+            net_source = sources[len(instantaneous), :] * rate_scale
+            affinity_row = finite_affinity[0, :]
+            if finite_rate_sources and not equilibrium:
+                total_forward = ca.sum1(forward_rate)
+                affinity_row += ca.log1p(forward_rate[1, :] / total_forward *
+                                          ca.expm1(finite_affinity[1, :] - affinity_row))
+                affinity_row -= ca.log1p(-net_source / total_forward)
+            additional_affinities = [affinity_row]
+            production = nu_finite[0, :].T @ net_source
         else:
-            # Invert the same two net rate laws near the fast-reaction limit.
-            # This avoids multiplying cancellation in ln(Q/K) by the rate
-            # factor inside the species balances.
-            total_forward = forward_rate[0, :] + forward_rate[1, :]
-            carbamate_affinity = finite_affinity[0, :] + ca.log1p(
-                forward_rate[1, :] / total_forward
-                * ca.expm1(finite_affinity[1, :] - finite_affinity[0, :]),
-            )
-            additional_affinities = [ca.vertcat(
-                carbamate_affinity - ca.log1p(-carbamate_source / total_forward),
-                finite_affinity[2, :] - ca.log1p(-hydroxide_source / forward_rate[2, :]),
-            )]
-    # Use net instantaneous source coordinates to avoid subtracting the
-    # large F2 and R5 terms in the dilute hydronium balance. The physical
-    # R5 rate is sources[2] * rate_scale - finite_sources[1].
-    production = (nu_finite[0, :].T @ carbamate_source
-                  + nu_finite[2, :].T @ hydroxide_source
-                  + nu[instantaneous, :].T @ (sources[:len(instantaneous), :] * rate_scale))
+            production = nu_finite.T @ finite_sources
+        production += nu[instantaneous, :].T @ (sources[:len(instantaneous), :] * rate_scale)
+    else:
+        carbamate_source = finite_sources[0, :] + finite_sources[1, :]
+        hydroxide_source = finite_sources[2, :]
+        if equilibrium or finite_rate_sources:
+            carbamate_source = sources[len(instantaneous), :] * rate_scale
+            hydroxide_source = sources[len(instantaneous) + 1, :] * rate_scale
+            if equilibrium:
+                # Two independent directions complete the instantaneous basis.
+                additional_affinities = [finite_affinity[[0, 2], :]]
+            else:
+                # Invert the same two net rate laws near the fast-reaction limit.
+                # This avoids multiplying cancellation in ln(Q/K) by the rate
+                # factor inside the species balances.
+                total_forward = forward_rate[0, :] + forward_rate[1, :]
+                carbamate_affinity = finite_affinity[0, :] + ca.log1p(
+                    forward_rate[1, :] / total_forward
+                    * ca.expm1(finite_affinity[1, :] - finite_affinity[0, :]),
+                )
+                additional_affinities = [ca.vertcat(
+                    carbamate_affinity - ca.log1p(-carbamate_source / total_forward),
+                    finite_affinity[2, :] - ca.log1p(-hydroxide_source / forward_rate[2, :]),
+                )]
+        # Use net instantaneous source coordinates to avoid subtracting the
+        # large F2 and R5 terms in the dilute hydronium balance. The physical
+        # R5 rate is sources[2] * rate_scale - finite_sources[1].
+        production = (nu_finite[0, :].T @ carbamate_source
+                      + nu_finite[2, :].T @ hydroxide_source
+                      + nu[instantaneous, :].T @ (sources[:len(instantaneous), :] * rate_scale))
     neutral_factors = phase.thermodynamic_factors(ca.vertcat(tp, compositions[:, -1]))
-    mobility_diffusivities = ca.vertcat(diffusivities[:2] / neutral_factors, diffusivities[2:])
+    co2 = getattr(phase, "co2", 0)
+    neutrals = getattr(phase, "neutrals", [0, 1])
+    factors = dict(zip(neutrals, ca.vertsplit(neutral_factors), strict=True))
+    mobility_diffusivities = ca.vertcat(*(diffusivities[j] / factors.get(s, 1.)
+                                         for j, s in enumerate(solutes)))
     flux = face_flux(concentrations[solutes, :], offsets[solutes, :], mobility_diffusivities,
                      charge, thickness * (positions[1:] - positions[:-1]))
     integrated_water_source = ca.horzcat(0, ca.cumsum(production[water, :] * thickness * widths, 1))
@@ -229,7 +260,8 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     # using constant total H flux and check against the integrated water source.
     face_c = ca.horzcat(concentrations[:, 0], (concentrations[:, 1:-1] + concentrations[:, 2:]) / 2)
     ratio = face_c[solutes, :] / ca.repmat(face_c[water, :], len(solutes), 1)
-    hydrogen = ca.DM(ELEMENTS[1, solutes]).T
+    elements = getattr(phase, "elements", ELEMENTS)
+    hydrogen = ca.DM(elements[1, solutes]).T
     interior_water = (2 * surface_water_flux - hydrogen @ flux[:, 1:]) / (2 + hydrogen @ ratio[:, 1:])
     water_at_faces = ca.horzcat(surface_water_flux, interior_water)
     flux += ratio * ca.repmat(water_at_faces, len(solutes), 1)
@@ -239,15 +271,16 @@ def species_film(phase, faces, *, equilibrium=False, finite_rate_sources=False):
     scaled_defects = defects / ca.repmat(flux_scale, 1, cells)
     # Charge replaces the MEAH⁺ balance and surface blocking equation.
     scaled_charge = charges[:-1] * ca.sum1(reference_c) / (ca.fabs(charge).T @ reference_c)
+    blocked = [j for j in balanced if solutes[j] != co2]
     residual = ca.vertcat(
-        flux[balanced[1:], 0] / flux_scale[balanced[1:]], scaled_charge[0],
+        flux[blocked, 0] / flux_scale[blocked], scaled_charge[0],
         ca.vec(ca.vertcat(scaled_defects[balanced, :], scaled_charge[1:cells + 1], affinity[instantaneous, :],
                            *additional_affinities)),
     )
     if hasattr(phase, "surface_fugacity"):
         surface_fugacity_pa = phase.surface_fugacity(ca.vertcat(tp, compositions[:, 0]))
     else:
-        surface_fugacity_pa = ca.exp(log_a[0, 0]) * phase.liquid._gas_constant * tp[0]
+        surface_fugacity_pa = ca.exp(log_a[co2, 0]) * phase.liquid._gas_constant * tp[0]
     film = ca.Function(
         "species_film",
         [y, sources, bulk, tp, diffusivities, thickness, reference_c, bulk_affinity, forward, surface_water_flux, *inputs],
@@ -268,10 +301,12 @@ def film_conservation(phase, values, flux_scale, surface_water_flux=0.):
     """Check omitted balance, charge, current and water-inclusive elemental flux."""
     flux_scale = np.asarray(flux_scale).ravel()
     flux = np.array(values[1])
-    elemental = ELEMENTS[:, :len(phase.feed_ids)] @ np.insert(flux, phase.water, surface_water_flux + np.asarray(values[7]).ravel(), axis=0)
+    elements = getattr(phase, "elements", ELEMENTS[:, :len(phase.feed_ids)])
+    co2 = getattr(phase, "co2", 0)
+    elemental = elements @ np.insert(flux, phase.water, surface_water_flux + np.asarray(values[7]).ravel(), axis=0)
     element_defect = elemental - elemental[:, :1]
-    element_scale = ELEMENTS[:, phase.solutes] @ flux_scale
-    gas_transfer_scale = abs(flux[0, 0]) * np.maximum(1, ELEMENTS[:, 0])
+    element_scale = elements[:, phase.solutes] @ flux_scale
+    gas_transfer_scale = abs(flux[phase.solutes.index(co2), 0]) * np.maximum(1, elements[:, co2])
     omitted = phase.solutes.index(phase.meah)
     scaled_transfer = (np.max(np.abs(element_defect), axis=1) / gas_transfer_scale
                        if np.all(gas_transfer_scale > 0) else None)

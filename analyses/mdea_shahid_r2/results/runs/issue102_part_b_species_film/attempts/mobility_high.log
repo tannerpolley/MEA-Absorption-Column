@@ -1,0 +1,9 @@
+solving mobility_high 35 24 seed_extent 10.406914920265816
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{'status': 'Solve_Succeeded', 'iterations': 6, 'scaled_residual_inf': 9.942030662489558e-08, 'dry_removal': np.float64(54.986480190577566), 'energy_span_W': np.float64(3.346940502524376e-10), 'film_max': {'scaled_omitted_balance_inf': 2.748903162311735e-10, 'scaled_charge': 1.3710963958492714e-13, 'scaled_current_inf': 1.1733622400321059e-14, 'scaled_element_flux_defect_inf': 2.9226255759117266e-11}, 'failure': None}

@@ -44,7 +44,9 @@ class FilmSolve:
         count = len(phase.solutes)
         self.composition_count = count * (cells + 1)
         u = ca.MX.sym("state", self.composition_count + source_count * cells)
-        rates = ca.MX.sym("rates", 3)
+        co2 = phase.solutes.index(getattr(phase, "co2", 0))
+        self.co2 = co2
+        rates = ca.MX.sym("rates", self.film.size1_in("forward_bulk_rate"))
         gas_pressure = ca.MX.sym("gas_pressure")
         kg = ca.MX.sym("gas_coefficient")
         # Use deviations from the exact same bulk log ratios at all points.
@@ -53,8 +55,8 @@ class FilmSolve:
         outputs = self.film(y, instant, bulk.log_ratios, case["tp"], case["diffusion"],
                             case["thickness"], bulk.concentrations[phase.solutes],
                             bulk.native_affinities, rates, surface_water_flux)
-        residual = ca.vertcat(outputs[0], (outputs[1][0, 0] - kg * (gas_pressure - outputs[2]))
-                              / self.flux_scale[0])
+        residual = ca.vertcat(outputs[0], (outputs[1][co2, 0] - kg * (gas_pressure - outputs[2]))
+                              / self.flux_scale[co2])
         self.evaluate = ca.Function("wetted_wall_residual", [u, rates, gas_pressure, kg], [residual, *outputs[1:]])
         self.jacobian = ca.Function("wetted_wall_jacobian", [u, rates, gas_pressure, kg],
                                     [ca.jacobian(residual, u)])
@@ -101,8 +103,8 @@ class FilmSolve:
                   "cells": self.cells, "equilibrium": self.equilibrium, "solve_s": timing,
                   "finite_rate_sources": self.finite_rate_sources, "wall_limit_s": wall_limit_s,
                   "residual_inf": float(norm), "worst_residual_row": worst_row, "iterations": iteration,
-                  "gas_flux_defect_mol_m2_s": float(rows[-1] * self.flux_scale[0]),
-                  "surface_flux": float(values[1][0, 0]), "surface_fugacity_pa": float(values[2]),
+                  "gas_flux_defect_mol_m2_s": float(rows[-1] * self.flux_scale[self.co2]),
+                  "surface_flux": float(values[1][self.co2, 0]), "surface_fugacity_pa": float(values[2]),
                   "neutral_thermodynamic_factors": values[11].full().ravel().tolist(),
                   "solver_target_met": bool(norm <= 1e-8),
                   "accepted": bool(norm <= 1e-6)}

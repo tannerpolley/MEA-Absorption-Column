@@ -1,0 +1,9 @@
+solving cooled_n69_m96 69 96 seed_extent 10.406298351021203
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{'status': 'Solve_Succeeded', 'iterations': 6, 'scaled_residual_inf': 8.535211109310909e-07, 'dry_removal': np.float64(54.39429717331332), 'energy_span_W': np.float64(6.548361852765083e-11), 'film_max': {'scaled_omitted_balance_inf': 4.49036240194607e-09, 'scaled_charge': 1.6954710695444275e-14, 'scaled_current_inf': 1.9652433565329122e-14, 'scaled_element_flux_defect_inf': 1.9689702761048856e-10}, 'failure': None}

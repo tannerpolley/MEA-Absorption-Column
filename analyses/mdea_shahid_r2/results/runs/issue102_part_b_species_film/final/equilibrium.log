@@ -1,0 +1,9 @@
+solving equilibrium 35 24 seed_extent 15.768513497701452
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{'status': 'Solve_Succeeded', 'iterations': 5, 'scaled_residual_inf': 8.04590660221525e-08, 'dry_removal': np.float64(54.84614139733106), 'energy_span_W': np.float64(3.2741809263825417e-10), 'film_max': {'scaled_omitted_balance_inf': 7.704458321099808e-10, 'scaled_charge': 1.4902255822485622e-13, 'scaled_current_inf': 3.275361702363843e-14, 'scaled_element_flux_defect_inf': 3.000344323347736e-11}, 'failure': None}

@@ -1,0 +1,9 @@
+solving cooled 35 24 seed_extent 10.419042574819676
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{'status': 'Solved_To_Acceptable_Level', 'iterations': 20, 'scaled_residual_inf': 2.8567381345442094e-08, 'dry_removal': np.float64(54.38482768362297), 'energy_span_W': np.float64(6.184563972055912e-11), 'film_max': {'scaled_omitted_balance_inf': 2.9593223307619297e-10, 'scaled_charge': 2.5028871691764027e-14, 'scaled_current_inf': 1.6377027971107342e-14, 'scaled_element_flux_defect_inf': 3.803453078673278e-11}, 'failure': 'Solver termination or original residual/bound checks failed'}

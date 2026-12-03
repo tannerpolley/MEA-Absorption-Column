@@ -1,0 +1,9 @@
+solving no_oh 35 24 seed_extent 10.406914920265816
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+{'status': 'Solve_Succeeded', 'iterations': 7, 'scaled_residual_inf': 6.829827144073505e-08, 'dry_removal': np.float64(54.387533170289196), 'energy_span_W': np.float64(4.3655745685100555e-11), 'film_max': {'scaled_omitted_balance_inf': 6.788004702131697e-10, 'scaled_charge': 1.658174173318621e-14, 'scaled_current_inf': 1.637702797110711e-14, 'scaled_element_flux_defect_inf': 2.6870272027142564e-11}, 'failure': None}
