@@ -55,8 +55,9 @@ The species-resolved film is solved on 33 and 65 nodes with 96 film cells, start
 Cases 6C and 7C are also solved on 129 nodes, and Case 3C on 33 nodes with 192 film cells.
 Every reported solution meets the IPOPT stopping test, and the species-resolved solutions also keep the scaled film balance, charge, current and elemental defects below \num{1e-6}.
 Solve times for Cases 3C and 7C on 33 and 65 nodes are medians of five single-thread repeats on an AMD Ryzen 9 5900XT, with the one-minute load average below 7 on 32 cores.
+The seven species-film solves were also timed with the film pressure derivatives evaluated one state at a time and in batches, once per case and setting on a shared computer.
 
-\subsection{Case 3C perturbation and design studies}
+\subsection{Perturbation, comparison and design studies}\label{subsec:studies}
 % E7: one-at-a-time perturbations
 One-at-a-time perturbations around Case 3C use the reduced finite-rate film with the ePC-SAFT Henry coefficient on 65 and 129 nodes.
 Each response is the perturbed minus the unperturbed prediction on the same mesh, and its change between the two meshes measures numerical resolution.
@@ -79,3 +80,47 @@ For the species-resolved film, the \HCOthree, \ce{CO3^{2-}}, \ce{OH-}, \ce{H3O+}
 
 % E10: minimum-solvent design
 Constrained optimization with exact first derivatives finds the minimum Case 3C solvent flow that gives \qty{90}{\percent} capture with the equilibrium-manifold film and all other inputs fixed, on 65 and 129 nodes.
+
+% E14: matched comparison with the earlier enhancement-factor column
+The species-resolved column is compared with the earlier ePC-SAFT absorber \cite{polleyReactiveEPCSAFTModeling2026}, which uses an explicit enhancement factor \cite{Gaspar2015} and a constant pressure over the bed.
+Both columns use fit A, the same vapor PC-SAFT parameters and, in each case, the same four gas and three liquid molar feeds, two inlet temperatures and gas-inlet pressure.
+They are solved with the reported gas flow read as wet mass and as dry mass.
+The two columns still differ in the liquid film, the pressure profile, the vapor mixture used for the \COtwo{} fugacity, and the energy, water and interface equations.
+
+% E15: eNRTL liquids
+Two eNRTL models replace ePC-SAFT as the source of liquid speciation and fugacity, each with the six species \COtwo, MEA, \HtwoO, \MEAH, \MEACOO{} and \HCOthree.
+The first is a six-species reduction of the model of Zhang et al.\ \cite{Zhang2011}; the second, the six-parameter eNRTL, has six refitted reaction parameters.
+The activity coefficients of the six-parameter eNRTL hold permittivity, molar volume and ionic charge fractions constant in the composition derivatives, which leaves a Gibbs--Duhem residual of up to 0.10 and limits the interpretation of its absorption heat as a Gibbs-derived enthalpy.
+
+The liquids are compared first in the earlier column, where feeds, vapor, enhancement factor, hydraulic density and transport correlations are common.
+For species concentrations, fit A uses its solved true molar density and the eNRTL liquids use the correlated apparent molar density.
+The gas flow is read as dry mass and the gas enters saturated.
+The calculations use one set of empirical enthalpy correlations for all liquids, and then the differential heat of absorption derived from the temperature dependence of each liquid's \COtwo{} fugacity.
+A third calculation with fit A uses the ePC-SAFT and PC-SAFT enthalpies of both phases.
+Two further calculations replace only the \COtwo{} fugacity or only the speciation and concentrations of fit A.
+
+The liquids are then compared in the species-resolved column with the wet feeds, vapor, diffusivities, forward rate constants and meshes of the fit-A calculation.
+The eNRTL calculations use the correlation density, the six-species film and the absorption heat derived from each liquid's \COtwo{} fugacity, where fit A uses its own density and enthalpy.
+Both eNRTL liquids keep $\kappa=0.590$, which was calibrated with the fit-A equilibrium and activities and was not refitted for them.
+Their errors in this column are therefore conditional on that rate multiplier as well as on speciation, density and calorics.
+
+% E16: liquid-side heat resistance and Case 7C perturbations
+The column equations place the interface at the bulk liquid temperature.
+A variant adds a liquid-side heat resistance, with the interface temperature $T_i$ given by
+\begin{equation}
+q=U_T\left(T^\vap-T_i\right)+\sum_{i'} j_{i'}\bar H^{\vap}_{i'}=U^{\liq}_T\left(T_i-T^\liq\right)+\sum_{i'} j_{i'}\bar H^{\liq}_{i'},\qquad
+U^{\liq}_T=k^{\liq}_{\COtwo}\left(\frac{k_t^{\liq}C_{p,V}^{\liq}}{D^{\liq}_{\COtwo}}\right)^{1/2},\label{eq:liquid-heat}
+\end{equation}
+where $i'$ runs over \COtwo{} and water, $\bar H^{\liq}_{i'}$ are partial molar enthalpies of the reacting liquid, $k_t^{\liq}$ is the liquid thermal conductivity and $C_{p,V}^{\liq}$ its heat capacity per volume.
+The coefficient $U^{\liq}_T$ follows from the penetration-theory analogy between heat and mass transfer.
+The surface equilibria of \COtwo{} and water are evaluated at $T_i$, and the film transport and reactions stay at $T^\liq$.
+All seven cases are solved with this variant.
+In Case 7C, one-at-a-time perturbations with the reduced finite-rate film halve or double $U^{\liq}_T$, halve $U_T$, remove \qty{9.4}{kW} through the column wall, make absorption \qty{10}{kJ.mol^{-1}} less exothermic, or halve the effective interfacial area.
+The half-area calculation is repeated with the species-resolved film.
+
+% E17: exploratory rich-loading parameters and independent data
+An exploratory ePC-SAFT parameter set tests the effect of the low equilibrium pressures at rich loading.
+It was refitted with added static \COtwo{} pressures at loadings of 0.35--0.50 mol \COtwo{} per mol MEA at \qtyrange{313}{333}{K} and 0.00333--0.941 mol \COtwo{} per mol MEA at \qtyrange{373}{393}{K}, with unchanged reaction constants.
+Three of its interaction coefficients lie on their bounds, and its convergence to a minimum and its phase stability have not been established, so it is not adopted and fit A remains the parameter set of this article.
+With $\kappa$ refitted to the same wetted-wall slopes, 0.643, it is applied to the seven cases.
+Both sets are also compared with molecular \COtwo{} concentrations measured by Raman spectroscopy \cite{wongSituMeasurementPhysical2016}, with \NtwoO{}-analogy solubilities \cite{Hartono2014,versteegSolubilityDiffusivityAcid1988} and with wetted-wall measurements in 5 M MEA \cite{Luo2015,puxtyComparisonRateCO22010}.

@@ -9,7 +9,13 @@ The film supplies the liquid-side \COtwo{} flux through Nernst--Planck transport
 The equilibrium-manifold and enhancement-factor films give mean absolute errors of \num{4.69} and \num{6.88} points.
 Relative to the reduced finite-rate film, the species-resolved film improves the capture error in six of the seven cases, raises the Case 6C overprediction to \num{12.47} points and increases the packing-temperature errors to \qty{9.20}{K} for the liquid and \qty{10.40}{K} for the vapor.
 In Case 7C the reduced finite-rate and species-resolved films calculate liquid temperatures \qtyrange{17}{26}{K} too high.
-All tested films overpredict the four upper taps, and the cause of the discrepancy remains unresolved.
+A liquid-side heat resistance lowers the seven-case liquid temperature error to \qty{8.12}{K} but raises the capture error to \num{4.46} points, and only an imposed halving of the effective interfacial area removes the Case 7C error at \qty{3.6}{m}, leaving the lower taps \qtyrange{10}{12}{K} too high.
+The contact area was not measured, so the cause of the discrepancy remains open.
+
+% C2b: column formulation and liquid thermodynamics
+On identical feeds and vapor parameters, the earlier enhancement-factor ePC-SAFT column gives a capture error of \num{6.26} points, and the difference from the species-resolved column comes from the column formulation rather than the inputs.
+In that earlier column, with the gas flow read as dry, two eNRTL liquids lower the capture error from \num{5.66} to about \num{4.0} points through their phase equilibrium and speciation, with little effect of the calorics.
+In the species-resolved column they underpredict capture by \num{11.92} and \num{13.97} points, a result conditional on the rate multiplier calibrated with fit A.
 
 % C3: conditional inputs and limitations
 The fitted multiplier varies with loading.
@@ -24,4 +30,7 @@ With the equilibrium-manifold film, the minimum Case 3C solvent flow for \qty{90
 
 % C5: contribution and forward program
 Rich-solvent equilibrium measurements and ionic diffusivities measured in loaded MEA would constrain two inputs that affect the predicted capture.
-A direct comparison of ePC-SAFT and eNRTL and tests with other amines would evaluate how thermodynamic parameter reuse contributes to solvent selection and absorber design.
+Calibrating the multiplier for each eNRTL liquid would quantify how much its capture prediction changes when the inherited fit-A multiplier is replaced.
+Tests with other amines would evaluate how thermodynamic parameter reuse contributes to solvent selection and absorber design.
+A first extension of the finite-rate film to 3 M aqueous MDEA at \qty{40}{bar}, for one pilot run of Shahid et al.\ \cite{shahidPackedColumnModelling2021}, gives a \qty{45.3}{\percent} reduction in dry-gas \COtwo{} mole fraction, calculated as $100(1 - y_{\mathrm{out}}/y_{\mathrm{in}})$, in an adiabatic column and \qty{54.4}{\percent} with an assumed wall heat-transfer coefficient of \qty{15}{W.m^{-2}.K^{-1}}, against \qty{55.8}{\percent} measured.
+The wall heat loss and the loaded-solvent transport properties were not measured for this run, so it is an exploratory calculation rather than a validation.

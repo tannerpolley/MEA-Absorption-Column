@@ -2,6 +2,10 @@
 
 Reviewed 2026-09-04 in the attached `codex/fallback-manuscript` canonical checkout.
 
+## Integrated comparison studies — 2026-12-02
+
+The article gains the matched comparison with the earlier enhancement-factor column, the eNRTL comparison with `tables/enrtl_comparison.tex`, the liquid-side heat-resistance and Case 7C calculations, the exploratory rich-loading parameters, the batched-derivative timing and a short MDEA note. `SOURCE_MAP.md` gives the record for each value. The 33-page PDF builds with no undefined citations or references and no BibTeX warnings; the log keeps only the earlier 117.0831 pt overfull box in the CAS front matter. The abstract page and the pages from the methods studies to the conclusions were inspected as rendered, without clipping or misplaced floats. An independent check of numbers and claims is still due before merging.
+
 ## Current reconciliation — 2026-09-04
 
 The complete manuscript now follows the revised story plan and author-selected title, “Reactive ePC-SAFT Modeling of Carbon Dioxide Absorption in Aqueous MEA.” The opening and conclusion foreground the coupled formulation, seven-case/profile evaluation, numerical behavior, measured computational cost, and thermodynamic, transport and operating findings. Four prospective directions cover predictive film development without empirical enhancement, constrained optimization, other amines and blends, and a matched ePC-SAFT/eNRTL column comparison. The parameter-reuse motivation distinguishes additional binary fitting from total inputs and does not claim a demonstrated universal fitting advantage.
