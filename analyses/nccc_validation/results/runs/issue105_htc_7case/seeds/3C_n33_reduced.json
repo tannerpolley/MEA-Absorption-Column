@@ -1,0 +1,41 @@
+{
+  "attempt_id": "20261202T232046-649b7f4b8168",
+  "numerical_acceptance": "accepted",
+  "physical_acceptance": "accepted",
+  "failure": null,
+  "request": {
+    "preset": "twelve_state_conserved",
+    "case": {
+      "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json"
+    },
+    "dependencies": {
+      "thermodynamics_input": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json",
+      "transport_input": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/3C.transport.json"
+    },
+    "numerics": {
+      "method": "trapezoidal",
+      "solver_settings": {
+        "nodes": 33,
+        "quadrature_points": 9,
+        "tolerance": 1e-07,
+        "max_iterations": 60,
+        "liquid_density_source": "solved_state",
+        "end_clustering": 1.0
+      }
+    },
+    "initialization": {
+      "values": {}
+    },
+    "execution": {
+      "output_dir": ".tmp_local/issue105_htc_7case/3C_n33_reduced",
+      "wall_limit_s": 900,
+      "threads": 1,
+      "process_isolation": true
+    },
+    "model": {
+      "film_model": "finite_rate_film",
+      "henry_basis": "epcsaft_free_co2"
+    }
+  },
+  "residual": 1.0941674185401832e-09
+}
