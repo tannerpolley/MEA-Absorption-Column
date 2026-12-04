@@ -9,7 +9,7 @@ import pytest
 
 from mea_absorption_column.column import _prepare_conserved_column_in_process, run_column
 from mea_absorption_column.config.column import ConfigurationError, resolve_column_config
-from mea_absorption_column.Thermodynamics.solvent_inputs import ROOT, SolventRefusal, StateDomainFailure, NativeEvaluationFailure
+from mea_absorption_column.Thermodynamics.solvent_inputs import ROOT, SolventInputs, SolventRefusal, StateDomainFailure, NativeEvaluationFailure
 
 INPUT = ROOT / 'analyses/bvp_solution_methods/input/issue85'
 BASELINE = ROOT / 'analyses/bvp_solution_methods/results/runs/issue85_current_pin_20261029/cosine_repeat_1/attempt.json'
@@ -22,6 +22,12 @@ def read(path):
 def save(path, value):
     path.write_text(json.dumps(value, indent=2) + '\n')
     return {'repository_path': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+
+
+@pytest.mark.parametrize("case", ["1c", "2c", "4c", "5c", "6c", "7c"])
+def test_nccc_bridge_transport_validates_on_current_thermodynamic_input(case):
+    transport = ROOT / f"analyses/nccc_validation/inputs/joint_fit_f2/transport_{case}.json"
+    SolventInputs(INPUT / "thermodynamics.json", transport)
 
 
 def permuted_inputs(directory):

@@ -24,6 +24,7 @@ dependencies = [
 [dependency-groups]
 test = [
     "pytest>=8.0",
+    "ruff",
 ]
 dev = [
     { include-group = "test" },

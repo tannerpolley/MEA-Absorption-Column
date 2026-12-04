@@ -49,9 +49,16 @@ When running from a Git worktree with the shared Codex venv, set the source path
 export PYTHONPATH="src"
 ```
 
-The checkout check verifies the generating revisions and output hashes for
-Issues 30, 36, 41 and 42. Full archival replay uses the recorded source revisions,
-source PDFs and handoff archives.
+The checkout check compares every file in `results/final/` with the accepted
+result revision, then verifies the generating sources for Issues 30, 36, 41
+and 42. Full archival replay uses the recorded source revisions, source PDFs
+and handoff archives.
+
+The six bridge transport packets in `inputs/joint_fit_f2/` are inputs for new
+runs with the shared Issue 85 thermodynamics declaration. The parameter,
+reaction, caloric and gas inputs match the earlier declaration byte for byte
+by their recorded digests. The retained November campaign keeps its original
+Engine and input identities in its run records and Git revision.
 
 ## Script Inventory
 

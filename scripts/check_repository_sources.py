@@ -7,6 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,}).*$")
 LINK = re.compile(r"\[[^\]\n]*\]\(\s*(?:<([^>]+)>|((?:[^()\s]|\([^()]*\))*))")
+MANIFEST_TOKEN = re.compile(r"[\w./-]+")
 REFERENCE = re.compile(r"^ {0,3}\[[^\]\n]+\]:\s*(?:<([^>]+)>|(\S+))")
 
 
@@ -30,6 +31,18 @@ def local_targets(text):
                         yield path
 
 
+def missing_manifest_paths(manifest):
+    # Manifests use plain paths in YAML values and shell commands.
+    for number, line in enumerate(manifest.read_text(encoding="utf-8").splitlines(), 1):
+        for token in MANIFEST_TOKEN.findall(line.partition("#")[0]):
+            path = Path(token)
+            if path.is_absolute():
+                continue
+            if path.suffix in {".py", ".sh", ".qmd", ".yaml", ".yml", ".css"} or "tests" in path.parts:
+                if not (path.exists() or (manifest.parent / path).exists()):
+                    yield f"{manifest}:{number}: {path}"
+
+
 def main():
     tracked = subprocess.check_output(
         ["git", "ls-files", "-z", "--", "src", "tests", "scripts", "analyses", "docs/scientific"],
@@ -43,15 +56,19 @@ def main():
     docs = [
         Path("README.md"), Path("AGENTS.md"), Path("analyses/README.md"),
         *sorted(Path("docs/scientific").glob("*.md")),
+        *sorted(Path("analyses").glob("*/README.md")),
     ]
     failures = [
         f"{doc}: {target}" for doc in docs
         for target in local_targets(doc.read_text(encoding="utf-8"))
         if not (doc.parent / target).exists()
     ]
+    manifests = sorted(Path("analyses").glob("*/analysis.yaml"))
+    failures.extend(missing for manifest in manifests for missing in missing_manifest_paths(manifest))
     if failures:
-        raise SystemExit("Unresolved relative Markdown links:\n" + "\n".join(failures))
-    print(f"Python syntax passed for {len(scripts)} files. Relative links passed in {len(docs)} documents.")
+        raise SystemExit("Unresolved local documentation or manifest paths:\n" + "\n".join(failures))
+    print(f"Python syntax passed for {len(scripts)} files. Relative links passed in {len(docs)} documents. "
+          f"Script, test and notebook paths passed in {len(manifests)} study manifests.")
 
 
 if __name__ == "__main__":

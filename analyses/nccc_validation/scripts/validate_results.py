@@ -64,6 +64,8 @@ ROOT = Path(__file__).resolve().parents[3]
 ANALYSIS = Path(__file__).resolve().parents[1]
 FINAL = ANALYSIS / "results" / "final"
 TABLES = FINAL / "tables"
+# Latest accepted revision of the complete final evidence directory.
+RETAINED_RESULT_REVISION = "046519dc6d5de5e137d3945c58ab84e463c173d1"
 FIGURES = FINAL / "figures"
 PROFILES = FINAL / "profiles"
 DOCS_LATEX = ROOT / "docs" / "scientific" / "latex"
@@ -168,7 +170,7 @@ def main() -> int:
         _check_old_docs_benchmark_removed,
     ]
     if args.checkout_only:
-        checks.append(_check_archived_source_and_outputs)
+        checks.insert(0, _check_archived_source_and_outputs)
     else:
         checks.extend((_check_issue41_reversible_kinetics, _check_issue42_film_transport,
                        _check_issue36_film_input_release, validate_issue30_outputs))
@@ -179,9 +181,22 @@ def main() -> int:
 
 
 def _check_archived_source_and_outputs() -> None:
-    # The source inputs for Issues 36 and 42 were repinned for Issue 78.
-    # Check the exact Git blobs that generated each retained result, plus
-    # every output hash, without replaying the external source bundles.
+    expected = set(subprocess.check_output(
+        ["git", "ls-tree", "-r", "--name-only", "-z", RETAINED_RESULT_REVISION, "--",
+         FINAL.relative_to(ROOT).as_posix()], cwd=ROOT,
+    ).decode().rstrip("\0").split("\0"))
+    actual = {path.relative_to(ROOT).as_posix() for path in FINAL.rglob("*") if path.is_file()}
+    if expected != actual:
+        raise AssertionError(
+            f"Retained artifact set differs from {RETAINED_RESULT_REVISION}. "
+            f"Missing: {sorted(expected - actual)}. Extra: {sorted(actual - expected)}"
+        )
+    for path in sorted(expected):
+        digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+        if digest != issue36_git_blob_sha256(RETAINED_RESULT_REVISION, path):
+            raise AssertionError(f"Retained artifact differs from {RETAINED_RESULT_REVISION}: {path}")
+
+    # Verify generating source and output links without replaying external bundles.
     for source, summary_path, generator, outputs in (
         (ISSUE30_INPUT, ISSUE30_SUMMARY, "resolve_issue30_film_validation_gate.py",
          {"table": ISSUE30_TABLE, "report": ISSUE30_REPORT}),

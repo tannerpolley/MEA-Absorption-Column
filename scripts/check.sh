@@ -25,10 +25,8 @@ bash -n scripts/check.sh
 bash -n scripts/setup_environment.sh
 bash -n .githooks/pre-push
 uv run --frozen python scripts/check_repository_sources.py
-if uv run --frozen sh -c 'command -v ruff' >/dev/null 2>&1; then
-  # Fatal rules only. Historical study scripts use several formatting styles.
-  uv run --frozen ruff check --select E9,F63,F7,F82 src tests scripts analyses --exclude results
-fi
+# Fatal rules only. Retained study scripts use several formatting styles.
+uv run --frozen ruff check --select E9,F63,F7,F82 src tests scripts analyses --exclude results
 
 printf 'Pinned Engine integration\n'
 uv run --frozen python scripts/check_epcsaft_integration.py

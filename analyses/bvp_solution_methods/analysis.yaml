@@ -14,7 +14,7 @@ commands:
   validate:
     - PYTHONDONTWRITEBYTECODE=1 uv run --no-project --python 3.13 python -m unittest discover -s analyses/bvp_solution_methods/tests -v
   adapters:
-    - OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 40 uv run pytest -q -p no:cacheprovider tests/test_conserved_methods.py analyses/bvp_solution_methods/tests/test_compare.py
+    - OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 40 uv run pytest -q -p no:cacheprovider analyses/bvp_solution_methods/tests/test_compare.py
     - OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 40 uv run python analyses/bvp_solution_methods/scripts/check_adapters.py --output NEW_ANALYTIC_OUTPUT_DIRECTORY
   native_adapter:
     - OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 90 uv run python analyses/bvp_solution_methods/scripts/check_native_adapter.py --output NEW_NATIVE_POINT_JSON

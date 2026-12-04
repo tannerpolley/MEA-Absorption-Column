@@ -8,7 +8,7 @@ import pandas as pd
 
 run = Path(__file__).resolve().parents[1] / 'results/runs/reactive_3c_verified'
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--output', type=Path, default=run/'conservation.json')
+parser.add_argument('--output', type=Path, help='Write the check report to this path')
 args = parser.parse_args()
 liquid, vapor = (pd.read_csv(run / f'{name}.csv', index_col=0) for name in ('Fl', 'Fv'))
 elements = np.array([[1, 2, 0, 2, 3, 1, 1, 0, 0], [0, 7, 2, 8, 6, 1, 0, 3, 1],
@@ -22,5 +22,20 @@ record = dict(points=len(liquid), maximum_element_residual_mol_per_s={
     maximum_charge_residual_mol_per_s=float(np.max(np.abs(charge))),
     net_co2_flow_range_mol_per_s=float(np.ptp(liquid.Fl_CO2-vapor.Fv_CO2)),
     net_water_flow_range_mol_per_s=float(np.ptp(liquid.Fl_H2O-vapor.Fv_H2O)))
-args.output.write_text(json.dumps(record, indent=2)+'\n')
-print(json.dumps(record, indent=2))
+# Exact balances on mol/s flow data. On the O(1) mol/s CO2 feed basis this
+# allows about 0.00001 percentage points of capture error from balance drift.
+limit = 1e-7  # mol/s (mol of atoms or elementary-charge equivalents for C/H/N/O and charge)
+residuals = [
+    *record['maximum_element_residual_mol_per_s'].values(),
+    record['maximum_charge_residual_mol_per_s'],
+    record['net_co2_flow_range_mol_per_s'],
+    record['net_water_flow_range_mol_per_s'],
+]
+record['absolute_limit_mol_per_s'] = limit
+record['verification_pass'] = all(value <= limit for value in residuals)
+report = json.dumps(record, indent=2)
+if args.output is not None:
+    args.output.write_text(report + '\n')
+print(report)
+if not record['verification_pass']:
+    raise SystemExit('Conservation residual exceeds the absolute limit; discrepancies retained')

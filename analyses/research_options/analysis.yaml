@@ -4,7 +4,7 @@ status: active
 summary: Selectable research methods and retained evidence; no new column results.
 commands:
   preview: python3 src/mea_absorption_column/research.py analyses/research_options/options.toml
-  render: bash render.sh notebook.qmd --to html
+  render: quarto render analyses/research_options/notebook.qmd --no-execute --to html
 inputs:
   - ../reactive_film_evidence/notebook.qmd
   - ../bvp_solution_methods/README.md

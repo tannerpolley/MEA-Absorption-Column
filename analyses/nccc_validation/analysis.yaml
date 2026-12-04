@@ -211,31 +211,18 @@ commands:
   clean_profile_csvs:
     - uv run python analyses/nccc_validation/scripts/generate_clean_profile_csvs.py --suite all --output-dir analyses/nccc_validation/results/runs/clean_profile_csvs
   validate:
-    - uv run python analyses/nccc_validation/scripts/validate_results.py
-  epcsaft_v02_validation:
-    - uv run python analyses/nccc_validation/scripts/generate_epcsaft_v02_validation.py
+    - uv run --frozen python analyses/nccc_validation/scripts/validate_results.py --checkout-only
   retained_reactive_case3c_analysis:
-    - MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv uv run python analyses/nccc_validation/scripts/analyze_retained_reactive_case3c.py
     - uv run python analyses/nccc_validation/scripts/render_retained_reactive_case3c_diagnosis.py
   enhancement_consistency:
-    - MEA_EPCSAFT_DATASET_NAME=MEA_CO2_H2O_retained_predictive MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv uv run python analyses/nccc_validation/scripts/analyze_enhancement_consistency.py
     - uv run python analyses/nccc_validation/scripts/render_enhancement_consistency.py
-    - uv run pytest -q analyses/nccc_validation/tests/test_enhancement_consistency.py
   issue17_enhancement_comparison:
     - uv run python analyses/nccc_validation/scripts/analyze_issue17_enhancement_comparison.py
     - uv run python analyses/nccc_validation/scripts/render_issue17_enhancement_comparison.py
     - uv run python analyses/nccc_validation/scripts/validate_results.py --issue17-only
-  reactive_film:
-    - MEA_EPCSAFT_DATASET_NAME=MEA_CO2_H2O_retained_predictive MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv uv run python analyses/nccc_validation/scripts/analyze_reactive_film.py --full
-    - MEA_EPCSAFT_DATASET_NAME=MEA_CO2_H2O_retained_predictive MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv uv run python analyses/nccc_validation/scripts/analyze_reactive_film.py --numerical-gate
   issue16_reactive_film:
     - uv run python scripts/check_epcsaft_integration.py --mode final
-    - uv run pytest -q tests/test_reactive_film.py -k exact_epcsaft_tangent_closes_through_zero_drive_film
-    - MEA_EPCSAFT_DATASET_NAME=MEA_CO2_H2O_retained_predictive MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv uv run python analyses/nccc_validation/scripts/analyze_reactive_film.py --full --case-timeout-s 10
-    - MEA_EPCSAFT_DATASET_NAME=MEA_CO2_H2O_retained_predictive MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv uv run python analyses/nccc_validation/scripts/analyze_reactive_film.py --numerical-gate --case-timeout-s 10
-    - MEA_EPCSAFT_DATASET_NAME=MEA_CO2_H2O_retained_predictive MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv uv run python analyses/nccc_validation/scripts/generate_issue16_evidence.py
-  issue33_concentration_basis:
-    - MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv uv run python analyses/nccc_validation/scripts/resolve_concentration_bases.py
+    - uv run --frozen pytest -q tests/test_reactive_film.py::test_issue16_retained_identity_remains_historical
   issue34_kinetics:
     - uv run python analyses/nccc_validation/scripts/resolve_issue34_kinetics.py
   issue35_transport:
@@ -266,7 +253,6 @@ external_dependencies:
       - thermo_model: epcsaft_reactive_six_concentration
       - thermo_model: epcsaft_reactive_six_activity
       - script: scripts/probe_reactive_epcsaft_speciation.py
-      - script: scripts/generate_epcsaft_v02_validation.py
       - script: analyses/nccc_validation/scripts/resolve_issue40_apparent_true_species.py
     not_required_for:
       - thermo_model: ideal_henry

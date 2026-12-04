@@ -71,6 +71,16 @@ def main():
                 row.update(state_error_inf=float(np.max(abs(result["profile"]-analytic_profile(result["grid"])))),
                            boundary_residual_inf=float(np.max(abs(result["boundary_residual"]))),
                            algebraic_residual_inf=float(np.max(abs(result["algebraic_residual"]))))
+            # Allow the observed second-order grid error for the fixed-grid stencils.
+            # The adaptive methods instead resolve the O(1) state to relative tolerance 1e-7.
+            state_limit = (1e-2 if count == 9 else 3e-3) if method in ("central", "trapezoidal") else 1e-6
+            row["state_error_limit"] = state_limit
+            row["verification_pass"] = (
+                row["accepted"] and result["profile"] is not None
+                and row["state_error_inf"] <= state_limit
+                and row["boundary_residual_inf"] <= 1e-7
+                and row["algebraic_residual_inf"] <= 1e-7
+            )
             rows.append(row)
             results.append(dict(method=method, initial_nodes=count, result=result))
     source_paths = [Path(__file__),
@@ -80,6 +90,7 @@ def main():
                   equations="u=(c,T,j), B=(c,T^2), R=(-j,-2j), a=j-c; c(0)=2,T(1)=3; positive T",
                   exact="c=j=2exp(-z), T=sqrt(9+4(exp(-z)-exp(-1)))",
                   source_sha256={str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_paths},
+                  boundary_and_algebraic_residual_limit=1e-7,
                   rows=rows, results=results)
     (args.output/"analytic_methods.json").write_text(json.dumps(clean(report), indent=2, allow_nan=False)+"\n")
     with (args.output/"analytic_methods.csv").open("w", newline="") as stream:
@@ -87,7 +98,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(rows, indent=2))
-    if not all(row["accepted"] for row in rows):
+    if not all(row["verification_pass"] for row in rows):
         raise SystemExit("Analytic verification contains failures; retained without omission")
 
 
