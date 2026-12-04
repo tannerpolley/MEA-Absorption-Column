@@ -15,11 +15,19 @@ The contact area was not measured, so the cause of the discrepancy remains open.
 % C2b: column formulation and liquid thermodynamics
 On identical feeds and vapor parameters, the earlier enhancement-factor ePC-SAFT column gives a capture error of \num{6.26} points, and the difference from the species-resolved column comes from the column formulation rather than the inputs.
 In that earlier column, with the gas flow read as dry, two eNRTL liquids lower the capture error from \num{5.66} to about \num{4.0} points through their phase equilibrium and speciation, with little effect of the calorics.
-In the species-resolved column they underpredict capture by \num{11.92} and \num{13.97} points, a result conditional on the rate multiplier calibrated with fit A.
+In the species-resolved column they underpredict capture by \num{11.92} and \num{13.97} points with the multiplier calibrated for fit A.
+Calibrated to the same wetted-wall slopes, their multipliers are 5.36 and 6.57, about ten times the fit-A value and consistent with their higher Henry coefficients, and the capture errors fall to \num{3.96} and \num{3.86} points.
+Each liquid therefore needs its own film calibration before its column predictions are compared.
+Fit A has the lower error over the seven cases and the eNRTL liquids without Case 7C, \num{3.09} and \num{2.86} points against \num{3.44}, and because the liquids also differ in speciation, density and calorics, and the six-parameter eNRTL has a Gibbs--Duhem residual of up to 0.10, the comparison does not rank the thermodynamic models.
+
+% C2d: two-bed cases
+In four uncooled two-bed cases the species-resolved film with fit A gives a mean absolute capture error of \num{5.67} points with a bias of \num{+4.26} points, against \num{5.01} and \num{+3.11} points for the reduced film, and temperature errors of \num{4.83} and \qty{5.34}{K}.
+Rich loading is overpredicted in three of these cases, so this discrepancy does not require intercooling.
 
 % C2c: intercooled cases
 Over four modeled cases of three intercooled three-bed runs, the species-resolved film with fit A overpredicts capture by \num{9.27} to \num{19.31} points, with rich loadings above the measured values.
-The exploratory rich-loading parameter set, which is not adopted, lowers capture by \num{2.45} to \num{5.21} points at the same rate multiplier and leaves errors of \num{6.82} to \num{14.17} points.
+A fourth run, K4, has an accepted solution only with the reduced film, which overpredicts its gas-side capture by \num{4.48} points, and its species-resolved solution remains unresolved.
+In the four modeled cases the exploratory rich-loading parameter set, which is not adopted, lowers capture by \num{2.45} to \num{5.21} points at the same rate multiplier and leaves errors of \num{6.82} to \num{14.17} points.
 It does so by lowering the loading of the leaving solvent, while the driving force at the gas inlet changes by at most \qty{0.085}{kPa}.
 The change of thermodynamic parameters therefore removes part of the overprediction, and the cause of the remainder is open.
 
@@ -36,7 +44,6 @@ With the equilibrium-manifold film, the minimum Case 3C solvent flow for \qty{90
 
 % C5: contribution and forward program
 Rich-solvent equilibrium measurements and ionic diffusivities measured in loaded MEA would constrain two inputs that affect the predicted capture.
-Calibrating the multiplier for each eNRTL liquid would quantify how much its capture prediction changes when the inherited fit-A multiplier is replaced.
 Tests with other amines would evaluate how thermodynamic parameter reuse contributes to solvent selection and absorber design.
 A first extension of the finite-rate film to 3 M aqueous MDEA at \qty{40}{bar}, for one pilot run of Shahid et al.\ \cite{shahidPackedColumnModelling2021}, gives a \qty{45.3}{\percent} reduction in dry-gas \COtwo{} mole fraction, calculated as $100(1 - y_{\mathrm{out}}/y_{\mathrm{in}})$, in an adiabatic column and \qty{54.4}{\percent} with an assumed wall heat-transfer coefficient of \qty{15}{W.m^{-2}.K^{-1}}, against \qty{55.8}{\percent} measured.
 The wall heat loss and the loaded-solvent transport properties were not measured for this run, so it is an exploratory calculation rather than a validation.

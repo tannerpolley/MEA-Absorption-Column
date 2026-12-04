@@ -1,9 +1,10 @@
 \section{Evaluation methods}\label{sec:methods}
 \subsection{Experimental cases and reported quantities}
 % E1: comparison inputs
-Seven one-bed, no-intercooler cases from the 2017 NCCC C campaign provide the experimental comparison \cite{Morgan2020}.
-The modeled bed has diameter \qty{0.64}{m}, height \qty{6}{m} and MellapakPlus 252Y packing, with specific area \qty{250}{m^{-1}} and void fraction 0.970.
-\Cref{tab:nccc-one-bed-scope} gives the reported operating inputs; the missing lean-inlet temperatures in Cases 1C--3C are set to \qty{318.15}{K}.
+Seven one-bed cases, 1C--7C, and four two-bed cases, 1D--4D, of the 2017 NCCC campaign, all without intercooling, provide the main experimental comparison \cite{Morgan2020}.
+Each modeled bed has diameter \qty{0.64}{m}, height \qty{6}{m} and MellapakPlus 252Y packing, with specific area \qty{250}{m^{-1}} and void fraction 0.970.
+\Cref{tab:nccc-one-bed-scope} gives the reported operating inputs; the missing lean-inlet temperatures in Cases 1C--3C and 3D are set to \qty{318.15}{K}.
+The two beds of Cases 1D--4D are modeled as a continuous packed height of \qty{12}{m}.
 The reported gas mass flow is read as wet gas.
 Its water mole fraction is the saturation value of the vapor-pressure correlation of \cref{eq:water-vapor-pressure} at the gas-inlet temperature and pressure, and the reported \COtwo{} and oxygen fractions apply to the dry gas with nitrogen as balance.
 The lean-solvent mass flow includes the absorbed \COtwo, and its MEA mass fraction is on the \COtwo-free basis.
@@ -13,17 +14,17 @@ The NCCC report leaves the moisture basis of the gas flow unspecified, so \cref{
 \input{tables/nccc_one_bed_case_scope}
 
 % E1b: intercooled runs
-Three runs with three \qty{6}{m} beds and two intercoolers extend the comparison to richer solvent (\cref{tab:nccc-intercooled-scope}): K6 and K9 of the 2014 NCCC campaign and Case 3A of the 2017 campaign.
-The inputs of K6 and K9 come from Tables S17 and S18 of Akula et al.\ \cite{Akula2021} and their capture from Table S3 of Morgan et al.\ \cite{Morgan2018a}; those of Case 3A come from Morgan et al.\ \cite{Morgan2020}, with the gas feed read as in the one-bed cases.
+Four runs with three \qty{6}{m} beds and two intercoolers extend the comparison to richer solvent (\cref{tab:nccc-intercooled-scope}): K4, K6 and K9 of the 2014 NCCC campaign and Case 3A of the 2017 campaign.
+The inputs of K4, K6 and K9 come from Tables S17 and S18 of Akula et al.\ \cite{Akula2021} and their capture from Table S3 of Morgan et al.\ \cite{Morgan2018a}; those of Case 3A come from Morgan et al.\ \cite{Morgan2020}, with the gas feed read as in the one-bed cases.
 The calculations use the bed diameter and packing of the one-bed cases.
 K6 is also solved with a lean loading of 0.365 instead of 0.347 mol \COtwo{} per mol MEA, the value that Morgan et al.\ \cite{Morgan2018a} list after correcting the process composition measurement for its offset from laboratory analysis.
-This gives four modeled cases for three experimental runs, and both K6 calculations are compared with the same measurement.
-The reference captures are the gas-side values of \qty{59.03}{\percent} for K6 and \qty{55.48}{\percent} for K9 and the average of \qty{81.1}{\percent}, with a reported standard deviation of \num{0.6} points, for Case 3A; the sources also give lower values, \num{58.89} and \qty{52.30}{\percent} from the liquid side and \qty{79.7}{\percent} for Case 3A.
+K6, K9 and Case 3A thus give four modeled cases for three experimental runs, and both K6 calculations are compared with the same measurement.
+The reference captures are the gas-side values of \qty{78.10}{\percent} for K4, \qty{59.03}{\percent} for K6 and \qty{55.48}{\percent} for K9 and the average of \qty{81.1}{\percent}, with a reported standard deviation of \num{0.6} points, for Case 3A; the sources also give lower values, \num{70.86}, \num{58.89} and \qty{52.30}{\percent} from the liquid side for K4, K6 and K9 and \qty{79.7}{\percent} for Case 3A.
 
 % E1c: assumed cooler operation
 The fraction of solvent bypassing the coolers is not reported.
-For K6 and K9 the draw fraction $\omega$ of \cref{eq:intercooler} is taken as the reported cooler flow divided by the measured rich-solvent flow, with a maximum of one.
-This gives full draw except for one K9 cooler, with $\omega=0.70$, and the cooler listed first in the source is placed above the other.
+For K4, K6 and K9 the draw fraction $\omega$ of \cref{eq:intercooler} is taken as the reported cooler flow divided by the measured rich-solvent flow, with a maximum of one.
+This gives full draw except for one K4 cooler, with $\omega=0.73$, and one K9 cooler, with $\omega=0.70$, and the cooler listed first in the source is placed above the other.
 Case 3A assumes full draw at both coolers and a return temperature of \qty{40.0}{\degreeCelsius}.
 With fit A and the reduced finite-rate film, sensitivity calculations exchange the two K9 coolers, set both K9 draws to one, and raise both Case 3A return temperatures to \qty{43.4}{\degreeCelsius}.
 
@@ -37,11 +38,11 @@ For case $k$, capture is the percentage reduction in vapor \COtwo{} flow; signed
  e_{\Theta,k}&=\Theta_k-\Theta_k^{\mathrm{obs}},&
  \mathrm{MAE}_{\Theta}&=\frac{1}{N_c}\sum_{k=1}^{N_c}|e_{\Theta,k}|.\label{eq:capture-error}
 \end{align}
-Capture is in percent, errors are in percentage points, and the mean absolute error weights the $N_c=7$ cases equally.
-Packing temperatures from Morgan et al.\ \cite{Morgan2020}, Table C2, are converted from Celsius to kelvin and from their top-to-bottom coordinate $x$ to normalized height $\zeta=1-x=z/H$.
-Calculated temperatures are interpolated linearly in height at the five tap positions of each case.
+Capture is in percent, errors are in percentage points, and the mean absolute error weights the $N_c$ cases of a comparison equally, with $N_c=7$ for the one-bed and $N_c=4$ for the two-bed cases.
+Packing temperatures from Morgan et al.\ \cite{Morgan2020}, Table C2 for the one-bed and Table C3 for the two-bed cases, are converted from Celsius to kelvin and from their top-to-bottom coordinate $x$ to normalized height $\zeta=1-x=z/H$.
+Calculated temperatures are interpolated linearly in height at the five tap positions of each one-bed case and the eight of each two-bed case.
 Both predicted phase temperatures are compared with the taps because the source does not designate a measured phase.
-Temperature agreement is summarized by the root-mean-square error over the 35 taps of the seven cases.
+Temperature agreement is summarized by the root-mean-square error over the 35 taps of the one-bed cases and, separately, the 32 taps of the two-bed cases.
 For Case 3A the twelve taps of Table C1 of the same source are compared in the same way.
 
 \subsection{Wetted-wall calibration of the film rates}\label{subsec:dugas-method}
@@ -66,6 +67,7 @@ The NCCC column predictions use this value without further adjustment.
 \subsection{Numerical solution}
 % E3b: column solution
 The column equations, with the film equations where they apply, are solved simultaneously by IPOPT \cite{Wachter2006} through CasADi \cite{anderssonCasADiSoftwareFramework2019}, with the MUMPS linear solver \cite{amestoyFullyAsynchronousMultifrontal2001} (version 5.4.1 in CasADi 3.7.2).
+The eNRTL columns with recalibrated rate multipliers use MA57 instead, and repeating them with MUMPS leaves capture and tap temperatures unchanged at the printed precision.
 The solves use exact first derivatives, a limited-memory Hessian approximation, a scaled tolerance of \num{1e-7} and at most 60 iterations.
 The ePC-SAFT phase and equilibrium calculations inside the column use IPOPT with the MA57 linear solver.
 The comparison films were evaluated at 65 and 129 nodes; continuation from a retained profile was used where recorded.
@@ -75,11 +77,17 @@ Every reported solution meets the IPOPT stopping test, and the species-resolved 
 Solve times for Cases 3C and 7C on 33 and 65 nodes are medians of five single-thread repeats on an AMD Ryzen 9 5900XT, with the one-minute load average below 7 on 32 cores.
 The seven species-film solves were also timed with the film pressure derivatives evaluated one state at a time and in batches, once per case and setting on a shared computer.
 
+% E3d: two-bed meshes
+The two-bed cases use 65 nodes over the \qty{12}{m} height and 96 film cells, and each species-resolved solution starts from the reduced finite-rate solution on the same mesh.
+Refining the reduced film from 65 to 129 nodes in Case 2D changes capture by less than \num{0.001} points and the tap temperatures by less than \qty{0.004}{K}.
+The species-resolved film was not refined in the two-bed cases.
+
 % E3c: intercooled meshes
-The intercooled cases use 17 nodes in each bed, clustered toward both ends of the bed, with separate liquid states above and below each cooler.
+The intercooled cases use 17 nodes in each bed, and 33 in K4, clustered toward both ends of the bed, with separate liquid states above and below each cooler.
 The reduced finite-rate film keeps the nine-point quadrature of \cref{subsec:comparison-films}, and the species-resolved film uses 96 cells and no such quadrature.
 With fit A and the reduced finite-rate film, refining K6, K9 and Case 3A to 33 nodes per bed and K6 to 65 changes capture by at most \num{0.008} points and the Case 3A twelve-tap root-mean-square temperature errors by at most \qty{0.04}{K}.
-Refinement beyond 17 nodes per bed was not tested with the species-resolved film or the exploratory parameters defined below.
+No solution beyond 17 nodes per bed was obtained with the species-resolved film or the exploratory parameters defined below.
+In K4 the refinement from 17 to 33 nodes per bed changes capture by \num{0.002} points but the liquid temperature by up to \qty{2.3}{K}, \qty{0.23}{m} below the lean inlet, so K4 is reported on 33 nodes per bed.
 When Case 3C is divided into two beds with zero draw, both films recover the single-bed solution on the same nodes.
 
 \subsection{Perturbation, comparison and design studies}\label{subsec:studies}
@@ -115,7 +123,7 @@ The two columns still differ in the liquid film, the pressure profile, the vapor
 % E15: eNRTL liquids
 Two eNRTL models replace ePC-SAFT as the source of liquid speciation and fugacity, each with the six species \COtwo, MEA, \HtwoO, \MEAH, \MEACOO{} and \HCOthree.
 The first is a six-species reduction of the model of Zhang et al.\ \cite{Zhang2011}; the second, the six-parameter eNRTL, has six refitted reaction parameters.
-The activity coefficients of the six-parameter eNRTL hold permittivity, molar volume and ionic charge fractions constant in the composition derivatives, which leaves a Gibbs--Duhem residual of up to 0.10 and limits the interpretation of its absorption heat as a Gibbs-derived enthalpy.
+The activity coefficients of the six-parameter eNRTL hold permittivity, molar volume and ionic charge fractions constant in the composition derivatives, which leaves a Gibbs--Duhem residual of up to 0.10, limits the interpretation of its absorption heat as a Gibbs-derived enthalpy and can affect the activity gradients in the film.
 
 The liquids are compared first in the earlier column, where feeds, vapor, enhancement factor, hydraulic density and transport correlations are common.
 For species concentrations, fit A uses its solved true molar density and the eNRTL liquids use the correlated apparent molar density.
@@ -124,10 +132,16 @@ The calculations use one set of empirical enthalpy correlations for all liquids,
 A third calculation with fit A uses the ePC-SAFT and PC-SAFT enthalpies of both phases.
 Two further calculations replace only the \COtwo{} fugacity or only the speciation and concentrations of fit A.
 
-The liquids are then compared in the species-resolved column with the wet feeds, vapor, diffusivities, forward rate constants and meshes of the fit-A calculation.
-The eNRTL calculations use the correlation density, the six-species film and the absorption heat derived from each liquid's \COtwo{} fugacity, where fit A uses its own density and enthalpy.
-Both eNRTL liquids keep $\kappa=0.590$, which was calibrated with the fit-A equilibrium and activities and was not refitted for them.
-Their errors in this column are therefore conditional on that rate multiplier as well as on speciation, density and calorics.
+The liquids are then compared in the species-resolved column with the wet feeds, vapor, diffusivities and forward rate constants of the fit-A calculation, on 33 nodes for Cases 1C--5C, 65 nodes for Cases 6C and 7C and 96 film cells.
+The eNRTL calculations use the correlation density, the six-species film and the absorption heat derived from each liquid's \COtwo{} fugacity, where fit A uses its own density and enthalpy and nine species.
+A difference between fit A and an eNRTL liquid therefore combines activity model, speciation, density and calorics.
+
+% E15b: eNRTL rate multipliers
+Each eNRTL liquid is solved in this column with two values of $\kappa$.
+The first is the fit-A value, 0.590.
+The second is calibrated with that liquid by the procedure of \cref{subsec:dugas-method}, with the same 48 settings, training groups, slope objective, diffusivities and film thickness, and with the bulk equilibrium and activities of the eNRTL liquid.
+The sampled multipliers extend to 100, and the column predictions use the fitted values without further adjustment.
+Between these two calculations only the rate multiplier changes, so their difference isolates the effect of the calibration within one liquid.
 
 % E16: liquid-side heat resistance and Case 7C perturbations
 The column equations place the interface at the bulk liquid temperature.
@@ -151,6 +165,12 @@ With $\kappa$ refitted to the same wetted-wall slopes, 0.643, it is applied to t
 Both sets are also compared with molecular \COtwo{} concentrations measured by Raman spectroscopy \cite{wongSituMeasurementPhysical2016}, with \NtwoO{}-analogy solubilities \cite{Hartono2014,versteegSolubilityDiffusivityAcid1988} and with wetted-wall measurements in 5 M MEA \cite{Luo2015,puxtyComparisonRateCO22010}.
 
 % E18: intercooled comparison
-In the four intercooled cases, fit A and the exploratory set are each combined with the reduced finite-rate film with the ePC-SAFT Henry coefficient and with the species-resolved film at $\kappa=0.590$, so that only the thermodynamic parameters differ between the sets.
+In the four modeled cases of K6, K9 and Case 3A, fit A and the exploratory set are each combined with the reduced finite-rate film with the ePC-SAFT Henry coefficient and with the species-resolved film at $\kappa=0.590$, so that only the thermodynamic parameters differ between the sets.
 The exploratory set is also solved with its refitted multiplier, 0.643.
 To separate the direct effect of the parameters from the response of the column, the \COtwo{} fugacity of the liquid leaving the column is evaluated with the exploratory set at the fit-A solution, at unchanged flows, temperature and pressure, and compared with that of the coupled solution.
+
+% E18b: K4
+K4 is solved with fit A and the reduced finite-rate film.
+Its species-resolved calculation has no accepted solution: on 17 nodes per bed the solver reached the iteration limit far from convergence, and on 33 nodes per bed two calculations with different starting profiles reached the \qty{1800}{s} time limit.
+The largest imbalances of the starting profiles lie in the film at the lean inlet, where the loading is 0.083.
+K4 is therefore left out of every comparison between the two films.

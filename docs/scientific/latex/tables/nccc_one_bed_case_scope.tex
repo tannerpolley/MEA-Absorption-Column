@@ -1,7 +1,7 @@
 \begin{table}[pos=htbp]
   \centering
   \footnotesize
-  \caption{Reported and assumed inputs and reported capture for the seven 2017 NCCC one-bed, no-intercooler cases \cite{Morgan2020}.}
+  \caption{Reported and assumed inputs and reported capture for the 2017 NCCC cases without intercooling \cite{Morgan2020}: one \qty{6}{m} bed in Cases 1C--7C and two in Cases 1D--4D.}
   \label{tab:nccc-one-bed-scope}
   \begin{threeparttable}
   \setlength{\tabcolsep}{2pt}
@@ -38,11 +38,16 @@
     5C & 5237 & 1498 & 45.0 & 43.3 & 108.7 & 108.4 & 0.26 & 0.30 & 0.077 & 0.110 & 86.4 \\
     6C & 7665 & 2700 & 44.8 & 43.4 & 112.4 & 109.7 & 0.31 & 0.31 & 0.077 & 0.109 & 60.2 \\
     7C & 5414 & 1000 & 44.7 & 43.3 & 107.7 & 107.3 & 0.34 & 0.29 & 0.100 & 0.091 & 76.4 \\
+    \addlinespace
+    1D & 4912 & 1500 & 44.8 & 43.4 & 109.8 & 107.8 & 0.30 & 0.30 & 0.100 & 0.091 & 78.4 \\
+    2D & 4600 & 2000 & 45.4 & 43.9 & 110.7 & 108.7 & 0.20 & 0.30 & 0.117 & 0.071 & 80.5 \\
+    3D & 9534 & 2502 & 45.0\tnote{a} & 44.9 & 114.3 & 110.0 & 0.30 & 0.30 & 0.093 & 0.090 & 87.0 \\
+    4D & 4733 & 1966 & 46.3 & 43.1 & 110.9 & 108.6 & 0.20 & 0.30 & 0.079 & 0.107 & 96.4 \\
     \bottomrule
   \end{tabular*}
   \begin{tablenotes}[flushleft]
     \footnotesize
-    \item[] The calculations read the reported gas flow as wet gas mass, add water at saturation from \cref{eq:water-vapor-pressure} at the gas-inlet temperature and pressure, and apply the reported \(\COtwo\) and \(\Otwo\) fractions to the dry gas with nitrogen as balance. The gas-inlet pressure is imposed at the bottom of the bed; the top pressure is not imposed.
+    \item[] The calculations read the reported gas flow as wet gas mass, add water at saturation from \cref{eq:water-vapor-pressure} at the gas-inlet temperature and pressure, and apply the reported \(\COtwo\) and \(\Otwo\) fractions to the dry gas with nitrogen as balance. The gas-inlet pressure is imposed at the bottom of the packing; the top pressure is not imposed.
     \item[a] Lean solvent inlet temperature was blank in the source table and was set to \qty{45.0}{\degreeCelsius} for the model input.
     \item[b] MEA mass fraction is on the CO$_2$-free solvent basis.
   \end{tablenotes}

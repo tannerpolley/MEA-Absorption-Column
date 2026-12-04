@@ -1,12 +1,14 @@
 % Source: analyses/enrtl_comparison/results/runs/issue115_calorics/summary.csv and cases.csv (earlier column);
-% analyses/enrtl_comparison/results/runs/issue115_species_film/summary.csv (species-resolved column).
+% analyses/enrtl_comparison/results/runs/issue115_species_film/summary.csv (species-resolved column, fit-A multiplier);
+% analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/summary.csv (calibrated multipliers and Cases 1C--6C).
 \begin{table}[pos=htbp]
 \centering
 \small
-\caption{Seven-case errors with ePC-SAFT (fit A) and eNRTL liquids.
+\caption{One-bed errors with ePC-SAFT (fit A) and eNRTL liquids for Cases 1C--7C and, in the last block, without Case 7C.
 The earlier enhancement-factor column uses the dry-mass reading of the gas flow and the species-resolved column the wet-mass reading, so errors are compared within a column.
-The eNRTL liquids in the species-resolved column use the rate multiplier calibrated with fit A.
-Bias is the mean signed capture error; temperature root-mean-square errors (RMSE) cover 35 packing taps.}
+In the species-resolved column $\kappa$ is the forward-rate multiplier, either the fit-A value or the value calibrated for each liquid (\cref{tab:enrtl-calibration}).
+Bias is the mean signed capture error; temperature root-mean-square errors (RMSE) cover 35 packing taps, and 30 without Case 7C.
+The six-parameter eNRTL has a Gibbs--Duhem residual of up to 0.10.}
 \label{tab:enrtl-comparison}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l S[table-format=2.2] S[table-format=+2.2] S[table-format=2.2] S[table-format=2.2]@{}}
 \toprule
@@ -27,10 +29,19 @@ Six-parameter eNRTL & 4.08 & -3.00 & 7.96 & 9.29 \\
 \multicolumn{5}{@{}l}{\emph{Earlier column, equation-of-state enthalpies}} \\
 Fit A & 5.67 & +5.67 & 9.27 & 10.57 \\
 \addlinespace
-\multicolumn{5}{@{}l}{\emph{Species-resolved column}} \\
-Fit A & 3.34 & +2.27 & 9.20 & 10.40 \\
-Zhang eNRTL & 11.92 & -11.92 & 7.69 & 8.92 \\
-Six-parameter eNRTL & 13.97 & -13.97 & 7.66 & 8.99 \\
+\multicolumn{5}{@{}l}{\emph{Species-resolved column, fit-A multiplier}} \\
+Fit A, $\kappa=0.590$ & 3.34 & +2.27 & 9.20 & 10.40 \\
+Zhang eNRTL, $\kappa=0.590$ & 11.92 & -11.92 & 7.69 & 8.92 \\
+Six-parameter eNRTL, $\kappa=0.590$ & 13.97 & -13.97 & 7.66 & 8.99 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Species-resolved column, multiplier calibrated for each eNRTL liquid}} \\
+Zhang eNRTL, $\kappa=5.36$ & 3.96 & +0.18 & 8.42 & 9.57 \\
+Six-parameter eNRTL, $\kappa=6.57$ & 3.86 & +0.25 & 8.42 & 9.65 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Species-resolved column, calibrated multipliers, without Case 7C}} \\
+Fit A, $\kappa=0.590$ & 3.44 & +3.10 & 6.43 & 8.07 \\
+Zhang eNRTL, $\kappa=5.36$ & 3.09 & +1.73 & 5.74 & 7.33 \\
+Six-parameter eNRTL, $\kappa=6.57$ & 2.86 & +1.94 & 5.77 & 7.46 \\
 \bottomrule
 \end{tabular*}
 \end{table}
