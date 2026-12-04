@@ -1,8 +1,9 @@
-% Source: analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/ (K6, K9 and 3A case.json, akula_S17_S18.csv, source_locators.csv).
+% Source: analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/ (K6, K9 and 3A case.json, akula_S17_S18.csv, source_locators.csv);
+% K4: analyses/nccc_validation/results/runs/issue117_wider_nccc/inputs/akula_S17_S18_K4.csv and case_inventory_and_inputs.csv.
 \begin{table}[pos=htbp]
   \centering
   \footnotesize
-  \caption{Reported and assumed inputs for the three intercooled NCCC runs, each with three \qty{6}{m} beds: K6 and K9 of the 2014 campaign \cite{Akula2021,Morgan2018a} and Case 3A of the 2017 campaign \cite{Morgan2020}.}
+  \caption{Reported and assumed inputs for the four intercooled NCCC runs, each with three \qty{6}{m} beds: K4, K6 and K9 of the 2014 campaign \cite{Akula2021,Morgan2018a} and Case 3A of the 2017 campaign \cite{Morgan2020}.}
   \label{tab:nccc-intercooled-scope}
   \begin{threeparttable}
   \setlength{\tabcolsep}{2pt}
@@ -41,6 +42,7 @@
     \multicolumn{1}{c}{\shortstack{Draw\\frac.}} &
     \multicolumn{1}{c}{\shortstack{Return\\(\unit{\degreeCelsius})}} \\
     \midrule
+    K4 & 3175 & 2261 & 46.7 & 44.7 & 107.7 & 0.083 & 0.310 & 0.125 & 0.068 & 0.085 & 1.00 & 43.3 & 0.73 & 43.3 \\
     K6 & 6804 & 2255 & 40.9 & 42.2 & 107.1 & 0.347\tnote{a} & 0.307 & 0.099 & 0.095 & 0.075 & 1.00 & 43.4 & 1.00 & 43.3 \\
     K9 & 3175 & 2250 & 42.7 & 44.9 & 107.5 & 0.239 & 0.311 & 0.101 & 0.092 & 0.086 & 1.00 & 43.3 & 0.70 & 40.0 \\
     3A & 3354 & 1500 & 45.6 & 43.3 & 110.1 & 0.24 & 0.31 & 0.108 & 0.073 & 0.080 & 1.00 & 40.0 & 1.00 & 40.0 \\
@@ -48,9 +50,9 @@
   \end{tabular*}
   \begin{tablenotes}[flushleft]
     \footnotesize
-    \item[] Loadings are in mol \COtwo{} per mol MEA, and MEA mass fractions are on the \COtwo-free basis. The gas flow is wet mass. The gas water content is reported for K6 and K9 and set to saturation for 3A. The absorber pressure reported for K6 and K9 is imposed at the gas inlet.
+    \item[] Loadings are in mol \COtwo{} per mol MEA, and MEA mass fractions are on the \COtwo-free basis. The gas flow is wet mass. The gas water content is reported for K4, K6 and K9 and set to saturation for 3A. The absorber pressure reported for K4, K6 and K9 is imposed at the gas inlet.
     \item[a] K6 is also solved with the composition-adjusted loading of 0.365 \cite{Morgan2018a}.
-    \item[b] Draw fractions, the vertical order of the K9 coolers and the 3A return temperatures are modeling assumptions (\cref{sec:methods}).
+    \item[b] Draw fractions, the vertical order of the K4 and K9 coolers and the 3A return temperatures are modeling assumptions (\cref{sec:methods}).
   \end{tablenotes}
   \end{threeparttable}
 \end{table}

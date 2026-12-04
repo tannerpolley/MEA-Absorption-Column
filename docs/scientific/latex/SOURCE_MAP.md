@@ -342,3 +342,31 @@ Record abbreviations, relative to the repository root:
 | `sections/results.tex` R14b, R14c, `sections/conclusion.tex` C2c | restate B1–B3; the earlier statements that the NCCC cases do not isolate the equilibrium bias or favor either set are limited to the one-bed cases | as above |
 
 Left out of the article: cooler duties, the cooled two-bed 3C control and the axial minima of the driving force, which do not change a printed conclusion.
+
+## eNRTL rate calibrations and wider NCCC cases — 2026-12-04
+
+This pass adds the results of #118 and #117 on `main` (`f176deed`) to the article. Fit A, κ = 0.590 and all earlier one-bed, K6, K9 and 3A values are unchanged. It supersedes the N3, R16 and C5 statements of the 2026-12-02 section that the eNRTL liquids had no wetted-wall calibration of their own, and the F3 bounds printed there (0.0013 pp, 0.0003 K at κ = 0.5902), which are replaced by those at the calibrated multipliers. Article names differ from record names: "six-parameter eNRTL" is `local6` (`local_6param_packet_v1`), "two-bed" cases are 1D–4D, "reduced film" is `finite_rate_film` with the `epcsaft_free_co2` Henry basis, and "trace hydroxide reaction F3" is the Gondal channel.
+
+Record abbreviations, relative to the repository root:
+- **#118**: `analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/` — `README.md`, `dugas_summary.json`, `dugas_groups.csv`, `summary.csv`, `cases.csv`, `sensitivities.csv`.
+- **#117**: `analyses/nccc_validation/results/runs/issue117_wider_nccc/` — `README.md`, `capture_and_loading_summary.csv`, `regime_summary.csv`, `temperature_taps.csv`, `refinement_and_certificates.csv`, `attempts.csv`, `case_inventory_and_inputs.csv`, `inputs/`.
+
+| Article location | Values | Record |
+|---|---|---|
+| `main.tex` abstract | eNRTL 11.92/13.97 pp at κ = 0.5902; 3.96/3.86 pp at 5.3577/6.5747; 3.09/2.86 pp against 3.44 pp without 7C; two-bed MAE 5.67 pp, bias +4.26 pp | #118 `summary.csv`; #117 `regime_summary.csv` |
+| `sections/methods.tex` E1, `tables/nccc_one_bed_case_scope.tex` (1D–4D) | Morgan et al. (2020) Table A1; 3D lean temperature blank in the source and set to 45.0 °C; 12 m continuous height | #117 `inputs/morgan2020_table_a1_2bed.csv`, `case_inventory_and_inputs.csv`, `run.py` |
+| `sections/methods.tex` E1b, E1c, `tables/nccc_intercooled_scope.tex` (K4) | Akula et al. (2021) SI Tables S17 and S18, column 3; capture 78.10 % (gas side) and 70.86 % (liquid side) from Morgan et al. (2018, `Morgan2018a`); lower draw 2429.55/3343 = 0.72676; gas mole fractions from the molar feed 2.4605/1.8305/15.8588/1.3309 mol s⁻¹ (CO₂/H₂O/N₂/O₂) | #117 `inputs/akula_S17_S18_K4.csv`, `case_inventory_and_inputs.csv` |
+| `sections/methods.tex` E2 | Tables C2 and C3; 8 taps per two-bed case, 32 in all | #117 `inputs/morgan2020_table_c3_2bed_taps.csv` |
+| `sections/methods.tex` E3b | eNRTL species films start from the accepted #115 enhancement-factor profiles of the same liquid and grid; MA57 in the recalibrated eNRTL columns; 14 pairs with MUMPS agree within 1.6 × 10⁻¹⁰ pp and 1.0 × 10⁻⁹ K | #118 `README.md`, `cases.csv` (`linear_solver`), `seeds/`; #115F `README.md` |
+| `sections/methods.tex` E3d, E3c (K4) | 2D reduced 65→129: +0.00062 pp, 0.0034 K; K4 reduced 17→33 per bed: −0.00167 pp, 2.330 K (liquid) at 17.77 m | #117 `refinement_and_certificates.csv` |
+| `sections/methods.tex` E15, E15b | Gibbs–Duhem residual up to 0.10; same 48 settings, training groups, objective and transport inputs; rates sampled to 100; fit A and eNRTL differ together in activity model, calorics, density and speciation | #118 `README.md`, `run.py` (`RATES`) |
+| `sections/methods.tex` E18b, `sections/results.tex` B1b, `sections/conclusion.tex` C2c | K4 species film unresolved: 17 nodes per bed rejected at 60 iterations (scaled residual 4.83 × 10³); two 33-node starts stopped at the 1,800 s limit; largest seed defect at the lean inlet | #117 `attempts.csv`, `README.md` |
+| `tables/enrtl_calibration.tex` | κ, leave-one-group-out ranges, training slope error and flux RMSE, 0.496 holdouts | #118 `dugas_summary.json`, `dugas_groups.csv` |
+| `sections/results.tex` N3, N4 | 9.08 and 11.14 times fit A; squared Henry ratios 5.95–8.99 and 7.26–11.00 over the six training states; group multipliers; slope shortfall at rate 100 of 47.7 and 43.1 % | #118 `dugas_groups.csv` (`group_best_multiplier`, `henry_ratio_squared`), `README.md` |
+| `tables/enrtl_comparison.tex` (calibrated rows), `sections/results.tex` N5, N5b | MAE, bias and tap RMSE for 1C–7C (35 taps) and 1C–6C (30 taps); case errors 6C +9.44/+7.56 pp, 7C −9.16/−9.89 pp | #118 `summary.csv`, `cases.csv` (`arm` = `recalibrated`) |
+| `sections/results.tex` N6 | F3 off ≤ 0.0150 pp, 0.0046 K over 1C–7C; 3C mesh ≤ 0.0061 pp, 0.0215 K; 0 of 590 bulk states outside the range 293.15–393.15 K, loading 0.05–0.6, unloaded MEA mass fraction 0.15–0.40 | #118 `sensitivities.csv`, `cases.csv`; `validated_domain` of the pinned `mea_enrtl` 0.1.0 packets |
+| `tables/two_bed_capture.tex`, `sections/results.tex` W1–W3, `sections/conclusion.tex` C2d | capture, rich loading and tap RMSE of 1D–4D for both films; MAE 5.67/5.01 pp; loading errors +0.090, +0.044, +0.021, −0.014; 28 of 32 taps below the species-film curve in each phase, means +3.32/+2.57 K | #117 `capture_and_loading_summary.csv`, `regime_summary.csv`, `temperature_taps.csv` |
+| `tables/intercooled_capture.tex` (K4), `sections/results.tex` B1b | reduced film, 33 nodes per bed: 82.58 %, +4.48/+11.72 pp, rich loading 0.545, duties 14.85/4.08 kW | #117 `capture_and_loading_summary.csv` |
+| `sections/results.tex` R14d | species film with fit A: bias +2.27, +4.26 and +13.72 pp; loading bias −0.016, +0.035 and +0.066, over 7, 4 and 3 plant cases (K6 once at 0.347; K4 excluded) | #117 `regime_summary.csv` |
+
+Left out of the article: the four #117 figures, the K4 trial states and feed brackets, the driving-force minima, the Dugas flux figure and the MUMPS replay values, which do not change a printed conclusion.

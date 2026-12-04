@@ -120,24 +120,73 @@ The change of liquid from fit A to the Zhang model lowers mean capture by \num{7
 At the same bulk states the Zhang model has a median \num{0.49} times the free \COtwo{} concentration of fit A and \num{1.21} times its fugacity, which raises the liquid-side resistance and lowers the driving force.
 
 % N3: species-resolved column
-In the species-resolved column the order reverses.
-Both eNRTL liquids underpredict capture in all seven cases, with mean absolute errors of \num{11.92} and \num{13.97} points against \num{3.34} points for fit A, while their temperature errors are lower.
-This result does not rank the thermodynamic models, because the rate multiplier was calibrated with fit A and the calculations differ together in speciation, density and calorics.
-Switching off the trace hydroxide reaction F3 in the eNRTL films keeps capture changes below \num{0.0013} points and tap-temperature changes below \qty{0.0003}{K}, so the treatment of hydroxide in the six-species film does not affect the comparison.
-A wetted-wall calibration of $\kappa$ for each eNRTL liquid is needed before the capture errors of this column can be compared between the liquids.
+In the species-resolved column with the fit-A multiplier, 0.590, both eNRTL liquids underpredict capture in all seven cases, with mean absolute errors of \num{11.92} and \num{13.97} points against \num{3.34} points for fit A.
+The wetted-wall slopes require larger multipliers for these liquids.
+Fitted to the same slopes as fit A, $\kappa$ is 5.36 for the Zhang model and 6.57 for the six-parameter eNRTL, \num{9.08} and \num{11.14} times the fit-A value (\cref{tab:enrtl-calibration}).
+For fast reaction at fixed diffusivity and apparent kinetics the flux slope scales approximately as $\sqrt{\kappa}/H_{\mathrm{bulk}}$, where $H_{\mathrm{bulk}}$ is the ratio of \COtwo{} fugacity to free \COtwo{} concentration, so a liquid with a higher Henry coefficient needs a multiplier larger by the square of the ratio.
+Over the training states the squared ratio to fit A is 5.95--8.99 for the Zhang model and 7.26--11.00 for the six-parameter eNRTL, and the fitted multipliers lie close to the upper ends of these ranges.
+The multiplier also absorbs the differences in free MEA and other effects within the film.
+
+\input{tables/enrtl_calibration}
+
+% N4: loading dependence and holdout of the eNRTL calibrations
+The calibrated eNRTL films fit the training slopes and fluxes more closely than fit A, but their multipliers also depend on loading.
+Fitted separately at \qty{313.15}{K}, the multipliers fall from 11.80 at loading 0.252 to 3.89 at 0.432 for the Zhang model and from 14.37 to 4.58 for the six-parameter eNRTL.
+At \qty{333.15}{K} they have their minima, 4.78 and 6.08, at loading 0.351 and rise to 10.58 and 14.44 at 0.432.
+At the held-out loading of 0.496 both eNRTL liquids lower the flux error at \qty{313.15}{K} and raise it at \qty{333.15}{K}.
+There, as with fit A, no sampled multiplier reaches the measured slope: the highest, 100, still underpredicts it by \qty{47.7}{\percent} with the Zhang model and \qty{43.1}{\percent} with the six-parameter eNRTL.
+
+% N5: species-resolved column with calibrated multipliers
+With its own multiplier, each eNRTL liquid predicts the seven captures almost without bias, \num{+0.18} points for the Zhang model and \num{+0.25} points for the six-parameter eNRTL, and the mean absolute errors fall to \num{3.96} and \num{3.86} points.
+Fit A has the lowest capture error, \num{3.34} points with a bias of \num{+2.27} points, and both eNRTL liquids have lower temperature errors, \qty{8.42}{K} for the liquid and \num{9.57} and \qty{9.65}{K} for the vapor against \num{9.20} and \qty{10.40}{K}.
+The order of the capture errors depends on Case 7C, which the eNRTL liquids underpredict by \num{9.16} and \num{9.89} points and fit A by \num{2.74} points.
+Without this case the errors are \num{3.09} points for the Zhang model and \num{2.86} points for the six-parameter eNRTL against \num{3.44} points for fit A.
+In Case 6C the overprediction falls from \num{+12.47} points with fit A to \num{+9.44} and \num{+7.56} points.
+
+% N5b: scope of the calibrated comparison
+The calibration therefore accounts for \num{7.96} and \num{10.11} points of the seven-case errors found with the fit-A multiplier, the one change made within each eNRTL liquid.
+The remaining differences from fit A combine activity model, speciation, density and calorics, and the six-parameter eNRTL carries its Gibbs--Duhem residual of up to 0.10, so they do not rank the thermodynamic models.
+
+% N6: numerical checks of the calibrated eNRTL columns
+These differences are much larger than the numerical effects.
+At the calibrated multipliers, switching off the trace hydroxide reaction F3 changes capture by at most \num{0.015} points and tap temperatures by at most \qty{0.005}{K}, and refining the axial or film mesh in Case 3C changes them by less than \num{0.007} points and \qty{0.022}{K}.
+All bulk liquid states of the solutions lie within the range of the eNRTL models, \qtyrange{293.15}{393.15}{K}, loadings 0.05--0.60 and unloaded MEA mass fractions 0.15--0.40.
+\FloatBarrier
+
+\subsection{Two-bed uncooled cases}\label{sec:two-bed-results}
+% W1: two-bed capture
+Over the four two-bed cases the species-resolved film with fit A has a mean absolute capture error of \num{5.67} points and a mean signed error of \num{+4.26} points, and the reduced finite-rate film \num{5.01} and \num{+3.11} points (\cref{tab:two-bed-capture}).
+The species-resolved film has the smaller error in Cases 3D and 4D, \num{-2.83} and \num{+0.49} points, and the larger one in Cases 1D and 2D, \num{+7.56} and \num{+11.79} points, so its advantage over the reduced film in the one-bed cases does not carry over to this set.
+
+\input{tables/two_bed_capture}
+
+% W2: rich loading
+The species-resolved film overpredicts the rich loading by 0.021--0.090 mol \COtwo{} per mol MEA in Cases 1D--3D and underpredicts it by 0.014 in Case 4D.
+The two largest capture overpredictions occur in Cases 1D and 2D, whose predicted rich loadings of 0.480 and 0.514 are the highest of the set and lie in or just beyond the range 0.43--0.50 where the predicted equilibrium pressures fall below the Dugas measurements (\cref{sec:dugas-results}).
+Overpredicted rich loading therefore already appears at \qty{12}{m} without intercooling.
+
+% W3: two-bed temperatures
+Over the 32 taps the liquid and vapor temperature errors are \num{4.83} and \qty{5.34}{K} for the species-resolved film and \num{4.15} and \qty{4.76}{K} for the reduced film, about half of the one-bed values.
+The species-resolved film is warmer than 28 of the 32 taps in each phase, by \qty{3.32}{K} on average for the liquid and \qty{2.57}{K} for the vapor.
+Temperature agreement does not imply capture agreement: Case 2D combines the largest capture error with temperature errors of \num{4.65} and \qty{4.64}{K}.
 \FloatBarrier
 
 \subsection{Intercooled three-bed cases}\label{sec:intercooled-results}
 % B1: fit-A comparison
-The column overpredicts capture in all four intercooled cases (\cref{tab:intercooled-capture}).
+The column overpredicts capture in every intercooled case (\cref{tab:intercooled-capture}).
 With fit A and the species-resolved film the error is \num{+19.31} points in K6, \num{+9.27} points in K9 and \num{+12.59} points in Case 3A, and the predicted rich loadings of 0.522--0.541 exceed the measured 0.46--0.474.
 The composition-adjusted lean loading lowers the K6 error to \num{+12.29} points.
-The species-resolved film predicts \num{0.09} to \num{1.34} points more capture than the reduced finite-rate film, so the choice between these films does not account for the overprediction.
+In these four cases the species-resolved film predicts \num{0.09} to \num{1.34} points more capture than the reduced finite-rate film, so the choice between these films does not account for the overprediction.
 
 \input{tables/intercooled_capture}
 
+% B1b: K4 with the reduced film
+K4 enters with the leanest solvent, at a loading of 0.083, and is compared with the reduced finite-rate film only, because its species-resolved calculation has no accepted solution (\cref{subsec:studies}).
+The reduced film predicts \qty{82.58}{\percent} capture, \num{4.48} points above the gas-side measurement and \num{11.72} points above the liquid-side value, with calculated cooler duties of \num{14.85} and \qty{4.08}{kW} for the upper and lower cooler.
+The predicted rich loading, 0.545 against 0.470 measured, is as far above the measurement as in Case 3A, although the gas-side capture error is the smallest of the intercooled runs.
+
 % B2: exploratory rich-loading set
-The exploratory rich-loading parameter set moves capture and rich loading toward the measurements in every case.
+The exploratory rich-loading parameter set moves capture and rich loading toward the measurements in all four cases of K6, K9 and Case 3A.
 At the common multiplier it lowers capture by \num{2.45} to \num{5.21} points and rich loading by 0.011--0.012, and errors of \num{+6.82} to \num{+14.17} points remain.
 The refitted multiplier raises capture again by \num{0.01} to \num{0.13} points.
 The static pressures added to the fit of the exploratory set at \qtyrange{313}{333}{K} end at loading 0.50, so the predicted rich ends of 0.510--0.530 lie just beyond them.
@@ -146,7 +195,7 @@ In Case 3A the liquid temperature error of the species-resolved film falls from 
 % B3: bottom driving force
 The parameters act through the solvent loading rather than through the driving force at the gas inlet.
 At the fit-A bottom state, the exploratory set raises the liquid \COtwo{} fugacity by \num{2.00} to \qty{3.66}{kPa}, which in K9 and Case 3A would place it above the fugacity of the entering gas.
-In the coupled solution the solvent leaves with less \COtwo{} instead, and at the common multiplier the bottom driving force stays within \qty{0.085}{kPa} of its fit-A value in every case.
+In the coupled solution the solvent leaves with less \COtwo{} instead, and at the common multiplier the bottom driving force stays within \qty{0.085}{kPa} of its fit-A value in all four modeled cases of K6, K9 and Case 3A.
 K9 shows the limiting behavior: its driving force at the gas inlet is \qty{0.43}{kPa} with either set, against an entering gas fugacity of \qty{9.88}{kPa}, so the rich end is nearly pinched.
 The film and the multiplier therefore have little effect on its capture, at most \num{0.26} and \num{0.01} points, whereas the change of parameters lowers it by \num{2.45} points.
 
@@ -197,6 +246,11 @@ With one rate multiplier fitted to independent wetted-wall slopes and no paramet
 Its mean signed error rises from \num{+0.99} to \num{+2.27} points, its Case 6C overprediction grows and its temperature agreement is poorer.
 Without Case 7C the capture difference is \num{0.07} points, and because the two films also differ in rate expressions and \COtwo{} diffusivity, the comparison evaluates complete film models rather than the resolution of species transport alone.
 
+% R14d: capture bias across the three column configurations
+The positive capture bias is larger in the taller columns.
+With fit A and the species-resolved film the mean signed capture error is \num{+2.27} points over the seven one-bed cases, \num{+4.26} points over the four two-bed cases and \num{+13.72} points over K6 at its reported loading, K9 and Case 3A, and the mean rich-loading error goes from $-0.016$ to $+0.035$ and $+0.066$ mol \COtwo{} per mol MEA.
+These sets also differ in lean loading, gas composition and flow ratio, so the trend describes the tested conditions and not the effect of height or cooling alone.
+
 % R14b: limitations
 Several limitations bear on these predictions.
 The fitted multiplier varies with loading, and at \qty{333.15}{K} and loading 0.496 the highest sampled multiplier, 30, still underpredicts the measured slope by \qty{35.4}{\percent}.
@@ -209,7 +263,7 @@ The gas-flow moisture basis changes capture by up to \num{1.83} points, and no f
 The exploratory rich-loading parameter set of \cref{subsec:studies} shows how far the equilibrium limitation can act on the column, and it is not a replacement for fit A.
 With its refitted multiplier it lowers capture in all seven cases, by \num{0.41} to \num{5.10} points, which reduces the Case 6C overprediction from \num{12.47} to \num{7.83} points and increases the Case 7C underprediction from \num{2.74} to \num{7.83} points.
 The mean absolute capture error changes from \num{3.34} to \num{3.49} points and the liquid temperature error from \num{9.20} to \qty{8.89}{K}, so the one-bed cases do not favor either set.
-In the intercooled cases, where the solvent is richer, it reduces the overprediction in every case but leaves at least \num{6.82} points with the species-resolved film (\cref{sec:intercooled-results}).
+In K6, K9 and Case 3A, where the solvent is richer, it reduces the overprediction in all four modeled cases but leaves at least \num{6.82} points with the species-resolved film (\cref{sec:intercooled-results}).
 
 Both sets also have large errors against measurements outside the column.
 For the 17 Raman measurements at loadings of 0.75 and above \cite{wongSituMeasurementPhysical2016}, the mean absolute relative deviation of the ratio of \COtwo{} fugacity to molecular concentration is \qty{74.6}{\percent} with fit A and \qty{57.9}{\percent} with the exploratory set, both below every measurement; the samples contained sodium perchlorate, which the models omit.
@@ -219,5 +273,5 @@ For the ten wetted-wall transfer coefficients of Puxty et al.\ \cite{puxtyCompar
 
 % R16: remaining outlook
 Rich-solvent equilibrium measurements and ionic diffusivities measured in loaded MEA would constrain two inputs that affect the predicted capture.
-Wetted-wall calibrations of the rate multiplier for each eNRTL liquid, with internally consistent parameterizations \cite{Akula2023a,Zhang2011}, would complete the comparison of \cref{sec:enrtl-results}, and a measured effective area would test the Case 7C sensitivity.
+An internally consistent eNRTL parameterization \cite{Akula2023a} in place of the six-parameter eNRTL would remove the Gibbs--Duhem residual from the comparison of \cref{sec:enrtl-results}, and a measured effective area would test the Case 7C sensitivity.
 Tests with diethanolamine (DEA), methyldiethanolamine (MDEA), 2-amino-2-methyl-1-propanol (AMP), piperazine (PZ) and blends would show which component, association and ionic inputs transfer and which require solvent-specific calibration.
