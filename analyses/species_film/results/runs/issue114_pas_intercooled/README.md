@@ -1,6 +1,6 @@
 # PAS on three-bed intercooled NCCC cases
 
-At the common 0.5902× Dugas rate, switching from Fit A to PAS reduced species-film capture by 2.45–5.21 percentage points across the four cases. PAS still overpredicted all four measurements by 6.82–14.17 pp. The reduction brought simulated rich loadings closer to the measured loadings in each case.
+At the common 0.5902× Dugas rate, switching from Fit A to PAS reduced species-film capture by 2.45–5.21 percentage points across the four cases. PAS still overpredicted capture in all four modeled cases (three distinct experimental runs, since both K6 variants compare against the 59.03% measurement) by 6.82–14.17 pp. The reduction brought simulated rich loadings closer to the measured loadings in each case.
 
 | Case | Measured capture (%) | Fit A (%) | PAS (%) | PAS − Fit A (pp) | Measured rich loading | Fit A rich loading | PAS rich loading |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -21,7 +21,7 @@ At the Fit A species-film bottom states, replacing the thermodynamic parameters 
 
 The four cases reuse the exact Slice B case JSON and corresponding transport declaration. The PAS transport files change only the thermodynamic declaration and add its SHA-256. They retain the case hash, feed vector, packing, pressure, cooler fractions and returns, and branch and execution policies. The 0.365 mol CO₂/mol MEA K6-corrected case changes the modeled lean loading and uses the same measurements as K6. K9 assigns IC1 to the upper cooler, and 3A uses full draws with both returns at 40.0 °C. PAS uses the provisional Amine-Thermodynamics #450 parameter and reaction files from Part 2, with common ideal-gas calorics and vapor parameters. [Slice B inputs and experimental sources](../../../../bvp_solution_methods/results/runs/issue19_slice_b_intercooled/README.md) · [PAS declaration](../issue114_pas_nccc_7case/inputs/pas_thermodynamics.json)
 
-All arms use the twelve-state conserved model with three 6 m beds, solved-state liquid density and trapezoidal collocation on 17 clustered nodes per bed, including both states at each cooler elevation. End clustering was 1.0, quadrature used nine points, and the scaled column tolerance was 10⁻⁷ with a 60-iteration limit. Slice B 17-to-33-node changes were at most 0.008 pp in capture. The 17-node 3A liquid and gas RMSEs changed by 0.04 and 0.02 K on that refinement, respectively. Both thermodynamic sets use the same ePC-SAFT free-CO₂ Henry basis for the reduced film. The species film has 96 cells and mobility power zero. New attempts used process isolation with one thread and wall limits of 1,200 s for reduced film and 1,500 s for species film. The pinned ePC-SAFT 0.1.2 wheel uses Engine commit 38fba6d4. [Exact requests and attempts](attempts/)
+All arms use the twelve-state conserved model with three 6 m beds, solved-state liquid density and trapezoidal collocation on 17 clustered nodes per bed, including both states at each cooler elevation. End clustering was 1.0 and the scaled column tolerance was 10⁻⁷ with a 60-iteration limit. Slice B 17-to-33-node changes were at most 0.008 pp in capture. The 17-node 3A liquid and gas RMSEs changed by 0.04 and 0.02 K on that refinement, respectively. For the reduced film, both thermodynamic sets use the same ePC-SAFT free-CO₂ Henry basis and nine-point loading-path quadrature. The species film uses 96 spatial cells with mobility power zero and bypasses that quadrature. New attempts used process isolation with one thread and wall limits of 1,200 s for reduced film and 1,500 s for species film. The pinned ePC-SAFT 0.1.2 wheel uses Engine commit 38fba6d4. [Exact requests and attempts](attempts/)
 
 The Fit A reduced profiles and the K6 Fit A species profile come from Slice B. The other three Fit A species profiles use their matching Slice B reduced seeds. The two PAS species rates share each case's accepted PAS reduced profile. The Fit A/PAS species comparison holds the Dugas multiplier at 0.5902×. The PAS 0.5902×/0.6430× comparison changes just the multiplier. Reduced-to-species comparisons change the film closure as well as resolving the spatial film profile.
 
@@ -35,7 +35,7 @@ New reduced attempts took 120–155 s and new species-film attempts took 131–1
 
 Eight preflight requests stopped before the nonlinear solve. The first four put the density selection in the model section. The next four created the output directory before the column runner could claim it. The replay uses the numerical setting and leaves directory creation to the runner. The eight refused requests and their exact errors are retained. [Preflight records](preflight/)
 
-The comparison uses the accepted Slice B mesh and awaits independent review. PAS was evaluated on that same mesh.
+The comparison uses the accepted Slice B 17-node-per-bed mesh; PAS mesh sensitivity beyond 17 nodes per bed was not measured for these four cases.
 
 ## Replay
 
