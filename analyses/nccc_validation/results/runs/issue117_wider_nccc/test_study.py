@@ -67,11 +67,33 @@ def test_tap_counts_and_positions_agree_with_source_tables():
     )
 
 
-def test_k4_replay_retains_reduced_refinement_when_coarse_species_is_rejected(
-    monkeypatch, tmp_path
+@pytest.mark.parametrize(
+    ("case", "expected"),
+    [
+        (
+            "2D",
+            [
+                ("reduced_65", 65, 1200),
+                ("species_65", 65, 1200),
+                ("reduced_129", 129, 1800),
+            ],
+        ),
+        (
+            "K4",
+            [
+                ("reduced_17", 17, 1200),
+                ("reduced_33", 33, 1800),
+                ("species_17", 17, 1800),
+            ],
+        ),
+    ],
+)
+def test_replay_runs_independent_solve_before_rejected_attempt(
+    monkeypatch, tmp_path, case, expected
 ):
-    work = tmp_path / "attempts/K4"
-    coarse = work / "reduced_17/result/attempt.json"
+    work = tmp_path / "attempts" / case
+    coarse = work / expected[0][0] / "result/attempt.json"
+    rejected = expected[-1][0]
     paths = (tmp_path / "case.json", tmp_path / "transport.json")
     calls = []
 
@@ -79,8 +101,8 @@ def test_k4_replay_retains_reduced_refinement_when_coarse_species_is_rejected(
         assert directory == work
         assert case_paths == paths
         calls.append((label, nodes, wall, seed, species))
-        if species:
-            raise RuntimeError("Retained K4 species rejection")
+        if label == rejected:
+            raise RuntimeError(f"Rejected {label}")
         return directory / label / "result/attempt.json"
 
     monkeypatch.setattr(run, "STUDY", tmp_path)
@@ -88,11 +110,10 @@ def test_k4_replay_retains_reduced_refinement_when_coarse_species_is_rejected(
     monkeypatch.setattr(run, "verify_bracket", lambda *args: paths)
     monkeypatch.setattr(run, "solve", solve)
 
-    with pytest.raises(RuntimeError, match="Retained K4 species rejection"):
-        run.campaign("K4")
+    with pytest.raises(RuntimeError, match=f"Rejected {rejected}"):
+        run.campaign(case)
 
     assert calls == [
-        ("reduced_17", 17, 1200, None, False),
-        ("reduced_33", 33, 1800, coarse, False),
-        ("species_17", 17, 1800, coarse, True),
+        (label, nodes, wall, coarse if index else None, label.startswith("species_"))
+        for index, (label, nodes, wall) in enumerate(expected)
     ]
