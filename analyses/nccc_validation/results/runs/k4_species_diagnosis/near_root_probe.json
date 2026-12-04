@@ -1,0 +1,248 @@
+{
+  "snapshot_column_inf": 3.613615011719795e-07,
+  "nodes": [
+    {
+      "node": 50,
+      "height_m": 18.0,
+      "g_inf": 3.613615011719795e-07,
+      "peak_row": 12,
+      "peak_scale": 1.0,
+      "peak_unscaled": 3.613615011719795e-07,
+      "sigma_max": 149445040.26278278,
+      "sigma_min": 8.315439926325125e-06,
+      "condition_2": 17971994456921.973,
+      "equilibrated_sigma_max": 3.8661821157540075,
+      "equilibrated_sigma_min": 1.1029810571523857e-06,
+      "equilibrated_condition_2": 3505211.708472581,
+      "newton_step_inf": 7.894212551002546e-10,
+      "trials": [
+        {
+          "multiplier": 0.125,
+          "actual_inf": 5.321272152125307e-07,
+          "predicted_inf": 3.171532811650549e-07,
+          "nonlinear_minus_linear_inf": 4.872010704782815e-07,
+          "peak_row": 12,
+          "coordinate_change_inf": 9.86776563238756e-11
+        },
+        {
+          "multiplier": 0.25,
+          "actual_inf": 7.244705295820333e-07,
+          "predicted_inf": 2.6856637440568246e-07,
+          "nonlinear_minus_linear_inf": 4.5590415517635087e-07,
+          "peak_row": 12,
+          "coordinate_change_inf": 1.973553126477512e-10
+        },
+        {
+          "multiplier": 0.5,
+          "actual_inf": 2.8569950142769167e-07,
+          "predicted_inf": 1.8982680824773603e-07,
+          "nonlinear_minus_linear_inf": 2.6638503353443377e-07,
+          "peak_row": 144,
+          "coordinate_change_inf": 3.9471062876494933e-10
+        },
+        {
+          "multiplier": 1.0,
+          "actual_inf": 9.448149600160209e-07,
+          "predicted_inf": 6.195685895928566e-09,
+          "nonlinear_minus_linear_inf": 9.510106459119494e-07,
+          "peak_row": 12,
+          "coordinate_change_inf": 7.894212540604517e-10
+        },
+        {
+          "multiplier": 2.0,
+          "actual_inf": 3.8239957099637636e-07,
+          "predicted_inf": 3.6920032676706924e-07,
+          "nonlinear_minus_linear_inf": 5.395488513237514e-07,
+          "peak_row": 133,
+          "coordinate_change_inf": 1.5788425115903504e-09
+        },
+        {
+          "multiplier": 4.0,
+          "actual_inf": 1.7815810934796976e-06,
+          "predicted_inf": 1.0747822966023002e-06,
+          "nonlinear_minus_linear_inf": 7.835260042108459e-07,
+          "peak_row": 12,
+          "coordinate_change_inf": 3.157685019711254e-09
+        },
+        {
+          "multiplier": 16.0,
+          "actual_inf": 5.345433121039485e-06,
+          "predicted_inf": 5.43302287335574e-06,
+          "nonlinear_minus_linear_inf": 4.4724005510244944e-07,
+          "peak_row": 12,
+          "coordinate_change_inf": 1.2630740082314462e-08
+        },
+        {
+          "multiplier": 64.0,
+          "actual_inf": 2.332111228792879e-05,
+          "predicted_inf": 2.2756238169005944e-05,
+          "nonlinear_minus_linear_inf": 5.648741189228473e-07,
+          "peak_row": 12,
+          "coordinate_change_inf": 5.05229603257884e-08
+        }
+      ]
+    },
+    {
+      "node": 0,
+      "height_m": 0.0,
+      "g_inf": 9.439423265721708e-10,
+      "peak_row": 16,
+      "peak_scale": 1.0,
+      "peak_unscaled": 9.439423265721708e-10,
+      "sigma_max": 9929501.716699043,
+      "sigma_min": 0.0011892047870251429,
+      "condition_2": 8349698744.097898,
+      "equilibrated_sigma_max": 5.096780755210425,
+      "equilibrated_sigma_min": 3.1829321756729092e-06,
+      "equilibrated_condition_2": 1601284.7506349725,
+      "newton_step_inf": 1.0012433645894586e-12,
+      "trials": [
+        {
+          "multiplier": 0.125,
+          "actual_inf": 9.179614967693437e-10,
+          "predicted_inf": 8.25947560752362e-10,
+          "nonlinear_minus_linear_inf": 4.631157139556495e-10,
+          "peak_row": 16,
+          "coordinate_change_inf": 1.251550946212987e-13
+        },
+        {
+          "multiplier": 0.25,
+          "actual_inf": 3.4817555653005886e-10,
+          "predicted_inf": 7.079611708370673e-10,
+          "nonlinear_minus_linear_inf": 6.090826174767748e-10,
+          "peak_row": 258,
+          "coordinate_change_inf": 2.503101892425974e-13
+        },
+        {
+          "multiplier": 0.5,
+          "actual_inf": 1.3190677841280173e-09,
+          "predicted_inf": 4.719684301482788e-10,
+          "nonlinear_minus_linear_inf": 8.470993539797385e-10,
+          "peak_row": 16,
+          "coordinate_change_inf": 5.006221132086708e-13
+        },
+        {
+          "multiplier": 1.0,
+          "actual_inf": 7.006571807599424e-10,
+          "predicted_inf": 2.0249744039686176e-14,
+          "nonlinear_minus_linear_inf": 7.006535942670037e-10,
+          "peak_row": 16,
+          "coordinate_change_inf": 1.0012442264173416e-12
+        },
+        {
+          "multiplier": 2.0,
+          "actual_inf": 1.487512161857608e-09,
+          "predicted_inf": 9.43943166254512e-10,
+          "nonlinear_minus_linear_inf": 6.102375586269082e-10,
+          "peak_row": 16,
+          "coordinate_change_inf": 2.002486718111207e-12
+        },
+        {
+          "multiplier": 4.0,
+          "actual_inf": 3.0840421693724937e-09,
+          "predicted_inf": 2.8318268361739366e-09,
+          "nonlinear_minus_linear_inf": 6.032313084740266e-10,
+          "peak_row": 16,
+          "coordinate_change_inf": 4.004973436222414e-12
+        },
+        {
+          "multiplier": 16.0,
+          "actual_inf": 1.4611134266759448e-08,
+          "predicted_inf": 1.4159141202655354e-08,
+          "nonlinear_minus_linear_inf": 5.92015454973399e-10,
+          "peak_row": 16,
+          "coordinate_change_inf": 1.6019893744889657e-11
+        },
+        {
+          "multiplier": 64.0,
+          "actual_inf": 6.026601188716727e-08,
+          "predicted_inf": 5.9468368641380486e-08,
+          "nonlinear_minus_linear_inf": 8.219655193509901e-10,
+          "peak_row": 16,
+          "coordinate_change_inf": 6.407957497955863e-11
+        }
+      ]
+    },
+    {
+      "node": 33,
+      "height_m": 12.0,
+      "g_inf": 2.1367348774682625e-09,
+      "peak_row": 17,
+      "peak_scale": 1.0,
+      "peak_unscaled": -2.1367348774682625e-09,
+      "sigma_max": 29682349.450152658,
+      "sigma_min": 0.0007139244768314904,
+      "condition_2": 41576315721.63993,
+      "equilibrated_sigma_max": 5.156852422974045,
+      "equilibrated_sigma_min": 2.743213099868262e-06,
+      "equilibrated_condition_2": 1879858.4853731173,
+      "newton_step_inf": 1.029700074765288e-12,
+      "trials": [
+        {
+          "multiplier": 0.125,
+          "actual_inf": 1.3886480601260555e-09,
+          "predicted_inf": 1.8700945839085056e-09,
+          "nonlinear_minus_linear_inf": 2.280001539286873e-09,
+          "peak_row": 49,
+          "coordinate_change_inf": 1.287303597052869e-13
+        },
+        {
+          "multiplier": 0.25,
+          "actual_inf": 8.250538763892044e-10,
+          "predicted_inf": 1.6021634269689329e-09,
+          "nonlinear_minus_linear_inf": 2.139397359692329e-09,
+          "peak_row": 237,
+          "coordinate_change_inf": 2.5740520825934254e-13
+        },
+        {
+          "multiplier": 0.5,
+          "actual_inf": 1.5776137123629635e-09,
+          "predicted_inf": 1.0678798399249044e-09,
+          "nonlinear_minus_linear_inf": 2.645493552287868e-09,
+          "peak_row": 17,
+          "coordinate_change_inf": 5.148659276699163e-13
+        },
+        {
+          "multiplier": 1.0,
+          "actual_inf": 2.3928725429620494e-09,
+          "predicted_inf": 2.206444803675009e-12,
+          "nonlinear_minus_linear_inf": 2.3929746740731657e-09,
+          "peak_row": 17,
+          "coordinate_change_inf": 1.0296763441886014e-12
+        },
+        {
+          "multiplier": 2.0,
+          "actual_inf": 3.887909578870122e-09,
+          "predicted_inf": 2.136319522496801e-09,
+          "nonlinear_minus_linear_inf": 2.145425187694356e-09,
+          "peak_row": 12,
+          "coordinate_change_inf": 2.059408199528434e-12
+        },
+        {
+          "multiplier": 4.0,
+          "actual_inf": 7.904698129121345e-09,
+          "predicted_inf": 6.4090399151568894e-09,
+          "nonlinear_minus_linear_inf": 2.6696988472296795e-09,
+          "peak_row": 12,
+          "coordinate_change_inf": 4.118816399056868e-12
+        },
+        {
+          "multiplier": 16.0,
+          "actual_inf": 3.3701618738444644e-08,
+          "predicted_inf": 3.205080598545394e-08,
+          "nonlinear_minus_linear_inf": 3.403526871386762e-09,
+          "peak_row": 17,
+          "coordinate_change_inf": 1.6475210085076242e-11
+        },
+        {
+          "multiplier": 64.0,
+          "actual_inf": 1.3669027381599845e-07,
+          "predicted_inf": 1.3461523992424213e-07,
+          "nonlinear_minus_linear_inf": 3.5354031990160598e-09,
+          "peak_row": 17,
+          "coordinate_change_inf": 6.590078482915374e-11
+        }
+      ]
+    }
+  ]
+}
