@@ -1,0 +1,8 @@
+2,984 Dugas solves and 32 MA57 column solves passed. All 16 #115 seed identities and 590 primary bulk-state domain checks are accounted for.
+Both NCCC case subsets, 14 Gondal-off pairs, four 3C mesh checks and 14 paired solver comparisons are complete.
+column_residual               2.051355e-08
+omitted_balance               4.344316e-10
+charge                        1.496576e-13
+zero_current                  1.514411e-16
+element_defect                3.702294e-10
+actual_face_element_defect    1.879578e-09

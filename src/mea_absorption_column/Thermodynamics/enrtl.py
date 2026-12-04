@@ -150,6 +150,20 @@ class EnrtlFilmPhase:
     def property_callback(self, points):
         return self.point.map(points)
 
+    def bulk(self, temperature, pressure, feed):
+        """Equilibrated six-species film bulk on the aqueous activity reference."""
+        from .film_phase import FilmBulk
+
+        evaluator = self.liquid.evaluator
+        state = evaluator.solve(temperature, self.liquid._wheel_feed(feed))
+        amounts = np.array([state.true_amounts[name] for name in SPECIES])
+        x = amounts / amounts.sum()
+        point = [temperature, pressure, *x]
+        *log_a, rho = self.point(point).full().ravel()
+        return FilmBulk(np.log(x[self.solutes] / x[self.water]), x * rho,
+                        np.array(log_a), evaluator.equilibrium_constants(temperature),
+                        np.zeros(len(self.stoichiometry)), float(self.surface_fugacity(point)))
+
 
 class EnrtlColumnPhase:
     """Six true species with apparent feed, VLE loading calorics and correlation volume."""
