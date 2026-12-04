@@ -27,7 +27,10 @@ def physical_input_fingerprint(parameters, *, data_type, vapor_composition_mode,
 
 
 def _table_bed_counts(row):
-    return int(row.iloc[8]), int(row.get("Intercoolers", 0))
+    counts = float(row.iloc[8]), float(row.get("Intercoolers", 0))
+    if not all(count.is_integer() for count in counts):
+        raise ValueError("Bed and intercooler counts must be finite integers")
+    return tuple(map(int, counts))
 
 
 def convert_data(

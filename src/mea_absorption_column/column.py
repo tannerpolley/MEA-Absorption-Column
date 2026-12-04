@@ -44,7 +44,7 @@ def _physical_payload(config: ColumnConfig) -> Mapping[str, Any] | None:
     if path is None or Path(path).suffix.lower() != ".json":
         return None
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    if not isinstance(payload, Mapping) or not isinstance(payload.get("physical_inputs"), Mapping):
+    if not isinstance(payload, Mapping) or "physical_inputs" not in payload:
         return None
     return payload
 
@@ -187,10 +187,9 @@ def _case_frame(config: ColumnConfig) -> tuple[pd.DataFrame, str]:
             payload = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(payload, Mapping) and isinstance(payload.get("model_input_row"), Mapping):
                 row = dict(payload["model_input_row"])
-                frame = pd.DataFrame(
-                    [row],
-                    index=[payload.get("physical_inputs", {}).get("case_id", config.case.case_id)],
-                )
+                physical = payload.get("physical_inputs")
+                case_id = physical.get("case_id", config.case.case_id) if isinstance(physical, Mapping) else config.case.case_id
+                frame = pd.DataFrame([row], index=[case_id])
                 if len(frame) == 1 and config.case.case_id not in frame.index:
                     frame.index = [config.case.case_id]
             elif isinstance(payload, Mapping) and isinstance(payload.get("values"), Mapping):
@@ -306,6 +305,7 @@ def _resolved_inputs(config: ColumnConfig, frame: pd.DataFrame) -> dict[str, Any
 
 
 def _direct_physical_inputs(payload: Mapping[str, Any], config: ColumnConfig):
+    beds, intercoolers = _physical_bed_counts(payload)
     values = payload["physical_inputs"]
     solvent = config.solvent
     liquid = np.asarray(values.get("liquid_feed_mol_s"), dtype=float)
@@ -317,7 +317,6 @@ def _direct_physical_inputs(payload: Mapping[str, Any], config: ColumnConfig):
             raise SolventRefusal("Case feed IDs disagree with declared analytical feeds")
         liquid = liquid[[liquid_ids.index(s) for s in solvent.feeds]]
         vapor = vapor[[vapor_ids.index(s) for s in solvent.gas]]
-    beds, intercoolers = _physical_bed_counts(payload)
     if liquid.shape != (len(solvent.feeds) if solvent else 3,) or vapor.shape != (len(solvent.gas) if solvent else 4,):
         raise ConfigurationError("physical_inputs must provide three liquid and four vapor molar feeds")
     lp = [solvent.feeds.index(s) for s in (solvent.roles["co2"], *solvent.roles["amines"], solvent.roles["water"])] if solvent else [0, 1, 2]
@@ -490,10 +489,11 @@ def _checkout_path(value, root):
     if root is None or not isinstance(value, str):
         return value
     recorded = Path(value)
-    path = Path(os.path.normpath(root / recorded))
-    if path.is_relative_to(root):
-        return path.relative_to(root).as_posix()
-    return value if recorded.is_absolute() else str(path)
+    path = root / recorded
+    if (".." in recorded.parts or not path.is_relative_to(root)
+            or (root.exists() and path.exists() and not path.resolve().is_relative_to(root.resolve()))):
+        return str(path)
+    return path.relative_to(root).as_posix()
 
 
 def _checkout_hashes(hashes, root):
@@ -600,7 +600,13 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
                 or _cooler_identity(old_inputs) != _cooler_identity(resolved_inputs)
                 or _dependency_identity(old_dependencies, old_root)
                 != _dependency_identity(selected_dependencies, selected_root)
-                or any(old_inputs[k] != _safe(resolved_inputs[k]) for k in ("case_id", "parameters", "raw_input", "conserved_policy"))):
+                or _checkout_hashes(old_inputs.get("solvent_identity"), old_root)
+                != _checkout_hashes(resolved_inputs.get("solvent_identity"), selected_root)
+                or (old_inputs.get("metadata") or {}).get("physical_input_basis")
+                != (resolved_inputs.get("metadata") or {}).get("physical_input_basis")
+                or any(old_inputs.get(k) != _safe(resolved_inputs.get(k)) for k in (
+                    "case_id", "parameters", "raw_input", "conserved_policy", "physical_input_sha256", "feed_ids",
+                ))):
             raise ConfigurationError("Species film seed must be a matched, accepted reduced-film profile")
         old_grid = np.asarray(reference["native_profile"]["grid"])
         reduced = np.asarray(reference["native_profile"]["state_matrix"])

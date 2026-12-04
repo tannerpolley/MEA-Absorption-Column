@@ -72,15 +72,16 @@ class SolventInputs:
                 raise SolventRefusal('Transport belongs to another thermodynamic input')
             self.paths = {}
             self.mathematical = self.thermo.get('equations') == 'neutral_two_amine_column'
+            self.case_path = self.verify(self.transport['case'])
+            self.case = read_json(self.case_path)
+            packing = _object(self.case['physical_inputs'], 'physical_inputs')['packing']
+            if not isinstance(packing, list) or len(packing) != 7:
+                raise SolventRefusal('physical_inputs.packing must contain seven packing values')
             if self.mathematical:
-                self.case_path = self.verify(self.transport['case'])
-                self.case = read_json(self.case_path)
                 self.validate_mathematical()
                 return
             for key in ('parameters', 'reactions', 'calorics', 'gas_parameters'):
                 self.paths[key] = self.verify(self.thermo[key])
-            self.case_path = self.verify(self.transport['case'])
-            self.case = read_json(self.case_path)
             self.mapping, self.reactions = (read_json(self.paths[k]) for k in ('parameters', 'reactions'))
             self.roles = self.thermo['roles']
             self.species = self.thermo['species_order']
@@ -91,7 +92,7 @@ class SolventInputs:
                 raise SolventRefusal('Duplicate analytical-component IDs')
             self.components = dict(zip(self.thermo['components']['order'], self.thermo['components']['rows'], strict=True))
             self.validate()
-        except (KeyError, TypeError, ValueError, OSError, OverflowError) as error:
+        except (KeyError, TypeError, ValueError, IndexError, OSError, OverflowError) as error:
             raise SolventRefusal(f'Solvent declarations: {error}') from error
 
     def verify(self, record):

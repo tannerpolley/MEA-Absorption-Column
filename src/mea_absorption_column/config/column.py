@@ -469,6 +469,8 @@ def _case(request: Mapping[str, Any]) -> CaseRequest:
 
 def _physical_bed_counts(payload):
     physical = payload["physical_inputs"]
+    if not isinstance(physical, Mapping):
+        raise ConfigurationError("physical_inputs must be a mapping")
     row = payload.get("model_input_row") or {}
     if not isinstance(row, Mapping):
         raise ConfigurationError("model_input_row must be a mapping")
@@ -502,7 +504,7 @@ def _check_seven_state_case(config):
             beds, intercoolers = _table_bed_counts(frame.iloc[0])
     except ConfigurationError:
         raise
-    except (ValueError, TypeError, IndexError, OSError) as error:
+    except (ValueError, TypeError, IndexError, OverflowError, OSError) as error:
         raise ConfigurationError(f"Cannot read seven-state case bed counts: {error}") from error
     if thermo_model == "epcsaft_reactive_nine":
         set_seven_state_thermal_default(settings, settings.get("energy_model"))

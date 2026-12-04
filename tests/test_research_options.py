@@ -29,6 +29,44 @@ def test_resolve_preserves_choices_and_input():
             research.resolve_config(original | patch)
 
 
+_NCCC_3A = {"nccc_dataset": "2017", "nccc_case_ids": ["3A"], "c_case_limit": 0, "srp_case_limit": 0}
+
+
+@pytest.mark.parametrize("model, film, solver, settings, message", [
+    ("enrtl_local6", "enhancement_factor", {}, {}, "eNRTL requires the unstaged"),
+    ("enrtl_zhang2011", "enhancement_factor", {}, {"staged_beds": "auto"}, "eNRTL requires the unstaged"),
+    ("epcsaft_reactive_nine", "enhancement_factor", {"jacobian_mode": "native"}, {}, "Native Jacobian"),
+    ("ideal_henry", "reactive_film_linearization", {
+        "reactive_film_linearization": [[0., 1.], [1., 1.], [1., 1.]],
+    }, {}, "reactive_film_linearization requires unstaged"),
+    *[("epcsaft_reactive_nine", "enhancement_factor", {
+        "intercooler_model": "pumparound_temperature_approach", "thermal_state_mode": "enthalpy",
+    }, options, "requires explicit thermal_state_mode") for options in ({}, {"staged_beds": True})],
+])
+def test_flat_seven_state_refuses_incompatible_staging(model, film, solver, settings, message):
+    request = selection() | {"thermo_model": model, "film_model": film,
+                             "solver_settings": solver, "settings": settings, "cases": _NCCC_3A}
+    with pytest.raises(research._column_api().ConfigurationError, match=message):
+        research.resolve_config(request)
+    research.resolve_config(request | {"cases": _NCCC_3A | {"nccc_case_ids": ["3C"]}})
+
+
+def test_flat_seven_state_pumparound_uses_runtime_thermal_default():
+    solver = {"intercooler_model": "pumparound_temperature_approach"}
+    request = selection() | {"cases": _NCCC_3A, "solver_settings": solver}
+    assert "thermal_state_mode" not in research.resolve_config(request)["solver_settings"]
+    with pytest.raises(research._column_api().ConfigurationError, match="requires explicit thermal_state_mode"):
+        research.resolve_config(request | {"thermo_model": "ideal_henry"})
+
+
+def test_flat_seven_state_staging_respects_case_limits():
+    request = selection() | {"thermo_model": "enrtl_local6",
+                             "cases": _NCCC_3A | {"nccc_case_limit": 0, "c_case_limit": 1}}
+    research.resolve_config(request)
+    with pytest.raises(research._column_api().ConfigurationError, match=r"Unknown NCCC_2017_cases case id"):
+        research.resolve_config(request | {"cases": _NCCC_3A | {"nccc_case_limit": 1}})
+
+
 def test_preview_does_not_execute(tmp_path, monkeypatch, capsys):
     path = tmp_path / "config.toml"
     path.write_text('\n'.join(f'{key} = "{value}"' for key, value in selection().items()))

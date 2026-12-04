@@ -1,6 +1,6 @@
 """Explicit research selections; preview by default, execute only with --run.
 
-Run this file directly for a preview without importing the package runtime.
+Run this file directly to preview a selection without solving a column.
 Solver settings remain the runner's extensible numerical option mapping.
 """
 from __future__ import annotations
@@ -58,8 +58,9 @@ LIMITATION = (
 
 
 def _resolve_legacy_config(config):
-    """Validate and copy a mapping without importing or evaluating any models."""
-    ConfigurationError = _column_api().ConfigurationError
+    """Validate and copy a mapping without evaluating a column model."""
+    column = _column_api()
+    ConfigurationError = column.ConfigurationError
     if not isinstance(config, dict):
         raise ConfigurationError("Configuration must be a mapping")
     unknown = set(config) - set(OPTIONS) - {"cases", "settings", "solver_settings", "output_dir", "problem_factory"}
@@ -90,15 +91,11 @@ def _resolve_legacy_config(config):
             raise ConfigurationError(f"Unknown {table} keys: {sorted(set(value) - keys)}")
     solver = resolved["solver_settings"]
     if not conserved:
-        _column_api().check_enrtl_options(resolved["thermo_model"], resolved["method"], solver,
-                                         film=resolved["film_model"])
-        if resolved["settings"].get("staged_beds") is True:
-            if resolved["thermo_model"] in _column_api().ENRTL_PRESETS or resolved["film_model"] == "reactive_film_linearization":
-                raise ConfigurationError("eNRTL and frozen film linearization require unstaged seven-state beds")
-            if solver.get("jacobian_mode") == "native":
-                raise ConfigurationError("native seven-state Jacobian requires unstaged scipy-bvp")
+        thermo_model, method, film = (resolved[name] for name in ("thermo_model", "method", "film_model"))
+        enrtl = thermo_model in column.ENRTL_PRESETS
+        column.check_enrtl_options(thermo_model, method, solver, film=film)
         ignored = set(solver) & {"energy_model", "pressure_model", "liquid_density_source", "density_source"}
-        if ignored and resolved["thermo_model"] not in _column_api().ENRTL_PRESETS:
+        if ignored and not enrtl:
             raise ConfigurationError(f"Seven-state solver does not consume these model choices: {sorted(ignored)}. Use a compatible column preset.")
         if solver.get("enhancement_type", "explicit") not in {"explicit", "implicit"}:
             raise ConfigurationError("enhancement_type must be explicit or implicit")
@@ -113,6 +110,36 @@ def _resolve_legacy_config(config):
             raise ConfigurationError(f"{name} must be a nonnegative integer")
         if name.endswith("_ids") and (not isinstance(value, (list, tuple)) or not value or any(not isinstance(item, str) for item in value)):
             raise ConfigurationError(f"{name} must be a nonempty list of case IDs")
+    if not conserved:
+        staged_beds = resolved["settings"].get("staged_beds", "auto")
+        intercooler = solver.get("intercooler_model")
+        staging = {"intercooler_model": intercooler, "staged_beds": staged_beds}
+        column.check_seven_state_staging(method, thermo_model, solver, 1, 0, **staging)
+        enthalpy_pumparound = (intercooler == "pumparound_temperature_approach"
+                               and solver.get("thermal_state_mode") != "temperature")
+        needs_case_counts = enthalpy_pumparound or (staged_beds == "auto" and (
+            enrtl or solver.get("jacobian_mode") == "native" or film == "reactive_film_linearization"
+        ))
+        if method == "scipy-bvp" and staged_beds and needs_case_counts:
+            from mea_absorption_column.benchmark import BenchmarkSettings, _selected_case_groups
+            from mea_absorption_column.misc.Convert_Data import _table_bed_counts
+
+            staging_solver = dict(solver)
+            energy_model = solver.get("energy_model") if enrtl else None
+            if thermo_model == "epcsaft_reactive_nine" and enthalpy_pumparound and "thermal_state_mode" not in solver:
+                from mea_absorption_column.Thermodynamics.reactive_bundle import FIT_A, reactive_property_sources
+
+                energy_model = reactive_property_sources(solver.get("reactive_dataset", FIT_A), solver)["energy_model"]
+            column.set_seven_state_thermal_default(staging_solver, energy_model)
+            try:
+                for _, frame in _selected_case_groups(BenchmarkSettings(**resolved["cases"])):
+                    for _, row in frame.iterrows():
+                        beds, intercoolers = _table_bed_counts(row)
+                        column.check_seven_state_staging(method, thermo_model, staging_solver, beds, intercoolers, **staging)
+            except ConfigurationError:
+                raise
+            except (ValueError, TypeError, IndexError, OverflowError, OSError) as error:
+                raise ConfigurationError(f"Cannot check seven-state staging: {error}") from error
     if "output_dir" in resolved:
         if not isinstance(resolved["output_dir"], str) or not resolved["output_dir"].strip():
             raise ConfigurationError("output_dir must be a nonempty path string")

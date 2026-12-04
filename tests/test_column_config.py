@@ -1034,6 +1034,28 @@ def test_seven_state_auto_staging_accepts_temperature_pumparound(thermal_setting
     assert config.numerics.as_dict()["solver_settings"].get("thermal_state_mode") == thermal_settings.get("thermal_state_mode")
 
 
+@pytest.mark.parametrize("suffix, message", [
+    ("json", "physical_inputs must be a mapping"),
+    ("csv", "Cannot read seven-state case bed counts"),
+])
+def test_seven_state_refuses_malformed_bed_counts(tmp_path, suffix, message):
+    payload = json.loads(Path("analyses/bvp_solution_methods/input/case_3c.json").read_text())
+    case = tmp_path / f"case.{suffix}"
+    if suffix == "json":
+        payload["physical_inputs"] = []
+        case.write_text(json.dumps(payload))
+    else:
+        row = payload["model_input_row"] | {"Beds": float("inf")}
+        case.write_text(",".join(("case_id", *row)) + "\n3C," + ",".join(map(str, row.values())) + "\n")
+    with pytest.raises(ConfigurationError, match=message):
+        resolve_column_config({
+            "preset": "seven_state_legacy",
+            "case": {"physical_input_file": str(case), "id": "3C"},
+            "model": {"thermo_model": "enrtl_local6"},
+            "numerics": {"method": "scipy-bvp"},
+        })
+
+
 def _cooled_request(tmp_path, physical=None, row=None, **request):
     payload = json.loads(Path("analyses/bvp_solution_methods/input/case_3c.json").read_text())
     payload["model_input_row"].update(Beds=3, Intercoolers=2)
@@ -1124,7 +1146,10 @@ def test_species_seed_checks_cooler_override_on_identical_grid(tmp_path):
         column_runner._build_conserved_assembly(config, inputs)
 
 
-@pytest.mark.parametrize("defect", [None, "hash", "relative_path", "mixed_roots"])
+@pytest.mark.parametrize("defect", [
+    None, "hash", "relative_path", "mixed_roots", "physical_input_sha256",
+    "solvent_identity", "feed_ids", "physical_input_basis", "symlink", "symlink_traversal",
+])
 def test_species_seed_checkout_identity(tmp_path, defect):
     request_path = (
         Path("analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs")
@@ -1135,6 +1160,7 @@ def test_species_seed_checkout_identity(tmp_path, defect):
     source = Path(config.initialization.as_dict()["values"]["retained_profile"])
     retained = json.loads(source.read_text())
     old_root = tmp_path / "previous_checkout"
+    original_root = Path(retained["source_identity"]["repository_root"])
     retained["source_identity"]["repository_root"] = str(old_root)
     dependencies = config.as_dict()["dependencies"]
 
@@ -1155,6 +1181,37 @@ def test_species_seed_checkout_identity(tmp_path, defect):
         dependencies["input_hashes"][str(tmp_path / "another_checkout" / Path(path).relative_to(old_root))] = (
             dependencies["input_hashes"].pop(path)
         )
+    elif defect in ("symlink", "symlink_traversal"):
+        relative = Path(path).relative_to(old_root)
+        outside = tmp_path / "outside"
+        external_file = outside / relative
+        external_file.parent.mkdir(parents=True)
+        external_file.touch()
+        if defect == "symlink":
+            link = old_root / relative.parts[0]
+            link.parent.mkdir()
+            link.symlink_to(outside / relative.parts[0], target_is_directory=True)
+            escaped = Path(path)
+        else:
+            old_root.mkdir()
+            (outside / "nested").mkdir()
+            (old_root / "proxy").symlink_to(outside / "nested", target_is_directory=True)
+            escaped = old_root / "proxy" / ".." / relative
+            dependencies["input_hashes"][str(escaped)] = dependencies["input_hashes"].pop(path)
+        assert escaped.resolve(strict=True) == external_file
+    inputs = retained["resolved_inputs"]
+    inputs["solvent_identity"] = {
+        str(old_root / Path(path).relative_to(original_root)) if Path(path).is_relative_to(original_root) else path:
+        digest for path, digest in inputs["solvent_identity"].items()
+    }
+    if defect == "physical_input_sha256":
+        inputs[defect] = "0" * 64
+    elif defect == "solvent_identity":
+        inputs[defect][next(iter(inputs[defect]))] = "0" * 64
+    elif defect == "feed_ids":
+        inputs[defect]["liquid"].reverse()
+    elif defect == "physical_input_basis":
+        inputs["metadata"][defect] = "different_basis"
     retained["config"]["dependencies"] = dependencies
     seed = tmp_path / "seed.json"
     seed.write_text(json.dumps(retained))

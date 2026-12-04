@@ -181,7 +181,7 @@ def _nccc_case_source(nccc_dataset: str) -> str:
     }[nccc_dataset]
 
 
-def run_benchmark(settings: BenchmarkSettings = BenchmarkSettings()) -> pd.DataFrame:
+def _selected_case_groups(settings: BenchmarkSettings):
     c_cases, nccc_cases, srp_cases = load_case_data(settings.c_case_dataset, settings.nccc_dataset)
     case_groups = []
     if settings.c_case_limit != 0:
@@ -198,9 +198,12 @@ def run_benchmark(settings: BenchmarkSettings = BenchmarkSettings()) -> pd.DataF
         srp_subset = srp_cases.iloc[: settings.srp_case_limit] if settings.srp_case_limit is not None else srp_cases
         srp_subset = _filter_case_ids(srp_subset, settings.srp_case_ids, "SRP_method_cases")
         case_groups.append(("SRP_method_cases", srp_subset))
+    return case_groups
 
+
+def run_benchmark(settings: BenchmarkSettings = BenchmarkSettings()) -> pd.DataFrame:
     rows = []
-    for case_source, df in case_groups:
+    for case_source, df in _selected_case_groups(settings):
         for run in range(len(df)):
             for method in settings.methods:
                 for thermo_model in settings.thermo_models:

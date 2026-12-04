@@ -30,6 +30,9 @@ def request(model, **solver):
 def test_selectable_presets_and_twelve_state_refusal(model):
     assert resolve_column_config(request(model, **CORRELATION_SOURCES, water_vaporization_enthalpy=43990.)).model.thermo_model == model
     legacy = dict(formulation='seven_state', film_model='enhancement_factor', thermo_model=model, method='scipy-bvp')
+    with pytest.raises(ValueError, match='eNRTL requires the unstaged seven-state column'):
+        resolve_config(legacy)
+    legacy['cases'] = dict(c_case_limit=0, nccc_dataset='2017', nccc_case_ids=['3C'])
     assert resolve_config(legacy)['thermo_model'] == model
     with pytest.raises(ValueError, match='seven-state'):
         resolve_column_config(request(model) | {'preset':'twelve_state_conserved'})
