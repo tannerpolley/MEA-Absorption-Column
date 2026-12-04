@@ -49,8 +49,9 @@ When running from a Git worktree with the shared Codex venv, set the source path
 export PYTHONPATH="src"
 ```
 
-The archival Issue 36, 41 and 42 provenance checks require the external source PDFs
-and handoff archives. The checkout check validates the retained repository artifacts.
+The checkout check verifies the generating revisions and output hashes for
+Issues 30, 36, 41 and 42. Full archival replay uses the recorded source revisions,
+source PDFs and handoff archives.
 
 ## Script Inventory
 

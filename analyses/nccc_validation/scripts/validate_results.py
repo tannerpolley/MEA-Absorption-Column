@@ -50,7 +50,14 @@ from resolve_issue36_film_input_release import (
     validate_release_guard as validate_issue36_release_guard,
     validate_work_package_a as validate_issue36_work_package_a,
 )
-from resolve_issue30_film_validation_gate import validate_outputs as validate_issue30_outputs
+from resolve_issue30_film_validation_gate import (
+    INPUT as ISSUE30_INPUT,
+    REPORT as ISSUE30_REPORT,
+    SUMMARY as ISSUE30_SUMMARY,
+    TABLE as ISSUE30_TABLE,
+    check_no_unauthorized_issue30_outputs,
+    validate_outputs as validate_issue30_outputs,
+)
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -148,7 +155,6 @@ def main() -> int:
     checks = [
         _check_issue17_enhancement_comparison,
         _check_issue40_apparent_true_species,
-        validate_issue30_outputs,
         _check_required_files,
         _check_c_case_benchmark,
         _check_full_species_ionic_sweep,
@@ -161,13 +167,40 @@ def main() -> int:
         _check_latex_paths,
         _check_old_docs_benchmark_removed,
     ]
-    if not args.checkout_only:
+    if args.checkout_only:
+        checks.append(_check_archived_source_and_outputs)
+    else:
         checks.extend((_check_issue41_reversible_kinetics, _check_issue42_film_transport,
-                       _check_issue36_film_input_release))
+                       _check_issue36_film_input_release, validate_issue30_outputs))
     for check in checks:
         check()
     print("NCCC validation analysis artifacts are internally consistent.")
     return 0
+
+
+def _check_archived_source_and_outputs() -> None:
+    # The source inputs for Issues 36 and 42 were repinned for Issue 78.
+    # Check the exact Git blobs that generated each retained result, plus
+    # every output hash, without replaying the external source bundles.
+    for source, summary_path, generator, outputs in (
+        (ISSUE30_INPUT, ISSUE30_SUMMARY, "resolve_issue30_film_validation_gate.py",
+         {"table": ISSUE30_TABLE, "report": ISSUE30_REPORT}),
+        (ISSUE36_INPUT, ISSUE36_SUMMARY, "resolve_issue36_film_input_release.py",
+         {"table": ISSUE36_TABLE, "report": ISSUE36_REPORT}),
+        (ISSUE41_INPUT, ISSUE41_SUMMARY, "resolve_issue41_reversible_kinetics.py",
+         ISSUE41_TABLES | {"report": ISSUE41_REPORT}),
+        (ISSUE42_INPUT, ISSUE42_SUMMARY, "resolve_issue42_film_transport.py",
+         ISSUE42_TABLES | {"report": ISSUE42_REPORT}),
+    ):
+        summary = json.loads(summary_path.read_bytes())
+        revision = summary["source_revision"]
+        subprocess.run(["git", "merge-base", "--is-ancestor", revision, "HEAD"], cwd=ROOT, check=True)
+        for key, path in (("input", source), ("generator", ANALYSIS/"scripts"/generator)):
+            if issue36_git_blob_sha256(revision, path.relative_to(ROOT).as_posix()) != summary[f"{key}_sha256"]:
+                raise AssertionError(f"Retained source identity differs for {path}")
+        if {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in outputs.items()} != summary["output_sha256"]:
+            raise AssertionError(f"Retained outputs differ from {summary_path}")
+    check_no_unauthorized_issue30_outputs()
 
 
 def _check_issue17_enhancement_comparison() -> None:
