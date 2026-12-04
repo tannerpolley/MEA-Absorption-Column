@@ -45,12 +45,13 @@ def gas_balance(row, pressure, flux):
 
 def dugas_group(cases, rows, cells, log, multiplier=1., ionic_factor=1., *,
                 equilibrium=False, refine_pressure=False, include_outlets=True, finite_rate_sources=False,
-                ionic_variant="md", mesh_multiplier=None):
+                ionic_variant="md", mesh_multiplier=None, gondal_enabled=True):
     first = rows[0]
     pressure = ATM_PA + first["pressure_psig"] * 6894.757293168
     kg = first["kg"]
     case = cases.case(first["T_C"] + 273.15, pressure, first["loading"], first["mea_molal"],
-                      first["product_kl_m_s"], ionic_factor, ionic_variant=ionic_variant)
+                      first["product_kl_m_s"], ionic_factor, ionic_variant=ionic_variant,
+                      gondal_enabled=gondal_enabled)
     # An equilibrium film has no finite kinetic layer. Resolve its own
     # diffusion profile on the reference film mesh.
     if mesh_multiplier is not None:
@@ -83,7 +84,8 @@ def dugas_group(cases, rows, cells, log, multiplier=1., ionic_factor=1., *,
             "temperature_K": case["tp"][0], "loading": first["loading"], "hatta": case["hatta"],
             "ionic_variant": ionic_variant, "diffusivities_m2_s": case["diffusion"].tolist(),
             "thickness_m": case["thickness"], "forward_bulk_rates_mol_m3_s": case["forward"].tolist(),
-            "equilibrium": equilibrium,
+            "equilibrium": equilibrium, "gondal_enabled": gondal_enabled,
+            "bulk_equilibrium_fugacity_pa": bulk_p,
             "fit_a_equilibrium_fugacity_pa": bulk_p, "all_solves_accepted": all(r["accepted"] for r in recorded.values()),
             "rows": [row | {"predicted_flux_mol_m2_s": flux, "predicted_outlet_wet_pa": outlet}
                      for row, (flux, outlet) in zip(rows, predictions, strict=True)],

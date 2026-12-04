@@ -1,0 +1,39 @@
+{
+  "preset": "twelve_state_conserved",
+  "case": {
+    "physical_input_file": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json"
+  },
+  "dependencies": {
+    "thermodynamics_input": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json",
+    "transport_input": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/6C.transport.json"
+  },
+  "numerics": {
+    "method": "trapezoidal",
+    "solver_settings": {
+      "nodes": 65,
+      "quadrature_points": 9,
+      "tolerance": 1e-07,
+      "max_iterations": 60,
+      "liquid_density_source": "correlation",
+      "end_clustering": 1.0,
+      "film_cells": 96,
+      "film_rate_multiplier": 6.574680814306184,
+      "film_gondal_enabled": false
+    }
+  },
+  "initialization": {
+    "values": {
+      "retained_profile": "analyses/enrtl_comparison/results/runs/issue115_species_film/attempts/6C_local6_65_seed/attempt.json"
+    }
+  },
+  "execution": {
+    "output_dir": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/attempts/6C_local6_65_96_rate6.574680814306184_gondal0",
+    "wall_limit_s": 900,
+    "threads": 1,
+    "process_isolation": true
+  },
+  "model": {
+    "thermo_model": "enrtl_local6",
+    "film_model": "species_film"
+  }
+}

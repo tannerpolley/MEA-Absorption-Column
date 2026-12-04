@@ -17,15 +17,18 @@ DATASET = ROOT / "src/mea_absorption_column/data/epcsaft_datasets/MEA_A_196faf11
 
 
 class FilmCases:
-    def __init__(self, dataset=DATASET):
-        self.phase = FilmPhase(engine_liquid(dataset, dataset / "ideal-gas-thermochemistry.json"))
+    def __init__(self, dataset=DATASET, *, phase=None):
+        self.phase = phase if phase is not None else FilmPhase(
+            engine_liquid(dataset, dataset / "ideal-gas-thermochemistry.json"))
         self.transport = FilmTransport(INPUTS, self.phase)
 
-    def case(self, temperature, pressure, loading, mea_molal, kl, ionic_factor=1., *, ionic_variant="md"):
+    def case(self, temperature, pressure, loading, mea_molal, kl, ionic_factor=1., *,
+             ionic_variant="md", gondal_enabled=True):
         feed = np.array([loading, 1., (1 / mea_molal) / self.phase.liquid.molar_masses[2]])
         bulk = self.phase.bulk(temperature, pressure, feed)
         diffusion, thickness, forward, hatta = self.transport.coefficients(
-            temperature, feed, bulk.concentrations, kl, ionic_factor, ionic_variant=ionic_variant,
+            temperature, feed, bulk.concentrations, kl, ionic_factor,
+            ionic_variant=ionic_variant, gondal_enabled=gondal_enabled,
         )
         return {"bulk": bulk, "tp": [temperature, pressure], "diffusion": diffusion,
                 "thickness": thickness, "hatta": hatta, "forward": forward}

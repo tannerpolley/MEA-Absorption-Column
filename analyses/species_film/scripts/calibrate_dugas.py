@@ -34,6 +34,8 @@ def statistics(group):
     pressure = np.array([row["inlet_wet_Pa"] for row in rows])
     data_slope, data_intercept = np.polyfit(pressure, data, 1)
     pred_slope, pred_intercept = np.polyfit(pressure, prediction, 1)
+    bulk_fugacity = (group["bulk_equilibrium_fugacity_pa"] if "bulk_equilibrium_fugacity_pa" in group
+                     else group["fit_a_equilibrium_fugacity_pa"])
     return {"temperature_K": group["temperature_K"], "loading": group["loading"],
             "bias_mol_m2_s": float(np.mean(err)), "rmse_mol_m2_s": float(rms(err)),
             "measured_rms_mol_m2_s": float(rms(data)), "normalized_rmse": float(rms(err) / rms(data)),
@@ -42,7 +44,8 @@ def statistics(group):
             "measured_zero_pa": float(-data_intercept / data_slope),
             "predicted_zero_pa": float(-pred_intercept / pred_slope),
             "measured_equilibrium_pa": rows[0]["equilibrium_Pa"],
-            "fit_a_equilibrium_fugacity_pa": group["fit_a_equilibrium_fugacity_pa"],
+            "fit_a_equilibrium_fugacity_pa": bulk_fugacity,
+            "bulk_equilibrium_fugacity_pa": bulk_fugacity,
             "all_solves_accepted": group["all_solves_accepted"]}
 
 
@@ -105,7 +108,7 @@ def slope_error(stats):
     return stats["predicted_slope_mol_m2_s_pa"] / stats["measured_slope_mol_m2_s_pa"] - 1.
 
 
-def slope_profile(source, output):
+def slope_profile(source, output, *, bounds=BOUNDS):
     samples = {}
     for i in TRAIN + HOLDOUT:
         directory = source if i in TRAIN else output
@@ -120,13 +123,20 @@ def slope_profile(source, output):
         # Within each profile interval it is a polynomial of degree six.
         error = np.stack([sum(np.polymul(slopes.c[:, k, i], slopes.c[:, k, i]) for i in indices)
                           for k in range(len(x) - 1)], axis=1) / len(indices)
-        return float(np.exp(stationary_minimum(PPoly(error, x), lower, upper)))
+        return stationary_minimum(PPoly(error, x), lower, upper)
 
     groups = list(range(len(TRAIN)))
-    bounded = optimum(groups, *np.log(BOUNDS))
+    lower, upper = np.log(bounds)
+    bounded = optimum(groups, lower, upper)
     free = optimum(groups, x[0], x[-1])
-    jackknife = {i: optimum([k for k in groups if k != j], *np.log(BOUNDS))
-                 for j, i in enumerate(TRAIN)}
+
+    def logo(lo, hi):
+        return {i: optimum([k for k in groups if k != j], lo, hi)
+                for j, i in enumerate(TRAIN)}
+
+    jackknife = {i: float(np.exp(value)) for i, value in logo(lower, upper).items()}
+    free_logo = logo(x[0], x[-1])
+    free_jackknife = {i: float(np.exp(value)) for i, value in free_logo.items()}
     best = {}
     for i, records in samples.items():
         rate = sorted(records)
@@ -136,16 +146,23 @@ def slope_profile(source, output):
         best[i] = {k: records[rate[0]][k] for k in ("temperature_K", "loading")} | {
             "multiplier": closest, "matched_slope_within_profile": bool(len(roots))}
     summary = {
-        "bounded_multiplier": bounded, "unrestricted_multiplier": free,
+        "bounded_multiplier": float(np.exp(bounded)), "unrestricted_multiplier": float(np.exp(free)),
+        "bounded_estimate_on_boundary": bool(bounded in (lower, upper)),
+        "unrestricted_estimate_at_profile_endpoint": bool(free in (x[0], x[-1])),
+        "unrestricted_leave_one_training_group_out_at_profile_endpoint": {
+            i: bool(value in (x[0], x[-1])) for i, value in free_logo.items()},
         "unrestricted_profile_range": [rates[0], rates[-1]],
         "leave_one_training_group_out_multipliers": jackknife,
         "leave_one_training_group_out_range": [min(jackknife.values()), max(jackknife.values())],
+        "unrestricted_leave_one_training_group_out_multipliers": free_jackknife,
+        "unrestricted_leave_one_training_group_out_range": [min(free_jackknife.values()), max(free_jackknife.values())],
         "group_best_multipliers": best,
         "train_groups": TRAIN, "holdout_groups": HOLDOUT,
         "relative_slope_error_at_profile_samples": {
             i: {m: slope_error(stats) for m, stats in records.items()} for i, records in samples.items()},
     }
     (output / "profile.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
 
 
 def slope_scores(output):
