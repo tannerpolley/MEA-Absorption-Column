@@ -1,6 +1,8 @@
 """Check the independently transcribed feeds and packing observations."""
 
 import numpy as np
+import pytest
+import run
 from run import CASES, case_packet
 from summarize import sources
 
@@ -63,3 +65,34 @@ def test_tap_counts_and_positions_agree_with_source_tables():
     np.testing.assert_allclose(
         np.array(temperature) - 273.15, [70.5, 65.1, 61.3, 57.2, 52.9, 50.5, 49.8, 48.4]
     )
+
+
+def test_k4_replay_retains_reduced_refinement_when_coarse_species_is_rejected(
+    monkeypatch, tmp_path
+):
+    work = tmp_path / "attempts/K4"
+    coarse = work / "reduced_17/result/attempt.json"
+    paths = (tmp_path / "case.json", tmp_path / "transport.json")
+    calls = []
+
+    def solve(directory, label, nodes, wall, case_paths, seed=None, species=False):
+        assert directory == work
+        assert case_paths == paths
+        calls.append((label, nodes, wall, seed, species))
+        if species:
+            raise RuntimeError("Retained K4 species rejection")
+        return directory / label / "result/attempt.json"
+
+    monkeypatch.setattr(run, "STUDY", tmp_path)
+    monkeypatch.setattr(run, "case_packet", lambda case: ({}, {}))
+    monkeypatch.setattr(run, "verify_bracket", lambda *args: paths)
+    monkeypatch.setattr(run, "solve", solve)
+
+    with pytest.raises(RuntimeError, match="Retained K4 species rejection"):
+        run.campaign("K4")
+
+    assert calls == [
+        ("reduced_17", 17, 1200, None, False),
+        ("reduced_33", 33, 1800, coarse, False),
+        ("species_17", 17, 1800, coarse, True),
+    ]

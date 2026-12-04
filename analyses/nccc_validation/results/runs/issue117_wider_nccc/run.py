@@ -286,6 +286,9 @@ def campaign(case, resume_preflight=False):
     packet, transport = case_packet(case)
     paths = verify_bracket(case, work, packet, transport, nodes)
     reduced = solve(work, f"reduced_{nodes}", nodes, 1200, paths)
+    if case in {"2D", "K4"}:
+        fine = 2 * nodes - 1
+        solve(work, f"reduced_{fine}", fine, 1800, paths, reduced)
     solve(
         work,
         f"species_{nodes}",
@@ -295,9 +298,6 @@ def campaign(case, resume_preflight=False):
         reduced,
         species=True,
     )
-    if case in {"2D", "K4"}:
-        fine = 2 * nodes - 1
-        solve(work, f"reduced_{fine}", fine, 1800, paths, reduced)
 
 
 def coarse_start(case, retry):
@@ -323,6 +323,8 @@ def coarse_start(case, retry):
         )
     seed = work / label / "result/attempt.json"
     reduced = solve(work, f"reduced_{nodes}_seeded", nodes, 1200, paths, seed)
+    if case == "K4":
+        solve(work, "reduced_33", 33, 1800, paths, reduced)
     solve(
         work,
         f"species_{nodes}",
@@ -332,8 +334,6 @@ def coarse_start(case, retry):
         reduced,
         species=True,
     )
-    if case == "K4":
-        solve(work, "reduced_33", 33, 1800, paths, reduced)
 
 
 def refine(case):

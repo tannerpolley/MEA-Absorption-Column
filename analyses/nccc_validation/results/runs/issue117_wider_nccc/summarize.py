@@ -979,7 +979,12 @@ def compile_study(allow_unresolved_k4=False):
                 "ipopt": "3.14.11",
                 "linear_solver": "MUMPS 5.4.1",
             },
-            "new_run_engine_phase_solver": "MA57",
+            "new_run_engine_phase_solver": {
+                "accepted_species_film_solves": "MA57",
+                "accepted_reduced_film_solves": "Phase solver unrecorded in the eight original solves",
+                "matched_reduced_bulk_state_reevaluation": "MA57",
+                "evidence": "attempts.csv (engine_linear_solver and bulk_reevaluation_linear_solver)",
+            },
             "k4_alternate_initialization": {
                 str(path): digest(path)
                 for path in (

@@ -96,6 +96,17 @@ def parity(frame):
                 markersize=4.8,
                 zorder=3,
             )
+            if r["case"] == "K4" and "K4" not in species_cases:
+                ax.annotate(
+                    "K4 (reduced only)",
+                    xy=(r[measured], r[predicted]),
+                    xytext=(9, -13) if letter == "a" else (-9, 6),
+                    textcoords="offset points",
+                    ha="left" if letter == "a" else "right",
+                    va="center",
+                    fontsize=7.5,
+                    arrowprops={"arrowstyle": "-", "color": color, "lw": 0.65},
+                )
         margin = 0.04 * (max(limits) - min(limits))
         lower, upper = min(limits) - margin, max(limits) + margin
         ax.plot([lower, upper], [lower, upper], color=".64", lw=1, zorder=0)

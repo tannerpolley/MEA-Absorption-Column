@@ -875,7 +875,12 @@
     "ipopt": "3.14.11",
     "linear_solver": "MUMPS 5.4.1"
   },
-  "new_run_engine_phase_solver": "MA57",
+  "new_run_engine_phase_solver": {
+    "accepted_species_film_solves": "MA57",
+    "accepted_reduced_film_solves": "Phase solver unrecorded in the eight original solves",
+    "matched_reduced_bulk_state_reevaluation": "MA57",
+    "evidence": "attempts.csv (engine_linear_solver and bulk_reevaluation_linear_solver)"
+  },
   "k4_alternate_initialization": {
     "analyses/nccc_validation/results/runs/issue117_wider_nccc/k4_seed_retry.py": "962e4f5a926529cafad118d7b19b99c59b2d7c1fb2b1cd82b2fbb4c70d73bd25",
     "analyses/nccc_validation/results/runs/issue117_wider_nccc/attempts/K4/species_33_projected/local_projection.json": "c6da7aa58834e081662ca8186dec22b48f6ef4802b389e2bab30ee2a9a2123bf"
