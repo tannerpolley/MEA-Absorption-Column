@@ -1,4 +1,10 @@
 {
+  "provenance": {
+    "attempt_label": "projected_17",
+    "ipopt_iteration": 5,
+    "state_retained": false,
+    "replay_note": "The trace and evaluated Newton trials are retained. The iteration-5 state vector was superseded by later checkpoints, so these trials cannot be independently reevaluated from the retained files."
+  },
   "snapshot_column_inf": 3.613615011719795e-07,
   "nodes": [
     {

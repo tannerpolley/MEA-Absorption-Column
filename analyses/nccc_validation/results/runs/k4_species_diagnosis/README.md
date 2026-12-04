@@ -34,7 +34,7 @@ The 17-node projection returned at IPOPT's acceptable level after 14 iterations,
 
 At the best probed coarse iterate, the seventh liquid-film cell at the 18 m lean inlet has a CO₂ balance defect of −4.06 × 10⁻¹⁵ mol m⁻² s⁻¹. The local CO₂ flux scale is only 1.97 × 10⁻⁸ mol m⁻² s⁻¹. The requested scaled limit therefore allows 1.97 × 10⁻¹⁵ mol m⁻² s⁻¹ in this row. The computed defect is 2.06 × 10⁻⁷ in scaled units, while the adjacent face fluxes are 1.62 × 10⁻³ and 1.58 × 10⁻³ mol m⁻² s⁻¹. The film conservation, global energy, cooler blend and original bounds checks pass at this snapshot. [Coarse certificate](coarse_certificate_probe.json)
 
-The fixed-bulk algebraic Jacobian at the lean inlet has a 2-norm condition number of 1.80 × 10¹³ and a smallest singular value of 8.32 × 10⁻⁶ in the existing scales. Dividing by row and then column maxima reduces the condition number to 3.51 × 10⁶, with a smallest singular value of 1.10 × 10⁻⁶. At an earlier near-root snapshot, a full equilibrated Newton step predicted a decrease from 3.61 × 10⁻⁷ to 6.20 × 10⁻⁹. Direct reevaluation instead gave 9.45 × 10⁻⁷. At the best probed snapshot, a symmetric perturbation of 10⁻¹⁵ in the seventh cell CO₂ log-ratio coordinate produced no change in the computed CO₂ balance, against a linear prediction of 1.16 × 10⁻⁸. At 10⁻¹⁴ the computed scaled change was 3.00 × 10⁻⁷, against a prediction of 1.27 × 10⁻⁷. The absolute linearization discrepancy is already larger than the column limit. At the column bottom the same full Newton comparison had a discrepancy of 7.01 × 10⁻¹⁰. This identifies the working-precision and scaling obstruction in the evaluated lean film, without establishing physical infeasibility or a global rank defect. [Near-root Newton comparison](near_root_probe.json) · [Lean and lower-bed perturbations](precision_probe.json)
+The fixed-bulk algebraic Jacobian at the lean inlet has a 2-norm condition number of 1.80 × 10¹³ and a smallest singular value of 8.32 × 10⁻⁶ in the existing scales. Dividing by row and then column maxima reduces the condition number to 3.51 × 10⁶, with a smallest singular value of 1.10 × 10⁻⁶. At coarse IPOPT iteration 5, the recorded full equilibrated Newton step predicted a decrease from 3.61 × 10⁻⁷ to 6.20 × 10⁻⁹. The residual evaluation recorded during that probe gave 9.45 × 10⁻⁷. The trace and trial outputs survive, but later checkpoints superseded the iteration-5 state vector, so the retained files cannot reproduce that evaluation independently. At the retained best coarse snapshot, a symmetric perturbation of 10⁻¹⁵ in the seventh cell CO₂ log-ratio coordinate produced no change in the computed CO₂ balance, against a linear prediction of 1.16 × 10⁻⁸. At 10⁻¹⁴ the computed scaled change was 3.00 × 10⁻⁷, against a prediction of 1.27 × 10⁻⁷. The absolute linearization discrepancy is already larger than the column limit. The iteration-5 probe recorded a full-step discrepancy of 7.01 × 10⁻¹⁰ at the column bottom. This identifies the working-precision and scaling obstruction in the evaluated lean film, without establishing physical infeasibility or a global rank defect. [Near-root Newton comparison](near_root_probe.json) · [Lean and lower-bed perturbations](precision_probe.json)
 
 On the fine mesh, the sixth-iteration snapshot repeated the obstruction at 18 m in the fifth liquid-film cell. Its CO₂ balance missed by 7.40 × 10⁻¹⁵ mol m⁻² s⁻¹ at the same scale of 1.97 × 10⁻⁸ mol m⁻² s⁻¹. The Newton model predicted that a full step would reduce the scaled node residual from 3.76 × 10⁻⁷ to 1.00 × 10⁻⁸. Direct reevaluation gave 1.13 × 10⁻⁶. The equilibrated Jacobian condition number was 3.51 × 10⁶. The snapshot passed film conservation at 6.65 × 10⁻⁹, global energy at 5.59 × 10⁻⁹ W, cooler blending at 5.68 × 10⁻¹⁴ K and the original bounds. [Fine certificate and Newton comparison](fine_certificate_probe.json)
 
@@ -44,22 +44,23 @@ The matched starts show that changing the sparse factorization provides little r
 
 ## Reproduction
 
-After repository setup, set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` and `NUMEXPR_NUM_THREADS` to 1 and expose the existing HSL library through `EPCSAFT_HSL_LIBRARY`. Use a fresh copy of this run directory or fresh labels so attempt records are preserved. Run the following from the repository root.
+After repository setup, set `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS` and `NUMEXPR_NUM_THREADS` to 1 and expose the existing HSL library through `EPCSAFT_HSL_LIBRARY`. The replay uses fresh attempt labels and writes a new figure alongside the retained figure. Run the following from the repository root.
 
 ```bash
 study=analyses/nccc_validation/results/runs/k4_species_diagnosis
-uv run --frozen python "$study/run.py" direct_33_ma57 --nodes 33 --direct --iterations 3 --wall 600
-uv run --frozen python "$study/run.py" direct_33_mumps --nodes 33 --direct --linear-solver mumps --iterations 3 --wall 600
-uv run --frozen python "$study/run.py" projected_17
-uv run --frozen python "$study/run.py" mesh_33 --nodes 33 --from-iterate projected_17 --iterations 20 --wall 900
-uv run --frozen python "$study/run.py" polished_17 --from-iterate projected_17 --polish --iterations 7 --wall 600
-timeout 600 uv run --frozen python "$study/probe.py" projected_17 "$study/replay_probe.json" --node 50 --node 0 --node 33 --certificate
-uv run --frozen python "$study/summarize.py"
-MPLBACKEND=Agg uv run --frozen python "$study/plot.py" "$study/convergence.png"
+replay=$(date -u +%Y%m%dT%H%M%SZ)
+uv run --frozen python "$study/run.py" "${replay}_direct_33_ma57" --nodes 33 --direct --iterations 3 --wall 600
+uv run --frozen python "$study/run.py" "${replay}_direct_33_mumps" --nodes 33 --direct --linear-solver mumps --iterations 3 --wall 600
+uv run --frozen python "$study/run.py" "${replay}_projected_17"
+uv run --frozen python "$study/run.py" "${replay}_mesh_33" --nodes 33 --from-iterate "${replay}_projected_17" --iterations 20 --wall 900
+uv run --frozen python "$study/run.py" "${replay}_polished_17" --from-iterate "${replay}_projected_17" --polish --iterations 7 --wall 600
+timeout 600 uv run --frozen python "$study/probe.py" "${replay}_projected_17" "$study/${replay}_probe.json" --node 50 --node 0 --node 33 --certificate
+MPLBACKEND=Agg uv run --frozen python "$study/plot.py" "$study/${replay}_convergence.png" \
+    --projected "${replay}_projected_17" --mesh "${replay}_mesh_33" --polished "${replay}_polished_17"
 uv run --frozen python scripts/check_epcsaft_integration.py --mode final
 ```
 
-The mesh and damped-correction attempts made during diagnosis used the best coarse snapshots available at their start, retained as `transferred_iterate.npz` in each corresponding attempt directory. For an exact seed replay, add `--seed-snapshot` with the corresponding saved file. Use `probe.py --snapshot` to diagnose a saved iterate directly. The verified worker reads the Issue 117 reduced starts after lossless decompression into scratch. Each attempt retains its request, resolved configuration, solver trace, and worker result. The absolute wall limit covers preparation, projection, solve and certification. The solver-only timing excludes preparation and certification. The recorded fine run stopped at the demonstrated stall before its wall limit.
+The mesh and damped-correction attempts made during diagnosis used the best coarse snapshots available at their start, retained as `transferred_iterate.npz` in each corresponding attempt directory. For an exact seed replay, add `--seed-snapshot` with the corresponding saved file. Use `probe.py --snapshot` with the coarse or fine `best_iterate.npz` to diagnose a retained state directly. The iteration-5 probe is a record of the original evaluation only. To render the original trajectories, omit the three label options. Use `--attempts-dir` if the selected logs are elsewhere. The verified worker reads the Issue 117 reduced starts after lossless decompression into scratch. Each attempt retains its request, resolved configuration, solver trace, and worker result. The absolute wall limit covers preparation, projection, solve and certification. The solver-only timing excludes preparation and certification. The recorded fine run stopped at the demonstrated stall before its wall limit.
 
 The pinned Engine final integration check passed. The full repository check passed with 511 tests and two warnings. [Engine identity and integration log](engine-integration.log)
 

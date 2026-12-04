@@ -13,11 +13,29 @@ from summarize import read_attempt, read_log
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--attempts-dir", type=Path, default=HERE / "attempts")
+    parser.add_argument("--projected", default="projected_17", help="Coarse projection attempt label")
+    parser.add_argument("--mesh", default="mesh_33", help="Mesh continuation attempt label")
+    parser.add_argument("--polished", default="polished_17", help="Damped correction attempt label")
     args = parser.parse_args()
+    series = (
+        (args.projected, "Projected seed, 17 nodes/bed", "#0072B2", "o"),
+        (args.mesh, "Mesh continuation, 33 nodes/bed", "#008162", "s"),
+        (args.polished, "Damped corrections, 17 nodes/bed", "#92478F", "^"),
+    )
+    trajectories = []
+    for label, legend, color, marker in series:
+        path = args.attempts_dir / label / "iterations.jsonl"
+        iterations = read_log(path)
+        if not iterations:
+            parser.error(f"No iteration records in {path}")
+        trajectories.append((iterations, legend, color, marker))
+    path = args.attempts_dir / args.projected / "projection.jsonl"
+    projection = read_log(path)
+    if len(projection) != 51:
+        parser.error(f"Expected 51 coarse projection records in {path}")
+
     prior = read_attempt(PRIOR / "species_17")["result"]["solver_statistics"]["iterations"]["inf_pr"]
-    projected = HERE / "attempts" / "projected_17"
-    projection = read_log(projected / "projection.jsonl")
-    assert len(projection) == 51
     fig, (film, outer) = plt.subplots(1, 2, figsize=(9.6, 3.7), layout="constrained")
     z = [row["height_m"] for row in projection]
     for side, label, color, marker in (("before", "Reduced-film seed", "#B24D19", "o"),
@@ -32,15 +50,9 @@ def main():
     film.legend(frameon=False, loc="center left")
     outer.plot(np.arange(len(prior)), prior, color="#B24D19", linestyle=":",
                label="Issue 117 reduced seed, 17 nodes/bed")
-    for folder, label, color, marker in (
-        ("projected_17", "Projected seed, 17 nodes/bed", "#0072B2", "o"),
-        ("mesh_33", "Mesh continuation, 33 nodes/bed", "#008162", "s"),
-        ("polished_17", "Damped corrections, 17 nodes/bed", "#92478F", "^"),
-    ):
-        iterations = read_log(HERE / "attempts" / folder / "iterations.jsonl")
-        if iterations:
-            outer.plot([row["iteration"] for row in iterations], [row["g_inf"] for row in iterations],
-                       color=color, marker=marker, markersize=3, label=label)
+    for iterations, legend, color, marker in trajectories:
+        outer.plot([row["iteration"] for row in iterations], [row["g_inf"] for row in iterations],
+                   color=color, marker=marker, markersize=3, label=legend)
     outer.axhline(1e-7, color="0.3", linestyle="--", linewidth=0.8, label="Column limit")
     outer.set(xlabel="Outer IPOPT iteration", ylabel="Largest scaled column residual",
               yscale="log", title="Original column equations")
