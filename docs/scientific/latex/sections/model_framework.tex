@@ -3,6 +3,7 @@
 % M1: physical domain
 The model describes steady countercurrent absorption in one packed bed.
 Vapor flows upward from $z=0$ to $z=H$, while lean solvent enters at $z=H$ and flows downward; $H$ is packed height and $A$ is column cross-sectional area.
+Intercooled columns stack several such beds with a liquid cooler between adjacent beds (\cref{subsec:governing-equations}).
 The apparent liquid components are \COtwo, MEA and water, and the wet gas contains \COtwo, water, nitrogen and oxygen.
 Only \COtwo{} and water transfer between phases.
 Conservative cell balances with a hydraulic pressure drop are solved simultaneously at all axial nodes (\cref{subsec:governing-equations}).
@@ -428,3 +429,15 @@ Seven boundary equations specify the liquid inlet at $z=H$ and the gas inlet at 
 \end{equation}
 The outlet flows, temperatures and pressure are calculated rather than imposed.
 The nodes are cosine-clustered toward both ends, $z_k=H[1-\cos(\pi k/(N-1))]/2$, and figures use the normalized height $z/H$.
+
+% M24: intercooler interface
+In an intercooled column the balances hold within each bed, and $H$ is the total packed height.
+At the elevation $z_{\mathrm c}$ of a cooler, a fraction $\omega$ of the descending liquid is drawn off and returned at temperature $T_{\mathrm r}$:
+\begin{equation}
+T^{\liq}(z_{\mathrm c}^-)=(1-\omega)\,T^{\liq}(z_{\mathrm c}^+)+\omega T_{\mathrm r},\qquad
+\dot Q_{\mathrm c}=\enthalpyflow^{\liq}(z_{\mathrm c}^+)-\enthalpyflow^{\liq}(z_{\mathrm c}^-),\label{eq:intercooler}
+\end{equation}
+where $z_{\mathrm c}^+$ and $z_{\mathrm c}^-$ are the upper and lower sides of the cooler and $\dot Q_{\mathrm c}$ is the heat removed.
+The liquid and vapor component flows, the vapor enthalpy flow and the pressure are continuous across the cooler, and the temperature relation replaces the liquid enthalpy balance there.
+Blending temperatures rather than enthalpies is an approximation for the mixed stream.
+The duty uses the enthalpy of the reacting liquid on each side, so $\enthalpyflow^{\vap}-\enthalpyflow^{\liq}$ decreases by exactly $\dot Q_{\mathrm c}$ from the lower to the upper side and the column conserves energy with the cooler duties included.

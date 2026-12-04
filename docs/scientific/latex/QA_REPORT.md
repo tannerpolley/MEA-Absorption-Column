@@ -2,6 +2,10 @@
 
 Reviewed 2026-09-04 in the attached `codex/fallback-manuscript` canonical checkout.
 
+## Intercooled three-bed cases — 2026-12-03
+
+The article gains the intercooler interface (`eq:intercooler`), the inputs, cooler assumptions and meshes of K6, K9 and Case 3A with `tables/nccc_intercooled_scope.tex`, and the results section "Intercooled three-bed cases" with `tables/intercooled_capture.tex`, compared for fit A and the exploratory rich-loading parameter set. The abstract, introduction, interpretation, conclusions and data availability carry the corresponding statements, and `SOURCE_MAP.md` gives the record for each value. The table entries were compared with the retained CSV and case files by script. An independent numbers-and-claims check verified all table values, ranges, sensitivities, citations and scope limits, and its two findings (the M24 enthalpy-jump direction and identifying the 0.04 K mesh bound as the twelve-tap root-mean-square error) were corrected. The 36-page PDF builds with no undefined citations or references and no BibTeX warnings; the log keeps only the earlier 117.0831 pt overfull box in the CAS front matter. `references.bib` is unchanged: the final PDF was built with `latexmk` on the committed snapshot.
+
 ## Integrated comparison studies — 2026-12-02
 
 The article gains the matched comparison with the earlier enhancement-factor column, the eNRTL comparison with `tables/enrtl_comparison.tex`, the liquid-side heat-resistance and Case 7C calculations, the exploratory rich-loading parameters, the batched-derivative timing and a short MDEA note. `SOURCE_MAP.md` gives the record for each value. The 33-page PDF builds with no undefined citations or references and no BibTeX warnings; the log keeps only the earlier 117.0831 pt overfull box in the CAS front matter. The abstract page and the pages from the methods studies to the conclusions were inspected as rendered, without clipping or misplaced floats. An independent check of numbers and claims is still due before merging.

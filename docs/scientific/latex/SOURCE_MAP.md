@@ -320,3 +320,25 @@ Record abbreviations, relative to the repository root:
 | `sections/conclusion.tex` C2, C2b, C5 | restates T7, T8, N1–N3; MDEA run R2 of Shahid et al.: 45.33 % adiabatic, 54.39 % with an assumed 15 W m⁻² K⁻¹ wall coefficient, 55.8 % measured | as above; #102 `summary.csv`, `README.md` |
 
 The bibliography snapshot was refreshed by the build's own sync from the Zotero export; it adds `puxtyComparisonRateCO22010`, which the export holds twice (the duplicate key ends in `a`). Left out of the article: the conductivity data behind `eq:liquid-heat` and the MDEA kinetic and transport sensitivities, which do not change a printed conclusion.
+
+## Intercooled three-bed cases — 2026-12-03
+
+This pass adds the intercooled NCCC cases on `main` (`eaba7d80`) to the article. Fit A, κ = 0.590 and all one-bed values are unchanged. Article names differ from record names: "exploratory rich-loading parameter set" is PAS, "K6, adjusted loading" is `K6-corrected`, "reduced film" is `finite_rate_film` with the `epcsaft_free_co2` Henry basis, and the two exploratory species-film columns are the arms `pas_fixed` (0.5902) and `pas_refit` (0.6430). K6 and `K6-corrected` share one measurement, so the article counts four modeled cases and three experimental runs and prints no mean error over them.
+
+Record abbreviations, relative to the repository root:
+- **#19B**: `analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/` — `README.md`, `summary.json`, `attempts.csv`, `inputs/`.
+- **#114I**: `analyses/species_film/results/runs/issue114_pas_intercooled/` — `README.md`, `summary.csv`, `summary.json`, `3A_taps.csv`, `driving_force.csv`.
+
+| Article location | Values | Record |
+|---|---|---|
+| `main.tex` abstract | 9–19 pp (fit A, 9.27–19.31) and 7–14 pp (exploratory, 6.82–14.17 at κ = 0.5902; 6.84–14.30 at 0.6430), species-resolved film | #114I `summary.csv` |
+| `sections/model_framework.tex` M24, `eq:intercooler` | temperature blend, six continuous conserved quantities, duty as the liquid-enthalpy difference, positive when heat is removed | #19B `README.md`; `src/mea_absorption_column/BVP/Methods/Casadi_Collocation.py` (`coolers`); `src/mea_absorption_column/column.py` (`Q_W`) |
+| `sections/methods.tex` E1b | Akula et al. (2021) SI Tables S17 and S18, columns 5 (K6) and 7 (K9); Morgan et al. (2018, `Morgan2018a`) SI Table S3 for capture and S4 for the adjusted loading 0.365; Morgan et al. (2020) Table A1 (81.1 ± 0.6 %), Table 4 (79.7 %) and Table C1 | #19B `inputs/source_locators.csv`, `inputs/akula_S17_S18.csv` |
+| `sections/methods.tex` E1c, `tables/nccc_intercooled_scope.tex` | draw fractions 7539.09/7063 and 7179.52/7063 (capped at 1), 3832.25/3337 (capped at 1) and 2335.07/3337 = 0.69975; gas mole fractions from the molar feeds; 3A saturated gas, full draws and 40.0 °C returns assumed | #19B `inputs/*.case.json`, `README.md` |
+| `sections/methods.tex` E3c | 17 nodes per bed; 17→33 in K6, K9 and 3A (both returns) and 33→65 in K6: at most 0.0073 pp, 3A RMSE at most 0.041 K (0.034 K at 43.4 °C), fit A reduced film only; two-bed zero-draw 3C equals the single bed for both films | #19B `summary.json` (`mesh_refinement`, `zero_draw`), `attempts.csv` |
+| `tables/intercooled_capture.tex`, `sections/results.tex` B1, B2 | capture, rich loading and 3A RMSE of the 20 calculations; fit A to exploratory −2.45 to −5.21 pp and −0.0112 to −0.0117 mol/mol at κ = 0.5902; 0.5902 → 0.6430 +0.01 to +0.13 pp; reduced → species, fit A, +0.09 to +1.34 pp | #114I `summary.csv`, `summary.json` (`matched_contrasts`) |
+| `sections/results.tex` B3 | fixed-state fugacity rise 2.00, 2.14, 3.66 and 3.16 kPa (K6, adjusted K6, K9, 3A), to 13.10 kPa in K9 and 11.12 kPa in 3A against entering gas at 9.88 and 10.90 kPa; bottom driving-force change at κ = 0.5902 at most 0.085 kPa; K9 0.43 kPa; K9 reduced → species +0.09 and +0.26 pp, multiplier +0.01 pp. The refitted multiplier changes the 3A bottom driving force by a further 0.052 kPa, so the 0.085 kPa statement is limited to the common multiplier | #114I `summary.json` (`fixed_rate_bottom_state_comparison`, `matched_contrasts`), `summary.csv` |
+| `sections/results.tex` B4 | K9 exchange −0.112 pp and full draw +0.042 pp; 3A at 43.4 °C −0.47 pp, liquid RMSE 5.89 → 6.40 K, at 17 nodes per bed (the record's text gives −0.46 pp at 33 nodes) | #19B `attempts.csv` |
+| `sections/results.tex` R14b, R14c, `sections/conclusion.tex` C2c | restate B1–B3; the earlier statements that the NCCC cases do not isolate the equilibrium bias or favor either set are limited to the one-bed cases | as above |
+
+Left out of the article: cooler duties, the cooled two-bed 3C control and the axial minima of the driving force, which do not change a printed conclusion.

@@ -127,6 +127,35 @@ Switching off the trace hydroxide reaction F3 in the eNRTL films keeps capture c
 A wetted-wall calibration of $\kappa$ for each eNRTL liquid is needed before the capture errors of this column can be compared between the liquids.
 \FloatBarrier
 
+\subsection{Intercooled three-bed cases}\label{sec:intercooled-results}
+% B1: fit-A comparison
+The column overpredicts capture in all four intercooled cases (\cref{tab:intercooled-capture}).
+With fit A and the species-resolved film the error is \num{+19.31} points in K6, \num{+9.27} points in K9 and \num{+12.59} points in Case 3A, and the predicted rich loadings of 0.522--0.541 exceed the measured 0.46--0.474.
+The composition-adjusted lean loading lowers the K6 error to \num{+12.29} points.
+The species-resolved film predicts \num{0.09} to \num{1.34} points more capture than the reduced finite-rate film, so the choice between these films does not account for the overprediction.
+
+\input{tables/intercooled_capture}
+
+% B2: exploratory rich-loading set
+The exploratory rich-loading parameter set moves capture and rich loading toward the measurements in every case.
+At the common multiplier it lowers capture by \num{2.45} to \num{5.21} points and rich loading by 0.011--0.012, and errors of \num{+6.82} to \num{+14.17} points remain.
+The refitted multiplier raises capture again by \num{0.01} to \num{0.13} points.
+The static pressures added to the fit of the exploratory set at \qtyrange{313}{333}{K} end at loading 0.50, so the predicted rich ends of 0.510--0.530 lie just beyond them.
+In Case 3A the liquid temperature error of the species-resolved film falls from \qty{6.04}{K} to \qty{5.67}{K} at the common multiplier and \qty{5.62}{K} with the refitted one.
+
+% B3: bottom driving force
+The parameters act through the solvent loading rather than through the driving force at the gas inlet.
+At the fit-A bottom state, the exploratory set raises the liquid \COtwo{} fugacity by \num{2.00} to \qty{3.66}{kPa}, which in K9 and Case 3A would place it above the fugacity of the entering gas.
+In the coupled solution the solvent leaves with less \COtwo{} instead, and at the common multiplier the bottom driving force stays within \qty{0.085}{kPa} of its fit-A value in every case.
+K9 shows the limiting behavior: its driving force at the gas inlet is \qty{0.43}{kPa} with either set, against an entering gas fugacity of \qty{9.88}{kPa}, so the rich end is nearly pinched.
+The film and the multiplier therefore have little effect on its capture, at most \num{0.26} and \num{0.01} points, whereas the change of parameters lowers it by \num{2.45} points.
+
+% B4: assumed cooler operation
+The tested alternatives for the unmeasured cooler operation are small against these errors.
+Exchanging the K9 coolers or assuming full draw changes capture by at most \num{0.112} points.
+Returning the Case 3A solvent at \qty{43.4}{\degreeCelsius} instead of \qty{40.0}{\degreeCelsius} lowers capture by \num{0.47} points and raises the liquid temperature error from \qty{5.89}{K} to \qty{6.40}{K}.
+\FloatBarrier
+
 \subsection{Case 3C sensitivity and gas-flow basis}\label{sec:sensitivity-results}
 % S1: operating response
 Lean loading produces the largest capture response among the tested operating changes (\cref{tab:case3c-sensitivity}).
@@ -172,14 +201,15 @@ Without Case 7C the capture difference is \num{0.07} points, and because the two
 Several limitations bear on these predictions.
 The fitted multiplier varies with loading, and at \qty{333.15}{K} and loading 0.496 the highest sampled multiplier, 30, still underpredicts the measured slope by \qty{35.4}{\percent}.
 Over the sampled rich Dugas conditions the predicted equilibrium \COtwo{} pressure is \qtyrange{30}{65}{\percent} below the measurements.
-Where the column solvent is similarly rich, the underpredicted fugacity can raise the calculated driving force; this is consistent with the positive capture bias, but the column results do not isolate it.
+Where the column solvent is similarly rich, the underpredicted fugacity can raise the calculated driving force; this is consistent with the positive capture bias, but the one-bed results do not isolate it.
 The forward rates of Putta et al.\ were fitted up to loading 0.4 and \qty{343}{K}, and the ion mobilities are estimates; with $\kappa$ fixed, the specified joint mobility perturbation moves Case 3C capture by \num{3.18} points.
 The gas-flow moisture basis changes capture by up to \num{1.83} points, and no film reproduces the Case 7C temperature profile.
 
 % R14c: exploratory rich-loading parameters
 The exploratory rich-loading parameter set of \cref{subsec:studies} shows how far the equilibrium limitation can act on the column, and it is not a replacement for fit A.
 With its refitted multiplier it lowers capture in all seven cases, by \num{0.41} to \num{5.10} points, which reduces the Case 6C overprediction from \num{12.47} to \num{7.83} points and increases the Case 7C underprediction from \num{2.74} to \num{7.83} points.
-The mean absolute capture error changes from \num{3.34} to \num{3.49} points and the liquid temperature error from \num{9.20} to \qty{8.89}{K}, so the NCCC cases do not favor either set.
+The mean absolute capture error changes from \num{3.34} to \num{3.49} points and the liquid temperature error from \num{9.20} to \qty{8.89}{K}, so the one-bed cases do not favor either set.
+In the intercooled cases, where the solvent is richer, it reduces the overprediction in every case but leaves at least \num{6.82} points with the species-resolved film (\cref{sec:intercooled-results}).
 
 Both sets also have large errors against measurements outside the column.
 For the 17 Raman measurements at loadings of 0.75 and above \cite{wongSituMeasurementPhysical2016}, the mean absolute relative deviation of the ratio of \COtwo{} fugacity to molecular concentration is \qty{74.6}{\percent} with fit A and \qty{57.9}{\percent} with the exploratory set, both below every measurement; the samples contained sodium perchlorate, which the models omit.
