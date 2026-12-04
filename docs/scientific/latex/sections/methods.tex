@@ -71,7 +71,8 @@ The eNRTL columns with recalibrated rate multipliers use MA57 instead, and repea
 The solves use exact first derivatives, a limited-memory Hessian approximation, a scaled tolerance of \num{1e-7} and at most 60 iterations.
 The ePC-SAFT phase and equilibrium calculations inside the column use IPOPT with the MA57 linear solver.
 The comparison films were evaluated at 65 and 129 nodes; continuation from a retained profile was used where recorded.
-The species-resolved film is solved on 33 and 65 nodes with 96 film cells, starting from the reduced finite-rate solution on the same mesh.
+The species-resolved film is solved on 33 and 65 nodes with 96 film cells.
+With fit A it starts from the reduced finite-rate solution on the same mesh, and with each eNRTL liquid from the enhancement-factor solution of the same column, liquid and mesh.
 Cases 6C and 7C are also solved on 129 nodes, and Case 3C on 33 nodes with 192 film cells.
 Every reported solution meets the IPOPT stopping test, and the species-resolved solutions also keep the scaled film balance, charge, current and elemental defects below \num{1e-6}.
 Solve times for Cases 3C and 7C on 33 and 65 nodes are medians of five single-thread repeats on an AMD Ryzen 9 5900XT, with the one-minute load average below 7 on 32 cores.
