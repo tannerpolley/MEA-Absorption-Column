@@ -22,8 +22,8 @@ Its checksum list covers that archive commit only. Do not edit manuscript prose 
 Preview options without importing the scientific runtime or running a calculation:
 
 ```bash
-python3 src/mea_absorption_column/research.py --list-options
-python3 src/mea_absorption_column/research.py analyses/research_options/options.toml
+uv run --frozen python src/mea_absorption_column/research.py --list-options
+uv run --frozen python src/mea_absorption_column/research.py analyses/research_options/options.toml
 ```
 
 Set up a fresh checkout or worktree with one command. It tries to download the
@@ -47,27 +47,30 @@ Then explicitly run a new calculation in the uv environment:
 
 ```bash
 uv sync --frozen --group test
-uv run python -m mea_absorption_column.research analyses/research_options/options.toml --run
+uv run --frozen python -m mea_absorption_column.research analyses/research_options/options.toml --run
 ```
 
-Existing output directories are refused. The resolved selection and benchmark
-settings are saved beside each new result. Presets are starting points, not
-scientific admission rules. An unknown or incompatible implemented option fails
-explicitly; numerical completion and physical agreement remain separate questions.
+Use a fresh output directory for a new run. The resolved selection and benchmark
+settings are saved beside each result. Incompatible preset combinations fail
+during configuration resolution. Numerical completion and physical agreement
+remain separate questions.
 
 | Formulation | Thermodynamics / film | Methods |
 |---|---|---|
-| `seven_state` | Henry, neutral/ionic ePC-SAFT, or nine-species reactive ePC-SAFT; explicit/implicit enhancement or a supplied frozen film linearization | `single`, `scipy-bvp`, `finite` |
-| `conserved` | A user-supplied `problem_factory` builds compatible balances and boundary equations, interpreting the selected thermo/film labels | `trapezoidal`, `central`, `shooting`, `collocation` |
+| `seven_state` | Henry, neutral/ionic or nine-species reactive ePC-SAFT, and eNRTL. Depending on the thermodynamics, use explicit or implicit enhancement or a supplied frozen film linearization. | `single`, `scipy-bvp`, `finite` |
+| `conserved` | A user-supplied `problem_factory` builds the balances and boundary equations and interprets the thermo and film labels. | `trapezoidal`, `central`, `upwind`, `shooting`, `collocation` |
 
 Column configurations default to `twelve_state_conserved` and the `trapezoidal`
 CasADi/IPOPT method. Select `central` or `upwind` explicitly through
-`numerics.method`. The `species_film` closure requires `trapezoidal`.
+`numerics.method`. The `case_declared_native_inputs` start can be changed to
+`linear_absorption` for compatible configurations. Multi-bed intercooling
+and the `species_film` closure both require `trapezoidal`. A cooled species
+film uses an accepted reduced profile at the same cooler conditions.
 Always supply `execution.wall_limit_s` for an actual run.
 `prepare_conserved_column` provides graph preparation separately.
 Select `preset = "seven_state_legacy"` to run the legacy formulation.
-See `analyses/research_options/README.md` and its rendered notebook for evidence,
-compatibility and candidate studies.
+See the [declared limits and capability checks](analyses/research_options/README.md)
+for supported selections and numerical evidence.
 
 For a reproducible single case, the same preview/run command also accepts an
 immutable preset configuration:
@@ -159,7 +162,8 @@ The equilibrium-manifold route accepts the identified MEA records in
 `analyses/bvp_solution_methods/input/issue85/thermodynamics.json` and
 `transport.json`. Select them with `dependencies.thermodynamics_input` and
 `dependencies.transport_input` in the column request. The transport record
-identifies the physical case and the retained 3C initialization policy.
+identifies the physical case, state bounds and branch policy. The
+`linear_absorption` start can use these same declared inputs.
 For example, the existing case runner accepts:
 
 ```bash

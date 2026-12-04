@@ -6,10 +6,12 @@ from pathlib import Path
 
 import numpy as np
 
+from ..config.column import ConfigurationError
+
 ROOT = Path(__file__).resolve().parents[3]
 
 
-class SolventRefusal(ValueError):
+class SolventRefusal(ConfigurationError):
     kind = 'preflight_refusal'
 
 
@@ -19,6 +21,12 @@ class StateDomainFailure(ValueError):
 
 class NativeEvaluationFailure(RuntimeError):
     kind = 'native_evaluation_failure'
+
+
+def _object(value, name):
+    if not isinstance(value, dict):
+        raise SolventRefusal(f'{name} must be a JSON object')
+    return value
 
 
 def read_json(path):
@@ -34,13 +42,15 @@ def read_json(path):
         if not math.isfinite(result):
             raise SolventRefusal(f'Nonfinite {value}')
         return result
-    return json.loads(Path(path).read_text(), object_pairs_hook=unique,
-                      parse_float=finite_number, parse_constant=finite_number)
+    value = json.loads(Path(path).read_text(), object_pairs_hook=unique,
+                       parse_float=finite_number, parse_constant=finite_number)
+    return _object(value, path)
 
 
 def formula_masses(declaration, ids, mapping):
+    formulas = _object(declaration['formulas'], 'formulas')
     masses = [math.fsum(declaration['atomic_masses_kg_mol'][e] * n
-                       for e, n in declaration['formulas'][s].items()) for s in ids]
+                       for e, n in _object(formulas[s], f'formulas.{s}').items()) for s in ids]
     native = {c['component_id']: c['fixed']['molar_mass']['value'] for c in mapping['components']}
     if any(native[s]['unit'] not in ('kilogram / mole', 'kg / mol')
            or not math.isfinite(native[s]['magnitude']) or not math.isfinite(m) or m <= 0 or abs(m - native[s]['magnitude']) > 1e-5
@@ -62,15 +72,16 @@ class SolventInputs:
                 raise SolventRefusal('Transport belongs to another thermodynamic input')
             self.paths = {}
             self.mathematical = self.thermo.get('equations') == 'neutral_two_amine_column'
+            self.case_path = self.verify(self.transport['case'])
+            self.case = read_json(self.case_path)
+            packing = _object(self.case['physical_inputs'], 'physical_inputs')['packing']
+            if not isinstance(packing, list) or len(packing) != 7:
+                raise SolventRefusal('physical_inputs.packing must contain seven packing values')
             if self.mathematical:
-                self.case_path = self.verify(self.transport['case'])
-                self.case = read_json(self.case_path)
                 self.validate_mathematical()
                 return
             for key in ('parameters', 'reactions', 'calorics', 'gas_parameters'):
                 self.paths[key] = self.verify(self.thermo[key])
-            self.case_path = self.verify(self.transport['case'])
-            self.case = read_json(self.case_path)
             self.mapping, self.reactions = (read_json(self.paths[k]) for k in ('parameters', 'reactions'))
             self.roles = self.thermo['roles']
             self.species = self.thermo['species_order']
@@ -81,11 +92,11 @@ class SolventInputs:
                 raise SolventRefusal('Duplicate analytical-component IDs')
             self.components = dict(zip(self.thermo['components']['order'], self.thermo['components']['rows'], strict=True))
             self.validate()
-        except (KeyError, TypeError, ValueError, OSError) as error:
+        except (KeyError, TypeError, ValueError, IndexError, OSError, OverflowError) as error:
             raise SolventRefusal(f'Solvent declarations: {error}') from error
 
     def verify(self, record):
-        if set(record) != {'repository_path', 'sha256'}:
+        if not isinstance(record, dict) or set(record) != {'repository_path', 'sha256'}:
             raise SolventRefusal('File reference requires only path and SHA-256')
         path = Path(record['repository_path'])
         path = path if path.is_absolute() else ROOT / path
@@ -113,12 +124,14 @@ class SolventInputs:
             ('domain.pressure_pa', u['domain']['pressure_pa'], 'minimum_exclusive maximum_inclusive'),
             ('domain.loading', u['domain']['loading_mol_co2_per_mol_total_amine'], 'minimum_exclusive maximum_inclusive status'),
             ('atomic_masses_kg_mol', t['atomic_masses_kg_mol'], 'C H N O')]
+        unloaded = _object(u['domain']['unloaded_amine_mass_fraction'], 'domain.unloaded_amine_mass_fraction')
         nested += [('domain.unloaded_amine_mass_fraction.' + s, row, 'kind value source')
-                   for s, row in u['domain']['unloaded_amine_mass_fraction'].items()]
+                   for s, row in unloaded.items()]
         for name, row, keys in nested:
             if not isinstance(row, dict) or set(row) != set(keys.split()):
                 raise SolventRefusal(f'Missing or unsupported fields in {name}')
-        if set(t['formulas']) != set(self.species) or any(set(row) - set(t['atomic_masses_kg_mol']) for row in t['formulas'].values()):
+        formulas = _object(t['formulas'], 'formulas')
+        if set(formulas) != set(self.species) or any(set(row) - set(t['atomic_masses_kg_mol']) for row in formulas.values()):
             raise SolventRefusal('Missing species formula or unsupported elements')
         mass_convention = {'feed': 'exact retained direct SI molar feeds; no reconversion',
                            'liquid_hydraulic': 'formula masses using atomic_masses_kg_mol',
@@ -151,7 +164,7 @@ class SolventInputs:
                 set(t['neutral_reference']) != {'solvent', 'solute_molality_ratios', 'standard_molality_mol_per_kg'}):
             raise SolventRefusal('Unsupported or inconsistent neutral reference')
         ref = t['neutral_reference']
-        ratios = ref['solute_molality_ratios']
+        ratios = _object(ref['solute_molality_ratios'], 'neutral_reference.solute_molality_ratios')
         if (ref['solvent'] != self.roles['water'] or ref['standard_molality_mol_per_kg'] <= 0
                 or set(ratios) != set(self.species) - {ref['solvent']}
                 or any(not math.isfinite(v) or v <= 0 for v in ratios.values())):
@@ -179,10 +192,11 @@ class SolventInputs:
                     any(not math.isfinite(c[k]) for k in ('a', 'b', 'c', 'd', 'reference_temperature'))):
                 raise SolventRefusal('Unsupported reaction correlation/reference declaration')
             intervals.append((c['temperature_min'], c['temperature_max']))
-            if not set(row['stoichiometry']) <= set(self.species):
+            stoichiometry = _object(row['stoichiometry'], 'reaction stoichiometry')
+            if not set(stoichiometry) <= set(self.species):
                 raise SolventRefusal('Reaction contains an undeclared species')
-            nu = np.array([row['stoichiometry'].get(s, 0.) for s in self.species])
-            atoms = np.array([[t['formulas'][s].get(e, 0) for s in self.species] for e in t['atomic_masses_kg_mol']])
+            nu = np.array([stoichiometry.get(s, 0.) for s in self.species])
+            atoms = np.array([[formulas[s].get(e, 0) for s in self.species] for e in t['atomic_masses_kg_mol']])
             if not np.isfinite(nu).all() or np.max(abs(atoms @ nu)) > 1e-12:
                 raise SolventRefusal('Reaction does not conserve declared elements')
             if max(np.max(abs(b @ nu)), abs(z @ nu), abs(np.dot(masses, nu))) > 1e-12:
@@ -208,8 +222,10 @@ class SolventInputs:
         if t['qualification']['status'] != 'numerical_reproduction_only; no absorber qualification supplied':
             raise SolventRefusal('Stage 1 does not qualify a solvent prediction')
         domain = u['domain']
-        calorics = read_json(self.paths['calorics'])['components']
-        intervals.extend(row.get('interval_k', row.get('range_k')) for row in calorics.values())
+        calorics = _object(read_json(self.paths['calorics'])['components'], 'caloric components')
+        for name, row in calorics.items():
+            row = _object(row, f'caloric components.{name}')
+            intervals.append(row.get('interval_k', row.get('range_k')))
         bounds = [max(lo for lo, _ in intervals), min(hi for _, hi in intervals)]
         if (bounds[0] >= bounds[1] or domain['temperature_k'] != bounds or
                 any(not 0 < lo < hi or not math.isfinite(hi) for lo, hi in intervals) or
@@ -254,9 +270,9 @@ class SolventInputs:
                 raise SolventRefusal(f'Unsupported law: {key}')
         if set(u['species_diffusivities']) != set(self.species):
             raise SolventRefusal('Incomplete species diffusivities')
-        for species, row in u['species_diffusivities'].items():
+        for species, row in _object(u['species_diffusivities'], 'species_diffusivities').items():
             keys = {'model', 'prefactor_m2_s', 'activation_j_mol', 'gas_constant_j_mol_k'} if species == self.roles['co2'] else {'constant_m2_s'}
-            if set(row) != keys or ('model' in row and row['model'] != 'prefactor_exp_minus_E_over_RT'):
+            if not isinstance(row, dict) or set(row) != keys or ('model' in row and row['model'] != 'prefactor_exp_minus_E_over_RT'):
                 raise SolventRefusal('Unsupported diffusivity law or coefficient units')
             if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0
                    for k, v in row.items() if k != 'model'):
@@ -278,12 +294,13 @@ class SolventInputs:
                               (self.feeds, {'C','A','B','W'}), (self.gas, {'C','W','I'})]:
             if len(ids) != len(set(ids)) or set(ids) != required:
                 raise SolventRefusal('Missing or duplicate mathematical species/feed IDs')
-        rows = t['components']
+        rows = _object(t['components'], 'components')
         expected_rows = dict(co2=dict(C=1,CA=1,CB=1), water=dict(W=1),
                              **{'amine:A': dict(A=1,CA=1), 'amine:B': dict(B=1,CB=1)})
-        self.components = {key: [row.get(s, 0) for s in self.species] for key, row in rows.items()}
-        if rows != expected_rows or set(t['charge_numbers']) != set(self.species)|set(self.gas) or any(t['charge_numbers'].values()):
+        charges = _object(t['charge_numbers'], 'charge_numbers')
+        if rows != expected_rows or set(charges) != set(self.species)|set(self.gas) or any(charges.values()):
             raise SolventRefusal('Unsupported mathematical components or charges')
+        self.components = {key: [row.get(s, 0) for s in self.species] for key, row in rows.items()}
         atoms = t['atomic_masses_kg_mol']
         formulas = dict(C=dict(C=1,O=2), A=dict(C=1,H=5,N=1), B=dict(C=2,H=7,N=1),
                         W=dict(H=2,O=1), CA=dict(C=2,H=5,N=1,O=2), CB=dict(C=3,H=7,N=1,O=2), I=dict(N=2))
@@ -297,7 +314,7 @@ class SolventInputs:
         if (u['film'] != 'equilibrium_manifold' or u['hydraulic_density'] != 'solved_state' or
                 set(u['species_diffusivities']) != set(self.species)):
             raise SolventRefusal('Missing mathematical diffusivity or incompatible film/density')
-        for row in u['species_diffusivities'].values():
+        for row in _object(u['species_diffusivities'], 'species_diffusivities').values():
             if set(row) != {'constant_m2_s'} or not math.isfinite(row['constant_m2_s']) or row['constant_m2_s'] <= 0:
                 raise SolventRefusal('Mathematical diffusivity must be finite positive')
         stationary = u['stationary_film_components']

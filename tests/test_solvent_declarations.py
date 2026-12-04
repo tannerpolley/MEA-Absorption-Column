@@ -115,7 +115,10 @@ def test_declared_mea_film_selections(tmp_path):
 
 @pytest.mark.parametrize('defect, message', [
     ('missing_law', 'Incomplete property laws'), ('hash', 'SHA-256 mismatch'),
-    ('policy', 'Invalid case numerical policy'), ('domain_field', 'unsupported fields in domain'),
+    ('thermo_array', 'must be a JSON object'),
+    ('nested_array', 'domain.unloaded_amine_mass_fraction must be a JSON object'),
+    ('policy', 'Invalid case numerical policy'), ('packing', 'packing must contain seven'),
+    ('domain_field', 'unsupported fields in domain'),
     ('dependent_row', 'independent modulo total flux'), ('duplicate_id', 'Duplicate analytical-component'),
     ('quadrature', 'quadrature/density'), ('density', 'quadrature/density')])
 def test_declaration_refuses_before_native_construction(tmp_path, monkeypatch, defect, message):
@@ -129,8 +132,17 @@ def test_declaration_refuses_before_native_construction(tmp_path, monkeypatch, d
         del transport['property_laws']['gas_conductivity']
     elif defect == 'hash':
         thermo['parameters']['sha256'] = '0' * 64
+    elif defect == 'thermo_array':
+        thermo = []
+    elif defect == 'nested_array':
+        transport['domain']['unloaded_amine_mass_fraction'] = []
     elif defect == 'policy':
         transport['execution_policy']['temperature_bounds_k'][0] -= 1
+    elif defect == 'packing':
+        case_path = Path(transport['case']['repository_path'])
+        case = read(case_path)
+        case['physical_inputs']['packing'] = []
+        transport['case'] = save(case_path, case)
     elif defect == 'domain_field':
         transport['domain']['invented_policy'] = True
     elif defect == 'dependent_row':

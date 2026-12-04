@@ -24,7 +24,9 @@ from .config.column import (
     ColumnConfig,
     ConfigurationError,
     _column_grid,
+    _conserved_intercooling,
     _linear_absorption_temperatures,
+    _physical_bed_counts,
     resolve_column_config,
     TWELVE_PRESET,
     verify_engine,
@@ -42,7 +44,7 @@ def _physical_payload(config: ColumnConfig) -> Mapping[str, Any] | None:
     if path is None or Path(path).suffix.lower() != ".json":
         return None
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    if not isinstance(payload, Mapping) or not isinstance(payload.get("physical_inputs"), Mapping):
+    if not isinstance(payload, Mapping) or "physical_inputs" not in payload:
         return None
     return payload
 
@@ -58,10 +60,6 @@ def _conserved_case_policy(config: ColumnConfig, payload: Mapping[str, Any]) -> 
         raise ConfigurationError("Conserved physical inputs must declare branch and diffusivity policies")
     settings = dict(config.numerics.as_dict()["solver_settings"])
     initialization = dict(config.initialization.as_dict()["values"])
-    if "interface_bracket" in initialization:
-        raise ConfigurationError(
-            "initialization.values.interface_bracket is not consumed by conserved preparation"
-        )
     anchor = settings.get("reactive_loading_anchor", initialization.get("loading_anchor", branch.get("loading_anchor")))
     step = settings.get(
         "reactive_max_log_loading_step",
@@ -189,10 +187,9 @@ def _case_frame(config: ColumnConfig) -> tuple[pd.DataFrame, str]:
             payload = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(payload, Mapping) and isinstance(payload.get("model_input_row"), Mapping):
                 row = dict(payload["model_input_row"])
-                frame = pd.DataFrame(
-                    [row],
-                    index=[payload.get("physical_inputs", {}).get("case_id", config.case.case_id)],
-                )
+                physical = payload.get("physical_inputs")
+                case_id = physical.get("case_id", config.case.case_id) if isinstance(physical, Mapping) else config.case.case_id
+                frame = pd.DataFrame([row], index=[case_id])
                 if len(frame) == 1 and config.case.case_id not in frame.index:
                     frame.index = [config.case.case_id]
             elif isinstance(payload, Mapping) and isinstance(payload.get("values"), Mapping):
@@ -272,27 +269,9 @@ def _resolved_inputs(config: ColumnConfig, frame: pd.DataFrame) -> dict[str, Any
         payload["solvent_identity"] = solvent.hashes
         payload["feed_ids"] = {"liquid": solvent.feeds, "vapor": solvent.gas}
     if config.preset == "twelve_state_conserved":
-        physical_payload = _physical_payload(config)
         if physical_payload is None:
             raise ConfigurationError("twelve_state_conserved requires a physical_input_file")
-        override = config.case.as_dict().get("intercooling", {})
-        count = metadata["intercoolers"]
-        if count or override:
-            if count != metadata["beds"] - 1 or count == 0:
-                raise ConfigurationError("Intercoolers must equal Beds - 1 for an intercooled column")
-            settings = config.numerics.as_dict()["solver_settings"]
-            if config.numerics.method != "trapezoidal" or "source_homotopy_initial_step" in settings or config.design:
-                raise ConfigurationError("Coolers require trapezoidal collocation without source homotopy or design")
-            low, high = _conserved_execution_policy(config)["temperature_bounds_k"]
-            for key in ("intercooler_draw_fractions", "intercooler_return_temperatures_k"):
-                values = override.get(key, physical_payload["physical_inputs"].get(key))
-                if not isinstance(values, (list, tuple)) or len(values) != count:
-                    raise ConfigurationError(f"{key} needs one value per cooler, top first")
-                for v in values:
-                    if (isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
-                            or not (0 <= v <= 1 if key == "intercooler_draw_fractions" else low < v < high)):
-                        raise ConfigurationError(f"{key} contains a value outside its physical bounds")
-                metadata[key] = list(values)
+        metadata.update(_conserved_intercooling(config, physical_payload))
         payload["conserved_policy"] = (_conserved_case_policy(config, physical_payload) if solvent is None else
                                        {**solvent.transport["execution_policy"]["branch_policy"],
                                         "species_diffusivity_model": solvent.transport["species_diffusivities"]})
@@ -326,39 +305,18 @@ def _resolved_inputs(config: ColumnConfig, frame: pd.DataFrame) -> dict[str, Any
 
 
 def _direct_physical_inputs(payload: Mapping[str, Any], config: ColumnConfig):
+    beds, intercoolers = _physical_bed_counts(payload)
     values = payload["physical_inputs"]
     solvent = config.solvent
-    row = payload.get("model_input_row") or {}
     liquid = np.asarray(values.get("liquid_feed_mol_s"), dtype=float)
     vapor = np.asarray(values.get("vapor_feed_mol_s"), dtype=float)
     if solvent:
-        if Path(config.case.physical_input_file).resolve() != solvent.case_path.resolve():
-            raise SolventRefusal("Case input differs from the transport declaration")
         liquid_ids = values.get("liquid_feed_ids", solvent.feeds)
         vapor_ids = values.get("vapor_feed_ids", solvent.gas)
         if set(liquid_ids) != set(solvent.feeds) or set(vapor_ids) != set(solvent.gas):
             raise SolventRefusal("Case feed IDs disagree with declared analytical feeds")
         liquid = liquid[[liquid_ids.index(s) for s in solvent.feeds]]
         vapor = vapor[[vapor_ids.index(s) for s in solvent.gas]]
-    beds = row.get("Beds", values.get("beds"))
-    intercoolers = row.get("Intercoolers", values.get("intercoolers", 0))
-    if (
-        isinstance(beds, bool)
-        or not isinstance(beds, (int, float))
-        or not math.isfinite(float(beds))
-        or int(beds) != float(beds)
-        or int(beds) < 1
-    ):
-        raise ConfigurationError("physical_inputs must declare a positive integer bed count")
-    beds = int(beds)
-    if (
-        isinstance(intercoolers, bool)
-        or not isinstance(intercoolers, (int, float))
-        or not math.isfinite(float(intercoolers))
-        or int(intercoolers) != float(intercoolers)
-        or int(intercoolers) < 0
-    ):
-        raise ConfigurationError("physical_inputs must declare a nonnegative integer intercooler count")
     if liquid.shape != (len(solvent.feeds) if solvent else 3,) or vapor.shape != (len(solvent.gas) if solvent else 4,):
         raise ConfigurationError("physical_inputs must provide three liquid and four vapor molar feeds")
     lp = [solvent.feeds.index(s) for s in (solvent.roles["co2"], *solvent.roles["amines"], solvent.roles["water"])] if solvent else [0, 1, 2]
@@ -499,6 +457,18 @@ def _dependency_path(value: str) -> Path:
     return path if path.is_absolute() else _ROOT / path
 
 
+def _asset_digests(paths):
+    assets = {}
+    for path in paths:
+        asset = Path(path)
+        if asset.is_file():
+            assets[path] = hashlib.sha256(asset.read_bytes()).hexdigest()
+        elif asset.is_dir():
+            assets[path] = _digest({item.relative_to(asset).as_posix(): hashlib.sha256(item.read_bytes()).hexdigest()
+                                    for item in sorted(asset.rglob("*")) if item.is_file()})
+    return assets
+
+
 def _cooler_identity(inputs):
     metadata = inputs.get("metadata") or {}
     raw = inputs.get("raw_input", [])
@@ -519,6 +489,46 @@ def _conserved_grid(height, settings, inputs):
         grid[b, [0, -1]] = edges[b:b+2]
     return grid.ravel(), {(beds-i-1)*nodes-1: (phi, temp)
                           for i, (phi, temp) in enumerate(zip(fractions, temperatures, strict=True))}
+
+
+def _retained_checkout_root(source):
+    identity = source.get("source_identity")
+    root = identity.get("repository_root") if isinstance(identity, Mapping) else None
+    return Path(os.path.normpath(root)) if isinstance(root, str) and Path(root).is_absolute() else None
+
+
+def _checkout_path(value, root):
+    if root is None or not isinstance(value, str):
+        return value
+    recorded = Path(value)
+    path = root / recorded
+    if (".." in recorded.parts or not path.is_relative_to(root)
+            or (root.exists() and not path.resolve(strict=False).is_relative_to(root.resolve()))):
+        return str(path)
+    return path.relative_to(root).as_posix()
+
+
+def _checkout_hashes(hashes, root):
+    if not isinstance(hashes, Mapping):
+        return hashes
+    normalized = {_checkout_path(path, root): digest for path, digest in hashes.items()}
+    if len(normalized) != len(hashes):
+        raise ConfigurationError("Retained profile contains duplicate normalized paths")
+    return normalized
+
+
+def _dependency_identity(dependencies, root):
+    if not isinstance(dependencies, Mapping):
+        return dependencies
+    result = dict(dependencies)
+    for key in ("dataset", "thermal_reference", "thermodynamics_input", "transport_input"):
+        if key in result:
+            result[key] = _checkout_path(result[key], root)
+    if isinstance(result.get("references"), list):
+        result["references"] = [_checkout_path(path, root) for path in result["references"]]
+    if "input_hashes" in result:
+        result["input_hashes"] = _checkout_hashes(result["input_hashes"], root)
+    return result
 
 
 def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str, Any], *, finite_rate_multiplier=1., conductivity_law=None):
@@ -542,6 +552,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
     if mathematical:
         from .Thermodynamics.manufactured_neutral import ManufacturedColumnPhase
         liquid, vapor = (ManufacturedColumnPhase(solvent, kind) for kind in ('liquid','vapor'))
+        thermo_asset_paths = list(solvent.hashes)
     else:
         dataset = _dependency_path(config.dependencies.dataset)
         liquid_reference_path = _dependency_path(config.dependencies.thermal_reference)
@@ -557,6 +568,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
                 liquid.film_constraints = solvent.constraints
         neutral_parameters = _dependency_path(config.dependencies.references[0])
         neutral_reference_path = _dependency_path(config.dependencies.references[1])
+        thermo_asset_paths = list(map(str, (dataset, liquid_reference_path, neutral_parameters, neutral_reference_path)))
         vapor = engine_vapor(neutral_parameters, neutral_reference_path, "column_vapor",
                              declarations=solvent.thermo if solvent else None, domain=domain)
     diffusion = policy["species_diffusivity_model"]
@@ -586,6 +598,8 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         old_config, old_inputs = reference["config"], reference["resolved_inputs"]
         old_dependencies = {k: v for k, v in old_config["dependencies"].items() if k != "mobility_law"}
         selected_dependencies = {k: v for k, v in config.as_dict()["dependencies"].items() if k != "mobility_law"}
+        old_root = _retained_checkout_root(reference)
+        selected_root = _ROOT if old_root is not None else None
         enrtl = config.model.thermo_model in ENRTL_PRESETS
         if enrtl:
             from .Thermodynamics.enrtl import wheel_identity
@@ -598,9 +612,22 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
                 or reference["engine"]["actual_sha256"] != config.engine.sha256
                 or reference["engine"]["expected_commit"] != config.engine.commit
                 or _cooler_identity(old_inputs) != _cooler_identity(resolved_inputs)
-                or old_dependencies != selected_dependencies
-                or any(old_inputs[k] != _safe(resolved_inputs[k]) for k in ("case_id", "parameters", "raw_input", "conserved_policy"))):
+                or _dependency_identity(old_dependencies, old_root)
+                != _dependency_identity(selected_dependencies, selected_root)
+                or _checkout_hashes(old_inputs.get("solvent_identity"), old_root)
+                != _checkout_hashes(resolved_inputs.get("solvent_identity"), selected_root)
+                or (old_inputs.get("metadata") or {}).get("physical_input_basis")
+                != (resolved_inputs.get("metadata") or {}).get("physical_input_basis")
+                or any(old_inputs.get(k) != _safe(resolved_inputs.get(k)) for k in (
+                    "case_id", "parameters", "raw_input", "conserved_policy", "physical_input_sha256", "feed_ids",
+                ))):
             raise ConfigurationError("Species film seed must be a matched, accepted reduced-film profile")
+        recorded_dependencies = reference.get("dependencies")
+        current_thermo_assets = solvent.hashes if mathematical else _asset_digests(thermo_asset_paths)
+        if (not isinstance(recorded_dependencies, Mapping)
+                or _checkout_hashes(recorded_dependencies.get("assets"), old_root)
+                != _checkout_hashes(current_thermo_assets, selected_root)):
+            raise ConfigurationError("Species film seed thermodynamic assets are missing or differ")
         old_grid = np.asarray(reference["native_profile"]["grid"])
         reduced = np.asarray(reference["native_profile"]["state_matrix"])
         if not np.array_equal(old_grid, grid) or reduced.shape != (12, len(grid)) or not np.isfinite(reduced).all():
@@ -662,7 +689,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         "coordinate": grid, "node_coordinates": coordinates, "coolers": coolers,
         "film_reference": reference,
         "diffusion_model": diffusion,
-        "asset_paths": list(solvent.hashes) if mathematical else [str(dataset), str(liquid_reference_path), str(neutral_parameters), str(neutral_reference_path), *map(str, film_assets)],
+        "asset_paths": [*thermo_asset_paths, *map(str, film_assets)],
     }
 
 
@@ -686,14 +713,7 @@ def _prepare_conserved_column_in_process(config: ColumnConfig) -> dict[str, Any]
         if config.solvent:
             raise SolventRefusal(f"Native declarations/graph construction refused: {error}") from error
         raise
-    assets = {}
-    for path in assembly["asset_paths"]:
-        asset = Path(path)
-        if asset.is_file():
-            assets[path] = hashlib.sha256(asset.read_bytes()).hexdigest()
-        elif asset.is_dir():
-            assets[path] = _digest({item.relative_to(asset).as_posix(): hashlib.sha256(item.read_bytes()).hexdigest()
-                                    for item in sorted(asset.rglob("*")) if item.is_file()})
+    assets = _asset_digests(assembly["asset_paths"])
     mathematical = config.solvent is not None and config.solvent.mathematical
     return {
         "preset": config.preset,
@@ -930,26 +950,16 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
                 continue
             out[k] = float(v) if k == "liquid_heat_resistance" else v
         return out
-    source_root = (source.get("source_identity") or {}).get("repository_root")
-    def checkout_relative(value, root):
-        if isinstance(value, Mapping):
-            pairs = [(checkout_relative(k, root), checkout_relative(v, root)) for k, v in value.items()]
-            if len({k for k, _ in pairs}) != len(pairs):
-                raise ConfigurationError("Retained profile contains duplicate normalized paths")
-            return sorted(pairs)
-        if isinstance(value, list):
-            return [checkout_relative(v, root) for v in value]
-        if root and isinstance(value, str) and os.path.normpath(value).startswith(str(root) + "/"):  # containment after resolving "..", so escaping paths stay exact
-            return os.path.normpath(value)[len(str(root)) + 1:]
-        return value
-    current_root = _ROOT if source_root else None
+    source_root = _retained_checkout_root(source)
+    current_root = _ROOT if source_root is not None else None
     identity_matches = (
         source.get("preset") == config.preset
         and source.get("formulation") == config.model.formulation
         and source.get("native_layout") == config.model.layout
         and source.get("coordinate") == config.model.coordinate
         and source_config.get("model") == current_config["model"]
-        and checkout_relative(source_config.get("dependencies"), source_root) == checkout_relative(current_config["dependencies"], current_root)
+        and _dependency_identity(source_config.get("dependencies"), source_root)
+        == _dependency_identity(current_config["dependencies"], current_root)
         and source.get("config_sha256") == source_config.get("resolved_config_sha256")
         and normalize_settings(source_settings) == normalize_settings(current_settings)
         and _cooler_identity(source_inputs) == _cooler_identity(current_inputs)
@@ -960,7 +970,8 @@ def _retained_initial_profile(path, config, prepared, scaling, lower, upper):
         and (source_inputs.get("metadata") or {}).get("physical_input_basis")
         == (current_inputs.get("metadata") or {}).get("physical_input_basis")
         and source_inputs.get("conserved_policy") == current_inputs.get("conserved_policy")
-        and checkout_relative(source_inputs.get("solvent_identity"), source_root) == checkout_relative(current_inputs.get("solvent_identity"), current_root)
+        and _checkout_hashes(source_inputs.get("solvent_identity"), source_root)
+        == _checkout_hashes(current_inputs.get("solvent_identity"), current_root)
         and source_inputs.get("feed_ids") == current_inputs.get("feed_ids")
     )
     if not identity_matches:
@@ -1123,9 +1134,6 @@ def _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, che
     else:
         initial = np.tile(point[:, None], (1, len(grid)))
     retained = values.get("retained_profile")
-    homotopy_step = settings.get("source_homotopy_initial_step")
-    if retained is not None and homotopy_step is not None:
-        raise ConfigurationError("Retained profiles cannot replace the exact source-homotopy start")
     if retained is not None:
         initial, provenance = _retained_initial_profile(
             retained, config, prepared, checkpoint["scaling"], lower, upper,

@@ -388,13 +388,35 @@ def test_conserved_initialization_loading_overrides_reach_resolved_policy():
     assert policy["max_loading_steps"] == 12
 
 
-def test_conserved_initialization_interface_bracket_is_refused_before_assembly():
+def test_conserved_initialization_interface_bracket_is_refused_during_resolution():
     with pytest.raises(ConfigurationError, match="interface_bracket is not consumed"):
-        column_runner.prepare_conserved_column({
+        resolve_column_config({
             "preset": "twelve_state_conserved",
             "case": {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"},
             "initialization": {"values": {"interface_bracket": [.1, .5]}},
         })
+
+
+@pytest.mark.parametrize(("overrides", "message"), [
+    ({"case": {"source": "C_cases_data", "id": "3C"}}, "requires a physical_input_file JSON"),
+    ({"execution": {"threads": 2}}, "only serial"),
+    ({"execution": {"process_isolation": True, "cache_policy": "disabled"}}, "does not support disabling native caches"),
+    ({"execution": {"resume": True, "retry": True}}, "does not support resume or retry"),
+    ({"acceptance": {"capture_error_max_pct": 5.}}, "does not consume acceptance.capture_error_max_pct"),
+    ({"numerics": {"solver_settings": {"liquid_co2_transfer_multiplier": 1.2}}}, "multipliers require the finite-rate film"),
+    ({
+        "model": {"film_model": "species_film"},
+        "dependencies": {"mobility_law": "harmonic_mean_onsager_v1"},
+    }, "species_film does not consume dependencies.mobility_law"),
+    ({
+        "initialization": {"values": {"retained_profile": "unused.json"}},
+        "numerics": {"solver_settings": {"source_homotopy_initial_step": .5, "source_homotopy_min_step": .25}},
+    }, "Retained profiles cannot replace the exact source-homotopy start"),
+])
+def test_conserved_declared_limits_refuse_during_resolution(overrides, message):
+    request = {"case": {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"}}
+    with pytest.raises(ConfigurationError, match=message):
+        resolve_column_config(request | overrides)
 
 
 def _retained_profile_context(tmp_path, mismatch=None, *, max_iterations=20):
@@ -468,11 +490,12 @@ def test_retained_profile_checkout_paths_require_identical_hashes(tmp_path):
         path.write_text(json.dumps(source))
         with pytest.raises(ConfigurationError, match="do not match"):
             column_runner._retained_initial_profile(path, config, prepared, scaling, lower, upper)
-        source["resolved_inputs"]["solvent_identity"] = {old + "/../ref.json": "abc"}
-        prepared["resolved_inputs"]["solvent_identity"] = {current + "/../ref.json": "abc"}
-        path.write_text(json.dumps(source))
-        with pytest.raises(ConfigurationError, match="do not match"):  # different files outside each checkout
-            column_runner._retained_initial_profile(path, config, prepared, scaling, lower, upper)
+        for old_path, current_path in ((old + "/../ref.json", current + "/../ref.json"), ("../ref.json", "../ref.json")):
+            source["resolved_inputs"]["solvent_identity"] = {old_path: "abc"}
+            prepared["resolved_inputs"]["solvent_identity"] = {current_path: "abc"}
+            path.write_text(json.dumps(source))
+            with pytest.raises(ConfigurationError, match="do not match"):
+                column_runner._retained_initial_profile(path, config, prepared, scaling, lower, upper)
         prepared["resolved_inputs"]["solvent_identity"] = {current + "/input": "abc"}
         source.pop("source_identity")
         source["resolved_inputs"]["solvent_identity"] = {old + "/input": "abc"}
@@ -974,7 +997,66 @@ def test_thermodynamic_choice_preserves_unrelated_resolved_choices():
             k: v for k, v in baseline["model"].items() if k != "thermo_model"}
 
 
-def _cooled_case(tmp_path, physical=None, row=None, **request):
+@pytest.mark.parametrize("thermo_model, settings, reason", [
+    ("enrtl_local6", {}, "eNRTL requires the unstaged seven-state column"),
+    ("enrtl_zhang2011", {}, "eNRTL requires the unstaged seven-state column"),
+    ("epcsaft_reactive_nine", {"jacobian_mode": "native", "energy_model": "epcsaft"},
+     "Native Jacobian is implemented only for unstaged scipy-bvp"),
+    ("ideal_henry", {"intercooler_model": "pumparound_temperature_approach"},
+     "requires explicit thermal_state_mode='temperature'"),
+])
+def test_seven_state_auto_staging_refuses_incompatible_cases(thermo_model, settings, reason):
+    request = {
+        "preset": "seven_state_legacy",
+        "case": {"source": "NCCC_2017_cases", "id": "3A"},
+        "model": {"thermo_model": thermo_model},
+        "numerics": {"method": "scipy-bvp", "solver_settings": settings},
+    }
+    with pytest.raises(ConfigurationError, match=reason):
+        resolve_column_config(request)
+    resolve_column_config(request | {"case": {"source": "C_cases_data", "id": "3C"}})
+
+
+@pytest.mark.parametrize("thermal_settings", [{}, {"thermal_state_mode": "temperature"}])
+def test_seven_state_auto_staging_accepts_temperature_pumparound(thermal_settings):
+    request = {
+        "preset": "seven_state_legacy",
+        "case": {"source": "NCCC_2017_cases", "id": "3A"},
+        "model": {"thermo_model": "epcsaft_reactive_nine"},
+        "numerics": {"method": "scipy-bvp", "solver_settings": {
+            "intercooler_model": "pumparound_temperature_approach",
+            "energy_model": "epcsaft",
+            **thermal_settings,
+        }},
+    }
+    config = resolve_column_config(request)
+    assert config.model.layout == "seven_temperature"
+    assert config.numerics.as_dict()["solver_settings"].get("thermal_state_mode") == thermal_settings.get("thermal_state_mode")
+
+
+@pytest.mark.parametrize("suffix, message", [
+    ("json", "physical_inputs must be a mapping"),
+    ("csv", "Cannot read seven-state case bed counts"),
+])
+def test_seven_state_refuses_malformed_bed_counts(tmp_path, suffix, message):
+    payload = json.loads(Path("analyses/bvp_solution_methods/input/case_3c.json").read_text())
+    case = tmp_path / f"case.{suffix}"
+    if suffix == "json":
+        payload["physical_inputs"] = []
+        case.write_text(json.dumps(payload))
+    else:
+        row = payload["model_input_row"] | {"Beds": float("inf")}
+        case.write_text(",".join(("case_id", *row)) + "\n3C," + ",".join(map(str, row.values())) + "\n")
+    with pytest.raises(ConfigurationError, match=message):
+        resolve_column_config({
+            "preset": "seven_state_legacy",
+            "case": {"physical_input_file": str(case), "id": "3C"},
+            "model": {"thermo_model": "enrtl_local6"},
+            "numerics": {"method": "scipy-bvp"},
+        })
+
+
+def _cooled_request(tmp_path, physical=None, row=None, **request):
     payload = json.loads(Path("analyses/bvp_solution_methods/input/case_3c.json").read_text())
     payload["model_input_row"].update(Beds=3, Intercoolers=2)
     payload["model_input_row"].update(row or {})
@@ -982,21 +1064,24 @@ def _cooled_case(tmp_path, physical=None, row=None, **request):
     path = tmp_path / "case.json"
     path.write_text(json.dumps(payload))
     case = {"physical_input_file": str(path), **request.pop("case", {})}
-    config = resolve_column_config({"preset": "twelve_state_conserved", "case": case, **request})
-    return config, column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
+    return {"preset": "twelve_state_conserved", "case": case, **request}
 
 
 _COOLERS = {"intercooler_draw_fractions": [1., .6], "intercooler_return_temperatures_k": [312., 322.]}
 
 
 def test_top_first_cooler_order_and_optional_override(tmp_path):
-    config, inputs = _cooled_case(tmp_path, _COOLERS, case={"intercooling": {"intercooler_draw_fractions": [.7, .3]}})
+    config = resolve_column_config(_cooled_request(
+        tmp_path, _COOLERS, case={"intercooling": {"intercooler_draw_fractions": [.7, .3]}},
+    ))
+    inputs = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
     assert config.as_dict()["case"]["intercooling"] == {"intercooler_draw_fractions": [.7, .3]}
     grid, cooler_map = column_runner._conserved_grid(17.2, {"nodes": 5, "end_clustering": 1.}, inputs)
     assert grid[-1] == 17.2
     assert grid[4] == grid[5] and grid[9] == grid[10]
     assert cooler_map == {9: (.7, 312.), 4: (.3, 322.)}
-    config, inputs = _cooled_case(tmp_path, row={"Intercoolers": 0})
+    config = resolve_column_config(_cooled_request(tmp_path, row={"Intercoolers": 0}))
+    inputs = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
     assert "intercooling" not in config.case.as_dict()
     grid, cooler_map = column_runner._conserved_grid(17.2, {"nodes": 5}, inputs)
     np.testing.assert_array_equal(grid, 17.2*np.linspace(0, 1, 5))
@@ -1017,8 +1102,9 @@ def test_top_first_cooler_order_and_optional_override(tmp_path):
     (_COOLERS, {}, {"design": {"capture_target": .75, "scale_bounds": [.5, 2.], "initial_scale": 1.}}, "Coolers require"),
 ])
 def test_intercooling_refusals(tmp_path, physical, row, request_data, match):
+    request = _cooled_request(tmp_path, physical, row, **request_data)
     with pytest.raises(ConfigurationError, match=match):
-        _cooled_case(tmp_path, physical, row, **request_data)
+        resolve_column_config(request)
 
 
 def test_split_bed_seed_preserves_both_interface_states(tmp_path):
@@ -1043,9 +1129,12 @@ def test_split_bed_seed_preserves_both_interface_states(tmp_path):
 def test_species_seed_checks_cooler_override_on_identical_grid(tmp_path):
     seed = tmp_path / "reduced.json"
     seed.write_text("{}")
-    config, inputs = _cooled_case(tmp_path, _COOLERS, model={"film_model": "species_film"},
-                                  numerics={"solver_settings": {"film_cells": 96, "film_rate_multiplier": .5902}},
-                                  initialization={"values": {"retained_profile": str(seed)}})
+    config = resolve_column_config(_cooled_request(
+        tmp_path, _COOLERS, model={"film_model": "species_film"},
+        numerics={"solver_settings": {"film_cells": 96, "film_rate_multiplier": .5902}},
+        initialization={"values": {"retained_profile": str(seed)}},
+    ))
+    inputs = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
     old_config = config.as_dict()
     old_config["model"]["film_model"] = "finite_rate_film"
     original = json.loads(json.dumps(inputs))
@@ -1055,3 +1144,110 @@ def test_species_seed_checks_cooler_override_on_identical_grid(tmp_path):
                                 "engine": {"actual_sha256": config.engine.sha256, "expected_commit": config.engine.commit}}))
     with pytest.raises(ConfigurationError, match="matched, accepted reduced-film"):
         column_runner._build_conserved_assembly(config, inputs)
+
+
+@pytest.mark.parametrize("built_in, defect", [
+    *((False, defect) for defect in (
+        None, "hash", "relative_path", "mixed_roots", "physical_input_sha256",
+        "solvent_identity", "feed_ids", "physical_input_basis", "symlink", "symlink_traversal",
+        "dangling_symlink",
+    )),
+    (True, None), (True, "asset_hash"), (True, "missing_assets"),
+])
+def test_species_seed_checkout_identity(tmp_path, built_in, defect):
+    request_path = (
+        Path("analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs")
+        / "3C_33_species.request.json"
+    )
+    request = json.loads(request_path.read_text())
+    config = resolve_column_config(request)
+    source = Path(config.initialization.as_dict()["values"]["retained_profile"])
+    retained = json.loads(source.read_text())
+    old_root = tmp_path / "previous_checkout"
+    original_root = Path(retained["source_identity"]["repository_root"])
+    retained["source_identity"]["repository_root"] = str(old_root)
+    if built_in:
+        request["case"] = {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"}
+        request["dependencies"] = {
+            key: getattr(config.dependencies, key) for key in ("dataset", "thermal_reference", "references")
+        }
+        config = resolve_column_config(request)
+        assert config.solvent is None and not config.dependencies.input_hashes
+        retained["resolved_inputs"] = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
+    dependencies = config.as_dict()["dependencies"]
+
+    def move_path(value):
+        path = Path(value)
+        return str(old_root / path.relative_to(column_runner._ROOT)) if path.is_relative_to(column_runner._ROOT) else value
+
+    dependencies["dataset"] = move_path(dependencies["dataset"])
+    dependencies["thermal_reference"] = move_path(dependencies["thermal_reference"])
+    dependencies["references"] = [move_path(path) for path in dependencies["references"]]
+    if not built_in:
+        dependencies["input_hashes"] = {move_path(path): digest for path, digest in dependencies["input_hashes"].items()}
+        path = next(iter(dependencies["input_hashes"]))
+    assets = retained["dependencies"]["assets"]
+    retained["dependencies"]["assets"] = {
+        str(old_root / Path(path).relative_to(original_root)): digest for path, digest in assets.items()
+    }
+    if defect == "asset_hash":
+        retained["dependencies"]["assets"][dependencies["thermal_reference"]] = "0" * 64
+    elif defect == "missing_assets":
+        del retained["dependencies"]["assets"]
+    if defect == "hash":
+        dependencies["input_hashes"][path] = "0" * 64
+    elif defect == "relative_path":
+        dependencies["input_hashes"][path + ".other"] = dependencies["input_hashes"].pop(path)
+    elif defect == "mixed_roots":
+        dependencies["input_hashes"][str(tmp_path / "another_checkout" / Path(path).relative_to(old_root))] = (
+            dependencies["input_hashes"].pop(path)
+        )
+    elif defect == "dangling_symlink":
+        link = Path(path)
+        link.parent.mkdir(parents=True)
+        link.symlink_to(tmp_path / "absent.json")
+        assert link.is_symlink() and not link.exists()
+    elif defect in ("symlink", "symlink_traversal"):
+        relative = Path(path).relative_to(old_root)
+        outside = tmp_path / "outside"
+        external_file = outside / relative
+        external_file.parent.mkdir(parents=True)
+        external_file.touch()
+        if defect == "symlink":
+            link = old_root / relative.parts[0]
+            link.parent.mkdir()
+            link.symlink_to(outside / relative.parts[0], target_is_directory=True)
+            escaped = Path(path)
+        else:
+            old_root.mkdir()
+            (outside / "nested").mkdir()
+            (old_root / "proxy").symlink_to(outside / "nested", target_is_directory=True)
+            escaped = old_root / "proxy" / ".." / relative
+            dependencies["input_hashes"][str(escaped)] = dependencies["input_hashes"].pop(path)
+        assert escaped.resolve(strict=True) == external_file
+    inputs = retained["resolved_inputs"]
+    if not built_in:
+        inputs["solvent_identity"] = {
+            str(old_root / Path(path).relative_to(original_root)) if Path(path).is_relative_to(original_root) else path:
+            digest for path, digest in inputs["solvent_identity"].items()
+        }
+    if defect == "physical_input_sha256":
+        inputs[defect] = "0" * 64
+    elif defect == "solvent_identity":
+        inputs[defect][next(iter(inputs[defect]))] = "0" * 64
+    elif defect == "feed_ids":
+        inputs[defect]["liquid"].reverse()
+    elif defect == "physical_input_basis":
+        inputs["metadata"][defect] = "different_basis"
+    retained["config"]["dependencies"] = dependencies
+    seed = tmp_path / "seed.json"
+    seed.write_text(json.dumps(retained))
+    config = resolve_column_config(request | {"initialization": {"values": {"retained_profile": str(seed)}}})
+    inputs = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
+    if defect is None:
+        assembly = column_runner._build_conserved_assembly(config, inputs)
+        assert assembly["film_reference"] == retained
+    else:
+        message = "seed thermodynamic assets" if defect in ("asset_hash", "missing_assets") else "matched, accepted reduced-film"
+        with pytest.raises(ConfigurationError, match=message):
+            column_runner._build_conserved_assembly(config, inputs)
