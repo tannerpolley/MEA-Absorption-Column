@@ -31,15 +31,56 @@ def local_targets(text):
                         yield path
 
 
+def _path_exists(manifest, token):
+    path = Path(token)
+    if path.is_absolute() or "*" in token:
+        return True
+    return path.exists() or (manifest.parent / path).exists()
+
+
 def missing_manifest_paths(manifest):
-    # Manifests use plain paths in YAML values and shell commands.
-    for number, line in enumerate(manifest.read_text(encoding="utf-8").splitlines(), 1):
-        for token in MANIFEST_TOKEN.findall(line.partition("#")[0]):
+    # Check declared input/output/tracked-result/dataset paths and command script/test paths.
+    lines = manifest.read_text(encoding="utf-8").splitlines()
+    section, subsection = None, None
+    for index, raw in enumerate(lines):
+        number = index + 1
+        code = raw.partition("#")[0].rstrip()
+        if not code.strip():
+            continue
+        indent = len(code) - len(code.lstrip(" "))
+        stripped = code.strip()
+        if indent == 0 and ":" in stripped:
+            section, subsection = stripped.split(":", 1)[0], None
+            continue
+        if indent in {2, 4} and ":" in stripped and not stripped.startswith("- "):
+            subsection = stripped.split(":", 1)[0]
+
+        declared = None
+        if stripped.startswith("- path:"):
+            declared = stripped.split(":", 1)[1].strip().strip("'\"")
+            if section == "outputs" and index + 1 < len(lines):
+                next_code = lines[index + 1].partition("#")[0].strip()
+                if next_code.startswith("kind:") and next_code.split(":", 1)[1].strip().startswith("future_"):
+                    declared = None
+        elif stripped.startswith("- script:"):
+            declared = stripped.split(":", 1)[1].strip().strip("'\"")
+        elif stripped.startswith("- ") and ":" not in stripped and (
+            section in {"inputs", "tracked_results"}
+            or (section == "historical_outputs" and subsection == "paths")
+            or (section == "external_dependencies" and subsection == "repo_owned_datasets")
+        ):
+            declared = stripped[2:].strip().strip("'\"")
+
+        if declared and not _path_exists(manifest, declared):
+            yield f"{manifest}:{number}: {declared}"
+            continue
+
+        for token in MANIFEST_TOKEN.findall(code):
             path = Path(token)
             if path.is_absolute():
                 continue
             if path.suffix in {".py", ".sh", ".qmd", ".yaml", ".yml", ".css"} or "tests" in path.parts:
-                if not (path.exists() or (manifest.parent / path).exists()):
+                if not _path_exists(manifest, token):
                     yield f"{manifest}:{number}: {path}"
 
 
@@ -68,7 +109,7 @@ def main():
     if failures:
         raise SystemExit("Unresolved local documentation or manifest paths:\n" + "\n".join(failures))
     print(f"Python syntax passed for {len(scripts)} files. Relative links passed in {len(docs)} documents. "
-          f"Script, test and notebook paths passed in {len(manifests)} study manifests.")
+          f"Manifest input, output, result, script, test and notebook paths passed in {len(manifests)} study manifests.")
 
 
 if __name__ == "__main__":

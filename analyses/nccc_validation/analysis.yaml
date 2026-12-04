@@ -194,8 +194,6 @@ outputs:
     kind: issue17_flux_figure
   - path: results/final/figures/issue17_parity_to_gaspar_implicit.pdf
     kind: issue17_parity_figure
-  - path: results/final/profiles
-    kind: clean_profile_gallery
   - path: results/runs/*/profiles
     kind: requested_dense_profile_csvs
 commands:
@@ -271,7 +269,6 @@ external_dependencies:
 tracked_results:
   - results/final/tables
   - results/final/figures
-  - results/final/profiles
   - results/final/tables/retained_reactive_case3c_profile_comparison.csv
   - results/final/tables/retained_reactive_case3c_fugacity_factorial.csv
   - results/final/tables/retained_reactive_case3c_sensitivity.csv

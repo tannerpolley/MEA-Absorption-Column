@@ -63,20 +63,26 @@ def main():
     for method in ("trapezoidal", "central", "shooting", "collocation"):
         for count in (9, 17):
             result = solve_analytic_case(method, count)
+            solver_grid = result.get("solver_grid")
             row = dict(method=method, initial_nodes=count, accepted=result["accepted"],
-                       final_nodes=len(result.get("solver_grid", result["grid"])),
+                       final_nodes=len(result["grid"] if solver_grid is None else solver_grid),
                        profile_samples=len(result["grid"]), state_error_inf=None,
                        boundary_residual_inf=None, algebraic_residual_inf=None, failure=result.get("failure"))
-            if result["profile"] is not None:
-                row.update(state_error_inf=float(np.max(abs(result["profile"]-analytic_profile(result["grid"])))),
-                           boundary_residual_inf=float(np.max(abs(result["boundary_residual"]))),
-                           algebraic_residual_inf=float(np.max(abs(result["algebraic_residual"]))))
+            if result.get("profile") is not None:
+                row["state_error_inf"] = float(np.max(abs(result["profile"]-analytic_profile(result["grid"]))))
+            if result.get("boundary_residual") is not None:
+                row["boundary_residual_inf"] = float(np.max(abs(result["boundary_residual"])))
+            if result.get("algebraic_residual") is not None:
+                row["algebraic_residual_inf"] = float(np.max(abs(result["algebraic_residual"])))
             # Allow the observed second-order grid error for the fixed-grid stencils.
             # The adaptive methods instead resolve the O(1) state to relative tolerance 1e-7.
             state_limit = (1e-2 if count == 9 else 3e-3) if method in ("central", "trapezoidal") else 1e-6
             row["state_error_limit"] = state_limit
             row["verification_pass"] = (
-                row["accepted"] and result["profile"] is not None
+                bool(row["accepted"])
+                and row["state_error_inf"] is not None and np.isfinite(row["state_error_inf"])
+                and row["boundary_residual_inf"] is not None and np.isfinite(row["boundary_residual_inf"])
+                and row["algebraic_residual_inf"] is not None and np.isfinite(row["algebraic_residual_inf"])
                 and row["state_error_inf"] <= state_limit
                 and row["boundary_residual_inf"] <= 1e-7
                 and row["algebraic_residual_inf"] <= 1e-7
@@ -97,7 +103,7 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    print(json.dumps(rows, indent=2))
+    print(json.dumps(clean(rows), indent=2))
     if not all(row["verification_pass"] for row in rows):
         raise SystemExit("Analytic verification contains failures; retained without omission")
 
