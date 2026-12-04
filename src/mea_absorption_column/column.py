@@ -457,6 +457,18 @@ def _dependency_path(value: str) -> Path:
     return path if path.is_absolute() else _ROOT / path
 
 
+def _asset_digests(paths):
+    assets = {}
+    for path in paths:
+        asset = Path(path)
+        if asset.is_file():
+            assets[path] = hashlib.sha256(asset.read_bytes()).hexdigest()
+        elif asset.is_dir():
+            assets[path] = _digest({item.relative_to(asset).as_posix(): hashlib.sha256(item.read_bytes()).hexdigest()
+                                    for item in sorted(asset.rglob("*")) if item.is_file()})
+    return assets
+
+
 def _cooler_identity(inputs):
     metadata = inputs.get("metadata") or {}
     raw = inputs.get("raw_input", [])
@@ -491,7 +503,7 @@ def _checkout_path(value, root):
     recorded = Path(value)
     path = root / recorded
     if (".." in recorded.parts or not path.is_relative_to(root)
-            or (root.exists() and path.exists() and not path.resolve().is_relative_to(root.resolve()))):
+            or (root.exists() and not path.resolve(strict=False).is_relative_to(root.resolve()))):
         return str(path)
     return path.relative_to(root).as_posix()
 
@@ -540,6 +552,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
     if mathematical:
         from .Thermodynamics.manufactured_neutral import ManufacturedColumnPhase
         liquid, vapor = (ManufacturedColumnPhase(solvent, kind) for kind in ('liquid','vapor'))
+        thermo_asset_paths = list(solvent.hashes)
     else:
         dataset = _dependency_path(config.dependencies.dataset)
         liquid_reference_path = _dependency_path(config.dependencies.thermal_reference)
@@ -555,6 +568,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
                 liquid.film_constraints = solvent.constraints
         neutral_parameters = _dependency_path(config.dependencies.references[0])
         neutral_reference_path = _dependency_path(config.dependencies.references[1])
+        thermo_asset_paths = list(map(str, (dataset, liquid_reference_path, neutral_parameters, neutral_reference_path)))
         vapor = engine_vapor(neutral_parameters, neutral_reference_path, "column_vapor",
                              declarations=solvent.thermo if solvent else None, domain=domain)
     diffusion = policy["species_diffusivity_model"]
@@ -608,6 +622,12 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
                     "case_id", "parameters", "raw_input", "conserved_policy", "physical_input_sha256", "feed_ids",
                 ))):
             raise ConfigurationError("Species film seed must be a matched, accepted reduced-film profile")
+        recorded_dependencies = reference.get("dependencies")
+        current_thermo_assets = solvent.hashes if mathematical else _asset_digests(thermo_asset_paths)
+        if (not isinstance(recorded_dependencies, Mapping)
+                or _checkout_hashes(recorded_dependencies.get("assets"), old_root)
+                != _checkout_hashes(current_thermo_assets, selected_root)):
+            raise ConfigurationError("Species film seed thermodynamic assets are missing or differ")
         old_grid = np.asarray(reference["native_profile"]["grid"])
         reduced = np.asarray(reference["native_profile"]["state_matrix"])
         if not np.array_equal(old_grid, grid) or reduced.shape != (12, len(grid)) or not np.isfinite(reduced).all():
@@ -669,7 +689,7 @@ def _build_conserved_assembly(config: ColumnConfig, resolved_inputs: Mapping[str
         "coordinate": grid, "node_coordinates": coordinates, "coolers": coolers,
         "film_reference": reference,
         "diffusion_model": diffusion,
-        "asset_paths": list(solvent.hashes) if mathematical else [str(dataset), str(liquid_reference_path), str(neutral_parameters), str(neutral_reference_path), *map(str, film_assets)],
+        "asset_paths": [*thermo_asset_paths, *map(str, film_assets)],
     }
 
 
@@ -693,14 +713,7 @@ def _prepare_conserved_column_in_process(config: ColumnConfig) -> dict[str, Any]
         if config.solvent:
             raise SolventRefusal(f"Native declarations/graph construction refused: {error}") from error
         raise
-    assets = {}
-    for path in assembly["asset_paths"]:
-        asset = Path(path)
-        if asset.is_file():
-            assets[path] = hashlib.sha256(asset.read_bytes()).hexdigest()
-        elif asset.is_dir():
-            assets[path] = _digest({item.relative_to(asset).as_posix(): hashlib.sha256(item.read_bytes()).hexdigest()
-                                    for item in sorted(asset.rglob("*")) if item.is_file()})
+    assets = _asset_digests(assembly["asset_paths"])
     mathematical = config.solvent is not None and config.solvent.mathematical
     return {
         "preset": config.preset,

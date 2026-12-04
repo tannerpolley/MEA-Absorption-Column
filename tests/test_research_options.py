@@ -59,6 +59,14 @@ def test_flat_seven_state_pumparound_uses_runtime_thermal_default():
         research.resolve_config(request | {"thermo_model": "ideal_henry"})
 
 
+def test_flat_seven_state_pumparound_refuses_malformed_reactive_dataset():
+    request = selection() | {"cases": _NCCC_3A, "solver_settings": {
+        "intercooler_model": "pumparound_temperature_approach", "reactive_dataset": [],
+    }}
+    with pytest.raises(research._column_api().ConfigurationError, match="Cannot check seven-state staging"):
+        research.resolve_config(request)
+
+
 def test_flat_seven_state_staging_respects_case_limits():
     request = selection() | {"thermo_model": "enrtl_local6",
                              "cases": _NCCC_3A | {"nccc_case_limit": 0, "c_case_limit": 1}}

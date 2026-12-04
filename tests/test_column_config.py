@@ -1146,11 +1146,15 @@ def test_species_seed_checks_cooler_override_on_identical_grid(tmp_path):
         column_runner._build_conserved_assembly(config, inputs)
 
 
-@pytest.mark.parametrize("defect", [
-    None, "hash", "relative_path", "mixed_roots", "physical_input_sha256",
-    "solvent_identity", "feed_ids", "physical_input_basis", "symlink", "symlink_traversal",
+@pytest.mark.parametrize("built_in, defect", [
+    *((False, defect) for defect in (
+        None, "hash", "relative_path", "mixed_roots", "physical_input_sha256",
+        "solvent_identity", "feed_ids", "physical_input_basis", "symlink", "symlink_traversal",
+        "dangling_symlink",
+    )),
+    (True, None), (True, "asset_hash"), (True, "missing_assets"),
 ])
-def test_species_seed_checkout_identity(tmp_path, defect):
+def test_species_seed_checkout_identity(tmp_path, built_in, defect):
     request_path = (
         Path("analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs")
         / "3C_33_species.request.json"
@@ -1162,6 +1166,14 @@ def test_species_seed_checkout_identity(tmp_path, defect):
     old_root = tmp_path / "previous_checkout"
     original_root = Path(retained["source_identity"]["repository_root"])
     retained["source_identity"]["repository_root"] = str(old_root)
+    if built_in:
+        request["case"] = {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"}
+        request["dependencies"] = {
+            key: getattr(config.dependencies, key) for key in ("dataset", "thermal_reference", "references")
+        }
+        config = resolve_column_config(request)
+        assert config.solvent is None and not config.dependencies.input_hashes
+        retained["resolved_inputs"] = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
     dependencies = config.as_dict()["dependencies"]
 
     def move_path(value):
@@ -1171,8 +1183,17 @@ def test_species_seed_checkout_identity(tmp_path, defect):
     dependencies["dataset"] = move_path(dependencies["dataset"])
     dependencies["thermal_reference"] = move_path(dependencies["thermal_reference"])
     dependencies["references"] = [move_path(path) for path in dependencies["references"]]
-    dependencies["input_hashes"] = {move_path(path): digest for path, digest in dependencies["input_hashes"].items()}
-    path = next(iter(dependencies["input_hashes"]))
+    if not built_in:
+        dependencies["input_hashes"] = {move_path(path): digest for path, digest in dependencies["input_hashes"].items()}
+        path = next(iter(dependencies["input_hashes"]))
+    assets = retained["dependencies"]["assets"]
+    retained["dependencies"]["assets"] = {
+        str(old_root / Path(path).relative_to(original_root)): digest for path, digest in assets.items()
+    }
+    if defect == "asset_hash":
+        retained["dependencies"]["assets"][dependencies["thermal_reference"]] = "0" * 64
+    elif defect == "missing_assets":
+        del retained["dependencies"]["assets"]
     if defect == "hash":
         dependencies["input_hashes"][path] = "0" * 64
     elif defect == "relative_path":
@@ -1181,6 +1202,11 @@ def test_species_seed_checkout_identity(tmp_path, defect):
         dependencies["input_hashes"][str(tmp_path / "another_checkout" / Path(path).relative_to(old_root))] = (
             dependencies["input_hashes"].pop(path)
         )
+    elif defect == "dangling_symlink":
+        link = Path(path)
+        link.parent.mkdir(parents=True)
+        link.symlink_to(tmp_path / "absent.json")
+        assert link.is_symlink() and not link.exists()
     elif defect in ("symlink", "symlink_traversal"):
         relative = Path(path).relative_to(old_root)
         outside = tmp_path / "outside"
@@ -1200,10 +1226,11 @@ def test_species_seed_checkout_identity(tmp_path, defect):
             dependencies["input_hashes"][str(escaped)] = dependencies["input_hashes"].pop(path)
         assert escaped.resolve(strict=True) == external_file
     inputs = retained["resolved_inputs"]
-    inputs["solvent_identity"] = {
-        str(old_root / Path(path).relative_to(original_root)) if Path(path).is_relative_to(original_root) else path:
-        digest for path, digest in inputs["solvent_identity"].items()
-    }
+    if not built_in:
+        inputs["solvent_identity"] = {
+            str(old_root / Path(path).relative_to(original_root)) if Path(path).is_relative_to(original_root) else path:
+            digest for path, digest in inputs["solvent_identity"].items()
+        }
     if defect == "physical_input_sha256":
         inputs[defect] = "0" * 64
     elif defect == "solvent_identity":
@@ -1221,5 +1248,6 @@ def test_species_seed_checkout_identity(tmp_path, defect):
         assembly = column_runner._build_conserved_assembly(config, inputs)
         assert assembly["film_reference"] == retained
     else:
-        with pytest.raises(ConfigurationError, match="matched, accepted reduced-film"):
+        message = "seed thermodynamic assets" if defect in ("asset_hash", "missing_assets") else "matched, accepted reduced-film"
+        with pytest.raises(ConfigurationError, match=message):
             column_runner._build_conserved_assembly(config, inputs)

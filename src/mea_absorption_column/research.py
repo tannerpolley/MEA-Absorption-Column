@@ -124,14 +124,14 @@ def _resolve_legacy_config(config):
             from mea_absorption_column.benchmark import BenchmarkSettings, _selected_case_groups
             from mea_absorption_column.misc.Convert_Data import _table_bed_counts
 
-            staging_solver = dict(solver)
-            energy_model = solver.get("energy_model") if enrtl else None
-            if thermo_model == "epcsaft_reactive_nine" and enthalpy_pumparound and "thermal_state_mode" not in solver:
-                from mea_absorption_column.Thermodynamics.reactive_bundle import FIT_A, reactive_property_sources
-
-                energy_model = reactive_property_sources(solver.get("reactive_dataset", FIT_A), solver)["energy_model"]
-            column.set_seven_state_thermal_default(staging_solver, energy_model)
             try:
+                staging_solver = dict(solver)
+                energy_model = solver.get("energy_model") if enrtl else None
+                if thermo_model == "epcsaft_reactive_nine" and enthalpy_pumparound and "thermal_state_mode" not in solver:
+                    from mea_absorption_column.Thermodynamics.reactive_bundle import FIT_A, reactive_property_sources
+
+                    energy_model = reactive_property_sources(solver.get("reactive_dataset", FIT_A), solver)["energy_model"]
+                column.set_seven_state_thermal_default(staging_solver, energy_model)
                 for _, frame in _selected_case_groups(BenchmarkSettings(**resolved["cases"])):
                     for _, row in frame.iterrows():
                         beds, intercoolers = _table_bed_counts(row)
