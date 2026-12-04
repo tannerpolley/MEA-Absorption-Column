@@ -117,18 +117,20 @@ def main():
                 'phase':'Source labels absorber temperature; no phase-specific sensor claim.',
                 'verification':'All 35 entries and coordinate definition visually checked against PDF; 1C-6C match repository NCCC_2017_absorber_temperature_profiles.csv.',
                 'uncertainty':'Not supplied in Table C2; no invented error bars.'}}
-    write['source_review_required'] = bool(accepted.source_review_required.any())
+    write['source_review_required'] = bool(summary.loc[summary.success, "source_review_required"].any())
     write['source_note'] = ('Historical runs and warnings are retained unchanged. Figure inputs prefer confirmed unchanged-source '
         'reruns where available; the source_review_required flag describes only the selected runs.')
     (output/'provenance.json').write_text(json.dumps(write,indent=2)+'\n')
     print(summary.to_string(index=False))
 
 
-def render_figures(output):
+def render_figures(output, inputs=None):
     # Figures consume the exact retained tables, not a rerun or an opaque live object.
-    summary = pd.read_csv(output/'summary.csv')
-    profiles = pd.read_csv(output/'profiles.csv')
-    taps = pd.read_csv(output/'temperature_observations.csv')
+    inputs = output if inputs is None else inputs
+    output.mkdir(parents=True, exist_ok=True)
+    summary = pd.read_csv(inputs/'summary.csv')
+    profiles = pd.read_csv(inputs/'profiles.csv')
+    taps = pd.read_csv(inputs/'temperature_observations.csv')
     accepted = summary[summary.success == True]
     assert accepted.parameter_sha256.nunique() == 1
     assert len(taps[taps.case_id.isin(accepted.case_id)]) == 5*len(accepted)
@@ -194,8 +196,13 @@ def save(fig, stem):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--render-only', action='store_true', help='Read retained CSVs without rebuilding numerical tables')
+    parser.add_argument('--output', type=Path, help='Write a render-only preview to a new directory')
     args = parser.parse_args()
-    if args.render_only:
+    if args.output is not None:
+        if not args.render_only:
+            parser.error('--output requires --render-only')
+        render_figures(args.output, inputs=FIGURE/'output')
+    elif args.render_only:
         output = FIGURE/'output'
         render_figures(output)
         provenance_path = output/'provenance.json'

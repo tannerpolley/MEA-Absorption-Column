@@ -4,10 +4,53 @@ import csv
 import hashlib
 import json
 from pathlib import Path
-import runpy
 
+import casadi as ca
 import numpy as np
 from run_case import clean
+
+
+from mea_absorption_column.BVP.Methods.Casadi_Collocation import solve_conservative_collocation
+from mea_absorption_column.BVP.Methods.Conserved_Reduction import ConservedReduction, solve_reduced_bvp, dop853_dense_derivative
+
+
+def analytic_case():
+    z, u = ca.MX.sym("z"), ca.MX.sym("u", 3)
+    node = ca.Function("analytic_node", [z, u],
+                       [ca.vertcat(u[0], u[1]**2), ca.vertcat(-u[2], -2*u[2]), u[2]-u[0]])
+    left, right = ca.MX.sym("left", 3), ca.MX.sym("right", 3)
+    boundary = ca.Function("analytic_boundary", [left, right], [ca.vertcat(left[0]-2, right[1]-3)])
+    return node, boundary
+
+
+def analytic_profile(z):
+    c = 2*np.exp(-z)
+    return np.array([c, np.sqrt(9+4*(np.exp(-z)-np.exp(-1))), c])
+
+
+def reduction(node=None, **overrides):
+    options = dict(initial_state=[2., 3.2, 2.], lower=[0., .1, 0.], upper=[10., 10., 10.],
+                   state_scale=[2., 3., 2.], conserved_scale=[2., 10.], algebraic_scale=[2.],
+                   boundary_scale=[2., 3.], tolerance=1e-11, solver_tolerance=1e-13,
+                   max_evaluations=30, max_condition=1e8)
+    options.update(overrides)
+    default_node, boundary = analytic_case()
+    return ConservedReduction(default_node if node is None else node, boundary, **options)
+
+
+def solve_analytic_case(method, count):
+    """Shared reproduction of this analytic verification, not a physical case factory."""
+    grid = np.linspace(0., 1., count)**1.2
+    initial = np.tile([1.5, 3.2, 1.5], (count, 1)).T
+    if method in ("trapezoidal", "central"):
+        return solve_conservative_collocation(*analytic_case(), grid, initial,
+            [0., .1, 0.], [10., 10., 10.], state_scale=[2., 3., 2.],
+            balance_scale=[2., 10.], algebraic_scale=[2.], boundary_scale=[2., 3.],
+            tolerance=1e-9, max_iterations=50, scheme=method,
+            boundary_slots=[(0, 0), (1, -1)] if method == "central" else None)
+    return solve_reduced_bvp(reduction(), grid, initial, method=method,
+        tolerance=1e-7, boundary_tolerance=1e-8, max_nodes=100,
+        max_evaluations=40, ivp_rtol=1e-9, ivp_atol=1e-11)
 
 
 def main():
@@ -16,23 +59,21 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     root = Path(__file__).resolve().parents[3]
-    case_path = root/"tests/test_conserved_methods.py"
-    case = runpy.run_path(str(case_path))
     rows, results = [], []
     for method in ("trapezoidal", "central", "shooting", "collocation"):
         for count in (9, 17):
-            result = case["solve_analytic_case"](method, count)
+            result = solve_analytic_case(method, count)
             row = dict(method=method, initial_nodes=count, accepted=result["accepted"],
                        final_nodes=len(result.get("solver_grid", result["grid"])),
                        profile_samples=len(result["grid"]), state_error_inf=None,
                        boundary_residual_inf=None, algebraic_residual_inf=None, failure=result.get("failure"))
             if result["profile"] is not None:
-                row.update(state_error_inf=float(np.max(abs(result["profile"]-case["analytic_profile"](result["grid"])))),
+                row.update(state_error_inf=float(np.max(abs(result["profile"]-analytic_profile(result["grid"])))),
                            boundary_residual_inf=float(np.max(abs(result["boundary_residual"]))),
                            algebraic_residual_inf=float(np.max(abs(result["algebraic_residual"]))))
             rows.append(row)
             results.append(dict(method=method, initial_nodes=count, result=result))
-    source_paths = [case_path, Path(__file__),
+    source_paths = [Path(__file__),
                    root/"src/mea_absorption_column/BVP/Methods/Conserved_Reduction.py",
                    root/"src/mea_absorption_column/BVP/Methods/Casadi_Collocation.py"]
     report = dict(scope="Independent analytic DAE verification; no absorber or matched-accuracy cost claim",

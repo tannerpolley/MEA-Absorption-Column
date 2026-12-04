@@ -14,7 +14,7 @@ Git tree.
 [CmdletBinding()]
 param(
     [string]$SourceRoot = '',
-    [string]$MirrorRoot = 'C:\Users\Tanner\Documents\git\LaTeX-Projects\MEA-Absorption-Column-LaTeX',
+    [Parameter(Mandatory = $true)][string]$MirrorRoot,
     [string[]]$ExcludedSourceEntries = @('scripts', 'builds'),
     [switch]$RequireCleanMirrorGit,
     [switch]$VerifyRemote,

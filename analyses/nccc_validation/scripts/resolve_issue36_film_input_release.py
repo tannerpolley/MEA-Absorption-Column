@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from mea_absorption_column.Thermodynamics.epcsaft_v02 import MEA_SPECIES
+
 import argparse
 import csv
 import hashlib
@@ -426,7 +428,7 @@ def main() -> int:
 
     config = load_json(INPUT)
     require(config["schema_version"] == "issue36_packet_bound_film_input_release_v1", "unexpected Issue 36 input record")
-    require(config["species_order"] == ["CO2", "MEA", "H2O", "MEAH+", "MEACOO-", "HCO3-", "CO3^2-", "H3O+", "OH-"], "Issue 36 species order changed")
+    require(config["species_order"] == list(MEA_SPECIES), "Issue 36 species order changed")
     require(config["reaction_order"] == ["R1", "R2", "R3", "R4", "R5"], "Issue 36 reaction order changed")
     require(args.bundle.resolve() == Path(config["bundle"]["path"]).resolve(), "bundle path differs from the pinned Issue 36 authority")
 

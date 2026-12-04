@@ -6,7 +6,7 @@
 **Agent role:** Work as chemical engineer specializing in reactive CO2 absorption column modeling and numerical methods.
 **Repository role:** analysis.
 
-Owns absorber integration, transport and film closures, and numerical comparisons on explicitly stated common input bases. The ePC-SAFT Engine owns thermodynamic equations and Amine-Thermodynamics owns fitting and parameter adoption. Preserve conservation, units, species order and exact input identities, and keep the submitted revision unchanged on its archive branch.
+Owns absorber integration, transport and film closures, and numerical comparisons on explicitly stated common input bases. The ePC-SAFT Engine owns thermodynamic equations and Amine-Thermodynamics owns fitting and parameter adoption. Preserve conservation, units, species order and exact input identities. Use the twelve-state conserved default for new work where it fits the stated basis, and keep the submitted revision unchanged on its archive branch.
 
 Use the source/data adoption recorded in `docs/scientific/CONTEXT.md`.
 
@@ -48,11 +48,9 @@ PSE execution mode: direct.
 ## Repository Workflow
 
 - A new checkout or worktree needs only `bash scripts/setup_environment.sh` (fetches and hash-checks the pinned Engine wheel, then `uv sync --frozen --group test`; about 8 s first time). Run everything through `uv run --frozen`.
-- Previous-failure checks and the current Engine qualification: see `README.md`.
+- Run `bash scripts/check.sh`. Setup installs the local pre-push hook. See the [scientific records](docs/scientific/README.md) for the manuscript build and visual closeout.
 - Tests write scratch under `.tmp_local/` and column runs default to `.tmp_column_runs/`; both are git-ignored. A new study result goes in a new `analyses/<study>/results/runs/<label>/` directory.
 - Do not accept slow or broken solver runs as normal: give each case a wall limit (`execution.wall_limit_s`) and a log, stop stale runs you started, and report the root cause with a faster bounded alternative.
-- Preserve existing dirty work and inspect overlapping files before editing.
-- Before committing, verify the current branch, validation results, status, and final commit.
 - Record durable rules in this file. Do not keep local journals or agent memory for this repository.
 
 ## Standing Decisions
@@ -71,6 +69,6 @@ PSE execution mode: direct.
 - Normal and final work uses one non-editable `epcsaft` wheel identified by Engine commit and wheel SHA-256. Intentional co-development uses an explicitly supplied candidate wheel with the same recorded identity.
 - Keep absorber integration, column validation and process analyses here. Thermodynamic parameter adoption remains owned by Amine-Thermodynamics; generic equations and solvers remain owned by the Engine.
 - Do not create nested repositories, submodules, mutable Git package dependencies, or dictionary compatibility copies of Engine behavior.
-- Final manuscript, report, or archive results must pass `uv run python scripts/check_epcsaft_integration.py --mode final` without mutable package state.
+- Final manuscript, report, or archive results must pass `uv run --frozen python scripts/check_epcsaft_integration.py --mode final` without mutable package state.
 - Preserve result-critical datasets under `src/mea_absorption_column/data/epcsaft_datasets`.
 - Keep reusable `epcsaft` interactions behind explicit thermodynamics/runtime modules.

@@ -61,3 +61,7 @@ fi
 echo "$sha  $dir/$name" | sha256sum --check --strict --quiet
 
 uv sync --frozen --group test
+
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git config core.hooksPath .githooks
+fi

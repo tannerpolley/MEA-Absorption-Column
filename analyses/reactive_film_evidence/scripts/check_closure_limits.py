@@ -1,4 +1,5 @@
 """Engine 1.0.0 film invariants at the declared 3C inlet state."""
+import argparse
 import json
 from pathlib import Path
 
@@ -10,11 +11,14 @@ from mea_absorption_column.column import _prepare_conserved_column_in_process
 from mea_absorption_column.config.column import resolve_column_config
 from mea_absorption_column.Transport.Enhancement_Factor import enhancement_reference_expression
 
-OUT = Path('analyses/reactive_film_evidence/results/runs/engine100')
+SOURCE = Path('analyses/reactive_film_evidence/results/runs/engine100')
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', type=Path, default=SOURCE/'engine_limit_checks.json')
+args = parser.parse_args()
 case = json.loads(Path('analyses/bvp_solution_methods/input/case_3c.json').read_text())
 rows = []
 for film in ('enhancement_reference', 'equilibrium_manifold'):
-    request = json.loads((OUT / (film+'_request.json')).read_text())
+    request = json.loads((SOURCE / (film+'_request.json')).read_text())
     a = _prepare_conserved_column_in_process(resolve_column_config(request))['assembly']
     u = np.r_[case['initial_bulk_state'], [0., 0., 0., 0.]]
     bulk = np.asarray(a['balance'](u[:8], u[8:11])[3]).ravel()
@@ -49,7 +53,7 @@ e = ca.Function('enhancement_limit', [c], [enhancement_reference_expression(
     318.15, c, 1e-4, ca.DM([2e-9, 1e-9, 1e-9]))])
 concentrations = np.array([1., 1e-30, 5e4, 1., 1., 1., 1., 1., 1.])
 assert abs(float(e(concentrations))-1.) < 1e-12
-(OUT / 'engine_limit_checks.json').write_text(json.dumps({
+args.output.write_text(json.dumps({
     'rows': rows, 'enhancement_no_reactant_limit_E': float(e(concentrations)),
     'limits': {'interface_relative': 1e-7, 'zero_drive_relative': 1e-8,
                'bulk_charge_mol_per_mol': 1e-10, 'no_reactant_E_absolute': 1e-12},

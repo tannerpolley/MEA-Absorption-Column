@@ -129,39 +129,3 @@ def test_issue16_retained_identity_remains_historical():
     )
     assert identity["claim_label"] == "provisional_concept_only"
     assert identity["retained_position_1"]["domain_admitted"] is False
-
-
-def test_column_film_campaign_does_not_forward_previous_solver_profile(monkeypatch):
-    import importlib.util
-    from concurrent.futures import ThreadPoolExecutor
-    import pandas as pd
-
-    script = ROOT / "analyses/reactive_film_evidence/scripts/run_column_film_comparison.py"
-    spec = importlib.util.spec_from_file_location("column_film_comparison", script)
-    campaign = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(campaign)
-    calls = []
-
-    class ProbeComplete(Exception):
-        pass
-
-    def column(*args, **kwargs):
-        calls.append(kwargs["solver_settings"])
-        if len(calls) == 2:
-            assert "initial_guess_scaled" not in calls[-1]
-            assert "return_internal_profile" not in calls[-1]
-            raise ProbeComplete
-        return {"_profiles": {}, "_raw_solution_scaled": object(), "capture_pct": 20.}
-
-    monkeypatch.setattr(campaign, "run_model", column)
-    monkeypatch.setattr(campaign, "ProcessPoolExecutor", ThreadPoolExecutor)
-    monkeypatch.setattr(campaign, "_sample_jobs", lambda *args: [None])
-    monkeypatch.setattr(campaign, "_film_node", lambda job: {
-        "film_conductance_mol_m2_s_Pa": 1., "reactive_bulk_fugacity_Pa": 1.,
-    })
-    with pytest.raises(ProbeComplete):
-        campaign._run_case(
-            "probe", pd.DataFrame(index=["probe"]), "mole", ROOT,
-            np.array([0.]), 2, 1, .5, 5, .1, 100,
-        )
-    assert len(calls) == 2

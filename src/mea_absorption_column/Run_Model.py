@@ -595,7 +595,10 @@ Run #{run + 1:03d}:
 
     if plot_temperature:
         dfs_dict['T'].plot(kind='line', y=['Tl', 'Tv'])
-        plt.plot(x, df.iloc[run, -5:], 'kx', label='NCCC Data')
+        tap_columns = [column for column in df.columns if _is_temperature_tap(column)]
+        if tap_columns:
+            plt.plot([float(column) for column in tap_columns], df.iloc[run][tap_columns],
+                     'kx', label='NCCC Data')
         plt.ylabel('Temperature [K]')
         plt.legend()
         plt.title(f'{method_key[method]} Method | Simulation Time: {total_time:.1f} sec \n $\\frac{{L}}{{G}}$ Ratio: {L_G:.2f}, $\\alpha$: {alpha:.2f}, $y_{{CO2}}$: {y_CO2:.2f}, CO2%: {CO2_cap:.2f}')

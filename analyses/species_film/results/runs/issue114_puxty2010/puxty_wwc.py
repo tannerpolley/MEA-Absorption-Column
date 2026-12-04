@@ -1,5 +1,7 @@
 """Conditional replay of Puxty's Table 2 regressions with the #114 species film."""
 
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
+
 import argparse
 import csv
 import json
@@ -30,7 +32,7 @@ AREA = pi * INNER * HEIGHT
 LIQUID_FLOW = APPARATUS["liquid_flow_mL_min"] * 1e-6 / 60
 GAS_FLOW = APPARATUS["mea_gas_flow_L_min"] * 1e-3 / 60
 INLET_PA = np.array(APPARATUS["nominal_inlet_co2_kPa"]) * 1e3
-ARMS = {"fit_a": (1., .5902), "pas": (1., .6430)}
+ARMS = {"fit_a": (1., FIT_A_FILM_RATE_MULTIPLIER), "pas": (1., .6430)}
 
 
 def observations():

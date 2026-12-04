@@ -1,4 +1,6 @@
 """Replay #111 on the provisional PAS endpoint and run matched Case 3C."""
+
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 import argparse
 import csv
 import gzip
@@ -214,7 +216,7 @@ def column(label):
         )
         if not is_reduced:
             request["initialization"]["values"]["retained_profile"] = relative(directory / "pas_reduced/attempt.json")
-            multiplier = load(PAS_DUGAS / "profile.json")["bounded_multiplier"] if label == "pas_refit" else 0.5902
+            multiplier = load(PAS_DUGAS / "profile.json")["bounded_multiplier"] if label == "pas_refit" else FIT_A_FILM_RATE_MULTIPLIER
             request["numerics"]["solver_settings"]["film_rate_multiplier"] = multiplier
     else:
         request["initialization"]["values"]["retained_profile"] = fit_a_seed(directory)

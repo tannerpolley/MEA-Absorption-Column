@@ -79,7 +79,7 @@ def capture_and_temperature(summary, mesh_index):
                    reported_temperature_K=tap["reported_K"], source=tap_path.relative_to(REPO))
 
 
-def render(rows, summary, mesh_index):
+def render(rows, summary, mesh_index, output):
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "pdf.fonttype": 42})
     fig, axes = plt.subplots(2, 2, figsize=(6.35, 6.3), layout="constrained")
@@ -146,7 +146,7 @@ def render(rows, summary, mesh_index):
     parity = Line2D([], [], color="0.4", linestyle=":", linewidth=1, label="Parity")
     fig.legend(handles=[handles[0], handles[1], measured, handles[2], handles[3], parity],
                loc="outside upper center", ncols=2, frameon=False, fontsize=9)
-    fig.savefig(OUTPUT / f"{STEM}.pdf", metadata={"CreationDate": None})
+    fig.savefig(output / f"{STEM}.pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -201,18 +201,19 @@ def capture_table(summary, tap_statistics, target):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--table", type=Path, help="Write the LaTeX capture and temperature table")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
     summary = json.loads((RUNS / "summary.json").read_text())
     mesh_index = summary["axial_nodes"].index(NODES)
     rows = list(capture_and_temperature(summary, mesh_index))
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    snapshot = OUTPUT / f"{STEM}.csv"
+    args.output.mkdir(parents=True, exist_ok=True)
+    snapshot = args.output / f"{STEM}.csv"
     with snapshot.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     with snapshot.open(newline="") as stream:
-        render(list(csv.DictReader(stream)), summary, mesh_index)
+        render(list(csv.DictReader(stream)), summary, mesh_index, args.output)
     if args.table:
         capture_table(summary, json.loads((RUNS / "tap_temperatures.json").read_text()), args.table)
 

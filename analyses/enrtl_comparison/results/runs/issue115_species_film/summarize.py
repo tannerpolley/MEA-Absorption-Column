@@ -1,4 +1,6 @@
 """Report every attempt, common-feed metrics, mesh comparisons and kinetic sensitivities."""
+
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 import gzip
 import json
 from pathlib import Path
@@ -73,7 +75,7 @@ def summarize():
             if r.get('measurement',{}).get('physical_acceptance')!='accepted':
                 continue
             source=entry.parent/r['numerical_record']
-            add(c,'fit_a',n,96,.5902,True,read(source),r['process_wall_s'],source)
+            add(c,'fit_a',n,96,FIT_A_FILM_RATE_MULTIPLIER,True,read(source),r['process_wall_s'],source)
             break
     for directory in sorted([*(OUT/'attempts').iterdir(),*(OUT/'previous_attempts').glob('*')]):
         f=directory/'attempt.json'
@@ -102,7 +104,7 @@ def summarize():
     t.to_csv(OUT/'taps.csv',index=False)
     pd.DataFrame(attempts).to_csv(OUT/'attempts.csv',index=False)
     def standard(frame):
-        return frame[(frame.nodes==np.where(frame.case.isin(['6C','7C']),65,33))&(frame.cells==96)&(frame.rate==.5902)]
+        return frame[(frame.nodes==np.where(frame.case.isin(['6C','7C']),65,33))&(frame.cells==96)&(frame.rate==FIT_A_FILM_RATE_MULTIPLIER)]
     cases,temps=standard(c),standard(t)
     metrics=[]
     for (model,gondal),g in cases[cases.accepted].groupby(['model','gondal']):
@@ -113,7 +115,7 @@ def summarize():
     pd.DataFrame(metrics).to_csv(OUT/'summary.csv',index=False)
     changes=[]
     for r in cases[cases.gondal].itertuples():
-        main=t[(t.case==r.case)&(t.model==r.model)&t.gondal&(t.cells==96)&(t.nodes==r.nodes)&(t.rate==.5902)].sort_values('z_over_H')
+        main=t[(t.case==r.case)&(t.model==r.model)&t.gondal&(t.cells==96)&(t.nodes==r.nodes)&(t.rate==FIT_A_FILM_RATE_MULTIPLIER)].sort_values('z_over_H')
         for v in c[(c.case==r.case)&(c.model==r.model)].itertuples():
             variant=t[(t.case==v.case)&(t.model==v.model)&(t.gondal==v.gondal)&(t.nodes==v.nodes)&(t.cells==v.cells)&(t.rate==v.rate)].sort_values('z_over_H')
             if (v.nodes,v.cells,v.rate,v.gondal)==(r.nodes,r.cells,r.rate,r.gondal):

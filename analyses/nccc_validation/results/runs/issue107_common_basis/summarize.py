@@ -1,5 +1,7 @@
 """Verify input identity and summarize retained NCCC predictions."""
 
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
+
 import argparse
 import csv
 from math import sqrt
@@ -99,7 +101,7 @@ def twelve_result(path, request_path, case, *, archived=False, species=True):
     require(settings["nodes"] == nodes(case), path)
     if species:
         require((settings["film_cells"], settings["film_rate_multiplier"], settings["film_mobility_power"]) ==
-                (96, 0.5902, 0), path)
+                (96, FIT_A_FILM_RATE_MULTIPLIER, 0), path)
     require(config["numerics"]["method"] == "trapezoidal", path)
     root = Path(attempt["source_identity"]["repository_root"])
     hashes = {str(Path(p).relative_to(root)): sha for p, sha in config["dependencies"]["input_hashes"].items()}

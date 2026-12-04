@@ -1,5 +1,7 @@
 """Summarize and plot the retained Puxty Table 2 comparison."""
 
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
+
 import csv
 from collections import defaultdict
 import gzip
@@ -101,7 +103,7 @@ def checked_slope(check, primary, variant, observed):
 def plot(rows, observed):
     styles = {
         ("fit_a", 1.): ("Fit A 1×", "#0072B2", "s", -.010),
-        ("fit_a", .5902): ("Fit A 0.5902×", "#0072B2", "v", -.005),
+        ("fit_a", FIT_A_FILM_RATE_MULTIPLIER): ("Fit A 0.5902×", "#0072B2", "v", -.005),
         ("pas", 1.): ("PAS 1×", "#D55E00", "D", .005),
         ("pas", .643): ("PAS 0.6430×", "#D55E00", "^", .010),
     }

@@ -8,7 +8,9 @@ from pathlib import Path
 
 import numpy as np
 
-from column_nccc import CASES, RATE, RUN, read, write
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
+
+from column_nccc import CASES, RUN, read, write
 
 ISSUE_109 = Path("analyses/nccc_validation/results/runs/issue109_twelve_state")
 FILMS = ("enhancement", "manifold", "finite_rate_epcsaft_henry", "species_film")
@@ -131,7 +133,7 @@ def summary(root):
                 settings = read(request)["numerics"]["solver_settings"]
                 key = case, settings["nodes"], settings["film_mobility_power"]
                 record["film_rate_multiplier"] = settings["film_rate_multiplier"]
-                assert record["film_rate_multiplier"] == RATE, request
+                assert record["film_rate_multiplier"] == FIT_A_FILM_RATE_MULTIPLIER, request
                 if record["numerical"] == record["physical"] == "accepted":
                     assert key not in species, key
                     species[key] = record
@@ -250,7 +252,7 @@ def summary(root):
         for r in taps if r["case"] == "7C" and r["z_over_H"] > 0
         and r["axial_nodes"] == (65 if r["film"] == "species_film" else 129)
     ]
-    write(root / "summary.json", dict(upper_7c=upper_7c, frozen_rate_multiplier=RATE, metrics=selected, mesh=meshes, cost=costs,
+    write(root / "summary.json", dict(upper_7c=upper_7c, frozen_rate_multiplier=FIT_A_FILM_RATE_MULTIPLIER, metrics=selected, mesh=meshes, cost=costs,
                                      axial_refinement_diagnosis=diagnosis,
                                      mobility=sensitivities, attempts=attempts,
                                      campaign_cpu_hours=sum(r["cpu_s"] or 0. for r in attempts) / 3600))

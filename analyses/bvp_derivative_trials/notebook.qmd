@@ -75,7 +75,7 @@ records 9 validated rows, 1 certificate failure, and 2 campaign timeouts.
 - Parameter-document SHA-256:
   `1d03e802c493f063e97e9b15fa5107b50fe69fa4cca2da9dd478554768ec1998`
 
-The retained run command fixes the per-case watchdog explicitly:
+The archived command records the per-case watchdog and the retired entry point:
 
 ```text
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
@@ -189,10 +189,10 @@ Regenerating the figure reads the admitted CSV only:
 uv run python analyses/bvp_derivative_trials/scripts/render_issue19_summary.py
 ```
 
-Rendering this retained page through the root website disables execution:
+Render this retained page with execution disabled:
 
 ```text
-bash analyses/render.sh --to html
+quarto render analyses/bvp_derivative_trials/notebook.qmd --no-execute --to html
 ```
 
 Neither command invokes the scientific model. Regenerating the model evidence

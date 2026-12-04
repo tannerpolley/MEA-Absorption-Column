@@ -17,6 +17,7 @@ from mea_absorption_column.config.column import CapabilityRefusal
 
 from mea_absorption_column.BVP.robust_core import record_guard_penalty, record_invalid_state
 from mea_absorption_column.Thermodynamics.epcsaft_v02 import (
+    MEA_SPECIES,
     fugacity_coefficients as _v02_fugacity_coefficients,
     mixture as _v02_mixture,
     parameter_document as _v02_parameter_document,
@@ -30,7 +31,7 @@ from mea_absorption_column.Thermodynamics.epcsaft_v02 import (
 
 SPECIES = ["CO2", "MEA", "H2O"]
 IONIC_LIQUID_SPECIES_6 = ["CO2", "MEA", "H2O", "MEAH+", "MEACOO-", "HCO3-"]
-IONIC_LIQUID_SPECIES_9 = ["CO2", "MEA", "H2O", "MEAH+", "MEACOO-", "HCO3-", "CO3^2-", "H3O+", "OH-"]
+IONIC_LIQUID_SPECIES_9 = list(MEA_SPECIES)
 IONIC_LIQUID_SPECIES = IONIC_LIQUID_SPECIES_6
 CO2_INDEX = 0
 MEA_INDEX = 1

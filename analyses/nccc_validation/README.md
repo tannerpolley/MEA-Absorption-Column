@@ -49,6 +49,9 @@ When running from a Git worktree with the shared Codex venv, set the source path
 export PYTHONPATH="src"
 ```
 
+The archival Issue 36, 41 and 42 provenance checks require the external source PDFs
+and handoff archives. The checkout check validates the retained repository artifacts.
+
 ## Script Inventory
 
 | Script | Role | Runs model? | ePC-SAFT dependency |
@@ -60,15 +63,11 @@ export PYTHONPATH="src"
 | `generate_clean_profile_csvs.py` | Runs accepted clean rows with per-case timeouts and writes dense profile CSV folders. | Yes. | Required only for ePC-SAFT rows in the selected suite. |
 | `render_c_case_campaign_temperature_gallery.py` | Renders the corrected one-bed C-case temperature overlay gallery from a completed campaign-input benchmark run. | No. | No direct dependency; the source run may include ePC-SAFT rows. |
 | `probe_reactive_epcsaft_speciation.py` | Archived probe for the superseded reactive package interface. | No supported current run. | Retained for provenance pending typed-equilibrium migration. |
-| `generate_epcsaft_v02_validation.py` | Writes the current neutral-versus-ionic contribution table and exactly one fixed-chemistry Case 3C column row. | Yes, one column row. | Requires the locked ePC-SAFT 0.2 wheel and `MEA_CO2_H2O_ionic_fit` parameter document. |
 | `validate_results.py` | Checks final tables, figures, profile indexes, and paths that previously went stale. | No. | No direct dependency. |
-| `analyze_retained_reactive_case3c.py` | Builds the controlled retained-versus-prior Case 3C fugacity, speciation, parameter, mesh, and transfer-sensitivity tables. | Reads completed column runs and evaluates bounded liquid states. | Requires the retained ePC-SAFT wheel and parameter documents. |
 | `render_retained_reactive_case3c_diagnosis.py` | Renders the reviewed Case 3C diagnostic figure from retained tables. | No. | No direct dependency. |
-| `analyze_enhancement_consistency.py` | Compares explicit and complete Gaspar-style enhancement calculations at retained Case 3C states under fixed thermodynamic parameters. | Evaluates 21 retained liquid states. | Requires the retained ePC-SAFT wheel, parameter document, and reactive table. |
 | `render_enhancement_consistency.py` | Renders enhancement and fixed-state flux comparisons from the retained enhancement table. | No. | No direct dependency. |
 | `analyze_issue17_enhancement_comparison.py` | Evaluates the four issue 17 enhancement equations on 21 retained current-reconstruction fugacity-only states and applies the staged numerical and physical gates. | Evaluates 84 fixed-state rows. | No direct dependency; reads the retained fixed-state table. |
 | `render_issue17_enhancement_comparison.py` | Renders the three issue 17 equation-comparison figures from the retained 84-row table. | No. | No direct dependency. |
-| `resolve_concentration_bases.py` | Reconstructs prepared, loaded analytical, and free-MEA concentration bases for Putta/Luo labels and retained NCCC Case 3C states. | Reconstructs retained nine-species states. | Requires the certified reactive ePC-SAFT table. |
 | `resolve_issue35_transport.py` | Reconstructs source-labeled diffusivity, density, and viscosity inputs and retains the unequal-ion closure decision. | No. | No. |
 | `resolve_issue40_apparent_true_species.py` | Maps retained apparent Case 3C inputs to one authoritative packet-bound nine-species single-liquid state while retaining unresolved and out-of-domain rows. | Yes, one packet-bound state plus replay. | Requires Python 3.13 with the immutable handoff wheel installed. |
 | `resolve_issue41_reversible_kinetics.py` | Retains source-rate laws, exact reaction projections, raw-observation availability, provider K(T), and packet-bound blockers. | No. | No direct ePC-SAFT dependency; reads the immutable handoff archive. |
@@ -86,14 +85,9 @@ export MEA_EPCSAFT_DATASET_NAME="MEA_CO2_H2O_ionic_fit"
 
 The ePC-SAFT 0.2 model constructor lacks runtime options for derivative and Born-model selection. CppAD provides production derivatives. Alternative model families require separately identified parameter documents.
 
-Regenerate the current ePC-SAFT 0.2 fixed-state table and one bounded ionic/fixed-chemistry column row:
-
-```bash
-uv run python analyses/nccc_validation/scripts/generate_epcsaft_v02_validation.py
-```
-
-This command writes `epcsaft_v02_contribution_table.csv` and
-`epcsaft_v02_column_row.csv`. The provider parameter fingerprint is labeled
+The retired ePC-SAFT 0.2 diagnostic produced
+`epcsaft_v02_contribution_table.csv` and `epcsaft_v02_column_row.csv`.
+The provider parameter fingerprint is labeled
 checkout-path-local; the dataset and generated parameter-document SHA-256
 values are the portable identities. `run_directory_at_generation` records the
 temporary run directory used by the command. The
@@ -166,26 +160,14 @@ It also writes `profile_runtime_index.csv` and refreshes each profile folder's `
 Validate the analysis results used by the manuscript:
 
 ```bash
-uv run python analyses/nccc_validation/scripts/validate_results.py
+uv run --frozen python analyses/nccc_validation/scripts/validate_results.py --checkout-only
 ```
 
-Generate and render the retained reactive Case 3C diagnosis after its named
-run folders are present:
+Render the retained Case 3C diagnosis and enhancement consistency tables:
 
 ```bash
-MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv \
-uv run python analyses/nccc_validation/scripts/analyze_retained_reactive_case3c.py
-uv run python analyses/nccc_validation/scripts/render_retained_reactive_case3c_diagnosis.py
-```
-
-Run the enhancement/interface consistency experiment from issue 16:
-
-```bash
-MEA_EPCSAFT_DATASET_NAME=MEA_CO2_H2O_retained_predictive \
-MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv \
-uv run python analyses/nccc_validation/scripts/analyze_enhancement_consistency.py
-uv run python analyses/nccc_validation/scripts/render_enhancement_consistency.py
-uv run pytest -q analyses/nccc_validation/tests/test_enhancement_consistency.py
+uv run --frozen python analyses/nccc_validation/scripts/render_retained_reactive_case3c_diagnosis.py
+uv run --frozen python analyses/nccc_validation/scripts/render_enhancement_consistency.py
 ```
 
 Regenerate the issue 17 fixed-state comparison and its three retained-table
@@ -194,7 +176,6 @@ figures:
 ```bash
 uv run python analyses/nccc_validation/scripts/analyze_issue17_enhancement_comparison.py
 uv run python analyses/nccc_validation/scripts/render_issue17_enhancement_comparison.py
-uv run pytest -q analyses/nccc_validation/tests/test_issue17_enhancement_comparison.py
 ```
 
 The historical 89.832629% row lacks a retained ePC-SAFT wheel identity and
@@ -256,12 +237,7 @@ uv run python analyses/nccc_validation/scripts/validate_results.py --issue30-onl
 
 The gate retains all seven predeclared case classes as `not_attempted`, distinguishes dependency-blocked or incomplete evidence from model disagreement, records zero admitted physical states, and blocks column replacement and downstream Issue 31 execution. It creates no film values or physical run outputs.
 
-Resolve the Issue 33 concentration bases and retain the source table:
-
-```bash
-MEA_EPCSAFT_REACTIVE_TABLE=analyses/nccc_validation/inputs/retained_reactive_case3c/speciation_table.csv \
-uv run python analyses/nccc_validation/scripts/resolve_concentration_bases.py
-```
+The Issue 33 concentration-basis table remains available as retained evidence.
 
 The input record `inputs/issue33_concentration_basis.json` keeps the equations,
 source locators, Zotero attachment hashes, density observations, uncertainty,

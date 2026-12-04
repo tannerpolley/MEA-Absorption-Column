@@ -1,4 +1,6 @@
 """Replay matched intercooled cases from the repository root."""
+
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import gzip
@@ -15,7 +17,7 @@ SLICE = Path("analyses/bvp_solution_methods/results/runs/issue19_slice_b_interco
 PART2 = STUDY.with_name("issue114_pas_nccc_7case")
 PAS = PART2 / "inputs/pas_thermodynamics.json"
 CASES = ("K6", "K6-corrected", "K9", "3A")
-RATES = {"fit_a_species": 0.5902, "pas_fixed": 0.5902, "pas_refit": 0.6430}
+RATES = {"fit_a_species": FIT_A_FILM_RATE_MULTIPLIER, "pas_fixed": FIT_A_FILM_RATE_MULTIPLIER, "pas_refit": 0.6430}
 
 
 def read(path):

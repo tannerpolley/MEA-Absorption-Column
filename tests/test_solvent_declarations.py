@@ -115,6 +115,7 @@ def test_declared_mea_film_selections(tmp_path):
 
 @pytest.mark.parametrize('defect, message', [
     ('missing_law', 'Incomplete property laws'), ('hash', 'SHA-256 mismatch'),
+    ('law_version', 'Unsupported law version'), ('law_units', 'Unsupported output units'),
     ('thermo_array', 'must be a JSON object'),
     ('nested_array', 'domain.unloaded_amine_mass_fraction must be a JSON object'),
     ('policy', 'Invalid case numerical policy'), ('packing', 'packing must contain seven'),
@@ -130,6 +131,10 @@ def test_declaration_refuses_before_native_construction(tmp_path, monkeypatch, d
     req = request(t, u, tmp_path / 'never_run')
     if defect == 'missing_law':
         del transport['property_laws']['gas_conductivity']
+    elif defect == 'law_version':
+        transport['property_laws']['gas_conductivity']['version'] = 'unknown-law'
+    elif defect == 'law_units':
+        transport['property_laws']['gas_conductivity']['output_units'] = 'W/m'
     elif defect == 'hash':
         thermo['parameters']['sha256'] = '0' * 64
     elif defect == 'thermo_array':

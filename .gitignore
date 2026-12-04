@@ -159,8 +159,14 @@ temp_benchmark_probe/
 .tmp_local/
 .tmp_column_runs/
 .worktrees/
+.serena/
 out/
-analyses/**/results/runs/
+# Keep scratch runs private by default. Promote reviewed reports and summary tables.
+analyses/**/results/runs/**
+!analyses/**/results/runs/**/
+!analyses/**/results/runs/**/README.md
+!analyses/**/results/runs/**/summary.csv
+!analyses/**/results/runs/**/tables/*.csv
 analyses/**/.cache/
 analyses/**/tmp/
 

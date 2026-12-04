@@ -1,14 +1,13 @@
 """One native derivative-connection check; not a local-root or column solve."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
-import runpy
 import time
 
 import numpy as np
 
-from mea_absorption_column.BVP.Coupled_Column import build_coupled_column_functions
+from mea_absorption_column.column import _prepare_conserved_column_in_process
+from mea_absorption_column.config.column import resolve_column_config
 from mea_absorption_column.BVP.Methods.Conserved_Reduction import ConservedReduction
 
 
@@ -19,52 +18,16 @@ def main():
     if args.output.exists():
         raise FileExistsError(args.output)
     root = Path(__file__).resolve().parents[3]
-    snapshot = json.loads((root/"analyses/bvp_solution_methods/results/candidate_snapshot.json").read_text())
-    expected = {r["path"]: r["sha256"] for r in snapshot["files"]}
-    adoption_path = root/"analyses/bvp_solution_methods/results/runtime_adoption.json"
-    adoption = json.loads(adoption_path.read_text())
-    for path, digest in adoption["previous_file_sha256"].items():
-        if expected[path] != digest:
-            raise ValueError(f"Runtime adoption does not match original snapshot: {path}")
-    expected.update(adoption["file_sha256"])
-    evaluator_path = root/"analyses/bvp_solution_methods/results/evaluator_adoption.json"
-    evaluator = json.loads(evaluator_path.read_text())
-    expected.update(evaluator["file_sha256"])
-    precision_path = root/"analyses/bvp_solution_methods/results/precision_runtime_adoption.json"
-    precision = json.loads(precision_path.read_text())
-    for path, digest in precision["previous_file_sha256"].items():
-        if expected[path] != digest:
-            raise ValueError(f"Precision adoption does not follow frozen source: {path}")
-    expected.update(precision["file_sha256"])
-    shared_path = root/"analyses/bvp_solution_methods/results/shared_evaluation_adoption.json"
-    shared = json.loads(shared_path.read_text())
-    for path, digest in shared["previous_file_sha256"].items():
-        if path not in shared["newly_frozen_paths"] and expected[path] != digest:
-            raise ValueError(f"Shared evaluation adoption does not follow frozen source: {path}")
-    expected.update(shared["file_sha256"])
-    source_paths = [*expected, str(adoption_path.relative_to(root)), str(evaluator_path.relative_to(root)), str(precision_path.relative_to(root)), str(shared_path.relative_to(root)), "src/mea_absorption_column/BVP/Methods/Conserved_Reduction.py",
-                    str(Path(__file__).resolve().relative_to(root))]
-    current = {path: hashlib.sha256((root/path).read_bytes()).hexdigest() for path in source_paths}
-    # The centered scheme is this task's declared extension to the imported solver.
-    modified = "src/mea_absorption_column/BVP/Methods/Casadi_Collocation.py"
-    mismatches = [path for path, digest in expected.items() if path != modified and current[path] != digest]
-    if mismatches:
-        raise ValueError(f"Frozen candidate source mismatch: {mismatches}")
-    test_path = "tests/test_coupled_column.py"
+    case_path = root/"analyses/bvp_solution_methods/input/case_3c.json"
     start = time.perf_counter()
-    report = dict(loading_anchor=None, scope_limit="Historical verification case without the corrected3C loading path; the corrected-3C path is run_case.py attempt (public twelve-state path)", source_sha256=current, frozen_candidate_verified=True,
-                  runtime_adoption=adoption, declared_candidate_extensions=[modified], accepted_column=False, local_root_attempted=False, failure=None,
-                  scope="Known-valid thermodynamic point, not an algebraically consistent interface or published 3C",
-                  engine_identity=json.loads((root/"integration/epcsaft_contract.json").read_text())["final_identity"])
+    report = dict(scope="Case 3C inlet derivative connection; no interface or column solve", failure=None)
     try:
-        # Reuse the exact candidate's verification case and transport estimates.
-        case = runpy.run_path(str(root/test_path))
-        liquid, vapor, _, _, bulk, fl, fv = case["_column"]()
-        node, boundary, _ = build_coupled_column_functions(liquid, vapor,
-            species_diffusivities=case["_species_diffusivities"], quadrature_points=3,
-            liquid_feed_mol_s=fl, vapor_feed_mol_s=fv, liquid_temperature_k=313.15,
-            vapor_temperature_k=353.15, bottom_pressure_pa=101325., area_m2=.32,
-            packing=[250., .97, .203, .35, .017, .292, .119])
+        config = resolve_column_config({"case": {"physical_input_file": str(case_path)}})
+        prepared = _prepare_conserved_column_in_process(config)
+        assembly = prepared["assembly"]
+        report.update(engine_identity=prepared["engine"], config_sha256=config.resolved_config_sha256)
+        node, boundary = assembly["node"], assembly["boundary"]
+        bulk = json.loads(case_path.read_text())["initial_bulk_state"]
         point = np.r_[bulk, 1e-4, 0., 0., .05]
         su = np.array([.2, 8., 3., 2., 300., 300., 1e5, .1, .001, .001, 1000., 1.])
         sq = np.array([.2, 8., 3., 2., 100., 100., 1e5])

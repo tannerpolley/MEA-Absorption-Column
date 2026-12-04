@@ -21,6 +21,9 @@ LEGACY_TO_COMPONENT_ID = {
     "OH-": "hydroxide-anion",
 }
 
+MEA_SPECIES = tuple(LEGACY_TO_COMPONENT_ID)
+MEA_COMPONENT_IDS = tuple(LEGACY_TO_COMPONENT_ID.values())
+
 _SOURCE_ID = "mea-absorber-selected-parameter-artifact"
 _DOMAIN_ID = "mea-absorber-diagnostic-domain"
 _SOURCE = {

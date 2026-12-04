@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from mea_absorption_column.Thermodynamics.epcsaft_v02 import MEA_SPECIES
+
 import argparse
 import csv
 import hashlib
@@ -48,9 +50,7 @@ def require(condition: bool, message: str) -> None:
 def load_inputs() -> dict:
     config = json.loads(INPUT.read_text(encoding="utf-8"))
     require(config["schema_version"] == "issue34_source_faithful_kinetics_v1", "unexpected Issue 34 input schema")
-    require(config["species_order"] == [
-        "CO2", "MEA", "H2O", "MEAH+", "MEACOO-", "HCO3-", "CO3^2-", "H3O+", "OH-"
-    ], "species order changed")
+    require(config["species_order"] == list(MEA_SPECIES), "species order changed")
     return config
 
 

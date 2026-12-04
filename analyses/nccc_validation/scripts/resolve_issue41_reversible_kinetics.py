@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from mea_absorption_column.Thermodynamics.epcsaft_v02 import MEA_COMPONENT_IDS, MEA_SPECIES
+
 import argparse
 import csv
 import hashlib
@@ -33,7 +35,7 @@ REPORT = REPORTS / "issue41_reversible_kinetics.md"
 
 ELEMENTS = ("C", "H", "N", "O", "charge")
 REACTION_ORDER = {"F1": 3, "F2": 3, "F3": 2}
-SPECIES = ["CO2", "MEA", "H2O", "MEAH+", "MEACOO-", "HCO3-", "CO3^2-", "H3O+", "OH-"]
+SPECIES = list(MEA_SPECIES)
 BUNDLE_IDS = {
     "outer_sha256": "4139fecd9b5192e7cadd12883d2ff1bff71c20d74950af5256e4f0447995f27b",
     "parameter_document_sha256": "2666914f0f9cfebdf230e96565de843f9aadc9424035c940883147ff66af035c",
@@ -113,10 +115,7 @@ def validate_bundle(path: Path, config: dict) -> tuple[dict, dict]:
         chemistry = json.loads(archive.read(chemistry_path))
         require(sha256_bytes(archive.read(chemistry_path)) == BUNDLE_IDS["chemistry_sha256"], "bundle chemistry hash mismatch")
         require(sha256_bytes(archive.read(state_path)) == BUNDLE_IDS["state_packet_sha256"], "bundle state hash mismatch")
-        require(chemistry["species_ids"] == [
-            "carbon-dioxide", "monoethanolamine", "water", "protonated-monoethanolamine",
-            "carbamate-anion", "bicarbonate-anion", "carbonate-anion", "hydronium-cation", "hydroxide-anion",
-        ], "bundle species order changed")
+        require(chemistry["species_ids"] == list(MEA_COMPONENT_IDS), "bundle species order changed")
         require(chemistry["reaction_sign_convention"] == config["detailed_balance"]["orientation"], "reaction sign convention changed")
         require(chemistry["source_standard_state"]["id"] == "aqueous-molality-infinite-dilution-water-v1", "bundle standard state changed")
     return manifest, chemistry

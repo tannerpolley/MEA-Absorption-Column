@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from mea_absorption_column.Thermodynamics.epcsaft_v02 import MEA_SPECIES
+
 import csv
 import hashlib
 import io
@@ -455,7 +457,7 @@ def main() -> int:
     )
     config = load_json(INPUT)
     require(config["schema_version"] == "issue42_species_resolved_transport_v1", "unexpected Issue 42 input schema")
-    require(config["species_order"] == ["CO2", "MEA", "H2O", "MEAH+", "MEACOO-", "HCO3-", "CO3^2-", "H3O+", "OH-"], "Issue 42 species order changed")
+    require(config["species_order"] == list(MEA_SPECIES), "Issue 42 species order changed")
     generator = Path(__file__).relative_to(ROOT).as_posix()
     input_hash = sha256(INPUT)
     generator_hash = sha256(Path(__file__))

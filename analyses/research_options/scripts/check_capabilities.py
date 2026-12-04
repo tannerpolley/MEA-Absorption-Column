@@ -5,6 +5,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 from mea_absorption_column.config.column import CapabilityRefusal, ConfigurationError, ENRTL_PRESETS
 from mea_absorption_column.research import resolve_config
 
@@ -78,7 +79,7 @@ def cases():
         yield f"{model}/species_film", explicit | {
             "model": reference["model"] | {"film_model": "species_film"},
             "initialization": {"values": {"retained_profile": str(seed)}},
-            "numerics": {"solver_settings": settings | {"film_cells": 96, "film_rate_multiplier": .5902}},
+            "numerics": {"solver_settings": settings | {"film_cells": 96, "film_rate_multiplier": FIT_A_FILM_RATE_MULTIPLIER}},
         }, None
         yield f"{model}/solved density", explicit | {
             "numerics": {"solver_settings": settings | {"liquid_density_source": "solved_state"}},

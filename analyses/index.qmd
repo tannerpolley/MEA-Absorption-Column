@@ -27,6 +27,6 @@ promotion.
 
 ## Rendering boundary
 
-The site renders registered Quarto sources and retained files with execution
+Render individual Quarto notebooks and retained files with execution
 disabled. Model calculations are run separately into new result directories;
 rendering does not execute them or replace retained results.

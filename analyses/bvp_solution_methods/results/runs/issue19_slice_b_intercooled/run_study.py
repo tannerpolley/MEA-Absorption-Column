@@ -1,4 +1,6 @@
 """Prepare case packets or execute one bounded attempt from the repository root."""
+
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 import argparse
 import hashlib
 import json
@@ -110,7 +112,7 @@ def run(label):
             request["initialization"] = {"values": {"retained_profile": str(prior)}}
     if "species" in variant:
         request["model"] = {"film_model": "species_film"}
-        settings.update(film_cells=96, film_rate_multiplier=.5902, film_mobility_power=0)
+        settings.update(film_cells=96, film_rate_multiplier=FIT_A_FILM_RATE_MULTIPLIER, film_mobility_power=0)
         seed = label.removesuffix("_species")
         request["initialization"] = {"values": {"retained_profile": str(STUDY / "attempts" / seed / "attempt.json")}}
     write(INPUT / f"{label}.request.json", request)

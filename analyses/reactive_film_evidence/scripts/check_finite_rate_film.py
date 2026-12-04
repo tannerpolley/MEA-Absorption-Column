@@ -136,6 +136,7 @@ def compare(q, table, tolerance, henry, d, kl, f_i, target=None, sweep=None, rat
 
 
 def main(output):
+    output.mkdir(parents=True, exist_ok=False)
     constant_film(output)
     for film in FILMS:
         request_path, attempt_path = SOURCE / f"{film}_request.json", SOURCE / film / "attempt.json"

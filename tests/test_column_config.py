@@ -14,6 +14,7 @@ from mea_absorption_column import run_column
 import mea_absorption_column.benchmark as benchmark
 import mea_absorption_column.column as column_runner
 import mea_absorption_column.config.column as column_config
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 from mea_absorption_column.config.column import CapabilityRefusal, ConfigurationError, default_engine, resolve_column_config, verify_worker_identity
 
 
@@ -1131,7 +1132,7 @@ def test_species_seed_checks_cooler_override_on_identical_grid(tmp_path):
     seed.write_text("{}")
     config = resolve_column_config(_cooled_request(
         tmp_path, _COOLERS, model={"film_model": "species_film"},
-        numerics={"solver_settings": {"film_cells": 96, "film_rate_multiplier": .5902}},
+        numerics={"solver_settings": {"film_cells": 96, "film_rate_multiplier": FIT_A_FILM_RATE_MULTIPLIER}},
         initialization={"values": {"retained_profile": str(seed)}},
     ))
     inputs = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])

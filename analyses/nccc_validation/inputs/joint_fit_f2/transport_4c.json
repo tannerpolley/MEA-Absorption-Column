@@ -52,110 +52,62 @@
   "property_laws": {
     "liquid_viscosity": {
       "selection": "viscosity:liquid",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Properties/Transport_Properties.py",
-        "sha256": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "Pa s"
     },
     "gas_viscosity": {
       "selection": "viscosity:vapor",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Properties/Transport_Properties.py",
-        "sha256": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "mixture and species vector, Pa s"
     },
     "bulk_diffusivity": {
       "selection": "diffusivity:liquid",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Properties/Transport_Properties.py",
-        "sha256": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "CO2, MEA, ion diffusivities m2/s"
     },
     "gas_diffusivity": {
       "selection": "diffusivity:vapor",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Properties/Transport_Properties.py",
-        "sha256": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "CO2/water/N2/O2 m2/s"
     },
     "surface_tension": {
       "selection": "surface_tension",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Properties/Thermophysical_Properties.py",
-        "sha256": "861ab559654d572fe0fad7f628f6dfaedeec624cff1559395e08023a1c04c8f3"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "N/m"
     },
     "gas_conductivity": {
       "selection": "thermal_conductivity_expression",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Properties/Thermophysical_Properties.py",
-        "sha256": "861ab559654d572fe0fad7f628f6dfaedeec624cff1559395e08023a1c04c8f3"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "W/(m K), consumes gas species viscosities"
     },
     "area": {
       "selection": "interfacial_area_expression",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Transport/Hydraulic_Variables_Correlations.py",
-        "sha256": "17c650879b88b98b53250d1fc392bb155db5c2382e7e9d6806d3dc57338a16fa"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "m2/m3 bed; area per length m2/m"
     },
     "holdup": {
       "selection": "holdup_expression",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Transport/Hydraulic_Variables_Correlations.py",
-        "sha256": "17c650879b88b98b53250d1fc392bb155db5c2382e7e9d6806d3dc57338a16fa"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "bed volume fraction"
     },
     "pressure_drop": {
       "selection": "pressure_drop_expression",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Transport/Pressure_Drop.py",
-        "sha256": "3c5e82117033a744032f7d7d64155e9175143134195fd926432f0e0e4abaa707"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "Pa/m"
     },
     "liquid_transfer": {
       "selection": "liquid_mass_transfer_expression",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Transport/Transfer_Coefficients.py",
-        "sha256": "e0fe29fe8c98d3c4ad8013865478e3c001bf7428e35a1733d8ef2552d10f43aa"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "m/s"
     },
     "gas_transfer": {
       "selection": "gas_mass_transfer_expression",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Transport/Transfer_Coefficients.py",
-        "sha256": "e0fe29fe8c98d3c4ad8013865478e3c001bf7428e35a1733d8ef2552d10f43aa"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "mol/(m2 s Pa)"
     },
     "heat_transfer": {
       "selection": "heat_transfer_expression",
-      "source": {
-        "repository_path": "src/mea_absorption_column/Transport/Transfer_Coefficients.py",
-        "sha256": "e0fe29fe8c98d3c4ad8013865478e3c001bf7428e35a1733d8ef2552d10f43aa"
-      },
-      "coefficient_encoding": "unchanged named implementation, all coefficients fixed by source hash; no overrides in stage 1",
+      "version": "mea-column-v1",
       "output_units": "W/(m2 K)"
     }
   },

@@ -2,16 +2,18 @@
 
 repository role: analysis
 
-Updated 2026-09-08. This project studies when thermodynamic and film detail
+Updated 2026-12-03. This project studies when thermodynamic and film detail
 changes predicted capture and axial temperature, and what numerical effort
-resolves those differences. The manuscript revision is submitted; the active
-objective is exploratory analysis and research, with possible later promotion.
+resolves those differences. The twelve-state conserved formulation with
+trapezoidal CasADi/IPOPT is the runtime default. The working manuscript
+includes one-bed and intercooled NCCC evidence, including K6, K9 and 3A.
+The submitted revision is preserved on its archive branch.
 
 ## Agent role
 
 agent role: chemical engineer specializing in reactive CO2 absorption column modeling and numerical methods
 
-Owns absorber integration, transport and film closures, and numerical comparisons on explicitly stated common input bases. The ePC-SAFT Engine owns thermodynamic equations and Amine-Thermodynamics owns fitting and parameter adoption. Preserve conservation, units, species order and exact input identities, and keep the submitted revision unchanged on its archive branch.
+Owns absorber integration, transport and film closures, and numerical comparisons on explicitly stated common input bases. The ePC-SAFT Engine owns thermodynamic equations and Amine-Thermodynamics owns fitting and parameter adoption. Preserve conservation, units, species order and exact input identities. Use the twelve-state conserved default for new work where it fits the stated basis, and keep the submitted revision unchanged on its archive branch.
 
 ## Terms
 

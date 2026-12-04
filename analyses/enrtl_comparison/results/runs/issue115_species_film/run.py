@@ -1,4 +1,6 @@
 """Paired eNRTL seed, 96-cell finite-rate column and Gondal sensitivity on #21 inputs."""
+
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import gzip
@@ -108,7 +110,7 @@ if __name__ == '__main__':
     parser.add_argument('--cells',type=int,default=96)
     parser.add_argument('--no-gondal',action='store_true')
     parser.add_argument('--seed-continuation',action='store_true')
-    parser.add_argument('--rate',type=float,default=.5902)
+    parser.add_argument('--rate',type=float,default=FIT_A_FILM_RATE_MULTIPLIER)
     parser.add_argument('--workers',type=int,choices=(1,),default=1)
     args=parser.parse_args()
     if any(os.getenv(k)!='1' for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS')):

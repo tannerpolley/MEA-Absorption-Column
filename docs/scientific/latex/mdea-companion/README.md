@@ -35,3 +35,6 @@ Build the research journal with:
 cd docs/scientific/latex/mdea-companion/research-journal
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=builds main.tex
 ```
+
+Pass `--mirror-root` to the Python Overleaf sync and audit commands, or
+`-MirrorRoot` to the PowerShell scripts, to select the mirror checkout.

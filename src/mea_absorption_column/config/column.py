@@ -18,11 +18,14 @@ from urllib.parse import unquote, urlparse
 
 import numpy as np
 
+from ..Thermodynamics.epcsaft_v02 import MEA_COMPONENT_IDS
+
 
 SCHEMA_VERSION = 1
 SEVEN_PRESET = "seven_state_legacy"
 TWELVE_PRESET = "twelve_state_conserved"
 TWELVE_DEFAULT_METHOD = "trapezoidal"
+FIT_A_FILM_RATE_MULTIPLIER = 0.5902
 TWELVE_METHODS = ("trapezoidal", "central", "upwind")
 TWELVE_FILMS = ("equilibrium_manifold", "finite_rate_film", "enhancement_reference", "species_film")
 TWELVE_INITIALIZATIONS = ("case_declared_native_inputs", "linear_absorption")
@@ -887,9 +890,7 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
         if film_model in ("enhancement_reference", "species_film") and dependencies.mobility_law is not None:
             raise ConfigurationError(f"{film_model} does not consume dependencies.mobility_law")
         mathematical = solvent is not None and solvent.mathematical
-        if solvent and not mathematical and film_model == "enhancement_reference" and solvent.species[:5] != [
-            "carbon-dioxide", "monoethanolamine", "water", "protonated-monoethanolamine", "carbamate-anion",
-        ]:
+        if solvent and not mathematical and film_model == "enhancement_reference" and tuple(solvent.species[:5]) != MEA_COMPONENT_IDS[:5]:
             raise ConfigurationError("The enhancement reference requires the original MEA species order")
         if mathematical:
             if film_model != 'equilibrium_manifold' or dependencies.mobility_law not in (None,'harmonic_mean_onsager_v1'):

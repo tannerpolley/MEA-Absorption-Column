@@ -1,14 +1,12 @@
 # SciPy BVP verification
 
-The exploratory constrained chemical-potential film is run with:
-
-```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run python analyses/bvp_derivative_trials/scripts/run_chemical_potential_film.py --quadrature-points 11
-```
+The constrained chemical-potential film and original Issue #19 campaign
+remain as retained evidence. Their retired runnable entry points required
+earlier Engine adapters. The figure renderer uses the retained tables.
 
 **The retained Case 3C Position 1 state is basis-unresolved and scientifically unadmitted; it is used only as a provisional numerical state.** The calculation uses a seven-coordinate fixed path, a provisional common unit diagonal mobility, and zero reaction source because finite-rate kinetics and calibrated ion mobility inputs are unresolved. The comparator is a constrained ideal-log-composition-force reference, not the production effective-Fick film, and dimensional fluxes are arbitrary/provisional.
 
-This Issue #18 analysis set retains the executable Issue #19 column tranche. It compares the existing direct SciPy BVP route for `SRP-LG7` and NCCC 2017 Case 3C with concentration-based chemistry fixed and the existing `ideal_henry` and `epcsaft_ionic` driving-force closures.
+This Issue #18 analysis set retains the Issue #19 column tranche. It compares the existing direct SciPy BVP route for `SRP-LG7` and NCCC 2017 Case 3C with concentration-based chemistry fixed and the existing `ideal_henry` and `epcsaft_ionic` driving-force closures.
 
 Issue #22's CasADi probe wraps the live seven-state SciPy column RHS without
 copying equations. It retains fresh SciPy reference diagnostics and all five
@@ -36,29 +34,11 @@ The retained campaign does not run or interpret the Issue #16 physical 21-state 
 The exact derivative chain still needed for an admissible route is recorded in
 `results/final/reports/issue22_casadi_comparison.md`.
 
-Run the bounded campaign after committing the executable code:
-
-```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run python analyses/bvp_derivative_trials/scripts/run_issue19_column_verification.py --case-timeout-s 100
-```
-
-Validate retained rows without rerunning the model:
-
-```bash
-uv run python analyses/bvp_derivative_trials/scripts/run_issue19_column_verification.py --validate-only
-```
-
-Run the analysis-specific classification and capture-cluster checks explicitly; root-level pytest does not discover this directory:
-
-```bash
-uv run pytest analyses/bvp_derivative_trials/tests/test_analysis.py -q
-```
-
 Per-attempt subprocess output is disposable under `results/runs/`. The candidate table and summary under `results/final/tables/` retain successes, typed failures, configuration, solver counters, residuals, conservation checks, scalar capture-cluster accounting, the per-case timeout, and immutable Engine identity. Capture clusters use a 0.5 percentage-point rule; they do not establish numerical solution-profile or branch identity because profiles are not retained.
 
 After independent review admits the retained rows, regenerate the summary figure and render the notebook without executing scientific code:
 
 ```bash
 uv run python analyses/bvp_derivative_trials/scripts/render_issue19_summary.py
-bash analyses/render.sh --to html
+quarto render analyses/bvp_derivative_trials/notebook.qmd --no-execute --to html
 ```

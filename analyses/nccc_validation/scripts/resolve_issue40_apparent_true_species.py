@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from mea_absorption_column.Thermodynamics.epcsaft_v02 import MEA_COMPONENT_IDS, MEA_SPECIES
+
 import argparse
 import copy
 import csv
@@ -26,12 +28,8 @@ TABLE = ANALYSIS / "results/final/tables/issue40_apparent_true_species.csv"
 SUMMARY = ANALYSIS / "results/final/tables/issue40_apparent_true_species_summary.json"
 REPORT = ANALYSIS / "results/final/reports/issue40_apparent_true_species.md"
 
-SHORT_NAMES = ("CO2", "MEA", "H2O", "MEAH+", "MEACOO-", "HCO3-", "CO3^2-", "H3O+", "OH-")
-SPECIES_IDS = (
-    "carbon-dioxide", "monoethanolamine", "water", "protonated-monoethanolamine",
-    "carbamate-anion", "bicarbonate-anion", "carbonate-anion", "hydronium-cation",
-    "hydroxide-anion",
-)
+SHORT_NAMES = MEA_SPECIES
+SPECIES_IDS = MEA_COMPONENT_IDS
 TRANSFORM = (
     (0, 1, 0, 1, 1, 0, 0, 0, 0),
     (1, 0, 0, 0, 1, 1, 1, 0, 0),

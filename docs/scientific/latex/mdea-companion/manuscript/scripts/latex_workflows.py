@@ -31,9 +31,6 @@ FIGURE_COPIES = (
     ),
 )
 
-DEFAULT_MIRROR = Path(
-    "/home/tnnrpolley21/Workspaces/Engineering/LaTeX-Projects/MEA-Absorption-Column-LaTeX"
-)
 DEFAULT_BIBLIOGRAPHY_SOURCE = Path.home() / "Zotero" / "exports" / "references.bib"
 PROJECTION_EXCLUDES = frozenset({"scripts", "builds"})
 BUILD_SUFFIXES = {
@@ -377,12 +374,12 @@ def _parser() -> argparse.ArgumentParser:
     bibliography.add_argument("--replace-reviewed-dirty", action="store_true")
 
     sync = subparsers.add_parser("sync-overleaf")
-    sync.add_argument("--mirror-root", type=Path, default=DEFAULT_MIRROR)
+    sync.add_argument("--mirror-root", type=Path, required=True)
     sync.add_argument("--dry-run", action="store_true")
     sync.add_argument("--clean-build-files", action="store_true")
 
     audit = subparsers.add_parser("audit-overleaf")
-    audit.add_argument("--mirror-root", type=Path, default=DEFAULT_MIRROR)
+    audit.add_argument("--mirror-root", type=Path, required=True)
     audit.add_argument("--require-clean-git", action="store_true")
     audit.add_argument("--verify-remote", action="store_true")
     audit.add_argument("--remote", default="origin")

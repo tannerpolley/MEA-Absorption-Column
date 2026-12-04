@@ -8,6 +8,7 @@ import pandas as pd
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('run', type=Path)
+parser.add_argument('--output', type=Path)
 args = parser.parse_args()
 attempt = json.loads((args.run/'attempt.json').read_text())
 profile = attempt['native_profile']
@@ -49,5 +50,5 @@ report = {
         'the earlier Engine identity is not recorded. Not an isolated Engine effect '
         'or same-physics preservation comparison.'),
 }
-(args.run/'conservation_comparison.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
+(args.output or args.run/'conservation_comparison.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
 print(json.dumps(report, indent=2, allow_nan=False))

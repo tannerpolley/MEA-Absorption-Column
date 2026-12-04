@@ -69,9 +69,8 @@ Use `analyses/transport_sensitivity/figures/response/scripts/render_figure.py --
 runs, check their identities and numerical evidence, retain `summary.csv` and
 `profiles.csv`, and write the two-panel SVG/PNG/PDF figure. It never runs a column.
 
-From the repository root, `bash analyses/render.sh --to html` renders the registered
-HTML site without executing scientific code. The notebook must be updated
-from retained values before that render; rendering does not approve results.
+Render the study notebook individually with Quarto and execution disabled.
+Update it from the retained values before rendering.
 
 Each column was bounded to 1800 s. Runs used one BLAS/OpenMP thread each and up
 to six concurrent column processes. Their timing is cost evidence, not a

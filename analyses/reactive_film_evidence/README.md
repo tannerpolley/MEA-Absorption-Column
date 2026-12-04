@@ -2,8 +2,8 @@
 
 This analysis identifies what can presently support a physical, chemical-potential-driven MEA film model and preserves one exact aggregate comparison figure. It reuses the retained Issue 34/35/41/42 records; source coefficients are not copied into a second executable model.
 
-`scripts/evaluate_onsager_closure.py` and `scripts/run_column_film_comparison.py` reproduce retained reactive-film evidence with recorded Engine `8007a70815efcd277f06eddc4df9fffdd8cdca48`, wheel SHA-256 `f6e5b51dad79741c759393688f7daa547c9eb73f5944d5f877b3b32b1e56714a` (`results/final/tables/column_film_run_provenance.json`); they do not run on Engine 1.0.0.
-
+The Onsager and eight-case column-film explorers used a retired Engine API.
+Their retained tables and provenance remain under `results/final/tables/`.
 ## Evidence now available
 
 - Putta2016 provides reversible F1/F2 concentration- and activity-form rate laws and Arrhenius fits over its reported temperature, MEA-label, loading, and pressure-driving-force domain. The retained record preserves the printed unit discrepancy rather than silently correcting source metadata. **[verified]**
@@ -40,7 +40,7 @@ This analysis identifies what can presently support a physical, chemical-potenti
 - Panel (a) now uses relative deltas. Its integrated boundary-response comparison is -2.35e-4% because the path-integrated generalized coordinate gradient is solved separately for each closure. The local same-gradient check at 313.15 K, 101325 Pa, normalized `[1,20,70,3,2,0.5,0.25,0.5,0.5]` composition, CO2-only `q=1e-4`, and the same total-flux/zero-current projection gives -4.781% (the earlier rounded -4.75% report). The full state, species order, matrices, projection, and normalizations are retained in `chemical_potential_definition_trace.csv`; these are distinct diagnostics, not interchangeable flux claims. **[verified]**
 - Dugas Table 1 retains 50 MEA rows across 7/9/11/13 molal and 40/60/80/100 °C; one 9 molal, 40 °C, loading 0.231 kg' entry is not reported. The reported kg' span is approximately 27x, conventionally summarized as a roughly 30x envelope. **[verified]**
 
-`evaluate_onsager_closure.py` now makes the missing transport assumption explicit instead of using equal ion diffusivities. It forms harmonic-mean pair estimates from the retained CO2/MEA/MEAH+/MEACOO- anchors and broad labeled bounds for H2O and the inorganic ions, builds a symmetric pair Onsager matrix, and removes total-molar-flow and electrical-current modes by a Schur complement. The resulting matrix is positive semidefinite to roundoff, has nonnegative entropy production, and recovers binary ideal Fick diffusion. This is a bounded formulation/sensitivity calculation; the estimated pairs are not measurements or a validation dataset. **[inference]**
+The retained Onsager study makes the missing transport assumption explicit instead of using equal ion diffusivities. It forms harmonic-mean pair estimates from the retained CO2/MEA/MEAH+/MEACOO- anchors and broad labeled bounds for H2O and the inorganic ions, builds a symmetric pair Onsager matrix, and removes total-molar-flow and electrical-current modes by a Schur complement. The resulting matrix is positive semidefinite to roundoff, has nonnegative entropy production, and recovers binary ideal Fick diffusion. This is a bounded formulation/sensitivity calculation; the estimated pairs are not measurements or a validation dataset. **[inference]**
 
 The same calculation evaluates the exact ePC-SAFT tangent at the fresh homogeneous equilibrium. The constrained Hessian is symmetric and positive, while its condition number is about `5.3e10` because H3O+ is a trace species. Putta F1/F2 forward scales combined with provider affinities give a local reaction time orders of magnitude below the 100 micrometre diffusion time. A fully differential nine-species BVP is therefore expected to be stiff; fast-reaction manifold reduction is required before column coupling. **[inference]**
 
@@ -65,14 +65,12 @@ The result is predictive only in the conditional engineering sense: case inputs,
 3. Replace the present estimated diagonal pair mobility only when species-resolved evidence supports a better identified closure, then repeat the same eight-case comparison. **[inference]**
 4. Validate the local film flux against held-out WWC/SDC/laminar-jet rows before describing the transport closure as independently predictive. **[inference]**
 
-Regenerate the retained tables and both figure formats with:
+Regenerate the source-derived tables and render the retained evidence with:
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run python analyses/reactive_film_evidence/scripts/build_reactive_film_evidence.py
 uv run python analyses/reactive_film_evidence/scripts/render_reactive_film_evidence.py
 uv run python analyses/reactive_film_evidence/scripts/render_putta2016_aard.py
-for case in K18 K19 1C 2C 3C 4C 5C 6C; do uv run python analyses/reactive_film_evidence/scripts/run_column_film_comparison.py --case-ids "$case" --film-nodes 5 --outer-iterations 15 --workers 2 --relaxation 0.5 --mesh-points 21 --tol 0.1 --max-nodes 1000 --output-dir "analyses/reactive_film_evidence/results/runs/current_bundle_campaign_$case"; done
-uv run python analyses/reactive_film_evidence/scripts/promote_column_film_results.py
 uv run python analyses/reactive_film_evidence/scripts/render_column_film_comparison.py
 ```
 

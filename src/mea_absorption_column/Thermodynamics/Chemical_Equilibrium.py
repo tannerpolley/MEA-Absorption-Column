@@ -12,6 +12,7 @@ from scipy.optimize import least_squares, root
 
 from mea_absorption_column.BVP.robust_core import record_domain_guard
 from mea_absorption_column.Properties.Thermophysical_Properties import density
+from mea_absorption_column.Thermodynamics.epcsaft_v02 import MEA_SPECIES as SPECIES_9
 from mea_absorption_column.Thermodynamics.reactive_bundle import MODEL, reactive_liquid
 from mea_absorption_column.Thermodynamics.thermo_models import (
     MEA_THERMODYNAMICS_EPCSAFT_DATASET,
@@ -21,7 +22,6 @@ from mea_absorption_column.Thermodynamics.thermo_models import (
 
 
 SPECIES_6 = ("CO2", "MEA", "H2O", "MEAH+", "MEACOO-", "HCO3-")
-SPECIES_9 = ("CO2", "MEA", "H2O", "MEAH+", "MEACOO-", "HCO3-", "CO3^2-", "H3O+", "OH-")
 REACTIONS_6 = (
     {"CO2": -1.0, "MEA": -2.0, "MEAH+": 1.0, "MEACOO-": 1.0},
     {"CO2": -1.0, "MEA": -1.0, "H2O": -1.0, "MEAH+": 1.0, "HCO3-": 1.0},

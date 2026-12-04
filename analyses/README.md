@@ -1,27 +1,17 @@
 # Analysis notebooks
 
-Research is active; manuscript revision work is complete. Start at
-[`index.qmd`](index.qmd), then use the root Quarto website to browse registered
-analysis pages:
+Start at [the notebook index](index.qmd). Open an individual Quarto source or
+render it with execution disabled.
 
 ```bash
-bash analyses/render.sh
+quarto render analyses/bvp_solution_methods/notebook.qmd --no-execute --to html
 ```
 
-To upgrade the tooling or register and refresh a report, run from the repository root:
-
-```bash
-python3 "$CSE_PLUGIN/assets/visualize/project/quarto/manuscript.py" init analyses/
-python3 analyses/manuscript.py include analyses/ analyses/case/notebook.qmd --title "Case" --group "Reports"
-python3 analyses/manuscript.py refresh analyses/ analyses/case/notebook.qmd
-```
-
-Replace the example report and title with the intended page; the group is optional.
-The site renders with execution disabled. Start a calculation separately from
-an explicit configuration; rendering never runs a model or changes retained
-results. `_cse-manuscript.json` owns site membership and sidebar order.
-An optional PDF page can be rendered with
-`bash analyses/render.sh bvp_solution_methods/notebook.qmd --to pdf`.
+The column defaults to `twelve_state_conserved` with trapezoidal
+CasADi/IPOPT. The working manuscript uses retained one-bed and intercooled
+NCCC evidence, including K6, K9 and 3A. The [source map](../docs/scientific/latex/SOURCE_MAP.md)
+identifies the run behind each manuscript claim. Run `bash scripts/check.sh`
+from the repository root to validate the current checkout.
 
 | Analysis | Purpose |
 |---|---|
@@ -40,3 +30,15 @@ must not execute model code. Store new attempts in new output directories and
 retain failures. The existence of a notebook or converged solve does not establish
 an accepted scientific claim. No research configuration is restricted to the
 submitted manuscript's chosen case.
+
+
+## Store and promote results
+
+Write each new attempt to `results/runs/<label>/`. Keep the complete attempt,
+including failures, in the run directory. Git admits run READMEs, `summary.csv`
+and CSV tables under `tables/` so reviewed evidence can be staged by explicit
+path. Other files in new runs, including raw profiles, JSON, logs and caches,
+are ignored. Review the staged list when promoting a result. Existing tracked
+records retain their original paths and provenance. Add an ignored input or
+artifact explicitly only when a durable claim needs that exact file, and record
+its role and source in the run README.

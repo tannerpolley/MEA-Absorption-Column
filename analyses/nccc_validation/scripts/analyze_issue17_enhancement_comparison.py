@@ -7,9 +7,9 @@ import math
 import time
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
-
-from analyze_enhancement_consistency import implicit_enhancement
+from scipy.optimize import least_squares
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -76,6 +76,115 @@ UNITS = {
     "Psi": "Pa m^3 mol^-1",
     "Nl_CO2": "mol s^-1 m^-1 packed height",
 }
+
+
+def implicit_enhancement(
+    *,
+    hatta: float,
+    c_co2: float,
+    c_mea: float,
+    c_meah: float,
+    c_meacoo: float,
+    d_co2: float,
+    d_mea: float,
+    d_ion: float,
+    k_liquid: float,
+    k_vapor: float,
+    vapor_pressure_co2: float,
+    vapor_fugacity_co2: float,
+    liquid_fugacity_co2: float,
+    interface_slope: float,
+    relation: str,
+) -> dict[str, float | str]:
+    def residual(values: np.ndarray) -> np.ndarray:
+        enhancement, y_mea_i = values
+        psi = enhancement * k_liquid / k_vapor
+        if relation == "legacy_henry":
+            resistance_fraction = psi / (psi + interface_slope)
+            c_co2_i = (
+                vapor_pressure_co2 / resistance_fraction + c_co2
+            ) / (interface_slope / resistance_fraction + 1.0)
+        elif relation == "epcsaft_local":
+            c_co2_i = c_co2 + (vapor_fugacity_co2 - liquid_fugacity_co2) / (
+                psi + interface_slope
+            )
+        else:
+            raise ValueError(f"Unknown interface relation: {relation}")
+        y_co2_b = c_co2 / c_co2_i
+        y_meah_i = 1.0 + d_mea * c_mea * (1.0 - y_mea_i) / (2.0 * d_ion * c_meah)
+        y_meacoo_i = 1.0 + d_mea * c_mea * (1.0 - y_mea_i) / (2.0 * d_ion * c_meacoo)
+        y_co2_star = y_co2_b * y_meah_i * y_meacoo_i / y_mea_i**2
+        e_infinity = 1.0 + d_mea * c_mea / (2.0 * d_co2 * c_co2_i)
+        denominator = 1.0 - y_co2_b
+        return np.asarray(
+            (
+                enhancement
+                - hatta * math.sqrt(y_mea_i) * (1.0 - y_co2_star) / denominator,
+                enhancement
+                - 1.0
+                - (e_infinity - 1.0) * (1.0 - y_mea_i) / denominator,
+            ),
+            dtype=float,
+        )
+
+    solutions = []
+    attempts = []
+    for guess in ((max(1.01, hatta), 0.9), (10.0, 0.5), (100.0, 0.1)):
+        solved = least_squares(
+            residual,
+            np.asarray(guess, dtype=float),
+            bounds=(np.asarray((1.0, 1.0e-8)), np.asarray((1.0e5, 1.0))),
+            xtol=1.0e-12,
+            ftol=1.0e-12,
+            gtol=1.0e-12,
+            max_nfev=2000,
+        )
+        norm = float(np.max(np.abs(residual(solved.x))))
+        attempts.append(
+            {
+                "initial_E": guess[0],
+                "initial_y_MEA_interface": guess[1],
+                "success": bool(solved.success),
+                "E": float(solved.x[0]),
+                "y_MEA_interface": float(solved.x[1]),
+                "residual_inf": norm,
+            }
+        )
+        if solved.success and np.all(np.isfinite(solved.x)) and norm <= 1.0e-7:
+            solutions.append((float(solved.x[0]), float(solved.x[1]), norm))
+    if len(solutions) != 3:
+        return {
+            "outcome": "numerical_convergence_failure",
+            "diagnostic": f"{len(solutions)} of 3 initial guesses met the residual tolerance",
+            "initial_guess_results_json": json.dumps(attempts, separators=(",", ":")),
+        }
+    spread = (max(value[0] for value in solutions) - min(value[0] for value in solutions)) / max(
+        value[0] for value in solutions
+    )
+    if spread > 1.0e-3:
+        return {
+            "outcome": "numerical_convergence_failure",
+            "diagnostic": f"initial-guess enhancement spread {spread:.6g} exceeded 0.001",
+            "initial_guess_results_json": json.dumps(attempts, separators=(",", ":")),
+        }
+    enhancement = float(np.mean([value[0] for value in solutions]))
+    y_mea_i = float(np.mean([value[1] for value in solutions]))
+    psi = enhancement * k_liquid / k_vapor
+    if relation == "legacy_henry":
+        fraction = psi / (psi + interface_slope)
+        c_co2_i = (vapor_pressure_co2 / fraction + c_co2) / (interface_slope / fraction + 1.0)
+    else:
+        c_co2_i = c_co2 + (vapor_fugacity_co2 - liquid_fugacity_co2) / (psi + interface_slope)
+    return {
+        "outcome": "evaluated",
+        "diagnostic": "",
+        "E": enhancement,
+        "y_MEA_interface": y_mea_i,
+        "C_CO2_interface_mol_m3": c_co2_i,
+        "residual_inf": max(value[2] for value in solutions),
+        "initial_guess_relative_spread": spread,
+        "initial_guess_results_json": json.dumps(attempts, separators=(",", ":")),
+    }
 
 
 def fixed_input_units(columns) -> dict[str, str]:

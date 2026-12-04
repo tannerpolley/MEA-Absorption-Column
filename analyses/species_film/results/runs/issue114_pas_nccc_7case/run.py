@@ -1,4 +1,6 @@
 """Replay the #21 Fit A controls and vary PAS thermodynamics and rate."""
+
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
@@ -12,7 +14,7 @@ RUN = Path(__file__).resolve().parent.relative_to(Path.cwd())
 ARCHIVE = RUN.with_name("issue114_pas_dugas")
 REFERENCE = Path("analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate")
 CASES = tuple(f"{i}C" for i in range(1, 8))
-RATES = {"fit_a": 0.5902, "pas_refit": 0.6430, "pas_fixed": 0.5902}
+RATES = {"fit_a": FIT_A_FILM_RATE_MULTIPLIER, "pas_refit": 0.6430, "pas_fixed": FIT_A_FILM_RATE_MULTIPLIER}
 BINDING_KEYS = {"thermodynamic_input", "thermodynamic_input_sha256"}
 
 

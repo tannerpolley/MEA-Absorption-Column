@@ -2,7 +2,8 @@
 
 Explore how thermodynamic, film, transport and numerical choices affect absorber
 capture, axial temperature, conservation and computational cost. The manuscript
-revision has been submitted; new work belongs in `analyses/` and Quarto notebooks.
+revision is archived. The working manuscript and its retained results include
+intercooled NCCC runs K6, K9 and 3A, including the adjusted-loading K6 calculation.
 
 ## Submitted revision
 
@@ -15,7 +16,7 @@ in that branch's `docs/submitted_revision/revision_submission_2026-09-04.zip`:
 git show eef9dce:docs/submitted_revision/revision_submission_2026-09-04.zip > revision_submission_2026-09-04.zip
 ```
 
-Its checksum list covers that archive commit only. Do not edit manuscript prose here.
+Its checksum list covers that archive commit only. See the [scientific records](docs/scientific/README.md) for the working manuscript.
 
 ## Select a research calculation
 
@@ -57,7 +58,8 @@ remain separate questions.
 
 | Formulation | Thermodynamics / film | Methods |
 |---|---|---|
-| `seven_state` | Henry, neutral/ionic or nine-species reactive ePC-SAFT, and eNRTL. Depending on the thermodynamics, use explicit or implicit enhancement or a supplied frozen film linearization. | `single`, `scipy-bvp`, `finite` |
+| `twelve_state_conserved` (default) | Native ePC-SAFT, with equilibrium-manifold, enhancement-reference, reduced finite-rate or species-resolved film. | `trapezoidal`, `central`, `upwind` |
+| `seven_state_legacy` | Henry, neutral/ionic or nine-species reactive ePC-SAFT, and eNRTL. Depending on the thermodynamics, use explicit or implicit enhancement or a supplied frozen film linearization. | `single`, `scipy-bvp`, `finite` |
 | `conserved` | A user-supplied `problem_factory` builds the balances and boundary equations and interprets the thermo and film labels. | `trapezoidal`, `central`, `upwind`, `shooting`, `collocation` |
 
 Column configurations default to `twelve_state_conserved` and the `trapezoidal`
@@ -105,7 +107,7 @@ validation claim.
   packaged input data.
 - `analyses/`: study inputs, scripts, retained attempts and Quarto notebooks.
 - `tests/`: focused behavior and independent analytic checks.
-- `docs/scientific/latex/`: preserved submitted manuscript; no ongoing editorial work.
+- `docs/scientific/latex/`: working manuscript, figure inputs and source map.
 - Engine governance and source live at `/home/tnnrpolley21/Workspaces/Engineering/epcsaft` (`tannerpolley/epcsaft`); pinned release wheels come from `tannerpolley/epcsaft-validation`, and new Engine requests are filed in `tannerpolley/epcsaft`. The Engine owns generic equations, equilibrium and derivatives.
 - `Amine-Thermodynamics`: parameter fitting and thermodynamic parameter adoption.
 
@@ -119,42 +121,17 @@ hashes, species, charges and units. Do not import a mutable sibling source tree.
 
 ## Notebook and validation workflow
 
-```bash
-bash analyses/render.sh
-```
+Run `bash scripts/check.sh` from the repository root. Setup installs the
+tracked local pre-push hook, which runs the same checks. The command covers
+the pinned Engine, tests, source syntax and lint, study and figure checks,
+relative documentation links, and bibliography and PDF freshness. The PDF
+check runs when a local PDF exists. See the [manuscript commands](docs/scientific/README.md#manuscript-commands)
+for a build, and run the final Engine check from the committed revision before
+delivering manuscript or archive results.
 
-The registered analysis pages appear in the root Quarto website. Rendering is
-explicitly non-executing. Run studies separately into new output folders, then
-describe their observations, numerical checks, uncertainty and next questions in
-the notebook. Promotion is a later investigator decision; a failed or preliminary
-calculation may still be useful research evidence.
-
-For an optional native PDF of one retained page, use the same root renderer
-with that page and `--to pdf`; its layout settings remain with the source page:
-
-```bash
-bash analyses/render.sh bvp_solution_methods/notebook.qmd --to pdf
-```
-
-Engine 1.0.0 `main-f4566b3d` passes the final integration check and all 289 tests,
-including both ideal-Henry 3C positive-flow pressure transform checks, at unchanged
-test tolerances. The shared transform uses an affine interior with reciprocal
-tails and rejects floating-point values or derivatives that cannot be represented
-inside its bounds. Numerical verification is retained under
-`analyses/bvp_derivative_trials/results/runs/issue81_transform_domain/`.
-See `analyses/engine_wheel_adoption/notebook.qmd` and
-`integration/epcsaft_adoption.json` for the wheel adoption evidence and approved
-infinite-dilution reference updates.
-
-Focused configuration and method checks:
-
-```bash
-uv run --frozen pytest -q -p no:cacheprovider tests/test_research_options.py tests/test_research_model_dispatch.py tests/test_epcsaft_contract.py
-uv run --frozen pytest -q -p no:cacheprovider tests/test_column_config.py tests/test_conserved_assembly.py
-uv run python scripts/check_epcsaft_integration.py --mode final
-```
-
-These checks do not reproduce the manuscript results.
+[Analysis notebooks](analyses/README.md) hold retained evidence and source
+links. Render individual notebooks without executing calculations. Run studies
+separately into new output folders and promote reviewed summaries with their basis.
 
 ### Declared MEA inputs for the twelve-state calculation
 
@@ -181,7 +158,7 @@ A cosine-grid replay supplies `--end-clustering 1` and `--initial-profile`
 pointing to that accepted seed's `attempt.json`, with a new output directory.
 The two records retain parameter/reaction/caloric hashes, explicit phase
 supports, species/feed/component mappings, species diffusivities and selected
-unchanged MEA property equations. Liquid formula masses and vapor hydraulic
+versioned MEA property equations. Liquid formula masses and vapor hydraulic
 masses keep their distinct retained conventions. Missing laws, changed hashes,
 unsupported declarations and dependent stationary-film constraints refuse
 before native evaluation. Invalid evaluated states, native evaluation/action

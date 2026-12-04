@@ -9,6 +9,8 @@ import numpy as np
 from ..config.column import ConfigurationError
 
 ROOT = Path(__file__).resolve().parents[3]
+# Bump when a declared property law changes its equation or coefficients.
+SOLVENT_PROPERTY_LAW_VERSION = "mea-column-v1"
 
 
 class SolventRefusal(ConfigurationError):
@@ -262,11 +264,22 @@ class SolventInputs:
                  'heat_transfer': 'W/(m2 K)'}
         for key, (file, function) in selections.items():
             law = u['property_laws'][key]
-            if set(law) != {"selection", "source", "coefficient_encoding", "output_units"}:
-                raise SolventRefusal(f"Unsupported law fields: {key}")
+            source = ROOT / 'src/mea_absorption_column' / file
+            fields = set(law)
+            if fields == {'selection', 'version', 'output_units'}:
+                if law['version'] != SOLVENT_PROPERTY_LAW_VERSION:
+                    raise SolventRefusal(f'Unsupported law version: {key}')
+                # Record the executed source for replay, independently of the declared law version.
+                self.hashes[str(source)] = hashlib.sha256(source.read_bytes()).hexdigest()
+            elif fields == {'selection', 'source', 'coefficient_encoding', 'output_units'}:
+                # Retained input packets still carry exact source pins.
+                if self.verify(law['source']) != source:
+                    raise SolventRefusal(f'Unsupported law source: {key}')
+            else:
+                raise SolventRefusal(f'Unsupported law fields: {key}')
             if law['output_units'] != units[key]:
                 raise SolventRefusal(f'Unsupported output units: {key}')
-            if law['selection'] != function or self.verify(law['source']) != ROOT / 'src/mea_absorption_column' / file:
+            if law['selection'] != function:
                 raise SolventRefusal(f'Unsupported law: {key}')
         if set(u['species_diffusivities']) != set(self.species):
             raise SolventRefusal('Incomplete species diffusivities')

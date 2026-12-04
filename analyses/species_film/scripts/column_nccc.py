@@ -12,14 +12,13 @@ from pathlib import Path
 import numpy as np
 
 from mea_absorption_column.column import _case_frame, _column_grid, _resolved_inputs, _safe, run_column
-from mea_absorption_column.config.column import resolve_column_config
+from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER, resolve_column_config
 
 from film_cases import ROOT
 
 RUN = Path("analyses/species_film/results/runs/seven_case")
 REFERENCE = Path("analyses/nccc_validation/results/runs/issue103_mesh")
 TRANSPORT_BASIS = RUN.with_name("transport_basis")
-RATE = 0.5902
 CASES = tuple(f"{n}C" for n in range(1, 8))
 THREADS = dict.fromkeys(("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"), "1")
 
@@ -99,7 +98,7 @@ def prepare(output):
             for name in ("species_n33_m96", "species_n65_m96", "species_n33_m96_ions_lower",
                          "species_n33_m96_ions_upper"):
                 request = read(TRANSPORT_BASIS / f"{name}.request.json")
-                request["numerics"]["solver_settings"]["film_rate_multiplier"] = RATE
+                request["numerics"]["solver_settings"]["film_rate_multiplier"] = FIT_A_FILM_RATE_MULTIPLIER
                 request["execution"].update(output_dir=str(directory / name), wall_limit_s=1000)
                 write(directory / f"{name}.request.json", request)
             continue
@@ -136,7 +135,7 @@ def prepare(output):
             request["model"] = {"film_model": "species_film"}
             request["initialization"] = {"values": {"retained_profile": str(seed_path)}}
             request["numerics"]["solver_settings"].update(
-                nodes=nodes, film_cells=96, film_rate_multiplier=RATE, film_mobility_power=mobility,
+                nodes=nodes, film_cells=96, film_rate_multiplier=FIT_A_FILM_RATE_MULTIPLIER, film_mobility_power=mobility,
             )
             request["execution"].update(output_dir=str(directory / name), wall_limit_s=1000)
             write(directory / f"{name}.request.json", request)

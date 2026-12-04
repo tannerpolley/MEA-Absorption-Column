@@ -18,6 +18,7 @@ from generate_data import transport_scale
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model-root', type=Path, required=True)
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     root = args.model_root.resolve()
     sys.path.insert(0, str(root/'src'))
@@ -44,7 +45,7 @@ def main():
                 rows.append(dict(quantity=quantity, factor=factor, passed=True,
                                  seconds=time.perf_counter()-started, calls=calls))
                 print(rows[-1], flush=True)
-    output = Path(__file__).resolve().parents[1]/'output'/'derivative_checks.json'
+    output = args.output or Path(__file__).resolve().parents[1]/'output'/'derivative_checks.json'
     output.write_text(json.dumps(dict(reference_check=str(source), reference_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
         scope='Complete seven-state RHS directional derivative, exact-state reuse and failed-input isolation; '
               'existing check step 1e-3, rtol 2e-5, atol 2e-8 above native root noise. Lean Case 3C state.',
