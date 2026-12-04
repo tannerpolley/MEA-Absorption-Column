@@ -1,0 +1,28 @@
+{
+  "preset": "twelve_state_conserved",
+  "dependencies": {
+    "thermodynamics_input": "analyses/species_film/results/runs/issue114_pas_nccc_7case/inputs/pas_thermodynamics.json",
+    "transport_input": "analyses/species_film/results/runs/issue114_pas_intercooled/inputs/K9.pas_transport.json"
+  },
+  "model": {
+    "film_model": "finite_rate_film",
+    "henry_basis": "epcsaft_free_co2",
+    "liquid_density_source": "solved_state"
+  },
+  "numerics": {
+    "method": "trapezoidal",
+    "solver_settings": {
+      "nodes": 17,
+      "tolerance": 1e-07,
+      "quadrature_points": 9,
+      "max_iterations": 60,
+      "end_clustering": 1.0
+    }
+  },
+  "execution": {
+    "threads": 1,
+    "wall_limit_s": 1200,
+    "output_dir": "analyses/species_film/results/runs/issue114_pas_intercooled/attempts/K9/pas_reduced",
+    "process_isolation": true
+  }
+}
