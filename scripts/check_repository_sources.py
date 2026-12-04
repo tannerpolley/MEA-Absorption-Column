@@ -31,6 +31,9 @@ def local_targets(text):
                         yield path
 
 
+COMMAND_SUFFIXES = {".py", ".sh", ".qmd", ".yaml", ".yml", ".toml", ".json", ".csv", ".md", ".pdf", ".css"}
+
+
 def _path_exists(manifest, token):
     path = Path(token)
     if path.is_absolute() or "*" in token:
@@ -39,9 +42,32 @@ def _path_exists(manifest, token):
 
 
 def missing_manifest_paths(manifest):
-    # Check declared input/output/tracked-result/dataset paths and command script/test paths.
+    # Check declared input/output/tracked-result/dataset paths and command file/test paths.
     lines = manifest.read_text(encoding="utf-8").splitlines()
     section, subsection = None, None
+    item, item_indent, item_section, item_subsection = None, None, None, None
+
+    def flush_item():
+        if not item:
+            return
+        if "path" in item:
+            line_no, val = item["path"]
+            kind = item.get("kind", (0, ""))[1]
+            if not (item_section == "outputs" and kind.startswith("future_")) and not _path_exists(manifest, val):
+                yield f"{manifest}:{line_no}: {val}"
+        if "script" in item:
+            line_no, val = item["script"]
+            if not _path_exists(manifest, val):
+                yield f"{manifest}:{line_no}: {val}"
+        if "scalar" in item and (
+            item_section in {"inputs", "tracked_results"}
+            or (item_section == "historical_outputs" and item_subsection == "paths")
+            or (item_section == "external_dependencies" and item_subsection == "repo_owned_datasets")
+        ):
+            line_no, val = item["scalar"]
+            if not _path_exists(manifest, val):
+                yield f"{manifest}:{line_no}: {val}"
+
     for index, raw in enumerate(lines):
         number = index + 1
         code = raw.partition("#")[0].rstrip()
@@ -49,39 +75,41 @@ def missing_manifest_paths(manifest):
             continue
         indent = len(code) - len(code.lstrip(" "))
         stripped = code.strip()
+
+        if item is not None and (indent < item_indent or (indent == item_indent and stripped.startswith("- "))):
+            yield from flush_item()
+            item = None
+
         if indent == 0 and ":" in stripped:
             section, subsection = stripped.split(":", 1)[0], None
             continue
         if indent in {2, 4} and ":" in stripped and not stripped.startswith("- "):
-            subsection = stripped.split(":", 1)[0]
+            if item is None or indent <= item_indent:
+                subsection = stripped.split(":", 1)[0]
 
-        declared = None
-        if stripped.startswith("- path:"):
-            declared = stripped.split(":", 1)[1].strip().strip("'\"")
-            if section == "outputs" and index + 1 < len(lines):
-                next_code = lines[index + 1].partition("#")[0].strip()
-                if next_code.startswith("kind:") and next_code.split(":", 1)[1].strip().startswith("future_"):
-                    declared = None
-        elif stripped.startswith("- script:"):
-            declared = stripped.split(":", 1)[1].strip().strip("'\"")
-        elif stripped.startswith("- ") and ":" not in stripped and (
-            section in {"inputs", "tracked_results"}
-            or (section == "historical_outputs" and subsection == "paths")
-            or (section == "external_dependencies" and subsection == "repo_owned_datasets")
-        ):
-            declared = stripped[2:].strip().strip("'\"")
+        if stripped.startswith("- "):
+            rest = stripped[2:].strip()
+            item, item_indent, item_section, item_subsection = {}, indent, section, subsection
+            if ":" in rest and section != "commands":
+                key, val = rest.split(":", 1)
+                item[key.strip()] = (number, val.strip().strip("'\""))
+            elif section != "commands":
+                item["scalar"] = (number, rest.strip("'\""))
+        elif item is not None and indent > item_indent and ":" in stripped:
+            key, val = stripped.split(":", 1)
+            item[key.strip()] = (number, val.strip().strip("'\""))
 
-        if declared and not _path_exists(manifest, declared):
-            yield f"{manifest}:{number}: {declared}"
-            continue
+        if section == "commands":
+            tokens = MANIFEST_TOKEN.findall(code)
+            for pos, token in enumerate(tokens):
+                if pos > 0 and tokens[pos - 1] in {"--output", "--output-dir"}:
+                    continue
+                path = Path(token)
+                if not path.is_absolute() and (path.suffix in COMMAND_SUFFIXES or "tests" in path.parts):
+                    if not _path_exists(manifest, token):
+                        yield f"{manifest}:{number}: {path}"
 
-        for token in MANIFEST_TOKEN.findall(code):
-            path = Path(token)
-            if path.is_absolute():
-                continue
-            if path.suffix in {".py", ".sh", ".qmd", ".yaml", ".yml", ".css"} or "tests" in path.parts:
-                if not _path_exists(manifest, token):
-                    yield f"{manifest}:{number}: {path}"
+    yield from flush_item()
 
 
 def main():
