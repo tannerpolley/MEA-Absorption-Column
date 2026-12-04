@@ -1,0 +1,118 @@
+{
+  "physical_inputs": {
+    "case_id": "corrected published 2014 K4",
+    "height_m": 18.0,
+    "area_m2": 0.3216990877275948,
+    "packing": [
+      250.0,
+      0.97,
+      0.203,
+      0.35,
+      0.017,
+      0.292,
+      0.119
+    ],
+    "liquid_feed_mol_s": [
+      0.36473418937181107,
+      4.39438782375676,
+      33.16492210258243
+    ],
+    "vapor_feed_mol_s": [
+      2.460522757065022,
+      1.8304580493944846,
+      15.858811475181398,
+      1.3308673805180657
+    ],
+    "liquid_temperature_k": 319.87,
+    "vapor_temperature_k": 317.88,
+    "bottom_pressure_pa": 107650.0,
+    "gas_mass_flow_basis": "Akula S17 reported wet feed mass",
+    "liquid_mass_flow_basis": "loaded liquid mass; unloaded-solvent MEA mass fraction 0.31",
+    "humidity_assumption": "Akula S17 normalized wet mass fractions",
+    "liquid_branch_policy": {
+      "loading_anchor": 0.083,
+      "max_log_loading_step": 0.1,
+      "max_loading_steps": 32
+    },
+    "species_diffusivity_model": {
+      "co2_prefactor_m2_s": 3.14e-07,
+      "co2_activation_j_mol": 15230.0,
+      "gas_constant_j_mol_k": 8.314462618,
+      "other_species_m2_s": [
+        8.8e-10,
+        8.8e-10,
+        8.4e-10,
+        6.8e-10,
+        6.8e-10,
+        6.8e-10,
+        1.8439088914585774e-09,
+        1.8439088914585774e-09
+      ],
+      "pair_closure": "harmonic mean, common Reactive_Film.binary_diffusivities_from_species"
+    },
+    "intercooler_draw_fractions": [
+      1.0,
+      0.7267574035297637
+    ],
+    "intercooler_return_temperatures_k": [
+      316.49,
+      316.47999999999996
+    ]
+  },
+  "source_record": {
+    "repository_path": "analyses/nccc_validation/results/runs/issue117_wider_nccc/inputs/akula_S17_S18_K4.csv",
+    "sha256": "cdb3d14a977c894316debf1ceb88ffe009e4821c866d0bb72676d7250ea8f3d5"
+  },
+  "model_input_row": {
+    "L": 0.8819444444444444,
+    "G": 0.6280555555555556,
+    "alpha": 0.083,
+    "w_MEA": 0.31,
+    "Tl": 319.87,
+    "Tv": 317.88,
+    "P": 107650.0,
+    "Beds": 3,
+    "Intercoolers": 2,
+    "lean_solvent_temp_imputed": false,
+    "lean_solvent_temp_imputed_C": null,
+    "CO2  %": 78.1
+  },
+  "assumptions": [
+    "Akula S17 wet feed and bottom pressure",
+    "Akula S18 IC1 upper then IC2 lower, draw capped at one"
+  ],
+  "initial_bulk_state": [
+    0.36473418937181107,
+    33.16492210258243,
+    2.460522757065022,
+    1.8304580493944846,
+    319.87,
+    317.88,
+    107650.0,
+    0.052715134432693156
+  ],
+  "liquid_molar_masses_kg_mol": [
+    0.044009,
+    0.061084,
+    0.018015
+  ],
+  "vapor_molar_masses_kg_mol": [
+    0.04401,
+    0.01801528,
+    0.02801,
+    0.031999
+  ],
+  "mobility_basis": "Same nine species diffusivity estimates and harmonic-mean pair closure as the retained owner runner",
+  "central_readiness_point": null,
+  "initial_interface_bracket": [
+    0.0,
+    1.5
+  ],
+  "physical_residual_tolerance": 1e-07,
+  "source_runner_sha256": "2b6ff7c74450504e916284560dc006237d6a9f3a5027ccece0d446bbab93bf0d",
+  "claim_limits": {
+    "caloric_status": "provisional_shared_reference",
+    "caloric_limitation": "The coupled owner records an unresolved pure-water vapor Cp discrepancy. Thermal predictions remain provisional; comparisons assess numerical methods on the shared declared model.",
+    "source_record": "/home/tnnrpolley21/.codex/worktrees/6c99/MEA-Absorption-Column/docs/coordination/casadi_3c_coupled_shared.json"
+  }
+}

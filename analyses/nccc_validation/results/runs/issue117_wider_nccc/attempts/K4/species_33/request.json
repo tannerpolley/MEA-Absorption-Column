@@ -1,0 +1,38 @@
+{
+  "preset": "twelve_state_conserved",
+  "case": {
+    "physical_input_file": "analyses/nccc_validation/results/runs/issue117_wider_nccc/attempts/K4/preflight/upper_2/case.json"
+  },
+  "dependencies": {
+    "thermodynamics_input": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json",
+    "transport_input": "analyses/nccc_validation/results/runs/issue117_wider_nccc/attempts/K4/preflight/upper_2/transport.json"
+  },
+  "model": {
+    "film_model": "species_film"
+  },
+  "numerics": {
+    "method": "trapezoidal",
+    "solver_settings": {
+      "nodes": 33,
+      "tolerance": 1e-07,
+      "max_iterations": 60,
+      "end_clustering": 1.0,
+      "liquid_density_source": "solved_state",
+      "quadrature_points": 9,
+      "film_cells": 96,
+      "film_rate_multiplier": 0.5902,
+      "film_mobility_power": 0
+    }
+  },
+  "execution": {
+    "threads": 1,
+    "process_isolation": true,
+    "wall_limit_s": 1800,
+    "output_dir": "analyses/nccc_validation/results/runs/issue117_wider_nccc/attempts/K4/species_33/result"
+  },
+  "initialization": {
+    "values": {
+      "retained_profile": "analyses/nccc_validation/results/runs/issue117_wider_nccc/attempts/K4/reduced_33/result/attempt.json"
+    }
+  }
+}

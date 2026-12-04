@@ -1,0 +1,15 @@
+{
+  "request": "analyses/nccc_validation/results/runs/issue117_wider_nccc/attempts/3D/preflight/upper_0.7/request.json",
+  "evaluations": [
+    {
+      "log_loading": 0.0,
+      "conductance_minus_diffusivity_times_tangent": 7.900170976517419e-07,
+      "co2_flux_residual_mol_m2_s": -0.03636272318353291
+    },
+    {
+      "log_loading": 0.7,
+      "conductance_minus_diffusivity_times_tangent": 9.626436256204549e-07,
+      "co2_flux_residual_mol_m2_s": 0.04066480040012853
+    }
+  ]
+}
