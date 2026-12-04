@@ -18,8 +18,6 @@ from urllib.parse import unquote, urlparse
 
 import numpy as np
 
-from ..Thermodynamics.epcsaft_v02 import MEA_COMPONENT_IDS
-
 
 SCHEMA_VERSION = 1
 SEVEN_PRESET = "seven_state_legacy"
@@ -839,6 +837,7 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
     if dependencies.thermodynamics_input and preset != TWELVE_PRESET:
         raise ConfigurationError("Declared inputs require the twelve-state route")
     if dependencies.thermodynamics_input:
+        from mea_absorption_column.Thermodynamics.epcsaft_v02 import MEA_COMPONENT_IDS
         from mea_absorption_column.Thermodynamics.solvent_inputs import SolventInputs, SolventRefusal
         solvent = SolventInputs(dependencies.thermodynamics_input, dependencies.transport_input)
         case_values.setdefault('physical_input_file', str(solvent.case_path))
@@ -890,7 +889,10 @@ def resolve_column_config(request: Mapping[str, Any]) -> ColumnConfig:
         if film_model in ("enhancement_reference", "species_film") and dependencies.mobility_law is not None:
             raise ConfigurationError(f"{film_model} does not consume dependencies.mobility_law")
         mathematical = solvent is not None and solvent.mathematical
-        if solvent and not mathematical and film_model == "enhancement_reference" and tuple(solvent.species[:5]) != MEA_COMPONENT_IDS[:5]:
+        if (
+            solvent and not mathematical and film_model == "enhancement_reference"
+            and tuple(solvent.species[:5]) != MEA_COMPONENT_IDS[:5]
+        ):
             raise ConfigurationError("The enhancement reference requires the original MEA species order")
         if mathematical:
             if film_model != 'equilibrium_manifold' or dependencies.mobility_law not in (None,'harmonic_mean_onsager_v1'):
