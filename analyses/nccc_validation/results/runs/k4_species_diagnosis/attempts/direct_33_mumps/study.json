@@ -1,0 +1,10 @@
+{
+  "label": "direct_33_mumps",
+  "nodes": 33,
+  "linear_solver": "mumps",
+  "direct": true,
+  "from_attempt": null,
+  "wall": 600,
+  "iterations": 3,
+  "project": false
+}
