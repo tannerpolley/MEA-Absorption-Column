@@ -13,7 +13,6 @@ RUNS = ANALYSIS / "results" / "runs" / "c_case_campaign_temperature_gallery"
 FINAL = ANALYSIS / "results" / "final"
 TABLES = FINAL / "tables"
 FIGURES = FINAL / "figures"
-DOC_FIGURES = ROOT / "docs" / "scientific" / "latex" / "figures"
 
 
 THERMO_STYLE = {
@@ -183,11 +182,6 @@ def _plot_recommended_profiles(metrics: pd.DataFrame, recommended_cases: list[st
     fig.savefig(out_pdf, dpi=220, bbox_inches="tight")
     fig.savefig(out_svg, dpi=220, bbox_inches="tight")
     plt.close(fig)
-
-    # This legacy diagnostic figure is intentionally not copied into
-    # docs/scientific/latex/figures. The manuscript-facing C-case overlay is generated
-    # from corrected campaign inputs by render_c_case_campaign_temperature_gallery.py
-    # and synced through docs/scientific/latex/scripts/latex_workflows.py sync-figures.
 
 
 def _write_recommendation_report(metrics: pd.DataFrame, recommendations: list[str]) -> None:

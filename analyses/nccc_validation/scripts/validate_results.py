@@ -7,7 +7,6 @@ import csv
 import hashlib
 import io
 import json
-import re
 import subprocess
 import zipfile
 from pathlib import Path
@@ -68,7 +67,6 @@ TABLES = FINAL / "tables"
 RETAINED_RESULT_REVISION = "046519dc6d5de5e137d3945c58ab84e463c173d1"
 FIGURES = FINAL / "figures"
 PROFILES = FINAL / "profiles"
-DOCS_LATEX = ROOT / "docs" / "scientific" / "latex"
 ISSUE17_INPUTS = ANALYSIS / "inputs" / "issue17_enhancement_comparison"
 ISSUE17_TABLES = [
     TABLES / "issue17_fugacity_only_enhancement_formulations.csv",
@@ -166,7 +164,6 @@ def main() -> int:
         _check_profile_index,
         _check_referenced_profile_csv_dirs,
         _check_final_tables_do_not_point_to_removed_docs_paths,
-        _check_latex_paths,
         _check_old_docs_benchmark_removed,
     ]
     if args.checkout_only:
@@ -1193,52 +1190,6 @@ def _check_referenced_profile_csv_dirs() -> None:
                 raise AssertionError(
                     f"Profile CSV directory lacks manifest: {raw_path}"
                 )
-
-
-def _check_latex_paths() -> None:
-    for tex_path in _tex_dependency_closure(DOCS_LATEX / "main.tex"):
-        text = tex_path.read_text(encoding="utf-8")
-        if "docs/benchmark_figures" in text or "benchmark_figures/" in text:
-            raise AssertionError(
-                f"{tex_path.relative_to(ROOT)} still references docs benchmark figure paths."
-            )
-        for match in re.finditer(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", text):
-            target = match.group(1)
-            if target.startswith("Figures/") or target.startswith("figs/"):
-                raise AssertionError(
-                    f"LaTeX figure path uses stale figure directory casing from {tex_path.relative_to(ROOT)}: {target}"
-                )
-            if not any(path.exists() for path in _latex_graphic_candidates(target)):
-                raise AssertionError(
-                    f"LaTeX figure path does not resolve from {tex_path.relative_to(ROOT)}: {target}"
-                )
-
-
-def _latex_graphic_candidates(target: str) -> list[Path]:
-    return [
-        (DOCS_LATEX / target).resolve(),
-        (DOCS_LATEX / ".." / target).resolve(),
-        (DOCS_LATEX / ".." / ".." / target).resolve(),
-        (ROOT / target).resolve(),
-    ]
-
-
-def _tex_dependency_closure(root_tex: Path) -> set[Path]:
-    pending = [root_tex.resolve()]
-    seen: set[Path] = set()
-    while pending:
-        tex_path = pending.pop()
-        if tex_path in seen or not tex_path.exists():
-            continue
-        seen.add(tex_path)
-        text = tex_path.read_text(encoding="utf-8")
-        for match in re.finditer(r"\\(?:input|include)\{([^}]+)\}", text):
-            target = match.group(1)
-            candidate = (DOCS_LATEX / target).resolve()
-            if candidate.suffix != ".tex":
-                candidate = candidate.with_suffix(".tex")
-            pending.append(candidate)
-    return seen
 
 
 def _check_final_tables_do_not_point_to_removed_docs_paths() -> None:

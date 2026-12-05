@@ -11,13 +11,11 @@ ROOT = Path(__file__).resolve().parents[3]
 ANALYSIS = Path(__file__).resolve().parents[1]
 TABLES = ANALYSIS / "results" / "final" / "tables"
 FIGURES = ANALYSIS / "results" / "final" / "figures"
-DOC_FIGURES = ROOT / "docs" / "scientific" / "latex" / "figures"
 
 
 def main() -> None:
     TABLES.mkdir(parents=True, exist_ok=True)
     FIGURES.mkdir(parents=True, exist_ok=True)
-    DOC_FIGURES.mkdir(parents=True, exist_ok=True)
 
     c_results, c_input_path = _load_c_case_results()
     c_inputs = pd.read_csv(c_input_path)
@@ -337,7 +335,7 @@ def _write_error_regime_plot(c_aug: pd.DataFrame) -> None:
         ax.grid(True, color="#d0d0d0", linewidth=0.5, alpha=0.8)
     axes[0].set_ylabel("Capture error (percentage points)")
     axes[0].legend(frameon=False, fontsize=7, loc="best")
-    _save_figure(fig, "error_regime_capture_error", "error-regime-capture-error.pdf")
+    _save_figure(fig, "error_regime_capture_error")
 
 
 def _write_uncertainty_plot(cal: pd.DataFrame) -> None:
@@ -375,7 +373,7 @@ def _write_uncertainty_plot(cal: pd.DataFrame) -> None:
     handles, labels = ax.get_legend_handles_labels()
     unique = dict(zip(labels, handles))
     ax.legend(unique.values(), unique.keys(), frameon=False, fontsize=7, loc="lower right")
-    _save_figure(fig, "calibration_uncertainty_band", "calibration-uncertainty-band.pdf")
+    _save_figure(fig, "calibration_uncertainty_band")
 
 
 def _write_method_contrast_plot(data: pd.DataFrame) -> None:
@@ -417,7 +415,7 @@ def _write_method_contrast_plot(data: pd.DataFrame) -> None:
     if not finite_runtimes.empty:
         ax.set_ylim(0, float(finite_runtimes.max()) + 8.0)
     ax.legend(frameon=False, fontsize=7, loc="upper left")
-    _save_figure(fig, "method_case_solver_contrast", "method-case-solver-contrast.pdf")
+    _save_figure(fig, "method_case_solver_contrast")
 
 
 def _design_matrix(data: pd.DataFrame, features: list[str]) -> np.ndarray:
@@ -426,11 +424,10 @@ def _design_matrix(data: pd.DataFrame, features: list[str]) -> np.ndarray:
     return np.column_stack(cols)
 
 
-def _save_figure(fig: plt.Figure, analysis_name: str, doc_name: str) -> None:
+def _save_figure(fig: plt.Figure, analysis_name: str) -> None:
     svg_path = FIGURES / f"{analysis_name}.svg"
     fig.savefig(FIGURES / f"{analysis_name}.pdf")
     fig.savefig(svg_path)
-    fig.savefig(DOC_FIGURES / doc_name)
     _strip_svg_trailing_whitespace(svg_path)
     plt.close(fig)
 

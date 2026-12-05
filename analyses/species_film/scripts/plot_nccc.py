@@ -1,4 +1,7 @@
 """Render the seven-case capture errors and the 7C liquid-temperature profile."""
+import argparse
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -18,10 +21,19 @@ FILMS = {
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=RUN, help="Directory for the PNG and PDF")
+    output = parser.parse_args().output
+
     capture = csv_rows(RUN / "capture.csv")
     profiles = csv_rows(RUN / "axial_profiles.csv")
     taps = csv_rows(RUN / "temperature_taps.csv")
-    plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+    plt.rcParams.update({
+        "font.size": 10,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "pdf.fonttype": 42,
+    })
     fig, (errors, thermal) = plt.subplots(1, 2, figsize=(8.0, 3.9), layout="constrained")
     errors.axhline(0, color="0.45", lw=.8, ls=":")
     errors.set(xticks=range(len(CASES)), xticklabels=CASES,
@@ -49,8 +61,9 @@ def main():
                               ls=line, ms=6))
     handles.append(Line2D([], [], label="Measured taps", color="black", marker="D", ls="none", ms=4))
     fig.legend(handles=handles, loc="outside lower center", ncols=3, frameon=False)
-    fig.savefig(RUN / "capture_temperature.png", dpi=200)
-    fig.savefig(RUN / "capture_temperature.pdf", metadata={"CreationDate": None})
+    output.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output / "capture_temperature.png", dpi=200)
+    fig.savefig(output / "capture_temperature.pdf", metadata={"CreationDate": None})
 
 
 if __name__ == "__main__":

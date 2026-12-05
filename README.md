@@ -1,9 +1,10 @@
 # MEA absorption-column research
 
 Explore how thermodynamic, film, transport and numerical choices affect absorber
-capture, axial temperature, conservation and computational cost. The manuscript
-revision is archived. The working manuscript and its retained results include
-intercooled NCCC runs K6, K9 and 3A, including the adjusted-loading K6 calculation.
+capture, axial temperature, conservation and computational cost. The retained
+results include intercooled NCCC runs K6, K9 and 3A, including the adjusted-loading
+K6 calculation. The [working manuscript](https://github.com/tannerpolley/Publications/tree/main/MEA-Absorption-Column) (private)
+lives in Publications.
 
 ## Submitted revision
 
@@ -16,7 +17,7 @@ in that branch's `docs/submitted_revision/revision_submission_2026-09-04.zip`:
 git show eef9dce:docs/submitted_revision/revision_submission_2026-09-04.zip > revision_submission_2026-09-04.zip
 ```
 
-Its checksum list covers that archive commit only. See the [scientific records](docs/scientific/README.md) for the working manuscript.
+Its checksum list covers that archive commit only.
 
 ## Select a research calculation
 
@@ -107,7 +108,7 @@ validation claim.
   packaged input data.
 - `analyses/`: study inputs, scripts, retained attempts and Quarto notebooks.
 - `tests/`: focused behavior and independent analytic checks.
-- `docs/scientific/latex/`: working manuscript, figure inputs and source map.
+- [Scientific records](docs/scientific/README.md) collect the project context and research journal.
 - Engine governance and source live at `/home/tnnrpolley21/Workspaces/Engineering/epcsaft` (`tannerpolley/epcsaft`); pinned release wheels come from `tannerpolley/epcsaft-validation`, and new Engine requests are filed in `tannerpolley/epcsaft`. The Engine owns generic equations, equilibrium and derivatives.
 - `Amine-Thermodynamics`: parameter fitting and thermodynamic parameter adoption.
 
@@ -124,10 +125,16 @@ hashes, species, charges and units. Do not import a mutable sibling source tree.
 Run `bash scripts/check.sh` from the repository root. Setup installs the
 tracked local pre-push hook, which runs the same checks. The command covers
 the pinned Engine, tests, source syntax and lint, study and figure checks,
-relative documentation links, and bibliography and PDF freshness. The PDF
-check runs when a local PDF exists. See the [manuscript commands](docs/scientific/README.md#manuscript-commands)
-for a build, and run the final Engine check from the committed revision before
-delivering manuscript or archive results.
+and relative documentation links. Run the final Engine check from the committed
+revision before delivering manuscript or archive results.
+
+Check the three exported article displays against a Publications checkout separately:
+
+```bash
+uv run --frozen python scripts/manuscript_displays.py --check --latex-root ../Publications/MEA-Absorption-Column
+```
+
+In a linked worktree, pass the actual Publications project directory.
 
 [Analysis notebooks](analyses/README.md) hold retained evidence and source
 links. Render individual notebooks without executing calculations. Run studies

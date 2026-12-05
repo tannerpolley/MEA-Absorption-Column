@@ -54,15 +54,6 @@ mkdir "$scratch/intercooled"
 cp "analyses/$intercooled"/{summary,driving_force,3A_taps}.csv "$scratch/intercooled"
 check_study "$intercooled/plot.py" --output "$scratch/intercooled"
 
-printf 'Manuscript freshness\n'
-latex=docs/scientific/latex
-uv run --frozen python "$latex/scripts/latex_workflows.py" sync-bibliography --check
-if [[ -f "$latex/builds/main.pdf" ]]; then
-  uv run --frozen python "$latex/scripts/check_main_pdf_fresh.py"
-else
-  printf 'PDF freshness applies after a manuscript build. Source links and bibliography passed.\n'
-fi
-
 printf 'Unit tests and retained comparison/figure pipeline\n'
 uv run --frozen pytest tests analyses/bvp_solution_methods/tests
 printf 'Study check evidence is in %s\n' "$scratch"
