@@ -1,0 +1,562 @@
+{
+  "upstream_repository": "https://github.com/tannerpolley/Amine-Thermodynamics",
+  "upstream_issue": 450,
+  "downstream_issue": 120,
+  "upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+  "upstream_path": "analyses/amines/results/prototype/mea-stripper-gates",
+  "upstream_manifest_sha256": "efecde523edc56cef706e3cd08da79af989bac5d2fa726a43cf988d4fec595b4",
+  "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+  "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+  "role": "Qualified standalone MEA stripper/process candidate; Fit A remains the reported four-amine donor.",
+  "temperature_limit_K": 393.15,
+  "pas_prime_sha256": {
+    "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5",
+    "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+    "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+  },
+  "upstream_p0_sha256": {
+    "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b",
+    "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+    "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+  },
+  "retained_fit_a_sha256": {
+    "parameters.json": "c046138b97c80da7a6d8eeefed2dc7da71d4d14c3eb8f239e8491803ab3717db",
+    "engine-reactions.json": "74f6ce36760cef4f36dbd9ef385f025d9fca9ea469079ba42d7227cc910d7362",
+    "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+  },
+  "p0_comparison": {
+    "equivalent_reaction_equations_and_domains": true,
+    "identical_calorics": true,
+    "differing_coefficient_records": {
+      "component/protonated-monoethanolamine/born_diameter": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 5.010868133403071,
+          "unit": "angstrom"
+        },
+        "upstream_p0": {
+          "magnitude": 5.0108681324898745,
+          "unit": "angstrom"
+        }
+      },
+      "component/protonated-monoethanolamine/debye_huckel_diameter": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 5.010868133403071,
+          "unit": "angstrom"
+        },
+        "upstream_p0": {
+          "magnitude": 5.0108681324898745,
+          "unit": "angstrom"
+        }
+      },
+      "component/protonated-monoethanolamine/dispersion_energy_over_k": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 179.57266840153633,
+          "unit": "kelvin"
+        },
+        "upstream_p0": {
+          "magnitude": 179.57266887119056,
+          "unit": "kelvin"
+        }
+      },
+      "component/protonated-monoethanolamine/packing_diameter": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 4.4095639573947025,
+          "unit": "angstrom"
+        },
+        "upstream_p0": {
+          "magnitude": 4.409563956591089,
+          "unit": "angstrom"
+        }
+      },
+      "component/protonated-monoethanolamine/segment_diameter": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 5.010868133403071,
+          "unit": "angstrom"
+        },
+        "upstream_p0": {
+          "magnitude": 5.0108681324898745,
+          "unit": "angstrom"
+        }
+      },
+      "component/carbamate-anion/born_diameter": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 5.200200106626989,
+          "unit": "angstrom"
+        },
+        "upstream_p0": {
+          "magnitude": 5.200200107588914,
+          "unit": "angstrom"
+        }
+      },
+      "component/carbamate-anion/debye_huckel_diameter": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 5.200200106626989,
+          "unit": "angstrom"
+        },
+        "upstream_p0": {
+          "magnitude": 5.200200107588914,
+          "unit": "angstrom"
+        }
+      },
+      "component/carbamate-anion/dispersion_energy_over_k": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 203.87102490432383,
+          "unit": "kelvin"
+        },
+        "upstream_p0": {
+          "magnitude": 203.8710244170402,
+          "unit": "kelvin"
+        }
+      },
+      "component/carbamate-anion/packing_diameter": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 4.57617609383175,
+          "unit": "angstrom"
+        },
+        "upstream_p0": {
+          "magnitude": 4.576176094678245,
+          "unit": "angstrom"
+        }
+      },
+      "component/carbamate-anion/segment_diameter": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 5.200200106626989,
+          "unit": "angstrom"
+        },
+        "upstream_p0": {
+          "magnitude": 5.200200107588914,
+          "unit": "angstrom"
+        }
+      },
+      "pair/monoethanolamine/water/k_ij": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": -0.08831189850679369,
+          "unit": "dimensionless"
+        },
+        "upstream_p0": {
+          "magnitude": -0.08831189850064558,
+          "unit": "dimensionless"
+        }
+      },
+      "pair/monoethanolamine/water/k_ij/reciprocal_temperature_slope": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": -5.382922478175561,
+          "unit": "kelvin"
+        },
+        "upstream_p0": {
+          "magnitude": -5.382922471130227,
+          "unit": "kelvin"
+        }
+      },
+      "pair/bicarbonate-anion/water/k_ij": {
+        "field": "temperature_law",
+        "fit_a": {
+          "form": "polynomial-plus-reciprocal-temperature",
+          "reference_temperature": {
+            "magnitude": 313.15,
+            "unit": "kelvin"
+          },
+          "terms": [
+            {
+              "coefficient": {
+                "identity": "pair/bicarbonate-anion/water/k_ij/a0",
+                "value": {
+                  "magnitude": 0.1706931974036258,
+                  "unit": "dimensionless"
+                }
+              },
+              "power": 0
+            },
+            {
+              "coefficient": {
+                "identity": "pair/bicarbonate-anion/water/k_ij/a1",
+                "value": {
+                  "magnitude": 0.0039311876328716865,
+                  "unit": "1 / kelvin"
+                }
+              },
+              "power": 1
+            }
+          ]
+        },
+        "upstream_p0": {
+          "form": "polynomial-plus-reciprocal-temperature",
+          "reference_temperature": {
+            "magnitude": 298.15,
+            "unit": "kelvin"
+          },
+          "terms": [
+            {
+              "power": 0,
+              "coefficient": {
+                "identity": "pair/bicarbonate-anion/water/k_ij/a0",
+                "value": {
+                  "magnitude": 0.11172538291068783,
+                  "unit": "dimensionless"
+                }
+              }
+            },
+            {
+              "power": 1,
+              "coefficient": {
+                "identity": "pair/bicarbonate-anion/water/k_ij/a1",
+                "value": {
+                  "magnitude": 0.003931187632874545,
+                  "unit": "1 / kelvin"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "pair/carbamate-anion/water/k_ij": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": -0.16605794693980067,
+          "unit": "dimensionless"
+        },
+        "upstream_p0": {
+          "magnitude": -0.16605794832640522,
+          "unit": "dimensionless"
+        }
+      },
+      "pair/carbonate-anion/water/k_ij": {
+        "field": "temperature_law",
+        "fit_a": {
+          "form": "polynomial-plus-reciprocal-temperature",
+          "reference_temperature": {
+            "magnitude": 313.15,
+            "unit": "kelvin"
+          },
+          "terms": [
+            {
+              "coefficient": {
+                "identity": "pair/carbonate-anion/water/k_ij/a0",
+                "value": {
+                  "magnitude": -0.9705531093245405,
+                  "unit": "dimensionless"
+                }
+              },
+              "power": 0
+            },
+            {
+              "coefficient": {
+                "identity": "pair/carbonate-anion/water/k_ij/a1",
+                "value": {
+                  "magnitude": 0.0019631260450306285,
+                  "unit": "1 / kelvin"
+                }
+              },
+              "power": 1
+            }
+          ]
+        },
+        "upstream_p0": {
+          "form": "polynomial-plus-reciprocal-temperature",
+          "reference_temperature": {
+            "magnitude": 298.15,
+            "unit": "kelvin"
+          },
+          "terms": [
+            {
+              "power": 0,
+              "coefficient": {
+                "identity": "pair/carbonate-anion/water/k_ij/a0",
+                "value": {
+                  "magnitude": -1.0,
+                  "unit": "dimensionless"
+                }
+              }
+            },
+            {
+              "power": 1,
+              "coefficient": {
+                "identity": "pair/carbonate-anion/water/k_ij/a1",
+                "value": {
+                  "magnitude": 0.0019631301887990523,
+                  "unit": "1 / kelvin"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "pair/protonated-monoethanolamine/water/k_ij": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": -0.24595488950169636,
+          "unit": "dimensionless"
+        },
+        "upstream_p0": {
+          "magnitude": -0.24595488791337555,
+          "unit": "dimensionless"
+        }
+      },
+      "pair/protonated-monoethanolamine/water/k_ij/reciprocal_temperature_slope": {
+        "field": "value",
+        "fit_a": {
+          "magnitude": 108.62374753273308,
+          "unit": "kelvin"
+        },
+        "upstream_p0": {
+          "magnitude": 108.62374754613361,
+          "unit": "kelvin"
+        }
+      }
+    },
+    "liquid_state_probes": [
+      {
+        "temperature_K": 313.15,
+        "alpha": 0.15,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 4.494804528576424e-11,
+        "co2_fugacity_relative_difference": 9.336531547887716e-12,
+        "liquid_mole_fraction_max_difference": 5.680567127797076e-12,
+        "density_abs_difference_mol_m3": 8.304778020828962e-08,
+        "enthalpy_abs_difference_J_mol": 3.1944364309310913e-07
+      },
+      {
+        "temperature_K": 313.15,
+        "alpha": 0.15,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 2.439675128584895e-10,
+        "co2_fugacity_relative_difference": 5.066935759856506e-11,
+        "liquid_mole_fraction_max_difference": 5.6838977968709514e-12,
+        "density_abs_difference_mol_m3": 8.314236765727401e-08,
+        "enthalpy_abs_difference_J_mol": 3.1921081244945526e-07
+      },
+      {
+        "temperature_K": 313.15,
+        "alpha": 0.25,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 1.873758037618245e-09,
+        "co2_fugacity_relative_difference": 1.0244582959728632e-10,
+        "liquid_mole_fraction_max_difference": 7.2026828945581656e-12,
+        "density_abs_difference_mol_m3": 8.304050425067544e-08,
+        "enthalpy_abs_difference_J_mol": 2.6921043172478676e-07
+      },
+      {
+        "temperature_K": 313.15,
+        "alpha": 0.25,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 1.2032685958729417e-09,
+        "co2_fugacity_relative_difference": 6.577849376299127e-11,
+        "liquid_mole_fraction_max_difference": 7.207012764354204e-12,
+        "density_abs_difference_mol_m3": 8.308415999636054e-08,
+        "enthalpy_abs_difference_J_mol": 2.691522240638733e-07
+      },
+      {
+        "temperature_K": 313.15,
+        "alpha": 0.45,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 1.065383798959374e-07,
+        "co2_fugacity_relative_difference": 2.5933477587614107e-10,
+        "liquid_mole_fraction_max_difference": 6.361133841892297e-12,
+        "density_abs_difference_mol_m3": 1.4143006410449743e-07,
+        "enthalpy_abs_difference_J_mol": 7.019843906164169e-08
+      },
+      {
+        "temperature_K": 313.15,
+        "alpha": 0.45,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 1.0210044365521753e-07,
+        "co2_fugacity_relative_difference": 2.4851676272419354e-10,
+        "liquid_mole_fraction_max_difference": 6.366351890108035e-12,
+        "density_abs_difference_mol_m3": 1.4159013517200947e-07,
+        "enthalpy_abs_difference_J_mol": 7.019843906164169e-08
+      },
+      {
+        "temperature_K": 333.15,
+        "alpha": 0.15,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 1.894058243578911e-09,
+        "co2_fugacity_relative_difference": 5.7797988617380724e-11,
+        "liquid_mole_fraction_max_difference": 7.293166071065116e-12,
+        "density_abs_difference_mol_m3": 1.5609839465469122e-07,
+        "enthalpy_abs_difference_J_mol": 2.1193409338593483e-07
+      },
+      {
+        "temperature_K": 333.15,
+        "alpha": 0.15,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 4.7602028985238576e-09,
+        "co2_fugacity_relative_difference": 1.4523970914837037e-10,
+        "liquid_mole_fraction_max_difference": 7.296607762441454e-12,
+        "density_abs_difference_mol_m3": 1.5612022252753377e-07,
+        "enthalpy_abs_difference_J_mol": 2.117303665727377e-07
+      },
+      {
+        "temperature_K": 333.15,
+        "alpha": 0.25,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 8.72546479513403e-11,
+        "co2_fugacity_relative_difference": 6.925571227611726e-13,
+        "liquid_mole_fraction_max_difference": 9.315881399629689e-12,
+        "density_abs_difference_mol_m3": 1.8897117115557194e-07,
+        "enthalpy_abs_difference_J_mol": 1.6012927517294884e-07
+      },
+      {
+        "temperature_K": 333.15,
+        "alpha": 0.25,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 1.530310100861243e-09,
+        "co2_fugacity_relative_difference": 1.214306433183765e-11,
+        "liquid_mole_fraction_max_difference": 9.32121047014789e-12,
+        "density_abs_difference_mol_m3": 1.890803105197847e-07,
+        "enthalpy_abs_difference_J_mol": 1.6042031347751617e-07
+      },
+      {
+        "temperature_K": 333.15,
+        "alpha": 0.45,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 1.9870640244334936e-08,
+        "co2_fugacity_relative_difference": 7.99549315644299e-12,
+        "liquid_mole_fraction_max_difference": 8.262446282714109e-12,
+        "density_abs_difference_mol_m3": 3.2272509997710586e-07,
+        "enthalpy_abs_difference_J_mol": 1.3387762010097504e-09
+      },
+      {
+        "temperature_K": 333.15,
+        "alpha": 0.45,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 4.904131856164895e-08,
+        "co2_fugacity_relative_difference": 1.9731993816662907e-11,
+        "liquid_mole_fraction_max_difference": 8.268941087408166e-12,
+        "density_abs_difference_mol_m3": 3.229361027479172e-07,
+        "enthalpy_abs_difference_J_mol": 1.5133991837501526e-09
+      },
+      {
+        "temperature_K": 373.15,
+        "alpha": 0.15,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 2.4917221708165016e-07,
+        "co2_fugacity_relative_difference": 2.730533577022243e-10,
+        "liquid_mole_fraction_max_difference": 7.587042105683395e-12,
+        "density_abs_difference_mol_m3": 1.7073762137442827e-07,
+        "enthalpy_abs_difference_J_mol": 1.6874400898814201e-07
+      },
+      {
+        "temperature_K": 373.15,
+        "alpha": 0.15,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 2.51453911914723e-07,
+        "co2_fugacity_relative_difference": 2.7551649850465765e-10,
+        "liquid_mole_fraction_max_difference": 7.586223316202734e-12,
+        "density_abs_difference_mol_m3": 1.7289130482822657e-07,
+        "enthalpy_abs_difference_J_mol": 1.626031007617712e-07
+      },
+      {
+        "temperature_K": 373.15,
+        "alpha": 0.25,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 8.333950063388329e-07,
+        "co2_fugacity_relative_difference": 2.3659918468865726e-10,
+        "liquid_mole_fraction_max_difference": 1.021804862944009e-11,
+        "density_abs_difference_mol_m3": 2.532033249735832e-07,
+        "enthalpy_abs_difference_J_mol": 1.4255056157708168e-07
+      },
+      {
+        "temperature_K": 373.15,
+        "alpha": 0.25,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 7.15938767825719e-07,
+        "co2_fugacity_relative_difference": 2.0322699079144968e-10,
+        "liquid_mole_fraction_max_difference": 1.0222933610748441e-11,
+        "density_abs_difference_mol_m3": 2.532906364649534e-07,
+        "enthalpy_abs_difference_J_mol": 1.4257966540753841e-07
+      },
+      {
+        "temperature_K": 373.15,
+        "alpha": 0.45,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 9.524701454211026e-06,
+        "co2_fugacity_relative_difference": 1.8380319488642272e-10,
+        "liquid_mole_fraction_max_difference": 9.99847427074485e-12,
+        "density_abs_difference_mol_m3": 5.599140422418714e-07,
+        "enthalpy_abs_difference_J_mol": 5.7101715356111526e-08
+      },
+      {
+        "temperature_K": 373.15,
+        "alpha": 0.45,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 1.3461452908813953e-05,
+        "co2_fugacity_relative_difference": 2.597440040830179e-10,
+        "liquid_mole_fraction_max_difference": 1.000520499783164e-11,
+        "density_abs_difference_mol_m3": 5.599868018180132e-07,
+        "enthalpy_abs_difference_J_mol": 5.6927092373371124e-08
+      },
+      {
+        "temperature_K": 393.15,
+        "alpha": 0.15,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 1.2261893971299287e-06,
+        "co2_fugacity_relative_difference": 3.110660617977601e-10,
+        "liquid_mole_fraction_max_difference": 7.779554778153397e-12,
+        "density_abs_difference_mol_m3": 1.7952697817236185e-07,
+        "enthalpy_abs_difference_J_mol": 1.765147317200899e-07
+      },
+      {
+        "temperature_K": 393.15,
+        "alpha": 0.15,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 1.0624899005051702e-06,
+        "co2_fugacity_relative_difference": 2.695006440234238e-10,
+        "liquid_mole_fraction_max_difference": 7.782885447227272e-12,
+        "density_abs_difference_mol_m3": 1.7966522136703134e-07,
+        "enthalpy_abs_difference_J_mol": 1.7677666619420052e-07
+      },
+      {
+        "temperature_K": 393.15,
+        "alpha": 0.25,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 3.261518941144459e-06,
+        "co2_fugacity_relative_difference": 2.160807088813499e-10,
+        "liquid_mole_fraction_max_difference": 1.0739045069874109e-11,
+        "density_abs_difference_mol_m3": 2.8866634238511324e-07,
+        "enthalpy_abs_difference_J_mol": 1.668231561779976e-07
+      },
+      {
+        "temperature_K": 393.15,
+        "alpha": 0.25,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 3.0795345082879066e-06,
+        "co2_fugacity_relative_difference": 2.0399604228060753e-10,
+        "liquid_mole_fraction_max_difference": 1.0743621270403736e-11,
+        "density_abs_difference_mol_m3": 2.887682057917118e-07,
+        "enthalpy_abs_difference_J_mol": 1.66997779160738e-07
+      },
+      {
+        "temperature_K": 393.15,
+        "alpha": 0.45,
+        "pressure_Pa": 101325.0,
+        "co2_fugacity_abs_difference_Pa": 5.79297193326056e-05,
+        "co2_fugacity_relative_difference": 3.1638558439794906e-10,
+        "liquid_mole_fraction_max_difference": 1.1253373233266473e-11,
+        "density_abs_difference_mol_m3": 6.616610335186124e-07,
+        "enthalpy_abs_difference_J_mol": 1.232256181538105e-07
+      },
+      {
+        "temperature_K": 393.15,
+        "alpha": 0.45,
+        "pressure_Pa": 180000.0,
+        "co2_fugacity_abs_difference_Pa": 5.3318566642701626e-05,
+        "co2_fugacity_relative_difference": 2.9114810562447246e-10,
+        "liquid_mole_fraction_max_difference": 1.1259999876944704e-11,
+        "density_abs_difference_mol_m3": 6.618502084165812e-07,
+        "enthalpy_abs_difference_J_mol": 1.2334203347563744e-07
+      }
+    ]
+  }
+}
