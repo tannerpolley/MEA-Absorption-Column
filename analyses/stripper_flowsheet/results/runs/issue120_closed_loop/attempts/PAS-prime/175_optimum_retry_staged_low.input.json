@@ -1,0 +1,15 @@
+{
+  "label": "175_optimum_retry_staged_low",
+  "kind": "optimum",
+  "model": "PAS-prime",
+  "case": "3C",
+  "pressure": 175000.0,
+  "loading": null,
+  "approach": 10.0,
+  "nodes": 17,
+  "warm": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/PAS-prime/175_0.25_retry_staged.json",
+  "absorber_film": "enhancement_reference",
+  "stripper_film": "enhancement_reference",
+  "duty_driven": false,
+  "objective_scale": 0.01
+}

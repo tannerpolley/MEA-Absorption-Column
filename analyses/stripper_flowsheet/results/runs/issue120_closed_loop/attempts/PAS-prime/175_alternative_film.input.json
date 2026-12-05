@@ -1,0 +1,14 @@
+{
+  "label": "175_alternative_film",
+  "kind": "verification",
+  "model": "PAS-prime",
+  "case": "3C",
+  "pressure": 175000.0,
+  "loading": 0.37022178015188534,
+  "approach": 10.0,
+  "nodes": 33,
+  "warm": "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/PAS-prime/175_mesh.json",
+  "absorber_film": "finite_rate_film",
+  "stripper_film": "reactive_film",
+  "duty_driven": false
+}

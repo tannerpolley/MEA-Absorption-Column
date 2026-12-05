@@ -1,0 +1,65 @@
+{
+  "P0#150_0.22": {
+    "maximum_abs_absorber_algebraic_rows": [
+      6.943750457955034e-08,
+      3.418888848348975e-11,
+      1.4984092168362356e-05,
+      1.0820888749721314e-05,
+      0.0010146217391593382
+    ],
+    "absorber_algebraic_row_units": [
+      "void fraction",
+      "mol/(m s)",
+      "mol/(m2 s)",
+      "mol/(m2 s)",
+      "W/m2"
+    ],
+    "min_log_interface_loading_ratio": 0.09407974394796999,
+    "max_log_interface_loading_ratio": 0.607282960997347,
+    "loading_error_mol_co2_per_mol_mea": 0.027964503942414592,
+    "scaled_residual": 0.8235898141007433,
+    "status": "Maximum_WallTime_Exceeded"
+  },
+  "PAS-prime#150_0.22": {
+    "maximum_abs_absorber_algebraic_rows": [
+      0.0020888961676261836,
+      0.000208333974207516,
+      36.07692369075242,
+      0.7910293161274562,
+      360.46926632290706
+    ],
+    "absorber_algebraic_row_units": [
+      "void fraction",
+      "mol/(m s)",
+      "mol/(m2 s)",
+      "mol/(m2 s)",
+      "W/m2"
+    ],
+    "min_log_interface_loading_ratio": -0.180907217868432,
+    "max_log_interface_loading_ratio": 8.939258647562719,
+    "loading_error_mol_co2_per_mol_mea": 0.002145532445440579,
+    "scaled_residual": 4824.828376497251,
+    "status": "Invalid_Number_Detected"
+  },
+  "PAS-prime#150_0.18": {
+    "maximum_abs_absorber_algebraic_rows": [
+      4.917156787992427e-08,
+      5.943929548182383e-11,
+      1.2555963309153397e-05,
+      7.873707317695988e-06,
+      0.0006297504169197055
+    ],
+    "absorber_algebraic_row_units": [
+      "void fraction",
+      "mol/(m s)",
+      "mol/(m2 s)",
+      "mol/(m2 s)",
+      "W/m2"
+    ],
+    "min_log_interface_loading_ratio": 0.07308556918238168,
+    "max_log_interface_loading_ratio": 0.8027809064605029,
+    "loading_error_mol_co2_per_mol_mea": 0.017072971334890386,
+    "scaled_residual": 0.41704948755718113,
+    "status": "Maximum_WallTime_Exceeded"
+  }
+}

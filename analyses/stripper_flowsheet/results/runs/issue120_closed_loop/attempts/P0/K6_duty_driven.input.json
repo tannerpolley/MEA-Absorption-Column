@@ -1,0 +1,15 @@
+{
+  "label": "K6_duty_driven",
+  "kind": "standalone",
+  "model": "P0",
+  "case": "K6",
+  "pressure": 179880.0,
+  "loading": 0.347,
+  "approach": 10.0,
+  "nodes": 17,
+  "warm": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/P0/K6_standalone.json",
+  "absorber_film": "enhancement_reference",
+  "stripper_film": "enhancement_reference",
+  "duty_driven": true,
+  "objective_scale": 1.0
+}

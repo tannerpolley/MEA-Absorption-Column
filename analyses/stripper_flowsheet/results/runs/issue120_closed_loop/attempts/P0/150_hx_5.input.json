@@ -1,0 +1,16 @@
+{
+  "label": "150_hx_5",
+  "kind": "sensitivity",
+  "model": "P0",
+  "case": "3C",
+  "pressure": 150000.0,
+  "loading": 0.23189587042629042,
+  "approach": 5.0,
+  "nodes": 17,
+  "warm": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/P0/150_optimum_retry_low_load.json",
+  "warm_secondary": null,
+  "absorber_film": "enhancement_reference",
+  "stripper_film": "enhancement_reference",
+  "duty_driven": false,
+  "objective_scale": 1.0
+}

@@ -1,0 +1,48 @@
+Source syntax and documentation links
+Python syntax passed for 254 files. Relative links passed in 18 documents. Manifest input, output, result, script, test and notebook paths passed in 6 study manifests.
+All checks passed!
+Pinned Engine integration
+contract mode: stable
+epcsaft module path: /home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/.venv/lib/python3.13/site-packages/epcsaft/__init__.py
+epcsaft version: 0.1.2
+epcsaft source kind: local_file
+epcsaft source detail: {"archive_info": {}, "url": "file:///home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl"}
+epcsaft wheel SHA-256: 9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1
+Engine commit: 38fba6d496b64f932c3235359f86fc4ffa7393cf
+dataset path: /home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/src/mea_absorption_column/data/epcsaft_datasets/MEA_greenfield_exploratory
+Nine-species CO2 fugacity [Pa]: 35.328943619143864
+Nine-species liquid density [mol/m3]: 48710.8356541166
+Retained study and figure checks
+Passed research_options/scripts/check_capabilities.py
+Passed bvp_solution_methods/scripts/check_adapters.py
+Passed bvp_solution_methods/scripts/check_native_adapter.py
+Passed nccc_validation/scripts/validate_results.py
+Passed nccc_validation/scripts/check_epcsaft_properties.py
+Passed reactive_film_evidence/scripts/check_closure_limits.py
+Passed species_film/scripts/check_film.py
+Passed reactive_film_evidence/scripts/check_finite_rate_film.py
+Passed species_film/scripts/check_equilibrium.py
+Passed engine_wheel_adoption/scripts/check_conservation.py
+Passed research_options/scripts/check_seven_state_balances.py
+Passed transport_sensitivity/figures/response/scripts/check_derivatives.py
+Passed nccc_validation/figures/reactive_parallel/scripts/render.py
+Passed nccc_validation/figures/twelve_state/scripts/render.py
+Passed species_film/results/runs/issue114_pas_intercooled/plot.py
+Manuscript freshness
+Traceback (most recent call last):
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/docs/scientific/latex/scripts/latex_workflows.py", line 462, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/docs/scientific/latex/scripts/latex_workflows.py", line 425, in main
+    sync_bibliography(
+    ~~~~~~~~~~~~~~~~~^
+        args.latex_root,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        replace_reviewed_dirty=args.replace_reviewed_dirty,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/docs/scientific/latex/scripts/latex_workflows.py", line 219, in sync_bibliography
+    raise RuntimeError(f"repository bibliography snapshot is stale: {target}")
+RuntimeError: repository bibliography snapshot is stale: /home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/docs/scientific/latex/references.bib
