@@ -5,6 +5,7 @@ from pathlib import Path
 import casadi as ca
 import numpy as np
 from scipy.optimize import brentq
+from scipy.sparse.linalg import spsolve
 
 from ..BVP.Coupled_Column import build_coupled_column_functions
 from ..BVP.Methods.Casadi_Collocation import trapezoidal_defects
@@ -56,14 +57,33 @@ class Equations:
         p = ca.MX.sym("p", 0)
         residual = ca.Function("flowsheet_rows", [x], [g])
         jac = ca.Function("flowsheet_jacobian", [x, p], [g, ca.jacobian(g, x)], {"cse": True})
+        warm_arguments, warm_options = {}, {}
+        initial_reduced_gradient = None
+        if dof == 1 and self.blocks[0][0] == "loading":
+            # A feasible fixed-loading start already determines the equality
+            # multipliers in every direction except the free loading.
+            initial_residual = np.asarray(residual(guess)).ravel()
+            if np.max(abs(initial_residual)) <= TOLERANCE:
+                _, gradient = jac(guess, ca.DM())
+                objective_gradient = np.asarray(
+                    ca.Function("flowsheet_objective_gradient", [x], [ca.gradient(objective, x)])(guess)
+                ).ravel()
+                rows = gradient.sparse()
+                multipliers = spsolve(rows[:, 1:].T, -objective_gradient[1:])
+                if np.all(np.isfinite(multipliers)):
+                    initial_reduced_gradient = float(objective_gradient[0] + rows[:, 0].T.dot(multipliers)[0])
+                    warm_arguments["lam_g0"] = multipliers
+                    warm_options = {"ipopt.warm_start_init_point": "yes", "ipopt.warm_start_bound_push": 1e-9,
+                                    "ipopt.warm_start_bound_frac": 1e-9, "ipopt.warm_start_mult_bound_push": 1e-9,
+                                    "ipopt.mu_init": 1e-6}
         solver = ca.nlpsol("mea_flowsheet", "ipopt", {"x": x, "f": objective, "g": g}, {
             "jac_g": jac, "print_time": False, "error_on_fail": False, "enable_fd": False,
             "ipopt.print_level": 0, "ipopt.sb": "yes", "ipopt.max_wall_time": float(wall_limit_s),
             "ipopt.tol": TOLERANCE, "ipopt.constr_viol_tol": TOLERANCE,
             "ipopt.nlp_scaling_method": "none", "ipopt.bound_relax_factor": 0.,
-            "ipopt.hessian_approximation": "limited-memory",
+            "ipopt.hessian_approximation": "limited-memory", **warm_options,
         })
-        candidate = solver(x0=guess, lbx=low, ubx=high, lbg=0., ubg=0.)
+        candidate = solver(x0=guess, lbx=low, ubx=high, lbg=0., ubg=0., **warm_arguments)
         vector = np.asarray(candidate["x"]).ravel()
         stats = solver.stats()
         status, iterations = stats["return_status"], stats["iter_count"]
@@ -85,7 +105,7 @@ class Equations:
                     scaled_bound_violation_inf=violation, scaled_kkt_stationarity_inf=stationarity,
                     numerical_accepted=bool(status == "Solve_Succeeded" and norm is not None
                                             and norm <= TOLERANCE and violation == 0),
-                    residual_failure=residual_failure, blocks=blocks)
+                    initial_reduced_gradient=initial_reduced_gradient, residual_failure=residual_failure, blocks=blocks)
 
 
 class PackedColumn:

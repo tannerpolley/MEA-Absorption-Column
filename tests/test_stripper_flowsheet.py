@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from mea_absorption_column.Flowsheet.closed_loop import ClosedLoop, declared_diffusion
-from mea_absorption_column.Flowsheet.stripper import Stripper
+from mea_absorption_column.Flowsheet.stripper import Equations, Stripper
 from mea_absorption_column.Flowsheet.units import (
     StripperEnvelopeRefusal, bubble_seed, condenser_rows, condenser_seed, exchanger_enthalpies,
     liquid_flow, reboiler_rows, rich_pump_work,
@@ -126,3 +126,14 @@ def test_stripper_pressure_drop_preserves_battery_energy():
     pressure = result["blocks"]["stripper"][6]
     assert pressure[-1] < pressure[0]
     assert abs(result["battery_energy_residual_w"]) < 1.
+
+
+def test_direct_objective_uses_fixed_loading_multiplier_seed():
+    system = Equations()
+    loading = system.variable("loading", [.22], 1., .14, .38)
+    flow = system.variable("flow", [.44], 1.)
+    system.add(flow - 2. * loading, 1.)
+    result = system.solve(10., (flow - .38) ** 2)
+    assert result["initial_reduced_gradient"] == pytest.approx(.24)
+    assert result["numerical_accepted"] and result["dof"] == 1
+    assert result["blocks"]["loading"][0] == pytest.approx(.19, abs=1e-7)
