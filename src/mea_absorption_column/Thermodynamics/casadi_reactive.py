@@ -43,7 +43,9 @@ class EnginePhase:
 
         self._q, self._gas_constant = equilibrium, epcsaft.GAS_CONSTANT_J_PER_MOL_K
         self.name, self.kind = name, kind
-        self.model = epcsaft.Mixture(epcsaft.Parameters.from_mapping(mapping, components=component_order), thermochemistry=thermochemistry)
+        parameters = epcsaft.Parameters.from_mapping(mapping, components=component_order)
+        model = epcsaft.Pure if len(parameters.component_ids) == 1 else epcsaft.Mixture
+        self.model = model(parameters, thermochemistry=thermochemistry)
         self.row_tolerance = row_tolerance
         self.component_ids = tuple(self.model.component_ids)
         self.feed_ids = self.component_ids if feed_ids is None else tuple(feed_ids)
@@ -51,7 +53,7 @@ class EnginePhase:
         self.support = tuple(self.component_ids if support is None else support)
         self.domain = domain
         self.feed_index = {s: i for i, s in enumerate(self.feed_ids)}
-        self.co2_input = 2 + self.feed_index[self.roles["co2"]]
+        self.co2_input = 2 + self.feed_index[self.roles["co2"]] if self.roles["co2"] in self.feed_index else None
         fixed = {c["component_id"]: c["fixed"] for c in mapping["components"]}
         if any(fixed[c]["molar_mass"]["value"]["unit"] not in ("kilogram / mole", "kg / mol") for c in self.component_ids):
             raise ValueError("Molar masses must be declared in kg/mol")
@@ -60,8 +62,10 @@ class EnginePhase:
         self.charges = tuple(float(fixed[c]["charge_number"]["value"]["magnitude"]) for c in self.component_ids)
         self.reactions, self.neutral_reference = tuple(reactions), neutral_reference
         self.loading_policy = loading_policy
-        self.output_ids = (tuple(f"amount:{c}" for c in self.component_ids) if kind == "liquid" else ()) + (
-            *(f"fugacity:{self.roles[r]}" for r in ("co2", "water")), "molar-density", "total-enthalpy")
+        self.amount_count = len(self.component_ids) if kind == "liquid" else 0
+        fugacity_ids = tuple(self.roles[r] for r in ("co2", "water") if self.roles[r] in self.component_ids)
+        self.output_ids = (tuple(f"amount:{c}" for c in self.component_ids[:self.amount_count])
+                           + tuple(f"fugacity:{c}" for c in fugacity_ids) + ("molar-density", "total-enthalpy"))
         self.output_index = {s: i for i, s in enumerate(self.output_ids)}
         kinds, index = equilibrium.SolvedStateObservableKind, self.component_ids.index
         enthalpy = epcsaft.PropertyObservable.TotalEnthalpy
@@ -71,8 +75,8 @@ class EnginePhase:
         self.state_observables = (
             tuple(equilibrium.SolvedStateObservable(kinds.PhaseComponentAmount, 0, i)
                   for i in range(len(self.component_ids)) if kind == "liquid")
-            + (self.log_activities[index(self.roles["co2"])], self.log_activities[index(self.roles["water"])],
-               equilibrium.SolvedStateObservable(kinds.PhaseMolarDensity, 0)))
+            + tuple(self.log_activities[index(c)] for c in fugacity_ids)
+            + (equilibrium.SolvedStateObservable(kinds.PhaseMolarDensity, 0),))
         self.stats = dict(native_solves=0, continuations=0)
         self._accepted = None
         self.solve = lru_cache(maxsize=4096)(self._solve)
@@ -83,11 +87,16 @@ class EnginePhase:
 
     def __call__(self, inputs):
         inputs = inputs if isinstance(inputs, ca.MX) else ca.DM(inputs)
-        y, count = self._state(inputs), len(self.state_observables) - 3
+        y, count = self._state(inputs), self.amount_count
         amounts = y[:count]
         total = ca.sum1(amounts) if count else ca.sum1(inputs[2:])
-        return ca.vertcat(amounts, ca.exp(y[count:count + 2]) * self._gas_constant * inputs[0],
-                          y[count + 2], total * self._molar_enthalpy(inputs))
+        return ca.vertcat(amounts, ca.exp(y[count:-1]) * self._gas_constant * inputs[0],
+                          y[-1], total * self._molar_enthalpy(inputs))
+
+    def fugacities(self, inputs):
+        """Isothermal equilibrium observables without requiring caloric availability."""
+        inputs = inputs if isinstance(inputs, ca.MX) else ca.DM(inputs)
+        return ca.exp(self._state(inputs)[self.amount_count:-1]) * self._gas_constant * inputs[0]
 
     def _problem(self, temperature, pressure, feed):
         q = self._q
@@ -175,7 +184,7 @@ class EnginePhase:
 
     def enthalpy_temperature_derivative(self, inputs):
         """(dH/dT)_{P,feed} [J/K] by the product rule on first actions."""
-        observables = self.state_observables[:len(self.state_observables) - 3] + (self.enthalpy,)
+        observables = self.state_observables[:self.amount_count] + (self.enthalpy,)
         y, dy = (self.actions(inputs, observables, d) for d in ((), (0,)))
         total = y[:-1].sum() if len(y) > 1 else float(np.sum(np.asarray(inputs)[2:]))
         return float(dy[:-1].sum() * y[-1] + total * dy[-1])

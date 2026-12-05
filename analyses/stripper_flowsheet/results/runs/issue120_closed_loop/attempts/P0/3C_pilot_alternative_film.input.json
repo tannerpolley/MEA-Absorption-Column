@@ -1,0 +1,14 @@
+{
+  "label": "3C_pilot_alternative_film",
+  "kind": "pilot",
+  "model": "P0",
+  "case": "3C",
+  "pressure": 180700.0,
+  "loading": 0.25,
+  "approach": 10.0,
+  "nodes": 33,
+  "warm": "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/P0/3C_pilot.json",
+  "absorber_film": "finite_rate_film",
+  "stripper_film": "reactive_film",
+  "duty_driven": false
+}

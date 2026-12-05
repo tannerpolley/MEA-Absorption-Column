@@ -5,6 +5,23 @@ import casadi as ca
 import numpy as np
 
 
+def trapezoidal_defects(evaluated, physical, grid, scale, temperature_scale,
+                        coolers, source_multiplier=None):
+    widths = np.diff(grid)
+    defects = ca.horzcat(*[
+        right[0] - left[0] - .5 * width
+        * ((right[1] + left[1]) if source_multiplier is None
+           else source_multiplier * (right[1] + left[1]))
+        for left, right, width in zip(evaluated[:-1], evaluated[1:], widths, strict=True)
+    ])
+    denominator = scale[:, None] * widths[None, :]
+    for k, (fraction, temperature) in coolers.items():
+        denominator[:, k] = scale * (grid[-1] - grid[0])
+        denominator[4, k] = temperature_scale
+        defects[4, k] = physical[4, k] - ((1 - fraction) * physical[4, k+1] + fraction * temperature)
+    return defects, ca.vec(defects / denominator)
+
+
 def solve_conservative_collocation(
     node, boundary, grid, initial, lower, upper, *, state_scale,
     balance_scale, algebraic_scale, boundary_scale, tolerance=1e-8,
@@ -140,17 +157,8 @@ def solve_conservative_collocation(
         defects = ca.horzcat(*columns)
         balance_constraints = ca.vec(defects / (balance_scale[:, None] * np.diff(grid)[None, :]))
     elif scheme == "trapezoidal":
-        defects = ca.horzcat(*[
-            evaluated[k + 1][0] - evaluated[k][0] - .5 * h
-            * ((evaluated[k + 1][1] + evaluated[k][1]) if source_multiplier is None
-               else source_multiplier * (evaluated[k + 1][1] + evaluated[k][1]))
-            for k, h in enumerate(np.diff(grid))])
-        balance_denominator = balance_scale[:, None] * np.diff(grid)[None, :]
-        for k, (phi, temperature) in coolers.items():
-            balance_denominator[:, k] = balance_scale * (grid[-1] - grid[0])
-            balance_denominator[4, k] = boundary_scale[4]
-            defects[4, k] = physical[4, k] - ((1 - phi) * physical[4, k+1] + phi * temperature)
-        balance_constraints = ca.vec(defects / balance_denominator)
+        defects, balance_constraints = trapezoidal_defects(
+            evaluated, physical, grid, balance_scale, boundary_scale[4] if coolers else None, coolers, source_multiplier)
     else:
         derivative = [(evaluated[1][0]-evaluated[0][0])/(grid[1]-grid[0])]
         for k in range(1, grid.size-1):

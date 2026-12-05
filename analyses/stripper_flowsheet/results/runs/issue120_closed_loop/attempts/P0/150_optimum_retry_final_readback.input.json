@@ -1,0 +1,15 @@
+{
+  "label": "150_optimum_retry_final_readback",
+  "kind": "optimum",
+  "model": "P0",
+  "case": "3C",
+  "pressure": 150000.0,
+  "loading": null,
+  "approach": 10.0,
+  "nodes": 17,
+  "warm": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/P0/150_optimum_retry_low_load.json",
+  "absorber_film": "enhancement_reference",
+  "stripper_film": "enhancement_reference",
+  "duty_driven": false,
+  "objective_scale": 0.01
+}

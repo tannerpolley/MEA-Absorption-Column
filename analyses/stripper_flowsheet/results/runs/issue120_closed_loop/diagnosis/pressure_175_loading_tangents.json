@@ -1,0 +1,30 @@
+{
+  "P00.22": {
+    "alpha": 0.22,
+    "derivative_specific_duty": 4.801510628876589,
+    "solved_residual": 4.144533818044443e-11,
+    "scaled_tangent_inf": 32.31863733997035,
+    "smallest_fixed_loading_singular_value": 0.0012970069192957724
+  },
+  "P00.25": {
+    "alpha": 0.25,
+    "derivative_specific_duty": 9.951006294665653,
+    "solved_residual": 4.1577065303480946e-11,
+    "scaled_tangent_inf": 21.581312793985028,
+    "smallest_fixed_loading_singular_value": 0.0009798346220470276
+  },
+  "PAS-prime0.22": {
+    "alpha": 0.22,
+    "derivative_specific_duty": 7.149283933547783,
+    "solved_residual": 6.593662077171551e-11,
+    "scaled_tangent_inf": 19.598234147469654,
+    "smallest_fixed_loading_singular_value": 0.0011601012059610663
+  },
+  "PAS-prime0.25": {
+    "alpha": 0.25,
+    "derivative_specific_duty": 39.67800595694988,
+    "solved_residual": 5.3109250766988416e-08,
+    "scaled_tangent_inf": 191.42087366918304,
+    "smallest_fixed_loading_singular_value": 0.00038877520524473755
+  }
+}

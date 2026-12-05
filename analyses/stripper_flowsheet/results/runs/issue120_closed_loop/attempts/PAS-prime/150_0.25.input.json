@@ -1,0 +1,14 @@
+{
+  "label": "150_0.25",
+  "kind": "sweep",
+  "model": "PAS-prime",
+  "case": "3C",
+  "pressure": 150000.0,
+  "loading": 0.25,
+  "approach": 10.0,
+  "nodes": 17,
+  "warm": null,
+  "absorber_film": "enhancement_reference",
+  "stripper_film": "enhancement_reference",
+  "duty_driven": false
+}

@@ -1,0 +1,17 @@
+{
+  "label": "175_alternative_film_retry_low",
+  "kind": "verification",
+  "model": "P0",
+  "case": "3C",
+  "pressure": 175000.0,
+  "loading": 0.20787032794974827,
+  "approach": 10.0,
+  "nodes": 33,
+  "warm": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/P0/175_mesh_retry_low.json",
+  "warm_secondary": null,
+  "absorber_film": "finite_rate_film",
+  "stripper_film": "reactive_film",
+  "duty_driven": false,
+  "objective_scale": 1.0,
+  "reinitialize_stripper": false
+}

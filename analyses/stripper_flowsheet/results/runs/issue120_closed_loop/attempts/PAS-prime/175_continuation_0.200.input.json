@@ -1,0 +1,17 @@
+{
+  "label": "175_continuation_0.200",
+  "kind": "continuation",
+  "model": "PAS-prime",
+  "case": "3C",
+  "pressure": 175000.0,
+  "loading": 0.2,
+  "approach": 10.0,
+  "nodes": 17,
+  "warm": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/PAS-prime/175_continuation_0.205.json",
+  "warm_secondary": null,
+  "absorber_film": "enhancement_reference",
+  "stripper_film": "enhancement_reference",
+  "duty_driven": false,
+  "objective_scale": 1.0,
+  "reinitialize_stripper": false
+}

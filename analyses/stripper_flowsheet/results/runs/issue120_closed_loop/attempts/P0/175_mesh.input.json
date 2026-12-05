@@ -1,0 +1,16 @@
+{
+  "label": "175_mesh",
+  "kind": "verification",
+  "model": "P0",
+  "case": "3C",
+  "pressure": 175000.0,
+  "loading": 0.37999999995824374,
+  "approach": 10.0,
+  "nodes": 33,
+  "warm": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/P0/175_optimum.json",
+  "warm_secondary": null,
+  "absorber_film": "enhancement_reference",
+  "stripper_film": "enhancement_reference",
+  "duty_driven": false,
+  "objective_scale": 1.0
+}

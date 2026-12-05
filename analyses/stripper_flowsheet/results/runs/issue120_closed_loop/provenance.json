@@ -1,0 +1,64 @@
+{
+  "issue": 120,
+  "design_comment": 7428111715,
+  "base_commit": "944a0dcafa5cc2501b34d6f57b25de2b766003a2",
+  "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+  "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+  "amine_thermodynamics_commit": "07f9480d6",
+  "threads": {
+    "OMP": 1,
+    "OPENBLAS": 1,
+    "MKL": 1
+  },
+  "profiles": "State matrices in attempts, cosine-clustered on 12 m stripper",
+  "bundle_sha256": {
+    "P0": {
+      "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b",
+      "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+      "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+    },
+    "PAS-prime": {
+      "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5",
+      "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+      "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+    }
+  },
+  "part1_case_and_transport_sha256": {
+    "3C": {
+      "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/3C.transport.json": "a4aa431304e95c63e3247d5ff55d081cf82bdf814cff09f7303c99579a0febb6",
+      "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be"
+    },
+    "5C": {
+      "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/5C.transport.json": "adb227703836e9702883d0e03d8b3d803cc41169c5227cf0cbbe3a486c7922de",
+      "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_5c_b0.9.json": "ee093444b7bdf49e3ca35d01be37bb5c8f5704868b0941acbdb3de8a2f903468"
+    },
+    "K6": {
+      "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/K6-corrected.transport.json": "cb9dba7faf67b2484d9b0cde4f62713cefe0fc3d6a0105d3c0b1ad46b4ae2f54",
+      "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6-corrected.case.json": "b04f90f215dd4bcb815b506f7ceb667255e67f64d2b8a8ab11fd221d823295fd"
+    }
+  },
+  "source_sha256": {
+    "src/mea_absorption_column/BVP/Coupled_Column.py": "942e696ee402d9016547437e02e460e72f48cb476e56ebe99311268772db1389",
+    "src/mea_absorption_column/BVP/Methods/Casadi_Collocation.py": "3f379208e2f196b117833e1ad3856ae2a602fd358185412a5de717b156dda673",
+    "src/mea_absorption_column/Properties/vapor_transport.py": "78751d69be4e7445bbf5490552311df3d70c50f219fda69c4cfb1037be82dff0",
+    "src/mea_absorption_column/Properties/Transport_Properties.py": "8986aae6db5e9298b14e662cb3fca19c2476b1876b3d93ae5b3a5495685426f5",
+    "src/mea_absorption_column/Properties/Thermophysical_Properties.py": "b308550acf09d140a6348295cdad7d7653551877c92ee7cc888d94e69af2d749",
+    "src/mea_absorption_column/Thermodynamics/reactive_bundle.py": "50c3ec64c1e741785244bb5bcb9d4b0f3996e20271011167b792a10863498ae3",
+    "src/mea_absorption_column/Thermodynamics/casadi_reactive.py": "3f622a2757406c0f0b9aba0cde8ea5c79e01713fe403068ea74ecec407f08b1b",
+    "src/mea_absorption_column/Flowsheet/stripper.py": "0094d44d47d4f8db1346d365a961562f153e1b547484e40541f2ec6355af696a",
+    "src/mea_absorption_column/Flowsheet/__init__.py": "44565fea63e1598611fbf59b215b0bf8c9126fc71a55e82d93b3732eac94882a",
+    "src/mea_absorption_column/Flowsheet/units.py": "d9e5d31f4cba273fd713552c6724db8ce75cf7cbc89f92d5b264427ec7ffae43",
+    "src/mea_absorption_column/Flowsheet/closed_loop.py": "e0f55dd46a42df04a36d71010631dd46d7aff388cd81332af7c9fa76c511a65d"
+  },
+  "nccc_sha256": {
+    "NCCC_2014_cases.csv": "dfebfc8ca985d8d6606f63ecdb7989aced7db6a37dc15c4603de135f98ab0ea2",
+    "NCCC_2017_cases.csv": "165e974d53a90e0570955aea766642eb823f7865914dac6d8761f75f484f7834"
+  },
+  "package_versions": {
+    "casadi": "3.7.2",
+    "epcsaft": "0.1.2",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.9"
+  }
+}

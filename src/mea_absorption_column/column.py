@@ -813,7 +813,7 @@ def _conservation_drift(conserved, profile, result, assembly, temperature_scale,
 
 
 def _equilibrium_physical_certification(
-    result, assembly, liquid_feed, lower, upper, scaling, tolerance, quadrature_points,
+    result, assembly, liquid_feed, lower, upper, scaling, tolerance, quadrature_points, *, mode="absorber",
 ) -> dict[str, Any]:
     """Evaluate the case-owned native-grid and film-quadrature certificate."""
     profile = np.asarray(result["profile"], dtype=float)
@@ -861,9 +861,10 @@ def _equilibrium_physical_certification(
     }
     inlet, outlet = float(profile[2, 0]), float(profile[2, -1])
     capture = {
-        "accepted": bool(math.isfinite(inlet) and math.isfinite(outlet) and 0.0 <= outlet <= inlet),
+        "accepted": _co2_direction_accepted(profile, mode),
         "inlet_vapor_co2_mol_s": inlet, "outlet_vapor_co2_mol_s": outlet,
-        "criterion": "0 <= outlet_vapor_co2_mol_s <= inlet_vapor_co2_mol_s",
+        "criterion": ("0 <= outlet_vapor_co2_mol_s <= inlet_vapor_co2_mol_s" if mode == "absorber"
+                      else "0 <= bottom_liquid_co2 <= top_liquid_co2 and top_vapor_co2 >= bottom_vapor_co2"),
     }
     accepted = bool(
         all(math.isfinite(value) and value <= tolerance for value in scaled.values())
@@ -890,6 +891,17 @@ def _equilibrium_physical_certification(
         "conserved": conserved, "sources": np.column_stack([value[1] for value in evaluated]),
         "reason": "physical criteria accepted" if accepted else "one or more physical criteria failed",
     }
+
+
+def _co2_direction_accepted(profile, mode):
+    gas_in, gas_out = profile[2, [0, -1]]
+    if mode == "absorber":
+        return bool(np.isfinite([gas_in, gas_out]).all() and 0 <= gas_out <= gas_in)
+    if mode == "stripper":
+        liquid_out, liquid_in = profile[0, [0, -1]]
+        return bool(np.isfinite([gas_in, gas_out, liquid_out, liquid_in]).all()
+                    and 0 <= liquid_out <= liquid_in and 0 <= gas_in <= gas_out)
+    raise ValueError("Column mode must be absorber or stripper")
 
 
 def _species_film_certificate(diagnostics, grid, profile):
@@ -1049,6 +1061,15 @@ def _linear_absorption_profile(point, xi, values, lower, upper):
     if not np.all(np.isfinite(profile) & (profile >= lower[:, None]) & (profile <= upper[:, None])):
         raise ConfigurationError("linear_absorption generated a state outside the conserved column bounds")
     return profile
+
+
+def _signed_interface_bracket(residual, negative=-1.5, positive=1.):
+    """Select the sign of the log-loading search from the zero-jump defect."""
+    center = residual(0.)
+    if center == 0.:
+        return 0., 0.
+    # The liquid driving-force residual increases with interface loading.
+    return (negative, 0.) if center > 0. else (0., positive)
 
 
 def _initialize_conserved_column(config, prepared, bulk, bracket, tolerance, checkpoint):

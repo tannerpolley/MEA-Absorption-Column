@@ -6,9 +6,10 @@ from time import perf_counter
 import casadi as ca
 import numpy as np
 
-from ..Properties.Thermophysical_Properties import surface_tension, thermal_conductivity, density_expression
+from ..Properties.Thermophysical_Properties import surface_tension, density_expression
 from ..Properties.Thermophysical_Properties import henrys_law
 from ..Properties.Transport_Properties import viscosity, diffusivity
+from ..Properties.vapor_transport import vapor_conductivity, vapor_diffusivity, vapor_viscosity
 from ..Thermodynamics.casadi_reactive import build_loading_path_function, build_caloric_flow_function
 from ..Transport.Hydraulic_Variables_Correlations import holdup_expression, interfacial_area_expression
 from ..Transport.Pressure_Drop import pressure_drop_expression
@@ -25,7 +26,7 @@ from ..Transport.Transfer_Coefficients import (
 def build_column_balance_functions(
     liquid, vapor, *, liquid_feed_mol_s, vapor_feed_mol_s,
     liquid_temperature_k, vapor_temperature_k, bottom_pressure_pa, area_m2, packing, liquid_density_source="solved_state", prescribed_closures=None, inlet=None,
-    liquid_viscosity_multiplier=1., transport=None, wall=None,
+    liquid_viscosity_multiplier=1., transport=None, wall=None, isobaric=False,
 ):
     """Build native balance(state, transfer) and boundary(bottom, top).
 
@@ -65,7 +66,7 @@ def build_column_balance_functions(
     roles = liquid.roles
     lf, vf = liquid.feed_index, vapor.feed_index
     lp = [lf[s] for s in (roles["co2"], *roles["amines"], roles["water"])]
-    vp = [vf[s] for s in (roles["co2"], roles["water"], *roles["inert_gases"])]
+    vp = [vf[s] for s in (roles["co2"], roles["water"], *(s for s in roles["inert_gases"] if s in vf))]
     n, li, vi = len(liquid.component_ids), liquid.output_index, vapor.output_index
     packing = np.asarray(packing, dtype=float)
     if (fl.shape != (len(liquid.feed_ids),) or fv.shape != (len(vapor.feed_ids),) or packing.shape != (7,)
@@ -115,11 +116,14 @@ def build_column_balance_functions(
         mass_fraction = apparent_mass / ca.sum1(apparent_mass)
         mul, _ = viscosity(state[4], apparent_x[lp], mass_fraction[lf[roles["amines"][0]]], mass_fraction[lf[roles["water"]]])
         mul = liquid_viscosity_multiplier * mul
-        muv, _ = viscosity(state[5], vapor_y[vp], mass_fraction[lf[roles["amines"][0]]], mass_fraction[lf[roles["water"]]], phase="vapor")
+        muv, _ = vapor_viscosity(state[5], vapor_y[vp], mass_fraction[lf[roles["amines"][0]]], mass_fraction[lf[roles["water"]]])
         sigma = surface_tension(state[4], apparent_x[lp], mass_fraction[lf[roles["amines"][0]]], mass_fraction[lf[roles["water"]]])
         _, area_per_length = interfacial_area_expression(mass_density_l, sigma, ul, area_m2, packing)
         raw_holdup, _ = holdup_expression(ul, mul, mass_density_l, packing)
-        gradient = pressure_drop_expression(state[7], mass_density_l, mass_density_v, mul, muv, area_m2, ul, uv, packing)
+        gradient = 0. if isobaric else pressure_drop_expression(
+            state[7], mass_density_l, mass_density_v, mul, muv, area_m2, ul, uv, packing)
+    if isobaric:
+        gradient = 0.
     conserved = ca.vertcat(state[:4], liquid_values[-1], vapor_values[-1], state[6])
     exchange = transfer * area_per_length
     sources = -ca.vertcat(exchange[0], exchange[1], exchange[0], exchange[1], exchange[2], exchange[2], gradient)
@@ -219,7 +223,7 @@ def build_coupled_column_functions(
     roles = liquid.roles
     lf, vf = liquid.feed_index, vapor.feed_index
     lp = [lf[s] for s in (roles["co2"], *roles["amines"], roles["water"])]
-    vp = [vf[s] for s in (roles["co2"], roles["water"], *roles["inert_gases"])]
+    vp = [vf[s] for s in (roles["co2"], roles["water"], *(s for s in roles["inert_gases"] if s in vf))]
     n, li, vi = len(liquid.component_ids), liquid.output_index, vapor.output_index
     vapor_caloric = build_caloric_flow_function(vapor, partial_enthalpy_indices=tuple(vp[:2]))
     count = 12
@@ -267,12 +271,12 @@ def build_coupled_column_functions(
         w = mass / ca.sum1(mass)
         mul, _ = viscosity(state[4], x[lp], w[lp[1]], w[lp[2]])
         mul = liquid_viscosity_multiplier * mul
-        muv, species_viscosities = viscosity(state[5], y[vp], w[lp[1]], w[lp[2]], phase="vapor")
+        muv, species_viscosities = vapor_viscosity(state[5], y[vp], w[lp[1]], w[lp[2]])
         # Apparent concentration = apparent flow / actual reactive liquid volume.
         dl, dl_mea, dl_ion = diffusivity(state[4], x[lp], state[6], mul, ca.sum1(liquid_flow) / hydraulics[0])
         dl = liquid_co2_diffusivity_multiplier * dl
         dl = dl.attachAssert(dl > 0., "Bulk liquid CO2 diffusivity must be positive")
-        dv = diffusivity(state[5], y[vp], state[6], mul, l[li["molar-density"]], phase="vapor")
+        dv = vapor_diffusivity(state[5], y[vp], state[6], mul, l[li["molar-density"]])
         kl = liquid_mass_transfer_expression(dl, mul, hydraulics[2], hydraulics[0] / area, packing)
         kl = liquid_co2_transfer_multiplier * kl
         kg = ca.vertcat(*[gas_mass_transfer_expression(
@@ -282,7 +286,7 @@ def build_coupled_column_functions(
         _, cp, partial_h = vapor_caloric(ca.vertcat(state[5], state[6], vapor_flow))
         cp = cp.attachAssert(cp > 0., "Native vapor Cp must be positive for heat transfer")
         heat = heat_transfer_expression(state[6], kg[0],
-            thermal_conductivity(state[5], y[vp], species_viscosities), cp, v[vi["molar-density"]], dv[0])
+            vapor_conductivity(state[5], y[vp], species_viscosities), cp, v[vi["molar-density"]], dv[0])
     ti, thermal_fields, thermal_owners = state[4], {}, ()
     water_fugacity = l[li[f"fugacity:{roles['water']}"]]
     if liquid_heat_resistance:

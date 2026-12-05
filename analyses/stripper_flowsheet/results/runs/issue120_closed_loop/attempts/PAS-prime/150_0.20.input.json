@@ -1,0 +1,14 @@
+{
+  "label": "150_0.20",
+  "kind": "sweep",
+  "model": "PAS-prime",
+  "case": "3C",
+  "pressure": 150000.0,
+  "loading": 0.2,
+  "approach": 10.0,
+  "nodes": 17,
+  "warm": "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop/analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempts/PAS-prime/150_0.25.json",
+  "absorber_film": "enhancement_reference",
+  "stripper_film": "enhancement_reference",
+  "duty_driven": false
+}
