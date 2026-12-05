@@ -135,6 +135,30 @@ def engine_vapor(parameters_path: str | Path, thermochemistry_path: str | Path, 
                            "roles": declarations["roles"], "domain": domain} if declarations else {}))
 
 
+def _engine_neutral_phase(dataset, name, kind, components):
+    from .casadi_reactive import EnginePhase
+
+    dataset = Path(dataset)
+    return EnginePhase(name, _json(dataset / "parameters.json"),
+                       ideal_gas_record(dataset / _IDEAL_GAS, components), kind=kind,
+                       component_order=components)
+
+
+_STRIPPER_COMPONENTS = ("carbon-dioxide", "water")
+
+
+def engine_stripper_vapor(dataset):
+    return _engine_neutral_phase(dataset, "stripper_vapor", "vapor", _STRIPPER_COMPONENTS)
+
+
+def engine_condenser_liquid(dataset):
+    return _engine_neutral_phase(dataset, "condenser_liquid", "liquid", _STRIPPER_COMPONENTS)
+
+
+def engine_pure_water_liquid(dataset):
+    return _engine_neutral_phase(dataset, "makeup_water", "liquid", ("water",))
+
+
 def _native_reactions(reactions):
     """Map the retained molality correlations to Engine raw mole-fraction references."""
     from epcsaft import equilibrium as q
