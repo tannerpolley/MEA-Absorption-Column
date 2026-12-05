@@ -116,27 +116,52 @@ def profiles():
 
 def parity():
     rows = [r for r in read("nccc_benchmark") if r["kind"] == "standalone" and r["duty_driven"] == "False"
-            and r["stripper_film"] == "enhancement_reference"]
-    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.9), layout="constrained")
+            and r["stripper_film"] == "enhancement_reference" and r["accepted"] == "True"]
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.4), layout="constrained")
     coordinates = (("measured_duty_kw", "duty_kw", "Reboiler duty (kW)"),
                    ("measured_outlet_k", "reboiler_temperature_k", "Temperature (K)"))
-    for axis, (x, y, label) in zip(axes, coordinates, strict=True):
+    for axis, (x, y, label) in zip(axes[:2], coordinates, strict=True):
         pooled = []
-        for model, (color, marker, _, name) in STYLES.items():
-            data = [r for r in rows if r["model"] == model and r["accepted"] == "True"]
-            u, v = [[float(r[key]) for r in data] for key in (x, y)]
-            pooled += u + v
-            axis.scatter(u, v, color=color, marker=marker, label=name, zorder=3)
-            for a, b, row in zip(u, v, data, strict=True):
-                offset = (4, 4) if model == "P0" else (4, -9)
-                axis.annotate(row["case"], (a, b), xytext=offset, textcoords="offset points", fontsize=8)
+        for basis, filled in (("raw_rich_measurement", True), ("gas_reconciled", False)):
+            for model, (color, marker, _, name) in STYLES.items():
+                data = [r for r in rows if r["model"] == model and r["feed_basis"] == basis]
+                u, v = [[float(r[key]) for r in data] for key in (x, y)]
+                pooled += u + v
+                axis.scatter(u, v, facecolors=color if filled else "none", edgecolors=color,
+                             marker=marker, s=32 if filled else 66,
+                             label=name if filled else None, zorder=3)
+                if filled:
+                    for a, b, row in zip(u, v, data, strict=True):
+                        offset = (4, 4) if model == "P0" else (4, -9)
+                        axis.annotate(row["case"], (a, b), xytext=offset, textcoords="offset points", fontsize=8)
         if pooled:
             extent = [min(pooled), max(pooled)]
             axis.plot(extent, extent, color="0.6", linewidth=.75, zorder=1)
         quantity = label[0].lower() + label[1:]
         axis.set(xlabel=f"Measured {quantity}", ylabel=f"Predicted {quantity}")
         grid(axis)
-    axes[0].legend(frameon=False, fontsize=8)
+    axes[0].legend(frameon=False, fontsize=8, loc="upper left")
+    axes[1].scatter([], [], marker="o", color=".25", label="Raw rich measurements")
+    axes[1].scatter([], [], marker="o", facecolors="none", edgecolors=".25", label="Gas-reconciled feed")
+    axes[1].legend(frameon=False, fontsize=8, loc="upper left")
+
+    normalization = axes[2]
+    cases = ("3C", "5C")
+    for basis, offset, marker, label in (("solvent_inferred", -.12, "o", "Solvent-inferred CO₂"),
+                                          ("gas_side", .12, "D", "Gas-side CO₂")):
+        for index, case in enumerate(cases):
+            row = next(r for r in rows if r["case"] == case)
+            duty = float(row[f"{basis}_normalized_reported_q_reb_gj_per_t"])
+            normalization.scatter(index + offset, duty, color=".25", marker=marker,
+                                  label=label if index == 0 else None)
+            normalization.annotate(f"{duty:.2f}", (index + offset, duty), xytext=(0, 7),
+                                   textcoords="offset points", ha="center", fontsize=8)
+    normalization.set(xticks=range(len(cases)), xticklabels=cases, xlim=(-.45, 1.45),
+                      title="Reported heat on two capture bases",
+                      ylabel="Specific reboiler duty (GJ/t CO₂)")
+    normalization.margins(y=.18)
+    normalization.legend(frameon=False, fontsize=8, loc="upper left")
+    grid(normalization)
     save(fig, "nccc_stripper_parity")
 
 

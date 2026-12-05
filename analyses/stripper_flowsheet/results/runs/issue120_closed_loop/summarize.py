@@ -13,7 +13,7 @@ from mea_absorption_column.Flowsheet.units import TEMPERATURE_CEILING, phase_at
 from mea_absorption_column.Thermodynamics.casadi_reactive import build_caloric_flow_function
 from mea_absorption_column.Thermodynamics.reactive_bundle import engine_liquid, engine_stripper_vapor
 
-from run import CASES, MODELS, PART1, ROOT, RUN, sha, verify_bundle
+from run import CASES, MODELS, PART1, ROOT, RUN, measurement, sha, source, verify_bundle
 
 
 def write_csv(name, rows):
@@ -49,6 +49,7 @@ def duty_terms(liquid, caloric, result, measured, pressure):
 
 def main():
     summary, profiles = [], []
+    pilot_reference = {case: measurement(case, source(case)) for case in CASES}
     for model, dataset in MODELS.items():
         liquid = engine_liquid(dataset, dataset / "ideal-gas-thermochemistry.json")
         vapor = engine_stripper_vapor(dataset)
@@ -72,8 +73,20 @@ def main():
             measured = attempt.get("measurements")
             if measured and request["kind"] in ("standalone", "pilot"):
                 row.update({key: value for key, value in measured.items() if key.startswith("measured_")})
-                reference_capture = (measured["rich"][0] - measured["rich"][1] * measured["loading"])
-                row["measured_q_reb_gj_per_t"] = measured["measured_duty_kw"] / (reference_capture * CO2_KG_MOL * 1e3)
+                row["feed_basis"] = (measured.get("feed_basis", "raw_rich_measurement")
+                                     if request["kind"] == "standalone" else "closed_loop_absorber")
+                reference = pilot_reference[request["case"]]
+                for basis in ("solvent_inferred", "gas_side"):
+                    capture_key = f"{basis}_captured_co2_mol_s"
+                    captured = reference[capture_key]
+                    row[capture_key] = captured
+                    row[f"{basis}_normalized_reported_q_reb_gj_per_t"] = (
+                        measured["measured_duty_kw"] / (captured * CO2_KG_MOL * 1e3))
+                if request["kind"] == "standalone":
+                    co2, mea, water = measured["rich"]
+                    row.update(feed_rich_co2_mol_s=co2, feed_rich_mea_mol_s=mea,
+                               feed_rich_water_mol_s=water, feed_rich_loading=co2 / mea,
+                               gas_side_outlet_water_mol_s=measured.get("gas_side_outlet_water_mol_s"))
             blocks = result.get("blocks")
             if blocks:
                 tr = blocks["reboiler_temperature"][0]

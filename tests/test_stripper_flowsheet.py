@@ -11,7 +11,7 @@ from mea_absorption_column.Flowsheet.closed_loop import ClosedLoop, declared_dif
 from mea_absorption_column.Flowsheet.stripper import Equations, Stripper
 from mea_absorption_column.Flowsheet.units import (
     StripperEnvelopeRefusal, bubble_seed, condenser_rows, condenser_seed, exchanger_enthalpies,
-    liquid_flow, reboiler_rows, rich_pump_work,
+    liquid_flow, makeup_trim_rows, mixer_rows, reboiler_rows, rich_pump_work,
 )
 from mea_absorption_column.Properties.vapor_transport import vapor_conductivity, vapor_diffusivity, vapor_viscosity
 from mea_absorption_column.Thermodynamics.reactive_bundle import (
@@ -116,6 +116,72 @@ def test_desorption_isobaric_and_plant_conservation(plant):
     assert float(hh - hc) == pytest.approx(float(lh - lc), abs=.01)
     assert float(rich_pump_work(model.liquid, ab[4], ab[6], model.pressure, rich)) == pytest.approx(
         result["rich_pump_work_w"], abs=1e-9)
+
+
+def test_flowsheet_unit_directional_jacobians(plant):
+    model, result = plant
+    assert result["numerical_accepted"] and result["plant_accepted"]
+    blocks = result["blocks"]
+    liquid, vapor, condensate = model.liquid, model.stripper.vapor, model.stripper.condensate
+    bottom, top = blocks["stripper"][:, 0], blocks["stripper"][:, -1]
+    absorber_bottom, absorber_top = blocks["absorber"][:, 0], blocks["absorber"][:, -1]
+    mea, tr, hot, cold = [blocks[name][0] for name in (
+        "mea", "reboiler_temperature", "rich_hot", "lean_cold")]
+    pressure = model.pressure
+
+    def check(name, values, direction, equations, scales):
+        values, direction = np.array(values), np.array(direction)
+        state = ca.MX.sym("state", values.size)
+        rows = ca.vertcat(*equations(state)) / ca.DM(scales)
+        residual = ca.Function(name, [state], [rows])
+        action = ca.Function(name + "_action", [state], [ca.jtimes(rows, state, ca.DM(direction))])
+        step = 1e-3
+        finite_difference = (residual(values + step * direction) - residual(values - step * direction)) / (2 * step)
+        np.testing.assert_allclose(np.asarray(action(values)), np.asarray(finite_difference),
+                                   rtol=1e-5, atol=1e-9, err_msg=name)
+
+    check("kettle",
+          [pressure, mea, *bottom[:2], bottom[4], *blocks["lean"], *blocks["boil"], tr, blocks["reboiler_duty"][0]],
+          [2000., .25, .07, -.25, .4, -.04, .12, .02, -.08, -.5, 2000.],
+          lambda x: reboiler_rows(liquid, vapor, x[0], x[1], ca.vertcat(x[2:4], 0., 0., x[4]),
+                                  x[5:7], x[7:9], x[9], x[10]),
+          [2., 50., pressure, pressure, 1e5])
+    check("partial_condenser",
+          [*top[2:4], top[5], top[6], *blocks["product"], *blocks["reflux"], blocks["condenser_duty"][0]],
+          [.03, -.12, .5, -1500., .05, .02, .00005, -.08, -1800.],
+          lambda x: condenser_rows(vapor, condensate, ca.vertcat(0., 0., x[:2], 0., x[2:4]),
+                                   x[4:6], x[6:8], x[8]),
+          [2., 10., pressure, pressure, 1e5])
+    check("reflux_mixer",
+          [top[6], pressure, *absorber_bottom[:2], hot, *top[:2], top[4], mea, *blocks["reflux"]],
+          [1500., -800., .11, .19, -.5, .09, -.16, .4, .2, .00007, .08],
+          lambda x: mixer_rows(liquid, condensate, x[0], x[2:4], x[4], x[5:7], x[7], x[8], x[9:11],
+                               rich_pressure=x[1]),
+          [2., 50., 1e5])
+
+    def exchanger_balance(x):
+        hc, hh, lh, lc = exchanger_enthalpies(liquid, x[0], liquid_flow(x[2:4], x[1]), liquid_flow(x[4:6], x[1]),
+                                              x[6], x[7], x[8], x[9])
+        return (lh - lc - hh + hc,)
+
+    check("cross_exchanger",
+          [pressure, mea, *absorber_bottom[:2], *blocks["lean"], absorber_bottom[4], hot, tr, cold],
+          [1500., .15, .07, -.12, -.03, .19, .25, -.3, -.45, .35],
+          exchanger_balance, [1e5])
+    lean_cold_h = exchanger_enthalpies(
+        liquid, pressure, liquid_flow(absorber_bottom[:2], mea), liquid_flow(blocks["lean"], mea),
+        absorber_bottom[4], hot, tr, cold)[-1]
+    check("makeup_and_trim",
+          [*np.asarray(model.absorber_inlet(mea, .25)[:3]).ravel(), model.tl, absorber_top[6], blocks["lean"][1],
+           float(lean_cold_h), blocks["makeup"][0], blocks["trim_duty"][0]],
+          [.08, .16, .25, .4, 1000., -.12, 7500., -.04, 2200.],
+          lambda x: makeup_trim_rows(liquid, model.water, x[:3], x[3], x[4], x[5], x[6], x[7], x[8]),
+          [50., 1e5])
+    check("rich_pump",
+          [absorber_bottom[4], absorber_bottom[6], pressure, absorber_bottom[0], mea, absorber_bottom[1]],
+          [.3, -1000., 1800., .12, -.15, .27],
+          lambda x: (rich_pump_work(liquid, x[0], x[1], x[2], x[3:]),),
+          [100.])
 
 
 def test_stripper_pressure_drop_preserves_battery_energy():

@@ -1,10 +1,12 @@
 # MEA absorber–stripper comparison within 393.15 K
 
-This study compares reported Fit A (P0) and standalone PAS′ in a packed stripper battery and a simultaneous 90% capture process model. Results await independent scientific review. The operating basis is Issue #120 and its accepted [Part 2 design](https://github.com/tannerpolley/MEA-Absorption-Column/issues/120#issuecomment-7428111715).
+This study compares reported Fit A (P0) and standalone PAS′ in a packed stripper battery and a simultaneous 90% capture process model. The pilot comparison and unit Jacobian checks were revised after independent scientific review. The operating basis is Issue #120 and its accepted [Part 2 design](https://github.com/tannerpolley/MEA-Absorption-Column/issues/120#issuecomment-7428111715).
 
 ## Model and numerical basis
 
-The design sweep uses the matched NCCC 3C wet flue gas, a 6 m absorber, 30 wt% unloaded MEA, a 318.15 K lean inlet and a 12 m isobaric stripper with 0.59 m diameter. The stripper condenser fixes 313.15 K. The reference exchanger fixes a 10 K hot-end approach. Separate pilot calculations use the measured stripper pressure, rich solvent and inlet temperature. For 3C and 5C, the NCCC archive supplies absorber rich flow and composition, with the stripper temperature measured after the exchanger. K6 supplies the stripper rich flow and composition directly. For all three, the reported MEA fraction is used on the unloaded-solvent basis and reported rich flow is treated as loaded mass flow. K6 reports stripper outlet solvent temperature, so its temperature difference also includes uncertainty in the tap basis.
+The design sweep uses the matched NCCC 3C wet flue gas, a 6 m absorber, 30 wt% unloaded MEA, a 318.15 K lean inlet and a 12 m isobaric stripper with 0.59 m diameter. The stripper condenser fixes 313.15 K. The reference exchanger fixes a 10 K hot-end approach. Separate pilot calculations use the reported stripper pressure and rich inlet temperature. On the raw rich-measurement basis, the NCCC archive supplies absorber rich flow and composition for 3C and 5C and stripper rich flow and composition for K6. The reported MEA fraction is applied on the unloaded-solvent basis and the rich flow on the loaded-mass basis. K6 reports stripper outlet solvent temperature, so its temperature difference also includes uncertainty in the tap basis.
+
+The gas-reconciled 3C and 5C feeds use the matched wet gas and lean solvent inlets. The rich MEA flow equals the lean MEA flow. Rich CO₂ equals lean CO₂ plus inlet gas CO₂ times the reported capture fraction. Rich water equals lean water plus inlet gas water minus outlet gas water. The latter is inferred by assuming saturation at the reported absorber outlet gas temperature and top pressure, using the remaining CO₂ and the conserved N₂ and O₂ flows to obtain the dry outlet flow. Both feed bases use the same reported stripper inlet temperature, pressure, and lean-loading specification.
 
 The battery solves the reflux mixer, packed column, kettle equilibrium and binary condenser together. The process adds the absorber, solvent circulation, cross-exchanger and makeup/trim balances. The duty objective divides reboiler heat by the net CO₂ product, with 1 GJ/t equivalent to 1 MJ/kg. Both columns use 17 cosine-clustered nodes per bed for sweeps and 33 for mesh checks. The reference closure uses the enhancement correlation with native interfacial fugacity. Selected checks pair the finite-rate absorber film with a five-point equilibrium-manifold stripper film.
 
@@ -44,13 +46,24 @@ At the preferred direct loadings, mesh refinement changes the duties by −0.001
 
 ### NCCC standalone stripper comparison
 
-| Case | Observed duty (kW) | P0 duty (kW) | PAS′ duty (kW) | Observed temperature (K) | P0 reboiler (K) | PAS′ reboiler (K) |
-|---|---:|---:|---:|---:|---:|---:|
-| 3C | 352.00 | 407.48 | 396.90 | 393.05 | 392.11 | 391.42 |
-| 5C | 285.00 | 261.07 | 248.45 | 391.45 | 391.79 | 391.03 |
-| K6 | 173.00 | 254.92 | 243.09 | 383.36 | 387.85 | 386.09 |
+| Case | Rich feed basis | Reported duty (kW) | P0 duty (kW) | PAS′ duty (kW) | Reported temperature (K) | P0 reboiler (K) | PAS′ reboiler (K) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 3C | Raw rich measurements | 352.00 | 407.48 | 396.90 | 393.05 | 392.11 | 391.42 |
+| 3C | Gas-reconciled | 352.00 | 340.67 | 316.73 | 393.05 | 392.10 | 391.41 |
+| 5C | Raw rich measurements | 285.00 | 261.07 | 248.45 | 391.45 | 391.79 | 391.03 |
+| 5C | Gas-reconciled | 285.00 | 216.96 | 201.75 | 391.45 | 391.82 | 391.05 |
+| K6 | Raw rich measurements | 173.00 | 254.92 | 243.09 | 383.36 | 387.85 | 386.09 |
 
-PAS′ lowers the predicted kettle duty in all three comparisons. It reduces the duty error for 3C and K6 and increases the underprediction for 5C. The three cases use measured lean loading as the simulation specification. The K6 observation is the stripper outlet solvent temperature.
+The 3C absolute duty error favors PAS′ on the raw rich-measurement basis and P0 on the gas-reconciled basis. P0 is closer to the reported 5C duty on both bases. PAS′ is closer for K6 on the raw rich-measurement basis. All four gas-reconciled runs passed the battery certificate. Their maximum absolute energy closure error was 7.5 × 10⁻⁹ W.
+
+| Case | Solvent-inferred captured CO₂ (mol/s) | Gas-side captured CO₂ (mol/s) | Solvent-inferred specific duty (GJ/t CO₂) | Gas-side-normalized specific duty (GJ/t CO₂) |
+|---|---:|---:|---:|---:|
+| 3C | 2.1794 | 1.4804 | 3.67 | 5.40 |
+| 5C | 1.1959 | 0.8853 | 5.42 | 7.32 |
+
+Both specific duties divide the same reported heat input by an inferred CO₂ capture rate. The solvent estimate uses the raw rich MEA flow and the reported rich-to-lean loading difference. The gas estimate uses the matched inlet gas CO₂ and reported capture fraction. For 3C and 5C the raw solvent capture estimates exceed the gas-side estimates by 47% and 35%, respectively. The two heat-per-CO₂ values quantify that feed-basis discrepancy.
+
+The reconciliation probes in `diagnosis/` retain CO₂-only adjustments that used either the raw rich carrier or the matched lean carrier before applying the gas-side water balance. The final parity figure uses the gas-reconciled runs that close both CO₂ and water.
 
 Both models reached the measured 3C and 5C duties with packed-desorption certificates. The measured-duty K6 attempts did not yield a certified packed desorber. Even before reaching the 173 kW target, duty continuation produced well-closed kettle and battery balances at 231.51 kW for P0 and 231.40 kW for PAS′ with net packed-column CO₂ transfer toward the liquid. The vapor lost 0.02191 and 0.01557 mol/s CO₂ between its lower and upper boundaries, respectively. The desorption-direction gate rejected both solutions while preserving their primal states and conservation residuals.
 
@@ -62,12 +75,12 @@ The [duty and ceiling figure](closed_loop_lean_loading_optimum.png), [axial prof
 
 The exact values and acceptance fields are in the [attempt summary](attempt_summary.csv), [optima](optima_summary.csv), [150 kPa sweep](closed_loop_sweep_150kPa.csv), [175 kPa sweep](closed_loop_sweep_175kPa.csv), [NCCC comparison](nccc_benchmark.csv), and [verification checks](verification_spot_checks.csv). The [axial profiles](stripper_profiles.csv) contain the plotted node values. Raw primal arrays, seeds, solver status, compressed logs, and rejected candidates are in `attempts/`. The [provenance record](provenance.json) records the qualified input and Engine identities.
 
-Run each model from the checkout root with single-threaded numerical libraries and `EPCSAFT_HSL_LIBRARY` set to the local MA57 library. Run the PAS′ arm first and use its accepted 150 kPa center as the numerical seed for P0 with `--center-seed`. The seed does not change the selected thermodynamics in either column or any unit. The `--section pilot` and `--section sweep` selectors also allow one model's independent campaign slices to be run separately. `--section recover` uses smaller loading steps after a failed solve and retains its original candidate. Use `summarize.py` and `plot.py` in this directory to regenerate the tables and figures.
+Run each model from the checkout root with single-threaded numerical libraries and `EPCSAFT_HSL_LIBRARY` set to the local MA57 library. Run the PAS′ arm first and use its accepted 150 kPa center as the numerical seed for P0 with `--center-seed`. The seed does not change the selected thermodynamics in either column or any unit. The `--section pilot`, `--section pilot-reconciled`, and `--section sweep` selectors run the raw pilot, gas-reconciled pilot, and sweep slices separately. `--section recover` uses smaller loading steps after a failed solve and retains its original candidate. Use `summarize.py` and `plot.py` in this directory to regenerate the tables and figures.
 
 The initial P0 cold start is retained in `diagnosis/P0-cold`. The absorber initialization stalled with a scaled residual of 0.0172. The coupled solve then sent an interface loading to 82,858 mol/s CO₂ in liquid containing 16.56 mol/s MEA, where the native phase-amount Jacobian was ill-conditioned. A same-equation P0 solve initialized from PAS′ returned an accepted residual and balance certificate at the common center point.
 
 A direct EO optimum is a stationary point of the discretized model and applies to the stated pressure and process settings. Mesh and film verification determine how much precision the comparison carries. The independent P0 and PAS′ differences combine their absorber and stripper thermodynamics. The larger qualified reaction interval still extends beyond older advisory fit-domain metadata, which the Engine may report as a warning.
 
-The focused suite passed seven tests. The full suite passed 522 tests and nine subtests. The final Engine integration check passed. The repository check passed source, Engine, retained numerical and figure checks, then stopped because the Zotero export and the tracked bibliography snapshot differ. The checked snapshot has the same digest as the implementation base. The [check logs](checks/) retain the exact outputs.
+The revision passed eight focused tests, including the analytic-versus-centered-finite-difference directional Jacobian check for the kettle, partial condenser, reflux mixer, cross-exchanger, makeup and trim, and rich pump. The final Engine integration check passed. The preceding campaign's full suite passed 522 tests and nine subtests. Its repository check passed source, Engine, retained numerical and figure checks, then stopped because the Zotero export and the tracked bibliography snapshot differ. The checked snapshot has the same digest as the implementation base. The [check logs](checks/) retain the exact outputs.
 
 HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/

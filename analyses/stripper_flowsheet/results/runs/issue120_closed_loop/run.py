@@ -17,8 +17,9 @@ import numpy as np
 from scipy.optimize import brentq
 
 from mea_absorption_column.Flowsheet.closed_loop import ClosedLoop, declared_diffusion
-from mea_absorption_column.Flowsheet.stripper import Stripper
+from mea_absorption_column.Flowsheet.stripper import CO2_KG_MOL, Stripper
 from mea_absorption_column.Flowsheet.units import bubble_seed, exchanger_enthalpies
+from mea_absorption_column.Properties.Thermophysical_Properties import vapor_pressure
 from mea_absorption_column.Thermodynamics.reactive_bundle import PAS_PRIME, engine_liquid, engine_stripper_vapor
 from mea_absorption_column.config.column import _column_grid
 
@@ -57,7 +58,7 @@ def source(case):
     return physical
 
 
-def measurement(case):
+def measurement(case, inputs, basis="raw_rich_measurement"):
     year = 2014 if case == "K6" else 2017
     with (DATA / f"NCCC_{year}_cases.csv").open() as stream:
         row = next(row for row in csv.DictReader(stream) if row["case_no"] == case)
@@ -72,13 +73,31 @@ def measurement(case):
     loading, wt = value(k + "rich_loading_mol_co2_per_mol_mea"), value(k + "rich_mea_weight_fraction")
     mass = value(k + "rich_solvent_flow_kg_h") / 3600.
     # NCCC input convention: the MEA mass fraction excludes dissolved CO2.
-    c, m, w = .044009, .061084, .018015
+    c, m, w = CO2_KG_MOL, .061084, .018015
     mea = mass / (m / wt + c * loading)
     rich = np.array([loading * mea, mea, (1 - wt) / wt * m * mea / w])
+    lean_loading = value("absorber_lean_loading_mol_co2_per_mol_mea")
+    capture_pct = value("capture_gas_side_pct" if case == "K6" else "absorber_capture_pct_avg")
+    co2_in, water_in, nitrogen, oxygen = inputs["vapor_feed_mol_s"]
+    gas_capture = co2_in * capture_pct / 100
+    solvent_capture = rich[0] - lean_loading * mea
+    outlet_water = None
+    if basis == "gas_reconciled" and case in ("3C", "5C"):
+        _, matched_mea, matched_water = inputs["liquid_feed_mol_s"]
+        outlet_water_fraction = (vapor_pressure(value("absorber_outlet_gas_temp_C") + 273.15)
+                                 / (1e3 * value("absorber_top_pressure_kPa")))
+        dry_outlet = co2_in - gas_capture + nitrogen + oxygen
+        outlet_water = dry_outlet * outlet_water_fraction / (1 - outlet_water_fraction)
+        rich = np.array([lean_loading * matched_mea + gas_capture, matched_mea,
+                         matched_water + water_in - outlet_water])
+    elif basis != "raw_rich_measurement":
+        raise ValueError(f"Unsupported pilot feed basis {basis!r} for {case}")
     return dict(pressure=pressure, rich=rich, rich_temperature=temperature, measured_outlet_k=outlet,
-                loading=value("absorber_lean_loading_mol_co2_per_mol_mea"),
+                loading=lean_loading, feed_basis=basis, gas_side_captured_co2_mol_s=gas_capture,
+                gas_side_outlet_water_mol_s=outlet_water,
+                solvent_inferred_captured_co2_mol_s=solvent_capture,
                 measured_duty_kw=value("stripper_reboiler_duty_kW"),
-                measured_capture_pct=value("capture_gas_side_pct" if case == "K6" else "absorber_capture_pct_avg"))
+                measured_capture_pct=capture_pct)
 
 
 def verify_bundle(model):
@@ -148,7 +167,8 @@ def compute(request):
     model, kind, case = (request[key] for key in ("model", "kind", "case"))
     dataset = MODELS[model]
     input_digests = verify_bundle(model)
-    inputs, measured = source(case), measurement(case)
+    inputs = source(case)
+    measured = measurement(case, inputs, request.get("feed_basis", "raw_rich_measurement"))
     start = perf_counter()
     warm = None
     staged = None
@@ -197,7 +217,7 @@ def run(model, center_seed=None, section="all", lower_seed_loading=.20, pilot_ca
 
     def case_run(label, kind, case="3C", pressure=150e3, loading=.25, approach=10., warm=None,
                  nodes=17, verify=False, duty_driven=False, objective_scale=1., warm_secondary=None,
-                 specified_duty_kw=None, reinitialize=False):
+                 specified_duty_kw=None, reinitialize=False, feed_basis=None):
         path = folder / f"{label}.json"
         if "_retry" not in label:
             alternatives = [candidate for candidate in folder.glob(f"{label}_retry*.json")
@@ -217,6 +237,8 @@ def run(model, center_seed=None, section="all", lower_seed_loading=.20, pilot_ca
                        duty_driven=duty_driven, objective_scale=objective_scale, reinitialize_stripper=reinitialize)
         if specified_duty_kw is not None:
             request["specified_duty_kw"] = specified_duty_kw
+        if feed_basis is not None:
+            request["feed_basis"] = feed_basis
         spec = path.with_suffix(".input.json")
         save(spec, request)
         start = perf_counter()
@@ -232,6 +254,15 @@ def run(model, center_seed=None, section="all", lower_seed_loading=.20, pilot_ca
         if not path.exists():
             save(path, dict(request=request, failure=exit_code, elapsed_s=perf_counter() - start))
         return path if accepted(path) else None
+
+    if section in ("all", "pilot-reconciled"):
+        for case in ("3C", "5C"):
+            measured = measurement(case, source(case), "gas_reconciled")
+            case_run(f"{case}_standalone_gas_reconciled", "standalone", case=case,
+                     pressure=measured["pressure"], loading=measured["loading"],
+                     feed_basis="gas_reconciled")
+    if section == "pilot-reconciled":
+        return
 
     if section == "recover":
         for pressure in (150, 175):
@@ -292,7 +323,7 @@ def run(model, center_seed=None, section="all", lower_seed_loading=.20, pilot_ca
         return
 
     if section == "duty-recover":
-        measured = measurement(pilot_case)
+        measured = measurement(pilot_case, source(pilot_case))
         warm = folder / f"{pilot_case}_standalone.json"
         if not warm.exists() or not accepted(warm):
             return
@@ -381,7 +412,7 @@ def run(model, center_seed=None, section="all", lower_seed_loading=.20, pilot_ca
                     for approach in (5., 15.):
                         case_run(f"150_hx_{approach:g}", "sensitivity", loading=alpha, approach=approach, warm=opt)
     for case in CASES if section in ("all", "pilot") else ():
-        measured = measurement(case)
+        measured = measurement(case, source(case))
         loading, pressure = measured["loading"], measured["pressure"]
         stand = case_run(f"{case}_standalone", "standalone", case=case, loading=loading, pressure=pressure)
         if stand:
@@ -413,7 +444,7 @@ def main():
     parser.add_argument("--center-seed", type=Path)
     parser.add_argument("--lower-seed-loading", type=float, default=.20)
     parser.add_argument("--pilot-case", choices=CASES, default="K6")
-    parser.add_argument("--section", choices=("all", "sweep", "pilot", "high-pressure", "recover", "pressure-recover",
+    parser.add_argument("--section", choices=("all", "sweep", "pilot", "pilot-reconciled", "high-pressure", "recover", "pressure-recover",
                                               "duty-recover", "optima", "optima-recover", "optima-below-grid", "verify-175"),
                         default="all")
     options = parser.parse_args()
