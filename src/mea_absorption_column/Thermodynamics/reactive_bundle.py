@@ -430,6 +430,7 @@ class ReactiveLiquid:
 
 
 FIT_A = Path(__file__).resolve().parents[1] / "data/epcsaft_datasets/MEA_A_196faf11"
+PAS_PRIME = FIT_A.with_name("MEA_PAS_prime_standalone")
 BULK_VAPOR = FIT_A.with_name("MEA_neutral_vapor") / "pc-saft.json"
 CORRELATION_SOURCES = dict(liquid_density_source='correlation', energy_model='correlation',
                            water_transfer_source='correlation', inlet_humidity_source='correlation')
