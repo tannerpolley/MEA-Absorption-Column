@@ -11,7 +11,7 @@ For source discovery, use `pse-zotero wiki-context mea-absorption-column --query
 
 | Content | Authoritative location |
 |---|---|
-| Current question, boundaries, and terminology | [CONTEXT.md](CONTEXT.md) |
+| Current question, boundaries, and terminology | [Scientific context](CONTEXT.md) |
 | Working manuscript, formulation, methods, style and PDF build | [Publications](https://github.com/tannerpolley/Publications/tree/main/MEA-Absorption-Column) (private) |
 | Manuscript claim provenance | [SOURCE_MAP.md](https://github.com/tannerpolley/Publications/blob/main/MEA-Absorption-Column/SOURCE_MAP.md) (private), with exact values in the named analysis files |
 | Reusable absorber implementation and inputs | `src/mea_absorption_column/` |

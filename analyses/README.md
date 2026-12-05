@@ -49,5 +49,5 @@ and CSV tables under `tables/` so reviewed evidence can be staged by explicit
 path. Other files in new runs, including raw profiles, JSON, logs and caches,
 are ignored. Review the staged list when promoting a result. Existing tracked
 records retain their original paths and provenance. Add an ignored input or
-artifact explicitly only when a durable claim needs that exact file, and record
+result file explicitly only when a durable claim needs that exact file, and record
 its role and source in the run README.
