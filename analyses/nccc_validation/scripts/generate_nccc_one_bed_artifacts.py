@@ -10,8 +10,6 @@ ROOT = Path(__file__).resolve().parents[3]
 ANALYSIS = Path(__file__).resolve().parents[1]
 TABLES = ANALYSIS / "results" / "final" / "tables"
 FIGURES = ANALYSIS / "results" / "final" / "figures"
-LATEX_TABLES = ROOT / "docs" / "scientific" / "latex" / "tables"
-LATEX_FIGURES = ROOT / "docs" / "scientific" / "latex" / "figures"
 
 SOURCE_2014 = ROOT / "src" / "mea_absorption_column" / "data" / "NCCC_2014_cases.csv"
 SOURCE_2017 = ROOT / "src" / "mea_absorption_column" / "data" / "NCCC_2017_cases.csv"
@@ -31,8 +29,6 @@ EXPECTED_THERMO_LABELS = {"Henry", "ePC-SAFT"}
 def main() -> int:
     TABLES.mkdir(parents=True, exist_ok=True)
     FIGURES.mkdir(parents=True, exist_ok=True)
-    LATEX_TABLES.mkdir(parents=True, exist_ok=True)
-    LATEX_FIGURES.mkdir(parents=True, exist_ok=True)
 
     attempted, accepted, summary = _derive_accepted_artifacts()
     accepted.to_csv(ACCEPTED_RESULTS, index=False)
@@ -40,7 +36,6 @@ def main() -> int:
 
     case_table = _build_case_table()
     case_table.to_csv(TABLES / "nccc_one_bed_case_scope.csv", index=False)
-    _write_latex_case_table(case_table)
     _plot_accepted_results(accepted, summary)
 
     print(f"Read {ATTEMPTED_RESULTS}")
@@ -48,7 +43,6 @@ def main() -> int:
     print(f"Wrote {ACCEPTED_SUMMARY}")
     print(f"Wrote {TABLES / 'nccc_one_bed_case_scope.csv'}")
     print(f"Wrote {FIGURES / 'nccc_one_bed_thermo_benchmark.pdf'}")
-    print(f"Wrote {LATEX_FIGURES / 'nccc-one-bed-thermo-benchmark.pdf'}")
     return 0
 
 
@@ -174,59 +168,6 @@ def _build_case_table() -> pd.DataFrame:
     return table.sort_values(["campaign_year", "case_sort"]).drop(columns="case_sort")
 
 
-def _write_latex_case_table(data: pd.DataFrame) -> None:
-    lines = [
-        r"\begin{table}[htbp]",
-        r"    \centering",
-        r"    \scriptsize",
-        r"    \caption{NCCC one-bed no-intercooler MEA physical-comparison scope}",
-        r"    \label{tab:nccc-one-bed-scope}",
-        r"    \renewcommand{\arraystretch}{1.16}",
-        r"    \begin{adjustbox}{max width=\textwidth}",
-        r"    \begin{tabularx}{1.16\textwidth}{|c|c| *{9}{>{\centering\arraybackslash}X|}}",
-        r"    \hline",
-        r"    \textbf{Year} & \textbf{Case} & \makecell{\textbf{Lean}\\\textbf{flow}\\(kg/h)} & \makecell{\textbf{Gas}\\\textbf{flow}\\(kg/h)} & \makecell{\textbf{Lean}\\\textbf{temp.}\\(\si{\degreeCelsius})} & \makecell{\textbf{Gas}\\\textbf{temp.}\\(\si{\degreeCelsius})} & \makecell{\textbf{Pressure}\\(kPa)} & \makecell{\textbf{Lean}\\\textbf{loading}} & \makecell{\textbf{MEA}\\\textbf{mass frac.}} & \makecell{\textbf{Reported inlet}\\\textbf{$y_{\mathrm{CO_2}}$}} & \makecell{\textbf{Capture}\\(\%)} \\",
-        r"    \hline",
-    ]
-    for _, row in data.iterrows():
-        lean_temp = f"{row['lean_temp_C']:.1f}"
-        if bool(row["temp_imputed"]):
-            lean_temp += r"$^{\dagger}$"
-        lines.append(
-            "    "
-            + " & ".join(
-                [
-                    str(int(row["campaign_year"])),
-                    str(row["case_id"]),
-                    f"{row['lean_flow_kg_h']:.0f}",
-                    f"{row['gas_flow_kg_h']:.0f}",
-                    lean_temp,
-                    f"{row['gas_temp_C']:.1f}",
-                    f"{row['pressure_kPa']:.1f}",
-                    f"{row['alpha']:.2f}",
-                    f"{row['w_MEA']:.2f}",
-                    f"{row['y_CO2']:.3f}",
-                    f"{row['capture_pct']:.1f}",
-                ]
-            )
-            + r"\\"
-        )
-    lines.extend(
-        [
-            r"    \hline",
-            r"    \end{tabularx}",
-            r"    \end{adjustbox}",
-            r"    \parbox{0.95\textwidth}{\footnotesize $^{\dagger}$Lean solvent inlet temperature was blank in the source table and was set to \SI{45.0}{\degreeCelsius} for the model input.}",
-            r"    \parbox{0.95\textwidth}{\footnotesize Case 3C uses reported dry gas mass and dry CO2 fraction; saturation at the gas-inlet temperature reconstructs the wet feed.}",
-            r"\end{table}",
-            "",
-        ]
-    )
-    (LATEX_TABLES / "nccc_one_bed_case_scope.tex").write_text(
-        "\n".join(lines), encoding="utf-8"
-    )
-
-
 def _plot_accepted_results(accepted: pd.DataFrame, summary: pd.DataFrame) -> None:
     colors = {"Henry": "#2f5d8c", "ePC-SAFT": "#8a4b2b"}
     markers = {2014: "s", 2017: "o"}
@@ -275,9 +216,6 @@ def _plot_accepted_results(accepted: pd.DataFrame, summary: pd.DataFrame) -> Non
     fig.savefig(FIGURES / "nccc_one_bed_thermo_benchmark.pdf", bbox_inches="tight")
     fig.savefig(
         FIGURES / "nccc_one_bed_thermo_benchmark.png", bbox_inches="tight", dpi=220
-    )
-    fig.savefig(
-        LATEX_FIGURES / "nccc-one-bed-thermo-benchmark.pdf", bbox_inches="tight"
     )
     plt.close(fig)
 

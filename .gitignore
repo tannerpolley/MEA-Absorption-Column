@@ -182,9 +182,6 @@ analyses/**/tmp/
 !analyses/transport_sensitivity/figures/response/output/
 !analyses/transport_sensitivity/figures/response/output/**
 
-# LaTeX manuscript build outputs
-docs/scientific/latex/builds/
-
 # PyCharm
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
 #  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore

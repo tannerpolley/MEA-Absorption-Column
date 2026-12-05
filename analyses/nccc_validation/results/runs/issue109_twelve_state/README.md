@@ -27,8 +27,10 @@ uv run --frozen python -c 'import json, sys; from mea_absorption_column.column i
 uv run --frozen python analyses/nccc_validation/results/runs/issue109_twelve_state/summarize_studies.py
 uv run --frozen python analyses/nccc_validation/results/runs/issue109_twelve_state/case_3c_profiles.py
 uv run --frozen python analyses/nccc_validation/results/runs/issue109_twelve_state/render_study_figures.py
-uv run --frozen python analyses/nccc_validation/figures/twelve_state/scripts/render.py --table docs/scientific/latex/tables/twelve_state_capture.tex
+uv run --frozen python analyses/nccc_validation/figures/twelve_state/scripts/render.py --table /path/to/twelve_state_capture.tex
 ```
+
+The renderer's `--table` option accepts any writable file path.
 
 The Case 3C design summaries in `analyses/absorber_optimization/results/runs/issue109_twelve_state/` identify the original certified #103 attempts. The 65- and 129-node values are 2.12089 and 2.12311 kg/s at 90% capture, with the capture constraint active and positive multipliers at both meshes. Their difference is +0.00222 kg/s.
 

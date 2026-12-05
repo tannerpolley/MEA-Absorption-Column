@@ -58,12 +58,15 @@ def test_clean_profile_generator_defaults_to_sixty_second_case_timeout():
 def test_old_docs_benchmark_gallery_is_removed():
     assert not (ROOT / "docs" / "benchmark_figures").exists()
 
-    checked_files = [ROOT / "README.md", ROOT / "docs" / "scientific" / "latex" / "main.tex"]
-    checked_files.extend((ROOT / "docs" / "scientific" / "latex" / "sections").glob("*.tex"))
-    for path in checked_files:
-        text = path.read_text(encoding="utf-8")
-        assert "docs/benchmark_figures" not in text
-        assert "benchmark_figures/" not in text
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "docs/benchmark_figures" not in text
+    assert "benchmark_figures/" not in text
+
+
+def test_manuscript_sources_live_outside_analysis_checkout():
+    scientific = ROOT / "docs" / "scientific"
+    assert not (scientific / "latex").exists()
+    assert not (scientific / "writing").exists()
 
 
 def test_final_clean_profile_index_points_to_existing_pngs():

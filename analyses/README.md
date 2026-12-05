@@ -9,9 +9,18 @@ quarto render analyses/bvp_solution_methods/notebook.qmd --no-execute --to html
 
 The column defaults to `twelve_state_conserved` with trapezoidal
 CasADi/IPOPT. The working manuscript uses retained one-bed and intercooled
-NCCC evidence, including K6, K9 and 3A. The [source map](../docs/scientific/latex/SOURCE_MAP.md)
+NCCC evidence, including K6, K9 and 3A. The [source map](https://github.com/tannerpolley/Publications/blob/main/MEA-Absorption-Column/SOURCE_MAP.md) (private)
 identifies the run behind each manuscript claim. Run `bash scripts/check.sh`
 from the repository root to validate the current checkout.
+
+The [display exporter](../scripts/manuscript_displays.py) regenerates these
+article files from retained results:
+
+| Article display | Retained run |
+|---|---|
+| `figures/species-film-capture-temperature.pdf` | [Seven-case species-film comparison](species_film/results/runs/seven_case/README.md) |
+| `figures/twelve-state-capture-temperatures.pdf` | [Twelve-state absorber studies](nccc_validation/results/runs/issue109_twelve_state/README.md) |
+| `tables/twelve_state_capture.tex` | [Twelve-state absorber studies](nccc_validation/results/runs/issue109_twelve_state/README.md) |
 
 | Analysis | Purpose |
 |---|---|
@@ -40,5 +49,5 @@ and CSV tables under `tables/` so reviewed evidence can be staged by explicit
 path. Other files in new runs, including raw profiles, JSON, logs and caches,
 are ignored. Review the staged list when promoting a result. Existing tracked
 records retain their original paths and provenance. Add an ignored input or
-artifact explicitly only when a durable claim needs that exact file, and record
+result file explicitly only when a durable claim needs that exact file, and record
 its role and source in the run README.

@@ -48,7 +48,7 @@ PSE execution mode: direct.
 ## Repository Workflow
 
 - A new checkout or worktree needs only `bash scripts/setup_environment.sh` (fetches and hash-checks the pinned Engine wheel, then `uv sync --frozen --group test`; about 8 s first time). Run everything through `uv run --frozen`.
-- Run `bash scripts/check.sh`. Setup installs the local pre-push hook. See the [scientific records](docs/scientific/README.md) for the manuscript build and visual closeout.
+- Run `bash scripts/check.sh`. Setup installs the local pre-push hook. See the [scientific records](docs/scientific/README.md) for display parity and visual closeout. Manuscript builds run in [Publications](https://github.com/tannerpolley/Publications/tree/main/MEA-Absorption-Column) (private).
 - Tests write scratch under `.tmp_local/` and column runs default to `.tmp_column_runs/`; both are git-ignored. A new study result goes in a new `analyses/<study>/results/runs/<label>/` directory.
 - Do not accept slow or broken solver runs as normal: give each case a wall limit (`execution.wall_limit_s`) and a log, stop stale runs you started, and report the root cause with a faster bounded alternative.
 - Record durable rules in this file. Do not keep local journals or agent memory for this repository.
@@ -56,11 +56,11 @@ PSE execution mode: direct.
 ## Standing Decisions
 
 - The submitted revision stays unchanged on `codex/fallback-manuscript`. Do not edit its manuscript prose here or rerun its results for consolidation (2026-09-08).
-- `$HOME/Zotero/exports/references.bib` (the Better BibTeX auto-export; `$HOME/Documents/Papers/references.bib` stopped updating in September 2026) is owned by Zotero/Better BibTeX. Never hand-edit it or its snapshot `docs/scientific/latex/references.bib` (2026-08-12).
+- `$HOME/Zotero/exports/references.bib` is owned by Zotero/Better BibTeX. Never hand-edit the export or its manuscript snapshot (2026-08-12).
 - On this machine `EPCSAFT_HSL_LIBRARY` makes Engine Ipopt use MA57 (results report `linear_solver`). Never copy or bundle HSL. A paper or report with MA57 results must acknowledge "HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/" (Engine #605, 2026-10-19).
 - Twelve-state hydraulic density stays the ePC-SAFT solved-state density (`density_source` default `solved_state`), so the column stays one predictive model. With the Chapter 3 set (fit A) its loaded density misses Amundsen 2009 by 0.51 % on the 53 rows outside the fit objective (correlation 3.49 %) and changes 3C capture by 0.0001 points against the correlation; the earlier parameter set read about 11 % high. Evidence: `analyses/liquid_density/results/runs/fit_a/` (#83 method, 2026-11-28).
 - New species-film NCCC solves use 33 axial nodes for Cases 1C–5C and 65 for 6C–7C (96 film cells): 33→65 changes capture by at most 0.01 pp in 1C–5C and up to 0.022 pp in 6C/7C. Retained 65-node results stay the reported basis; rerun at 65 when 0.01 K tap agreement is required. Evidence: `analyses/solver_cost/results/runs/quick_wins/README.md` (#21, 2026-12-01).
-- Manuscript prose: keep `local`, `history`, `historical` and `histories` out of it, and keep software-build chronology outside the article (2026-09-04). For LaTeX, apply `pse:latex` and run the build loop until the edit adds no warnings (2026-05-06).
+- Follow the [article style and build rules](https://github.com/tannerpolley/Publications/blob/main/MEA-Absorption-Column/STYLE.md) (private).
 
 ## ePC-SAFT Cross-Repo Integration
 

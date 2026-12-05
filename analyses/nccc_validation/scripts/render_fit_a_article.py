@@ -14,7 +14,7 @@ import pandas as pd
 
 ANALYSIS = Path('analyses/nccc_validation')
 FIGURES = ANALYSIS/'figures'
-LATEX = Path('docs/scientific/latex/tables')
+TABLES = ANALYSIS/'results/runs/fitA_article_20261128/tables'
 INPUTS = Path('src/mea_absorption_column/data/NCCC_2017_model_inputs_mass.csv')
 
 
@@ -169,7 +169,7 @@ def verification(runs, figures, summary):
                   f'{row.capture_pct:.5f}', f'{row.peak_liquid_temperature_K:.4f}', f'{row.net_energy_range_W:.3f}')
         for key, value in zip(formatted, values, strict=True):
             formatted[key].append(value)
-    replace_table_rows(LATEX/'reactive_numerical_verification.tex', formatted)
+    replace_table_rows(TABLES/'reactive_numerical_verification.tex', formatted)
 
 
 def span(values, fmt):
@@ -178,7 +178,7 @@ def span(values, fmt):
 
 
 def diagnostics(groups):
-    path = LATEX/'run_diagnostics.tex'
+    path = TABLES/'run_diagnostics.tex'
     original = path.read_text().splitlines()
     data = []
     balance = []
@@ -276,9 +276,6 @@ def main():
     for study, destination in destinations.items():
         for artifact in (figures/study).iterdir():
             shutil.copyfile(artifact, destination/artifact.name)
-    scripts = LATEX.parent/'scripts'
-    sync = runpy.run_path(str(scripts/'latex_workflows.py'))['sync_figures']
-    sync(Path.cwd(), LATEX.parent)
 
 
 if __name__ == '__main__':

@@ -10,5 +10,6 @@
 ## Evidence
 
 - Checks performed:
+- Manuscript display parity and [Publications revision](https://github.com/tannerpolley/Publications/tree/main/MEA-Absorption-Column) (private), if displays changed:
 - Engine wheel SHA-256 (if Engine-dependent):
 - Limits or deferred work:

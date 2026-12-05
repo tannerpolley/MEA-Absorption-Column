@@ -5,8 +5,9 @@ repository role: analysis
 Updated 2026-12-03. This project studies when thermodynamic and film detail
 changes predicted capture and axial temperature, and what numerical effort
 resolves those differences. The twelve-state conserved formulation with
-trapezoidal CasADi/IPOPT is the runtime default. The working manuscript
-includes one-bed and intercooled NCCC evidence, including K6, K9 and 3A.
+trapezoidal CasADi/IPOPT is the runtime default. One-bed and intercooled NCCC
+evidence, including K6, K9 and 3A, informs the
+[working manuscript](https://github.com/tannerpolley/Publications/tree/main/MEA-Absorption-Column) (private).
 The submitted revision is preserved on its archive branch.
 
 ## Agent role
