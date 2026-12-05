@@ -76,10 +76,14 @@ def joined_column_plot(cases):
     left.legend(frameon=False, fontsize=8)
     if intercooled:
         measured = [t for t in taps if t["case"] == "3A" and t["arm"] == ARMS[0]]
-        right.scatter([100 * (1 - float(t["z_over_H"])) for t in measured],
-                      [float(t["measured_K"]) - 273.15 for t in measured], color="0.13", marker="x", s=25)
+        observed = right.scatter(
+            [100 * (1 - float(t["z_over_H"])) for t in measured],
+            [float(t["measured_K"]) - 273.15 for t in measured],
+            color="0.13", marker="x", s=25, label="Observed packing taps (phase unspecified)",
+        )
         right.set_xlabel("Case 3A tap depth below top (%)")
-        right.set_ylabel("Liquid temperature (°C)")
+        right.set_ylabel("Temperature (°C)")
+        right.legend(handles=[observed], loc="upper right", frameon=False, fontsize=8)
     else:
         right.set_xticks(index, cases)
         right.set_ylabel("Temperature tap RMSE (K)")

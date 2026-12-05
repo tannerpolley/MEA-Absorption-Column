@@ -1,6 +1,6 @@
 # Issue 120 · Standalone PAS′ absorber and reboiler screen
 
-Fit A (P0) remains the reported four-amine donor set and the absorber default. PAS′ is the qualified standalone MEA stripper and process candidate from closed [Amine-Thermodynamics #450](https://github.com/tannerpolley/Amine-Thermodynamics/issues/450), commit `07f9480d6`. This study compares the two sets on the existing absorber and thermodynamic screening bases.
+The study explicitly selects Fit A (P0) as its absorber control. Fit A remains the published four-amine donor set. PAS′ is the qualified standalone MEA stripper and process candidate from closed [Amine-Thermodynamics #450](https://github.com/tannerpolley/Amine-Thermodynamics/issues/450), commit `07f9480d6`. This study compares the two sets on the existing absorber and thermodynamic screening bases.
 
 The [dataset checksums and provenance](../../../../../src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/provenance.json) records all three bundle hashes, the upstream handoff hash and the locked Engine and wheel. The upstream P0 and retained Fit A parameter files are distinct exports. They share all calorics and the same reaction equations and limits. Fifteen scalar parameter records differ slightly and two interaction laws use different reference temperatures. At 30 wt% MEA the 24 absolute-pressure liquid probes from 313.15 to 393.15 K show at most 0.000058 Pa CO₂ fugacity difference. The linked provenance file gives the phase-state comparisons and parameter differences. Retained Fit A supplies the NCCC absorber controls. The duty and calorimetry comparisons use the exact upstream P0 endpoint. The 135 matched duty rows differ from the retained Fit A export by at most 5.54 × 10⁻¹⁰ GJ/t CO₂, with identical pressure dispositions. [P0 duty readback](stripper/p0_fit_a_duty_parity.json)
 
@@ -26,7 +26,9 @@ PAS′ improves the 40 °C rich holdout and moves the 60 °C equilibrium pressur
 
 ## NCCC absorber cases
 
-The [PAS′ thermodynamic declaration](inputs/pas_prime_thermodynamics.json) binds the three candidate files through their verified hashes and is selected through the normal column dependencies. Direct liquid-state callers can select the same packet with `ReactiveLiquid(PAS_PRIME)` in the reactive bundle module. The comparison uses the #114 Part 2 and Part 3 wet-feed and solved-state density bases and 96 film cells. The one-bed meshes use 33 nodes for 1C–5C and 65 for 6C–7C. The intercooled meshes use 17 nodes per bed. At fixed rate, the contrast isolates the dataset swap. The refit arm changes both the dataset and the rate selected on Dugas. Each PAS′ pair starts from its own corresponding reduced-film PAS′ solution. #114 supplies every P0 species-film control, with the exact attempt hashes in the summary. The retained K6 control uses the original implicit solved-state density default. The two K6 inputs share the same measured capture. Intercooled temperature-tap observations on this basis are available for 3A only.
+The [PAS′ thermodynamic declaration](inputs/pas_prime_thermodynamics.json) binds the three candidate files through their verified hashes and is selected through the normal column dependencies. Direct liquid-state callers can select the same packet with `ReactiveLiquid(PAS_PRIME)` in the reactive bundle module. The comparison uses the #114 Part 2 and Part 3 wet-feed and solved-state density bases and 96 film cells. The one-bed meshes use 33 nodes for 1C–5C and 65 for 6C–7C. The intercooled meshes use 17 nodes per bed. At fixed rate, the contrast isolates the dataset swap. The refit arm changes both the dataset and the rate selected on Dugas. Each PAS′ pair starts from its own corresponding reduced-film PAS′ solution. #114 supplies every P0 species-film control, with the exact attempt hashes in the summary. The retained K6 control uses the original implicit solved-state density default. The two K6 inputs share the same measured capture.
+
+For intercooled Case 3A, both modeled phases are scored against the same 12 packing taps, whose measured phase is unspecified.
 
 | NCCC case | Measured (%) | P0 capture (%) | PAS′ fixed (%) | PAS′ refit (%) |
 | --- | ---: | ---: | ---: | ---: |
@@ -61,7 +63,7 @@ All 11 reduced-film seeds and 22 PAS′ species-film attempts passed the numeric
 
 ![One-bed capture and temperature-tap RMSE](nccc_one_bed.png)
 
-![Intercooled capture and 3A liquid temperature by tap](nccc_intercooled.png)
+![Intercooled capture and Case 3A modeled liquid temperatures compared with observed packing taps of unspecified phase](nccc_intercooled.png)
 
 ## Thermodynamic reboiler-duty screen
 
