@@ -21,9 +21,9 @@ def test_publications_root_precedence(tmp_path, monkeypatch):
     assert displays.resolve_latex_root(flag) == flag
     assert displays.resolve_latex_root(None) == project
     monkeypatch.delenv("MEA_PUBLICATIONS_ROOT")
-    assert displays.resolve_latex_root(None) == publications / "MEA-Absorption-Column"
+    assert displays.resolve_latex_root(None) == publications / "papers" / "mea-absorption"
     monkeypatch.delenv("PUBLICATIONS_ROOT")
-    assert displays.resolve_latex_root(None) == tmp_path / "Publications" / "MEA-Absorption-Column"
+    assert displays.resolve_latex_root(None) == tmp_path / "Publications" / "papers" / "mea-absorption"
 
 
 def test_missing_manuscript_root_exits_two(tmp_path, capsys):

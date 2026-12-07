@@ -9,7 +9,7 @@ quarto render analyses/bvp_solution_methods/notebook.qmd --no-execute --to html
 
 The column defaults to `twelve_state_conserved` with trapezoidal
 CasADi/IPOPT. The working manuscript uses retained one-bed and intercooled
-NCCC evidence, including K6, K9 and 3A. The [source map](https://github.com/tannerpolley/Publications/blob/main/MEA-Absorption-Column/SOURCE_MAP.md) (private)
+NCCC evidence, including K6, K9 and 3A. The [source map](https://github.com/tannerpolley/Publications/blob/main/papers/mea-absorption/SOURCE_MAP.md) (private)
 identifies the run behind each manuscript claim. Run `bash scripts/check.sh`
 from the repository root to validate the current checkout.
 

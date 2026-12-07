@@ -3,7 +3,7 @@
 Explore how thermodynamic, film, transport and numerical choices affect absorber
 capture, axial temperature, conservation and computational cost. The retained
 results include intercooled NCCC runs K6, K9 and 3A, including the adjusted-loading
-K6 calculation. The [working manuscript](https://github.com/tannerpolley/Publications/tree/main/MEA-Absorption-Column) (private)
+K6 calculation. The [working manuscript](https://github.com/tannerpolley/Publications/tree/main/papers/mea-absorption) (private)
 lives in Publications.
 
 ## Submitted revision
@@ -131,7 +131,7 @@ revision before delivering manuscript or archive results.
 Check the three exported article displays against a Publications checkout separately:
 
 ```bash
-uv run --frozen python scripts/manuscript_displays.py --check --latex-root ../Publications/MEA-Absorption-Column
+uv run --frozen python scripts/manuscript_displays.py --check --latex-root ../Publications/papers/mea-absorption
 ```
 
 In a linked worktree, pass the actual Publications project directory.
