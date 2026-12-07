@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT = "MEA-Absorption-Column"
+PROJECT = Path("papers", "mea-absorption")
 ANALYSES = ROOT / "analyses"
 DISPLAYS = {
     "capture_temperature.pdf": "figures/species-film-capture-temperature.pdf",

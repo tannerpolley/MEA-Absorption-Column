@@ -12,8 +12,8 @@ For source discovery, use `pse-zotero wiki-context mea-absorption-column --query
 | Content | Authoritative location |
 |---|---|
 | Current question, boundaries, and terminology | [Scientific context](CONTEXT.md) |
-| Working manuscript, formulation, methods, style and PDF build | [Publications](https://github.com/tannerpolley/Publications/tree/main/MEA-Absorption-Column) (private) |
-| Manuscript claim provenance | [SOURCE_MAP.md](https://github.com/tannerpolley/Publications/blob/main/MEA-Absorption-Column/SOURCE_MAP.md) (private), with exact values in the named analysis files |
+| Working manuscript, formulation, methods, style and PDF build | [Publications](https://github.com/tannerpolley/Publications/tree/main/papers/mea-absorption) (private) |
+| Manuscript claim provenance | [SOURCE_MAP.md](https://github.com/tannerpolley/Publications/blob/main/papers/mea-absorption/SOURCE_MAP.md) (private), with exact values in the named analysis files |
 | Reusable absorber implementation and inputs | `src/mea_absorption_column/` |
 | NCCC comparisons | `analyses/nccc_validation/` |
 | Reactive-film study | `analyses/reactive_film_evidence/` |
@@ -27,7 +27,7 @@ history. The submitted revision and reviewer records live on
 `codex/fallback-manuscript`.
 
 The [MDEA promotion record](mdea-research-journal/sections/promotion_log.tex)
-governs which results can enter the [companion manuscript](https://github.com/tannerpolley/Publications/tree/main/MEA-Absorption-Column/mdea-companion) (private).
+governs which results can enter the [companion manuscript](https://github.com/tannerpolley/Publications/tree/main/papers/mea-absorption/mdea-companion) (private).
 
 ## Display parity
 
@@ -35,7 +35,7 @@ Run the standalone analysis checks with `bash scripts/check.sh`. Check the
 article displays separately using a Publications checkout:
 
 ```bash
-uv run --frozen python scripts/manuscript_displays.py --check --latex-root ../Publications/MEA-Absorption-Column
+uv run --frozen python scripts/manuscript_displays.py --check --latex-root ../Publications/papers/mea-absorption
 ```
 
 Pass the actual project directory in a linked worktree. With no flag, the

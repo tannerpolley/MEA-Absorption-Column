@@ -7,7 +7,7 @@ changes predicted capture and axial temperature, and what numerical effort
 resolves those differences. The twelve-state conserved formulation with
 trapezoidal CasADi/IPOPT is the runtime default. One-bed and intercooled NCCC
 evidence, including K6, K9 and 3A, informs the
-[working manuscript](https://github.com/tannerpolley/Publications/tree/main/MEA-Absorption-Column) (private).
+[working manuscript](https://github.com/tannerpolley/Publications/tree/main/papers/mea-absorption) (private).
 The submitted revision is preserved on its archive branch.
 
 ## Agent role
