@@ -1,0 +1,421 @@
+{
+  "provenance": {
+    "basis": "B31B 90% capture fixed-input costing benchmark. Geometry, wash height, cross-HX area and NGCC scaling follow the pinned source. The process inputs below freeze the Paper 2 design basis and explicit sizing proxies; they are not claimed to come from a converged IDAES absorber–stripper simulation.",
+    "process_inputs": {
+      "source_constraints": "37,116.4 mol/s and 0.04226 CO2, four trains, 20 m x 12 m absorber, 12 m x 4 m stripper, 6 m wash packing, 4,000 m² cross-HX, 313.15 K product, 0.662806512 steam fraction, 746 mol/s/tr of recycled MEA, -40 MW/tr condenser specification and upstream feed-rate scalers for DCC, NGCC and blower.",
+      "frozen_proxies": "Capture is 90% at 0.04401 kg/mol. Reboiler and condenser inlet use 3.6 GJ/t and 363.15 K, respectively. Lean/rich solvent volumetric rates are 0.155/0.170 m³/s/tr, and rich/lean pump work is 25/0 kW/tr. Fixed compressor inlet composition is 95 mol% CO2. Offgas uses inlet species mass minus captured CO2; stack gas uses ideal volume at the specified feed temperature and pressure.",
+      "initial_fill": "746 mol MEA/s/tr × 0.06108 kg/mol × 4 trains × 5 hours (combined_flowsheet.py:calculate_solvent_fill_init)."
+    },
+    "sources": [
+      "tannerpolley/mea-flowsheet@44744965bf1cf4d125ea3fb2131f20be08df88ce:flowsheets/MEA_NGCC_integrated_system_cost_module.py",
+      "tannerpolley/mea-flowsheet@44744965bf1cf4d125ea3fb2131f20be08df88ce:flowsheets/FEEDEquipmentDetailsFinal.json",
+      "tannerpolley/idaes-pse@3595d09ebf0f3d518f184ef5aa27bfc51bfb1485:idaes/models_extra/power_generation/costing/power_plant_capcost.py",
+      "tannerpolley/idaes-pse@3595d09ebf0f3d518f184ef5aa27bfc51bfb1485:idaes/core/base/costing_base.py",
+      "tannerpolley/mea-flowsheet@44744965bf1cf4d125ea3fb2131f20be08df88ce:flowsheets/combined_flowsheet.py",
+      "tannerpolley/MEA-Absorption-Column#121, §§1–3 and 6"
+    ],
+    "reference_execution": "Built get_ngcc_solvent_cost on a fixed-input Pyomo FlowsheetBlock. Initialized each get_PP_costing BEC and TPC variable to zero and calculated it from its registered equality using Pyomo calculate_variable_from_constraint. This seeds the standalone sibling costing blocks that are absent from the upstream aggregate initializer's registered-unit list. All six upstream IDAES costing solves terminated optimally with IPOPT 3.13.2 (tol=1e-11, bound_push=1e-12, bound_frac=1e-12). The IDAES annual cost report is the integrated NGCC-with-capture basis.",
+    "upstream_conventions": "The historical gross kW numeric value was assigned to a QGESS nameplate MW variable. The reported net-to-nameplate ratio is replayed literally for maintenance materials. IDAES puts initial fill inside integrated plant TPC, counts maintenance materials in variable O&M, and uses a Pint year of 8766 h for consumables. Its cooling tower expression adds the negative input compressor duty to the other cooling loads; the frozen raw-water input preserves that convention.",
+    "process_solve": "The pinned combined driver reached absorber enhancement coupling (IPOPT step 11b, scaled primal residual 4.42 at its iteration cap). A documented standalone lean-stream start reached stripper boilup recycle closure and returned a scaled primal residual of 1.37e-6 at local restoration termination. Starting that stripper step at 60 MW reached the iteration cap with a scaled primal residual of 6.80e-4. None of the flowsheet attempts supplies a converged sizing vector."
+  },
+  "frozen_process_inputs": {
+    "args_ngcc": {
+      "feedwater_flow": {
+        "value": 461981.9877415432,
+        "units": "kg/h"
+      },
+      "fuelgas_flow": {
+        "value": 90045.45073637828,
+        "units": "kg/h"
+      },
+      "fluegas_volume": {
+        "value": 1238.3497426677004,
+        "units": "m**3/s"
+      },
+      "stackgas_volume": {
+        "value": 885.3660628527351,
+        "units": "m**3/s"
+      }
+    },
+    "args_solvent": {
+      "capture": {
+        "value": 62.12826378597601,
+        "units": "kg/s"
+      },
+      "trains": {
+        "value": 4,
+        "units": "dimensionless"
+      },
+      "absorber_height": {
+        "value": 20.0,
+        "units": "m"
+      },
+      "absorber_diameter": {
+        "value": 12.0,
+        "units": "m"
+      },
+      "stripper_height": {
+        "value": 12.0,
+        "units": "m"
+      },
+      "stripper_diameter": {
+        "value": 4.0,
+        "units": "m"
+      },
+      "solvent_makeup": {
+        "value": 1.5,
+        "units": "kg/t"
+      },
+      "co2_emitted_without_capture": {
+        "value": 69.03140420664,
+        "units": "kg/s"
+      },
+      "co2_emitted_with_capture": {
+        "value": 6.903140420664005,
+        "units": "kg/s"
+      },
+      "initial_mea_fill": {
+        "value": 3280728.96,
+        "units": "kg"
+      },
+      "reboiler_duty": {
+        "value": 55915437.40737841,
+        "units": "W"
+      },
+      "cross_hx_area": {
+        "value": 4000.0,
+        "units": "m**2"
+      },
+      "ic1_inlet_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "ic1_outlet_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "ic1_duty_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "ic2_inlet_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "ic2_outlet_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "ic2_duty_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "trim_inlet_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "trim_outlet_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "trim_duty_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "condenser_inlet": {
+        "value": 363.15,
+        "units": "K"
+      },
+      "condenser_outlet": {
+        "value": 313.15,
+        "units": "K"
+      },
+      "condenser_duty": {
+        "value": -40000000.0,
+        "units": "W"
+      },
+      "reboiler_temperature": {
+        "value": 393.15,
+        "units": "K"
+      },
+      "blower_power": {
+        "value": 7759435.675980983,
+        "units": "W"
+      },
+      "rich_pump_power": {
+        "value": 25000.0,
+        "units": "W"
+      },
+      "lean_pump_power": {
+        "value": 0.0,
+        "units": "W"
+      },
+      "steam_fraction": {
+        "value": 0.662806512,
+        "units": "dimensionless"
+      },
+      "wash_height": {
+        "value": 6.0,
+        "units": "m"
+      },
+      "dcc_packing_height": {
+        "value": 18.0,
+        "units": "m"
+      },
+      "dcc_diameter": {
+        "value": 16.0,
+        "units": "m"
+      },
+      "dcc_duty": {
+        "value": -78593162.30824552,
+        "units": "W"
+      },
+      "dcc_inlet": {
+        "value": 327.6972838,
+        "units": "K"
+      },
+      "dcc_outlet": {
+        "value": 294.15,
+        "units": "K"
+      },
+      "dcc_pump_power": {
+        "value": 12776.585130518279,
+        "units": "W"
+      },
+      "dcc_pump_volume": {
+        "value": 0.5159734039292007,
+        "units": "m**3/s"
+      },
+      "rich_solvent_volume": {
+        "value": 0.17,
+        "units": "m**3/s"
+      },
+      "lean_solvent_volume": {
+        "value": 0.155,
+        "units": "m**3/s"
+      },
+      "offgas_mass": {
+        "value": 250.19263515620202,
+        "units": "kg/s"
+      },
+      "blower_discharge_volume": {
+        "value": 586.067214835956,
+        "units": "m**3/s"
+      },
+      "pumparound1_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      },
+      "pumparound2_unused": {
+        "value": 0,
+        "units": "dimensionless"
+      }
+    },
+    "args_compr": {
+      "compressor_power": {
+        "value": 22107297.307098184,
+        "units": "W"
+      },
+      "compressor_cooling_duty": {
+        "value": -32214147.662557673,
+        "units": "W"
+      }
+    }
+  },
+  "inputs": {
+    "sizes": {
+      "1.3": 10405.574644282227,
+      "1.6": 655978.6267042651,
+      "1.9": 655978.6267042651,
+      "1.13": 655978.6267042651,
+      "1.16": 655978.6267042651,
+      "2.3": 3896.203208982062,
+      "3.3": 2940.5307237600464,
+      "6.3": 4362.197526331086,
+      "7.3": 14.093292184397512,
+      "8.3": 2964.010427458426,
+      "9.3": 4000.0,
+      "10.3": 199.80529276831084,
+      "11.3": 150.79644737231007,
+      "12.3": 2639.537493452546,
+      "13.3": 1577.7742136423487,
+      "14.3": 55915.43740737841,
+      "15.3": 2702.480095623859,
+      "17.3": 335.49262444427046,
+      "18.3": 2456.8000869307807,
+      "19.3": 9827.200347723123,
+      "50.3": 55915.43740737841,
+      "65.1": 55915.43740737841,
+      "51.1": 2456.8000869307807,
+      "52.1": 2456.8000869307807,
+      "53.1": 2456.8000869307807,
+      "54.1": 2456.8000869307807,
+      "55.1": 655978.6267042651,
+      "56.1": 55.91543740737841,
+      "57.1": 655978.6267042651,
+      "58.1": 2456.8000869307807,
+      "59.1": 2456.8000869307807,
+      "60.1": 2623914.5068170605,
+      "61.1": 10495658.027268242,
+      "62.1": 2623914.5068170605,
+      "22.1": 31902.764487180575,
+      "23.1": 31902.764487180575,
+      "24.1": 31902.764487180575,
+      "25.1": 31902.764487180575,
+      "26.1": 31902.764487180575,
+      "27.1": 31902.764487180575,
+      "28.1": 31902.764487180575,
+      "29.1": 31902.764487180575,
+      "30.1": 31902.764487180575,
+      "31.1": 31902.764487180575,
+      "33.1": 31902.764487180575,
+      "34.1": 2623914.5068170605,
+      "35.1": 9827.200347723123
+    },
+    "absorber_height_m": 20.0,
+    "absorber_diameter_m": 12.0,
+    "wash_height_m": 6.0,
+    "capture_kg_h": 223661.74962951362,
+    "initial_mea_fill_kg": 3280728.96,
+    "compressor_hp": 29646.374030063344,
+    "compressor_cooling_w": -32214147.662557673,
+    "host_tpc_usd": 615198933.0292531,
+    "net_to_nameplate_as_reported": 0.0008928420539883798,
+    "raw_water_gpm": 4744.978333210495,
+    "mea_kg_t_co2": 1.5,
+    "gas_mmbtu_h": 4466.615347979752,
+    "trains": 4
+  },
+  "expected": {
+    "bec_usd": {
+      "1.3": 8752221.046108523,
+      "1.6": 8480109.447230248,
+      "1.9": 3342660.065520566,
+      "1.13": 629822.7600313805,
+      "1.16": 379821.278040573,
+      "2.3": 7195571.991280241,
+      "3.3": 14116195.174493069,
+      "6.3": 379242.5013703646,
+      "7.3": 73104.08065046482,
+      "8.3": 477051.17453545553,
+      "9.3": 312241.4106437803,
+      "10.3": 934370.6021082272,
+      "11.3": 724194.0578208866,
+      "12.3": 1503294.041572098,
+      "13.3": 878041.5377499998,
+      "14.3": 243036.12232204108,
+      "15.3": 415498.3641500579,
+      "17.3": 2087940.3561587578,
+      "18.3": 40158.752160243894,
+      "19.3": 423887.42392206105,
+      "50.3": 49823.163889639836,
+      "65.1": 385239.06265485,
+      "51.1": 303378.53995570686,
+      "52.1": 25720.643118494612,
+      "53.1": 18517.03097915471,
+      "54.1": 15235.46946057388,
+      "55.1": 539326.1542262265,
+      "56.1": 50754.056120619476,
+      "57.1": 106802.51034837373,
+      "58.1": 29445.914091749124,
+      "59.1": 29445.914091749124,
+      "60.1": 113188.20264342833,
+      "61.1": 7621891.566866924,
+      "62.1": 938255.1421382995,
+      "22.1": 2796878.442064909,
+      "23.1": 9630169.86504378,
+      "24.1": 841152.0711796305,
+      "25.1": 4021151.8341014897,
+      "26.1": 731026.9151234966,
+      "27.1": 1940556.616917218,
+      "28.1": 188239.2458878743,
+      "29.1": 7506119.199241995,
+      "30.1": 973148.3862763634,
+      "31.1": 13420847.492553856,
+      "33.1": 3125659.3408339648,
+      "34.1": 7069417.183518848,
+      "35.1": 1578503.3468781088,
+      "32.1": 3699724.408159982
+    },
+    "tpc_usd": {
+      "1.3": 13831791.335743759,
+      "1.6": 13401752.967666503,
+      "1.9": 5282656.401047064,
+      "1.13": 995356.144384593,
+      "1.16": 600260.0522833706,
+      "2.3": 11371702.085719513,
+      "3.3": 22308881.948889486,
+      "6.3": 599345.3681031901,
+      "7.3": 115531.86145797835,
+      "8.3": 753919.7499564706,
+      "9.3": 493458.5193461643,
+      "10.3": 1476655.9403067897,
+      "11.3": 1144498.1841286838,
+      "12.3": 2375768.320949504,
+      "13.3": 1387634.895221656,
+      "14.3": 384088.21181469574,
+      "15.3": 656643.2272436478,
+      "17.3": 3299728.740364397,
+      "18.3": 63465.88794524545,
+      "19.3": 669901.0875808272,
+      "50.3": 78739.28263208957,
+      "65.1": 608822.1836431586,
+      "51.1": 479451.86008250026,
+      "52.1": 40648.26136839093,
+      "53.1": 29263.85283368163,
+      "54.1": 24077.755048754447,
+      "55.1": 852337.5709852729,
+      "56.1": 80210.441441624,
+      "57.1": 168788.01729181115,
+      "58.1": 46535.58648274802,
+      "59.1": 46535.58648274802,
+      "60.1": 178879.80575260805,
+      "61.1": 12045446.884987315,
+      "62.1": 1482794.9702568152,
+      "22.1": 4420116.76787833,
+      "23.1": 15219279.700468563,
+      "24.1": 1329335.7044905084,
+      "25.1": 6354927.829818143,
+      "26.1": 1155296.660988296,
+      "27.1": 3066807.163460549,
+      "28.1": 297488.59822004935,
+      "29.1": 11862483.129502067,
+      "30.1": 1537939.3809615078,
+      "31.1": 21209971.856044803,
+      "33.1": 4939713.8807704775,
+      "34.1": 11172330.1814036,
+      "35.1": 2494627.2268224913,
+      "32.1": 5846951.9615458315
+    },
+    "ccs_tpc_per_train_usd": 82998550.24086548,
+    "removal_system_equipment_tpc_usd": 360038181.1202656,
+    "removal_system_tpc_usd": 437278493.75441474,
+    "initial_mea_fill_usd": 6856723.5264,
+    "compression_tpc_usd": {
+      "5.4": 66316378.09312988,
+      "5.5": 498056.0426946748,
+      "5.12": 1144279.4618682228
+    },
+    "plant_tpc_usd": 1127292863.9077606,
+    "toc_usd": 1408150738.8239036,
+    "tasc_usd": 1539108757.5345266,
+    "annualized_capital_usd": 108814989.15769103,
+    "adjusted_annualized_capital_usd": 106217306.50939652,
+    "fixed_om_usd_per_year": 36707838.73527894,
+    "variable_om_usd_per_year": 159525868.28786513,
+    "variable_om_full_load_usd_per_year": 187677492.10337076,
+    "variable_resources_full_load_usd_per_year": {
+      "natural_gas": 173062227.62052608,
+      "water": 4741770.727857246,
+      "water_treatment_chemicals": 2037022.7773121307,
+      "solvent": 6146540.242886013,
+      "SCR_catalyst": 169841.25000000003,
+      "ammonia": 383512.50000000006,
+      "triethylene_glycol": 977589.9851119822,
+      "SCR_catalyst_waste": 2830.6875000000005,
+      "triethylene_glycol_waste": 50317.131586646145,
+      "amine_purification_unit waste": 84803.74500000001,
+      "thermal_reclaimer_unit_waste": 7536.568500000001
+    }
+  }
+}
