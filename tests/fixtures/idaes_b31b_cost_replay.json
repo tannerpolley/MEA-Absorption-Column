@@ -1,10 +1,10 @@
 {
   "provenance": {
-    "basis": "B31B 90% capture fixed-input costing benchmark. Geometry, wash height, cross-HX area and NGCC scaling follow the pinned source. The process inputs below freeze the Paper 2 design basis and explicit sizing proxies; they are not claimed to come from a converged IDAES absorber–stripper simulation.",
+    "basis": "B31B 90% capture fixed-input costing benchmark. Geometry, wash height, cross-HX area and NGCC scaling follow the pinned source. The process inputs below freeze the Paper 2 design basis and explicit sizing proxies; they are not claimed to come from a converged IDAES absorber\u2013stripper simulation.",
     "process_inputs": {
-      "source_constraints": "37,116.4 mol/s and 0.04226 CO2, four trains, 20 m x 12 m absorber, 12 m x 4 m stripper, 6 m wash packing, 4,000 m² cross-HX, 313.15 K product, 0.662806512 steam fraction, 746 mol/s/tr of recycled MEA, -40 MW/tr condenser specification and upstream feed-rate scalers for DCC, NGCC and blower.",
-      "frozen_proxies": "Capture is 90% at 0.04401 kg/mol. Reboiler and condenser inlet use 3.6 GJ/t and 363.15 K, respectively. Lean/rich solvent volumetric rates are 0.155/0.170 m³/s/tr, and rich/lean pump work is 25/0 kW/tr. Fixed compressor inlet composition is 95 mol% CO2. Offgas uses inlet species mass minus captured CO2; stack gas uses ideal volume at the specified feed temperature and pressure.",
-      "initial_fill": "746 mol MEA/s/tr × 0.06108 kg/mol × 4 trains × 5 hours (combined_flowsheet.py:calculate_solvent_fill_init)."
+      "source_constraints": "37,116.4 mol/s and 0.04226 CO2, four trains, 20 m x 12 m absorber, 12 m x 4 m stripper, 6 m wash packing, 4,000 m\u00b2 cross-HX, 313.15 K product, 0.662806512 steam fraction, 746 mol/s/tr of recycled MEA, -40 MW/tr condenser specification and upstream feed-rate scalers for DCC, NGCC and blower.",
+      "frozen_proxies": "Capture is 90% at 0.04401 kg/mol. Reboiler and condenser inlet use 3.6 GJ/t and 363.15 K, respectively. Lean/rich solvent volumetric rates are 0.155/0.170 m\u00b3/s/tr, and rich/lean pump work is 25/0 kW/tr. Fixed compressor inlet composition is 95 mol% CO2. Offgas uses inlet species mass minus captured CO2; stack gas uses ideal volume at the specified feed temperature and pressure.",
+      "initial_fill": "746 mol MEA/s/tr \u00d7 0.06108 kg/mol \u00d7 4 trains \u00d7 5 hours (combined_flowsheet.py:calculate_solvent_fill_init)."
     },
     "sources": [
       "tannerpolley/mea-flowsheet@44744965bf1cf4d125ea3fb2131f20be08df88ce:flowsheets/MEA_NGCC_integrated_system_cost_module.py",
@@ -12,11 +12,15 @@
       "tannerpolley/idaes-pse@3595d09ebf0f3d518f184ef5aa27bfc51bfb1485:idaes/models_extra/power_generation/costing/power_plant_capcost.py",
       "tannerpolley/idaes-pse@3595d09ebf0f3d518f184ef5aa27bfc51bfb1485:idaes/core/base/costing_base.py",
       "tannerpolley/mea-flowsheet@44744965bf1cf4d125ea3fb2131f20be08df88ce:flowsheets/combined_flowsheet.py",
-      "tannerpolley/MEA-Absorption-Column#121, §§1–3 and 6"
+      "tannerpolley/MEA-Absorption-Column#121, \u00a7\u00a71\u20133 and 6"
     ],
-    "reference_execution": "Built get_ngcc_solvent_cost on a fixed-input Pyomo FlowsheetBlock. Initialized each get_PP_costing BEC and TPC variable to zero and calculated it from its registered equality using Pyomo calculate_variable_from_constraint. This seeds the standalone sibling costing blocks that are absent from the upstream aggregate initializer's registered-unit list. All six upstream IDAES costing solves terminated optimally with IPOPT 3.13.2 (tol=1e-11, bound_push=1e-12, bound_frac=1e-12). The IDAES annual cost report is the integrated NGCC-with-capture basis.",
-    "upstream_conventions": "The historical gross kW numeric value was assigned to a QGESS nameplate MW variable. The reported net-to-nameplate ratio is replayed literally for maintenance materials. IDAES puts initial fill inside integrated plant TPC, counts maintenance materials in variable O&M, and uses a Pint year of 8766 h for consumables. Its cooling tower expression adds the negative input compressor duty to the other cooling loads; the frozen raw-water input preserves that convention.",
-    "process_solve": "The pinned combined driver reached absorber enhancement coupling (IPOPT step 11b, scaled primal residual 4.42 at its iteration cap). A documented standalone lean-stream start reached stripper boilup recycle closure and returned a scaled primal residual of 1.37e-6 at local restoration termination. Starting that stripper step at 60 MW reached the iteration cap with a scaled primal residual of 6.80e-4. None of the flowsheet attempts supplies a converged sizing vector."
+    "reference_execution": "Built get_ngcc_solvent_cost on a fixed-input Pyomo FlowsheetBlock. Initialized each get_PP_costing BEC and TPC variable to zero and calculated it from its registered equality using Pyomo calculate_variable_from_constraint. This seeds the standalone sibling costing blocks that are absent from the upstream aggregate initializer's registered-unit list. All six upstream IDAES costing solves terminated optimally with IPOPT 3.13.2 (tol=1e-11, bound_push=1e-12, bound_frac=1e-12). Both integrated NGCC reporting blocks (ngcccap and ngccnocap), the capture/host capital subtotals, and cooling and auxiliary expressions were extracted from the same pinned fixed-input execution.",
+    "upstream_conventions": "The historical gross kW numeric value was assigned to a QGESS nameplate MW variable. The reported net-to-nameplate ratio is replayed literally for maintenance materials. IDAES puts initial fill inside integrated plant TPC, counts maintenance materials in variable O&M, and uses a Pint year of 8766 h for consumables. Its cooling tower expression adds the negative input compressor duty to the other cooling loads; the replay preserves that convention. For account 61.1, upstream substitutes the numeric plant flue-gas acfm multiplied by the train count for US gpm.",
+    "process_solve": "The pinned combined driver reached absorber enhancement coupling (IPOPT step 11b, scaled primal residual 4.42 at its iteration cap). A documented standalone lean-stream start reached stripper boilup recycle closure and returned a scaled primal residual of 1.37e-6 at local restoration termination. Starting that stripper step at 60 MW reached the iteration cap with a scaled primal residual of 6.80e-4. None of the flowsheet attempts supplies a converged sizing vector.",
+    "cepci": {
+      "2018": 603.1,
+      "2021": 708.0
+    }
   },
   "frozen_process_inputs": {
     "args_ngcc": {
@@ -279,12 +283,53 @@
     "initial_mea_fill_kg": 3280728.96,
     "compressor_hp": 29646.374030063344,
     "compressor_cooling_w": -32214147.662557673,
-    "host_tpc_usd": 615198933.0292531,
-    "net_to_nameplate_as_reported": 0.0008928420539883798,
-    "raw_water_gpm": 4744.978333210495,
     "mea_kg_t_co2": 1.5,
     "gas_mmbtu_h": 4466.615347979752,
-    "trains": 4
+    "trains": 4,
+    "compressor_power_w": 22107297.307098184,
+    "steam_fraction": 0.662806512,
+    "dcc_duty_w": -78593162.30824552,
+    "condenser_duty_w": -40000000.0,
+    "blower_power_w": 7759435.675980983,
+    "dcc_pump_power_w": 12776.585130518279,
+    "rich_pump_power_w": 25000.0,
+    "lean_pump_power_w": 0.0,
+    "host_equipment_tpc_usd": {
+      "b1": 28399190.105822623,
+      "b2": 36939490.63531461,
+      "b3": 158414390.42864117,
+      "b4": 22422739.05794506,
+      "b5": 4056743.89085177,
+      "b6": 2713697.6676788954,
+      "b7": 83767160.00687593,
+      "b8": 17381307.07835217,
+      "b9": 58004295.29341113,
+      "b10": 6990966.209175574,
+      "b11": 20709712.887389455,
+      "b12": 30738917.01500192,
+      "b13": 42305937.317741126,
+      "b14": 93588741.79680519,
+      "b15": 8036353.137117611,
+      "b16": 729290.50112882
+    },
+    "host_equipment_nocap_tpc_usd": {
+      "b1_nocap": 28878342.310965303,
+      "b2_nocap": 26433099.25054851,
+      "b3_nocap": 158414390.42864117,
+      "b4_nocap": 11607652.175202915,
+      "b5_nocap": 4056743.89085177,
+      "b6_nocap": 2713697.6676788954,
+      "b7_nocap": 90783865.8358668,
+      "b8_nocap": 20445258.89996866,
+      "b9_nocap": 75325330.24006332,
+      "b10_nocap": 14268580.175221829,
+      "b11_nocap": 14729079.302975466,
+      "b12_nocap": 23462628.884140164,
+      "b13_nocap": 42849414.854442686,
+      "b14_nocap": 42671312.589094654,
+      "b15_nocap": 9762970.800738564,
+      "b16_nocap": 729290.50112882
+    }
   },
   "expected": {
     "bec_usd": {
@@ -416,6 +461,64 @@
       "triethylene_glycol_waste": 50317.131586646145,
       "amine_purification_unit waste": 84803.74500000001,
       "thermal_reclaimer_unit_waste": 7536.568500000001
+    },
+    "maintenance_materials_full_load_usd_per_year": 13498.867090658201,
+    "owner_costs_usd": {
+      "six_month_labor": 7080990.728561863,
+      "chemical_inventory": 7227241.903757158,
+      "one_month_maintenance_materials": 1124.905590888183,
+      "one_month_nonfuel": 1216813.8013128347,
+      "one_month_waste": 12124.011048887176,
+      "fuel_inventory": 32449167.67884863,
+      "six_month_chemicals": 4857253.377655062,
+      "land": 300000.0,
+      "other": 227713158.50936761
+    },
+    "host_tpc_usd": 615198933.0292531,
+    "host_tpc_nocap_usd": 567131657.8075296,
+    "removal_5_1_tpc_usd": 444135217.28081477,
+    "flue_gas_cleanup_tpc_usd": 512093930.87850755,
+    "integrated_plant_tpc_usd": 1127292863.9077606,
+    "process": {
+      "capture_compression_cooling_w": 442158501.57042444,
+      "cooling_tower_duty_w": 642806911.7943332,
+      "circulation_gpm": 222316.6484402856,
+      "raw_water_gpm": 4744.978333210495,
+      "aux_load_ccs_kw": 31902.764487180575,
+      "aux_load_compression_kw": 22107.297307098183,
+      "aux_load_kw": 70338.73480874232,
+      "plant_gross_power_kw": 656402.4174288918,
+      "plant_net_power_mw": 586.0636826201495
+    },
+    "no_capture": {
+      "plant_tpc_usd": 567131657.8075296,
+      "toc_usd": 724571865.6211437,
+      "tasc_usd": 791957049.1239101,
+      "annualized_capital_usd": 55991363.37306044,
+      "adjusted_annualized_capital_usd": 53619494.94678157,
+      "fixed_om_usd_per_year": 19470621.405322123,
+      "variable_om_usd_per_year": 161494533.21283412,
+      "variable_om_full_load_usd_per_year": 189993568.48568723,
+      "variable_resources_full_load_usd_per_year": {
+        "natural_gas": 179263854.08100006,
+        "water": 2900038.2480000006,
+        "water_treatment_chemicals": 1249520.25,
+        "SCR_catalyst": 169841.25000000003,
+        "ammonia": 383512.50000000006,
+        "SCR_catalyst_waste": 2830.6875000000005
+      },
+      "maintenance_materials_full_load_usd_per_year": 6023971.469187162,
+      "owner_costs_usd": {
+        "six_month_labor": 4063994.124585765,
+        "chemical_inventory": 3107830.414037648,
+        "one_month_maintenance_materials": 501997.62243226334,
+        "one_month_nonfuel": 392145.244625,
+        "one_month_waste": 235.890625,
+        "fuel_inventory": 33611972.6401875,
+        "six_month_chemicals": 901436.9999999998,
+        "land": 300000.0,
+        "other": 114560594.87712096
+      }
     }
   }
 }

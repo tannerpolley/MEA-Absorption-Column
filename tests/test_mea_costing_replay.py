@@ -1,6 +1,7 @@
 import json
 import math
 from dataclasses import fields, replace
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 import casadi as ca
@@ -16,6 +17,7 @@ from mea_absorption_column.economics import (
     PretreatmentObservables,
     account_bec_tpc,
     capture_island_cost,
+    equipment_sizing,
     idaes_replay_totals,
     smooth_lmtd,
 )
@@ -25,10 +27,11 @@ _OBSERVABLES = CostObservables(
     dry_co2_mol_s=352.9, flue_gas_m3_s=230.0,
     rich_solvent_m3_s=0.174, lean_solvent_m3_s=0.158,
     rich_density_kg_m3=1100.0, lean_density_kg_m3=1040.0, lean_mea_kg_s=45.56,
-    absorber_bottom_pa=105_000.0, absorber_top_pa=100_000.0, reboiler_pa=183_700.0,
+    absorber_bottom_pa=110_000.0, absorber_top_pa=105_000.0, reboiler_pa=183_700.0,
     reboiler_duty_w=56e6, cross_hx_duty_w=32e6, condenser_duty_w=-19e6, trim_duty_w=-8e6,
     reboiler_k=390.0, rich_hot_k=380.0, rich_absorber_k=325.0, lean_cold_k=336.0,
     overhead_vapor_k=367.0, condenser_k=313.15, trim_inlet_k=335.0, lean_inlet_k=313.15,
+    rich_hx_pa=410_000.0,
 )
 
 
@@ -38,19 +41,24 @@ def reference():
     return json.loads(path.read_text())
 
 
-def relative_errors(actual, expected):
+def replay_errors(actual, expected, zero_scale=1.0):
     if not isinstance(expected, dict):
-        return [abs(float(actual) / expected - 1)]
+        # Compare a zero reference on the absolute scale of one reported unit.
+        return [abs(float(actual) - expected) / (abs(expected) if expected else zero_scale)]
     assert actual.keys() == expected.keys()
-    return [err for k, value in expected.items() for err in relative_errors(actual[k], value)]
+    return [err for k, value in expected.items() for err in replay_errors(actual[k], value, zero_scale)]
 
 
 def test_idaes_b31b_replay(reference):
     inputs = IdaesReplayInputs(**reference["inputs"])
     result = idaes_replay_totals(inputs)
     expected = reference["expected"]
-    errors = relative_errors({key: result[key] for key in expected}, expected)
-    print(f"Maximum IDAES replay relative error ({len(errors)} comparisons): {max(errors):.6g}")
+    errors = replay_errors({key: result[key] for key in expected}, expected)
+    print(f"Maximum IDAES replay error ({len(errors)} comparisons): {max(errors):.12g}")
+    for label, ledger, oracle in (("capture", result, expected), ("no capture", result["no_capture"], expected["no_capture"])):
+        water = "variable_resources_full_load_usd_per_year"
+        error, = replay_errors(ledger[water]["water"], oracle[water]["water"])
+        print(f"IDAES {label} raw-water cost relative error: {error:.12g}")
     assert max(errors) <= 1e-4  # Issue #121 Gate 1, same-input historical replay.
 
     # Reference arithmetic in issue #121 §2.2, at the exact catalog size.
@@ -62,6 +70,11 @@ def test_idaes_b31b_replay(reference):
     assert inputs.sizes["3.3"] == pytest.approx(area * (inputs.absorber_height_m + 6))
     assert inputs.sizes["2.3"] == pytest.approx(1.325 * inputs.sizes["3.3"])
     assert inputs.initial_mea_fill_kg == pytest.approx(746 * 0.06108 * 4 * 5 * 3600)
+    assert inputs.sizes["17.3"] == pytest.approx(inputs.mea_kg_t_co2 * inputs.capture_kg_h / 1000)
+    # Upstream substitutes the numeric acfm-times-train-count value for US gpm.
+    assert inputs.sizes["61.1"] == pytest.approx(inputs.trains * inputs.sizes["60.1"])
+    for account in [*(f"{i}.1" for i in range(22, 32)), "33.1"]:
+        assert inputs.sizes[account] == pytest.approx(result["process"]["aux_load_ccs_kw"], rel=1e-4)
 
 
 @pytest.mark.parametrize("wash, compression", [(True, False), (False, True), (False, False)])
@@ -84,19 +97,31 @@ def test_lmtd_exact_limit_and_symmetry(symbol):
     grad = ca.gradient(lmtd, ends)
     evaluate = ca.Function("lmtd_check", [ends], [lmtd, grad, ca.jacobian(grad, ends)])
     ratios = [*np.geomspace(0.01, 100, 301), 5.6, 1.0]
-    for x in (1e-8, 1e-5, 1e-3, 1e-2):
+    for x in (1e-8, 1e-5, 0.000499, 0.000501, 0.000999, 0.001, 0.001001, 0.01):
         ratios.extend([(1 + x) / (1 - x), (1 - x) / (1 + x)])
     errors = []
     for ratio in ratios:
-        # With b=1 the ratio passed to math.log has already been formed.
-        expected = 1.0 if ratio == 1 else (ratio - 1) / math.log(ratio)
-        value, gradient, hessian = evaluate([ratio, 1.0])
-        errors.extend(relative_errors(value, expected))
-        assert float(value) == float(evaluate([1.0, ratio])[0])
+        low, high = 1.0, float(max(ratio, 1 / ratio))
+        for left, right in ((low, high), (high, low)):
+            with localcontext() as ctx:
+                ctx.prec = 80
+                aa, bb = Decimal(left), Decimal(right)
+                expected = aa if aa == bb else (aa - bb) / (1 + (aa - bb) / bb).ln()
+            value, gradient, hessian = evaluate([left, right])
+            errors.append(abs(float(value) / float(expected) - 1))
+            assert float(value) == float(evaluate([right, left])[0])
+            assert np.isfinite(np.asarray(gradient)).all()
+            assert np.isfinite(np.asarray(hessian)).all()
+    value, gradient, hessian = evaluate([20.0, 20.0])
+    assert float(value) == 20.0
+    np.testing.assert_array_equal(np.asarray(gradient).ravel(), [0.5, 0.5])
+    np.testing.assert_allclose(hessian, np.array([[-1, 1], [1, -1]]) / 120, rtol=1e-14)
+    for left, right in ((-10, 4), (4, -10), (0, 0.5), (0.5, 0), (0.999999, 1.000001)):
+        value, gradient, hessian = evaluate([left, right])
+        assert float(value) > 0
+        assert np.isfinite(np.asarray(gradient)).all()
         assert np.isfinite(np.asarray(hessian)).all()
-        if ratio == 1:
-            np.testing.assert_array_equal(np.asarray(gradient).ravel(), [0.5, 0.5])
-    print(f"Maximum LMTD relative error ({symbol.__name__}): {max(errors):.6g}")
+    print(f"Maximum LMTD relative error ({symbol.__name__}): {max(errors):.12g}")
     assert max(errors) < 1e-10
 
 
@@ -118,25 +143,81 @@ def test_cost_gradient_matches_centered_fd(include_osbl):
     objective = capture_island_cost(symbolic, *geometry, boundary=boundary)["c_cap_usd_per_t"]
     function = ca.Function("cost", [x], [objective])
     ad = np.asarray(ca.Function("gradient", [x], [ca.gradient(objective, x)])(point)).ravel()
-    fd = []
-    for i, value in enumerate(point):
-        step = np.zeros_like(point)
-        step[i] = abs(value) * 1e-6
-        fd.append(float(function(point + step) - function(point - step)) / (2 * step[i]))
-    errors = np.abs(ad / fd - 1)
-    print(f"Maximum cost derivative relative error (OSBL included={include_osbl}): {errors.max():.6g}")
+    input_scale = np.abs(point)
+    cost_scale = 50  # Issue #121 Revision 1 §4 economic objective scale.
+    ad *= input_scale / cost_scale
+    step = 1e-6
+    fd, tolerances = [], []
+    for i, scale in enumerate(input_scale):
+        delta = np.zeros_like(point)
+        delta[i] = scale * step
+        coarse = float(function(point + delta) - function(point - delta)) / (2 * step * cost_scale)
+        plus = float(function(point + delta / 2)) / cost_scale
+        minus = float(function(point - delta / 2)) / cost_scale
+        fine = (plus - minus) / step
+        roundoff = 8 * (np.finfo(float).eps / 2) * max(1, abs(plus), abs(minus)) / step
+        fd.append(fine)
+        tolerances.append(1e-5 * max(abs(ad[i]), abs(fine)) + abs(fine - coarse) / 3 + roundoff)
+    errors = np.abs(ad - fd)
+    fraction = errors / tolerances
+    print(f"Maximum normalized AD/FD absolute error (OSBL={include_osbl}): {errors.max():.12g}, "
+          f"maximum fraction of tolerance: {fraction.max():.12g}")
     if include_osbl:
         names.extend(field.name for field in fields(PretreatmentObservables))
-    assert np.max(errors) <= 1e-5, dict(zip([*names, "H_a", "D_a", "H_s", "D_s"], errors, strict=True))
+    assert np.max(fraction) <= 1, dict(zip([*names, "H_a", "D_a", "H_s", "D_s"], fraction, strict=True))
+
+
+def test_blower_account_at_commercial_lower_bound():
+    bottom = ca.MX.sym("absorber_bottom_pa")
+    observables = replace(_OBSERVABLES, absorber_bottom_pa=bottom, absorber_top_pa=105_000)
+    sizes, _, _ = equipment_sizing(observables, *_GEOMETRY)
+    bec, tpc = account_bec_tpc("1.3", sizes["1.3"])
+    evaluate = ca.Function("blower_cost", [bottom], [bec, tpc, ca.jacobian(bec, bottom), ca.jacobian(tpc, bottom)])
+    bec_value, tpc_value, bec_derivative, tpc_derivative = map(float, evaluate(105_000))
+    print(f"Blower endpoint BEC {bec_value:.12g} USD, BEC derivative {bec_derivative:.12g} USD/Pa, "
+          f"TPC {tpc_value:.12g} USD, TPC derivative {tpc_derivative:.12g} USD/Pa")
+    for value in (bec_value, tpc_value, bec_derivative, tpc_derivative):
+        assert math.isfinite(value) and value > 0
+    expected_hp = 230 * 5_000 / (0.75 * 0.95 * 745.70)
+    assert bec_value == pytest.approx(4856058 * (603.1 / 708) * (expected_hp / 2984.023)**0.6)
+    assert bec_derivative == pytest.approx(0.6 * bec_value / 5_000)
 
 
 def test_cost_components_and_scaling():
     basis = EconomicBasis()
+    assert basis.raw_water_usd_m3 == 0.00190 / 0.003785411784
+    assert basis.operators_per_shift == 6.3
     for cf in (0.50, 0.85, 1.0):
         result = capture_island_cost(_OBSERVABLES, *_GEOMETRY, basis=replace(basis, capacity_factor=cf))
         assert abs(float(sum(result["cost_per_t"].values()) - result["c_cap_usd_per_t"])) < 1e-12
         assert float(result["cost_per_t"]["mea"]) == pytest.approx(basis.mea_usd_kg * basis.mea_kg_t_co2)
-    assert result["initial_mea_fill_usd"] == pytest.approx(5 * 3600 * 4 * 45.56 * 2.09)
+        annual = result["annual_cost_usd"]
+        tpc = result["tpc_total_usd"]
+        materials = 0.6 * 0.019 * tpc
+        labor = 1.25 * (6.3 * 38.5 * 1.30 * 8760 + 0.4 * 0.019 * tpc)
+        utilities = sum(annual[k] for k in ("steam", "electricity", "cooling_water", "mea")) / cf
+        chemical_inventory = annual["mea"] / cf + result["raw_water_m3_s"] * (
+            60 / 0.003785411784 / 4773 * 10.2 * 550 / 24 * 8760)
+        assert annual["fixed_om"] == pytest.approx(labor + 0.02 * tpc)
+        assert annual["maintenance_materials"] == pytest.approx(cf * materials)
+        assert result["toc_usd"] == pytest.approx(
+            1.207 * tpc + labor / 2 + materials / 12 + utilities / 12 + chemical_inventory / 6)
+        assert annual["capital"] == pytest.approx(0.0707 * 1.093 * result["toc_usd"])
+    fill = 5 * 3600 * 4 * 45.56 * 2.09
+    assert result["initial_mea_fill_usd"] == pytest.approx(fill)
+    assert result["tpc_total_usd"] == pytest.approx(result["removal_system_tpc_usd"] + fill)
+    assert ACCOUNTS["61.1"].reference_size == 42332
+    base = result
+    for rate in (0.5, 1.5, 3.0):
+        loss = replace(basis, mea_kg_t_co2=rate)
+        result = capture_island_cost(_OBSERVABLES, *_GEOMETRY, basis=loss)
+        assert result["sizes"]["61.1"] == pytest.approx(4 * 0.158 * 60 / 0.003785411784)
+        plant_capture_t_h = 4 * 352.9 * 0.04401 * 3.6
+        assert result["sizes"]["17.3"] == pytest.approx(rate * plant_capture_t_h)
+        assert result["annual_cost_usd"]["mea"] == pytest.approx(2.09 * rate * plant_capture_t_h * 7446)
+        reclaimer_delta = result["tpc_usd"]["17.3"] - base["tpc_usd"]["17.3"]
+        assert result["removal_system_equipment_tpc_usd"] == pytest.approx(
+            base["removal_system_equipment_tpc_usd"] + 4 * reclaimer_delta)
     for key, account in ACCOUNTS.items():
         low = account_bec_tpc(key, 0.8 * account.reference_size)
         high = account_bec_tpc(key, 1.2 * account.reference_size)
@@ -146,6 +227,11 @@ def test_cost_components_and_scaling():
 
 def test_physical_wash_compression_and_cooling_boundaries():
     base = capture_island_cost(_OBSERVABLES, *_GEOMETRY)
+    assert base["auxiliary_power_w"]["rich_pump"] == pytest.approx(
+        4 * 0.174 * (410_000 - 110_000) / (0.75 * 0.95))
+    _, fallback_power, _ = equipment_sizing(replace(_OBSERVABLES, rich_hx_pa=None), *_GEOMETRY)
+    assert fallback_power["rich_pump"] == pytest.approx(
+        4 * 0.174 * (183_700 - 110_000 + 1100 * 9.80665 * 12 + 105_000) / (0.75 * 0.95))
     pretreatment = PretreatmentObservables(252.0, 40e6, 2e4)
     options = CaptureIslandBoundary(include_wash_and_pretreatment=True, include_compression_drying=True)
     extra = capture_island_cost(replace(_OBSERVABLES, pretreatment=pretreatment), *_GEOMETRY, boundary=options)
@@ -159,6 +245,20 @@ def test_physical_wash_compression_and_cooling_boundaries():
     assert extra["cooling_water_load_w"] - base["cooling_water_load_w"] == pytest.approx(
         4 * 40e6 + compression_cooling
     )
+    assert extra["tpc_total_usd"] == pytest.approx(
+        extra["removal_5_1_tpc_usd"] + sum(extra["compression_tpc_usd"].values()))
+    for result, q_cw in ((base, 4 * (19e6 + 8e6)), (extra, 4 * (19e6 + 8e6 + 40e6) + compression_cooling)):
+        circulation = q_cw / (996.38 * 4181.47 * 11)
+        withdrawal = circulation * (0.016 + 0.00001 + 0.016 / 3)
+        gpm = 60 / 0.003785411784
+        power = result["auxiliary_power_w"]
+        assert result["raw_water_m3_s"] == pytest.approx(withdrawal)
+        assert power["cooling_water"] == pytest.approx(circulation * gpm * 6_950_000 / 223629.5473)
+        assert result["annual_cost_usd"]["cooling_water"] == pytest.approx(
+            7446 * withdrawal * (3600 * 0.00190 / 0.003785411784 + gpm * 10.2 * 550 / (4773 * 24)))
+        equipment_power = sum(watts for name, watts in power.items() if name not in {"cooling_water", "compression"})
+        assert result["sizes"]["22.1"] == pytest.approx(equipment_power / 1000)
+        assert result["annual_cost_usd"]["electricity"] == pytest.approx(7446 * 60 * sum(power.values()) / 1e6)
     tariff = EconomicBasis(cooling_water_usd_m3=0.03)
     flat = capture_island_cost(_OBSERVABLES, *_GEOMETRY, basis=tariff)
     assert "cooling_water" not in flat["auxiliary_power_w"]

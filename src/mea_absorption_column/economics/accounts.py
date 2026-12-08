@@ -19,6 +19,8 @@ MAINTENANCE_LABOR_SHARE = 0.4
 ADMIN_LABOR_FRACTION = 0.25
 TAX_INSURANCE_FRACTION = 0.02
 HOURS_PER_YEAR = 8760.0
+M3_PER_US_GAL = 0.003785411784
+RAW_WATER_USD_PER_US_GAL = 0.00190
 
 
 @dataclass(frozen=True)
@@ -51,11 +53,11 @@ class EconomicBasis:
     electricity_usd_mwh: float = 60.0
     mea_kg_t_co2: float = 1.5
     mea_usd_kg: float = 2.09
-    raw_water_usd_m3: float = 0.502
+    raw_water_usd_m3: float = RAW_WATER_USD_PER_US_GAL / M3_PER_US_GAL
     cooling_water_usd_m3: float | None = None
     labor_usd_h: float = 38.5
     labor_burden: float = 0.30
-    operators_per_shift: float = 1.3  # IDAES NGCC-with-capture (6.3) less no-capture (5)
+    operators_per_shift: float = 6.3  # B31B NGCC-with-capture staffing proxy
 
 
 @dataclass(frozen=True)
