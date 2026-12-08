@@ -71,21 +71,22 @@ def bubble_pressure(liquid, vapor, temperature, feed, pressure):
 class ClosedLoop:
     """Pilot recycle or commercial recycle with one smooth flash branch per NLP.
 
-    Commercial hydraulics retain the native Reynolds switch. The high-Re
-    inequality is optional and the solved regime is audited for each bed.
+    Commercial hydraulics retain the native Reynolds switch and audit the
+    accepted regime independently in each bed.
     """
 
     def __init__(self, dataset, inputs, pressure, *, absorber_nodes=17, stripper_nodes=17,
                  approach=10., capture=.9, fixed_mea=None, water_ratio=None, absorber_film="enhancement_reference",
                  stripper_film="enhancement_reference", loading=.25, wall_limit_s=300., warm=None,
                  hx_mode="hot_approach", stripper_isobaric=None, commercial=None, flash_branch="two_phase",
-                 flood_max=.80, enforce_re_l_min=False):
+                 flood_max=.80, enforce_re_l_min=False, enforce_stripper_re_l_min=False):
         dataset = Path(dataset)
         self.commercial = inputs.get("commercial", False) if commercial is None else commercial
         if flash_branch not in ("liquid", "two_phase"):
             raise ValueError("Flash branch must be liquid or two_phase")
         self.flash_branch, self.flood_max = flash_branch, flood_max
         self.enforce_re_l_min = enforce_re_l_min
+        self.enforce_stripper_re_l_min = enforce_stripper_re_l_min
         self.temperature_min = COMMERCIAL_TEMPERATURE_MIN if self.commercial else TEMPERATURE_MIN
         isobaric = not self.commercial if stripper_isobaric is None else stripper_isobaric
         caloric = dataset / "ideal-gas-thermochemistry.json"
@@ -221,13 +222,18 @@ class ClosedLoop:
     def add_hydraulic_limits(self, system, observables):
         for prefix in ("absorber", "stripper"):
             if self.flood_max is not None:
-                system.add(observables[f"{prefix}_flooding_fraction"], 1., lbg=-np.inf, ubg=self.flood_max)
-            system.add(observables[f"{prefix}_velocity_l_m_s"], 1e-3, lbg=MIN_WETTING_M_S, ubg=np.inf)
-            if self.enforce_re_l_min:
-                system.add(observables[f"{prefix}_reynolds_l"], 5., lbg=MIN_REYNOLDS_L, ubg=np.inf)
+                key = f"{prefix}_flooding_fraction"
+                system.add(observables[key], 1., lbg=-np.inf, ubg=self.flood_max, name=key)
+            key = f"{prefix}_velocity_l_m_s"
+            system.add(observables[key], 1e-3, lbg=MIN_WETTING_M_S, ubg=np.inf, name=key)
+            if self.enforce_re_l_min or self.enforce_stripper_re_l_min:
+                # Keep the Reynolds rows on both beds while admitting the absorber's low-Re branch.
+                minimum = MIN_REYNOLDS_L if self.enforce_re_l_min or prefix == "stripper" else 0.
+                key = f"{prefix}_reynolds_l"
+                system.add(observables[key], 5., lbg=minimum, ubg=np.inf, name=key)
 
     def build(self, system, loading, *, pressure=None, approach=None, absorber_geometry=None,
-              stripper_geometry=None, trim_inlet_temperature=False):
+              stripper_geometry=None, trim_inlet_temperature=False, reboiler_temperature_max=TEMPERATURE_MAX):
         """Assemble the recycle and return symbolic, per-train observables in SI units.
 
         Each optional geometry is (height_m, diameter_m). Pressure and approach
@@ -269,7 +275,7 @@ class ClosedLoop:
         stripper_obs = {}
         lean, tr, qr, qc, prod, p_top = self.stripper.add(
             system, rich_pair, t_rich, loading, m, pressure=pressure, height_m=hs, area_m2=area_s,
-            observables=stripper_obs, flash=flash)
+            observables=stripper_obs, flash=flash, reboiler_temperature_max=reboiler_temperature_max)
         lean_full = liquid_flow(lean, m)
         p_rich = letdown.get("rich_hx_pa", pressure)
         hc, hh, lh, lc = exchanger_enthalpies(self.liquid, pressure, rich, lean_full,
@@ -277,7 +283,7 @@ class ClosedLoop:
         system.add(lh - lc - hh + hc, self.energy_scale)
         hot, cold = tr - t_rich, t_lean - bottom[4]
         if self.hx_mode == "hot_approach":
-            system.add(hot - approach, 100.)
+            system.add(hot - approach, 100., name="hx_hot_specification")
         elif self.hx_mode == "cold_approach":
             system.add(cold - approach, 100.)
         else:
@@ -309,9 +315,12 @@ class ClosedLoop:
                           overhead_vapor_temperature_k=overhead,
                           rich_pump_electric_work_w=absorber_obs["volume_l_m3_s"][0] * (p_rich - bottom[6]) / (.75 * .95))
             self.add_hydraulic_limits(system, result)
-            for difference, minimum in ((cold, 2.), (424.15 - tr, 5.),
-                                        (trim_inlet - 300.15, 2.), (overhead - 300.15, 2.)):
-                system.add(difference, 10., lbg=minimum, ubg=np.inf)
+            for name, difference, minimum in (
+                ("hx_cold_approach_k", cold, 2.), ("steam_approach_k", 424.15 - tr, 5.),
+                ("trim_hot_approach_k", trim_inlet - 300.15, 2.),
+                ("condenser_hot_approach_k", overhead - 300.15, 2.),
+            ):
+                system.add(difference, 10., lbg=minimum, ubg=np.inf, name=name)
         elif trim_inlet_temperature:
             h_trim_in = phase_at(self.liquid, self.tl, top[6], absorber_inlet[:3])[-1] - trim
             result["trim_inlet_temperature_k"] = self.trim_inlet_temperature(
@@ -335,6 +344,7 @@ class ClosedLoop:
             rich_flow_mol_s=rich, lean_flow_mol_s=absorber_inlet[:3], product_flow_mol_s=prod,
             flue_gas_flow_mol_s=ca.DM(self.gas), makeup_flow_mol_s=makeup,
             rich_volume_m3_s=absorber_obs["volume_l_m3_s"][0],
+            absorber_offgas_kg_s=ca.dot(ca.vertcat(top[2:4], ca.DM(self.gas[2:])), ca.DM(self.vapor.molar_masses)),
             lean_volume_m3_s=lean_volume,
             flue_gas_volume_m3_s=blower.get("flue_gas_suction_volume_m3_s", absorber_obs["volume_v_m3_s"][0]),
             rich_density_kg_m3=absorber_obs["density_l_kg_m3"][0],
@@ -412,8 +422,8 @@ class ClosedLoop:
         shaft = (float(blower_balance(self.vapor, ca.DM(self.gas), bottom[6],
                                     blocks["blower_outlet_temperature"][0])[1]) if self.commercial else 0.)
         energy = gas_h + makeup_h + qr + qc + trim + cooling + pump + shaft - clean_h - product_h
-        material = float(np.max(abs((self.gas + np.r_[0., makeup, 0., 0.]
-                                    - clean - np.r_[product, 0., 0.]) / self.gas)))
+        component_defects = (self.gas + np.r_[0., makeup, 0., 0.] - clean - np.r_[product, 0., 0.]) / self.gas
+        material = float(np.max(abs(component_defects)))
         charge = max(self.absorber.charge_defect(a, m), battery["battery_charge_defect"])
         pinch = t_lean - bottom[4]
         margin = min(battery["battery_temperature_margin_k"], TEMPERATURE_CEILING - max(np.max(a[4:6]), t_lean))
@@ -428,8 +438,11 @@ class ClosedLoop:
                     plant_accepted=bool(battery["battery_accepted"] and _co2_direction_accepted(a, "absorber")
                                         and margin >= 0 and abs(energy) <= min(1., 1e-4 * qr)
                                         and material <= TOLERANCE and charge <= TOLERANCE
-                                        and pinch >= (2. if self.commercial else 1.)))
+                                        and pinch >= (2. - 10. * TOLERANCE if self.commercial else 1.)))
         if self.commercial:
+            result["plant_component_relative_residuals"] = dict(
+                mea=0., **dict(zip(("co2", "water", "nitrogen", "oxygen"), component_defects, strict=True)),
+            )
             commercial = self.commercial_certificate(blocks, rich, rich_pressure, pressure, bubble_margin,
                                                       absorber_geometry, stripper_geometry)
             result.update(commercial)
@@ -498,7 +511,8 @@ class ClosedLoop:
             branch[name] = "low" if max(re) < 5. else "high" if min(re) >= 5. else "crosses_5"
             hydraulic_ok &= (self.flood_max is None or max(audit["flooding_fraction"]) <= self.flood_max + TOLERANCE)
             hydraulic_ok &= min(audit["velocity_l_m_s"]) >= MIN_WETTING_M_S - 1e-3 * TOLERANCE
-            hydraulic_ok &= not self.enforce_re_l_min or min(re) >= MIN_REYNOLDS_L - 5. * TOLERANCE
+            if self.enforce_re_l_min or (name == "stripper" and self.enforce_stripper_re_l_min):
+                hydraulic_ok &= min(re) >= MIN_REYNOLDS_L - 5. * TOLERANCE
         temperature_values = np.r_[a[4:6].ravel(), s[4:6].ravel(), t_hot, t_flash,
                                    *(scalar(name) for name in ("lean_cold", "trim_inlet_temperature",
                                        "overhead_mixed_temperature", "reboiler_temperature", "mixer_temperature",
@@ -511,6 +525,7 @@ class ClosedLoop:
             flash_bubble_pressure_pa=flash_bubble_pa, rich_hx_path_min_pressure_margin_pa=hx_path_margin,
             re_l_branch=branch, hydraulic_audit=audits, flood_max=self.flood_max,
             re_l_min_enforced=self.enforce_re_l_min, flash_vapor_fraction=float(sum(flashed_vapor) / sum(rich)),
+            stripper_re_l_min_enforced=self.enforce_re_l_min or self.enforce_stripper_re_l_min,
             commercial_temperature_range_k=(float(min(temperature_values)), float(max(temperature_values))),
             commercial_accepted=bool(
                 phase_ok and max(material.values()) <= TOLERANCE

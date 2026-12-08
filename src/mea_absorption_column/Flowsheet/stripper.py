@@ -28,10 +28,13 @@ CO2_KG_MOL = .044009
 class Equations:
     """Scaled variables and residuals shared by standalone and plant assemblies."""
 
-    def __init__(self):
+    def __init__(self, *, common_commercial_scales=False):
         self.blocks = []
         self.rows = []
         self.row_bounds = []
+        self.row_scales = []
+        self.row_names = []
+        self.common_commercial_scales = common_commercial_scales
 
     def variable(self, name, initial, scale, lower=-np.inf, upper=np.inf):
         initial = np.atleast_1d(initial).astype(float)
@@ -41,7 +44,7 @@ class Equations:
         self.blocks.append((name, ca.vec(symbol), initial, scale, lower, upper))
         return ca.DM(scale) * symbol
 
-    def add(self, residual, scale, *, lbg=0., ubg=0.):
+    def add(self, residual, scale, *, lbg=0., ubg=0., name=None):
         """Add rows with physical bounds, returning their slice in the scaled NLP."""
         residual = ca.MX(residual)
         scale = np.broadcast_to(np.asarray(ca.DM(scale)), residual.shape)
@@ -56,6 +59,8 @@ class Equations:
         start = sum(row.numel() for row in self.rows)
         self.rows.append(ca.vec(residual / ca.DM(scale)))
         self.row_bounds.append((lower, upper))
+        self.row_scales.append(scale.ravel(order="F"))
+        self.row_names.append(name)
         return slice(start, start + residual.numel())
 
     def solve(self, wall_limit_s, objective=0., warm=None, *, observables=None, expected_dof=None,
@@ -100,13 +105,14 @@ class Equations:
                     warm_options = {"ipopt.warm_start_init_point": "yes", "ipopt.warm_start_bound_push": 1e-9,
                                     "ipopt.warm_start_bound_frac": 1e-9, "ipopt.warm_start_mult_bound_push": 1e-9,
                                     "ipopt.mu_init": 1e-6}
-        solver = ca.nlpsol("mea_flowsheet", "ipopt", {"x": x, "f": objective, "g": g}, {
+        options = {
             "jac_g": jac, "print_time": False, "error_on_fail": False, "enable_fd": False,
             "ipopt.print_level": 0, "ipopt.sb": "yes", "ipopt.max_wall_time": float(wall_limit_s),
             "ipopt.tol": TOLERANCE, "ipopt.constr_viol_tol": TOLERANCE,
             "ipopt.nlp_scaling_method": "none", "ipopt.bound_relax_factor": 0.,
             "ipopt.hessian_approximation": "limited-memory", **warm_options,
-        })
+        }
+        solver = ca.nlpsol("mea_flowsheet", "ipopt", {"x": x, "f": objective, "g": g}, options)
         start = perf_counter()
         candidate = solver(x0=guess, lbx=low, ubx=high, lbg=lbg, ubg=ubg, **warm_arguments)
         wall_time = perf_counter() - start
@@ -137,7 +143,11 @@ class Equations:
                     numerical_accepted=bool(status == "Solve_Succeeded" and norm is not None
                                             and norm <= TOLERANCE and violation <= TOLERANCE),
                     initial_reduced_gradient=initial_reduced_gradient, residual_failure=residual_failure, blocks=blocks)
+        if audit_kkt:
+            result["ipopt_options"] = {name.removeprefix("ipopt."): value for name, value in options.items()
+                                       if name.startswith("ipopt.")}
         if audit_kkt and norm is not None:
+            result["scaled_rows"] = value
             try:
                 _, derivative = jac(vector, ca.DM())
                 gradient = ca.Function("objective_gradient", [x], [ca.gradient(objective, x)])(vector)
@@ -267,9 +277,17 @@ class PackedColumn:
             vapor_scales = (400., 500.) if self.vapor_size == 4 else (1e3, 1e3)
             flows = np.r_[FLASH_FLOW_SCALES, vapor_scales]
             pressure = COMMERCIAL_PRESSURE_SCALE
-        fluxes = np.maximum(np.max(abs(initial[8:10]), axis=1), .001)
-        heat = max(1e3, np.max(abs(initial[10])))
-        diagnostic = self.diagnostics(initial[:, 0], nominal)
+        if self.commercial and system.common_commercial_scales:
+            # Round the B31B admission flux, heat and film-thickness scales once
+            # so thermodynamic bundle and continuation do not rescale the NLP.
+            fluxes, heat, thickness = (
+                (np.array([.004, .2]), 5e4, 1.25e-4) if self.vapor_size == 4
+                else (np.array([.003, .03]), 7e3, 1.1e-4)
+            )
+        else:
+            fluxes = np.maximum(np.max(abs(initial[8:10]), axis=1), .001)
+            heat = max(1e3, np.max(abs(initial[10])))
+            thickness = float(self.diagnostics(initial[:, 0], nominal)[2])
         temperature_scale = span if self.commercial else 300.
         state_scale = np.r_[flows, temperature_scale, temperature_scale, pressure, self.void, fluxes, heat, 1.]
         low = np.r_[flows * 1e-6, self.temperature_min, self.temperature_min, 1., 1e-9, [-np.inf] * 4]
@@ -287,7 +305,7 @@ class PackedColumn:
                                          length_factor=length_factor)
         system.add(defects, 1.)
         system.add(ca.horzcat(*(node[2] for node in evaluated)),
-                   np.r_[self.void, fluxes[0] * float(diagnostic[2]), fluxes, heat])
+                   np.r_[self.void, fluxes[0] * thickness, fluxes, heat])
         rows = boundary(nodes[:, 0], nodes[:, -1], inlet)
         if self.top_pressure is not None:
             rows = ca.vertcat(rows[:-1], nodes[6, -1] - self.top_pressure)
@@ -375,7 +393,8 @@ class Stripper:
         self.energy_scale = COMMERCIAL_ENERGY_SCALE if commercial else max(abs(duty), abs(cooling), 1e4)
 
     def add(self, system, rich, rich_temperature, loading, mea, *, duty=None, temperature=None,
-            open_loop=False, pressure=None, height_m=None, area_m2=None, observables=None, flash=None):
+            open_loop=False, pressure=None, height_m=None, area_m2=None, observables=None, flash=None,
+            reboiler_temperature_max=TEMPERATURE_MAX):
         seed = self.seed
         pressure = self.pressure if pressure is None else pressure
         def flow(name):
@@ -394,7 +413,7 @@ class Stripper:
         else:
             lean, boil = flow("lean"), flow("boil")
             tr = system.variable("reboiler_temperature", seed["reboiler_temperature"], temperature_scale,
-                                 self.temperature_min, TEMPERATURE_MAX)
+                                 self.temperature_min, reboiler_temperature_max)
             qr = system.variable("reboiler_duty", seed["reboiler_duty"], self.energy_scale, lower=1e-6)
         inlet = ca.vertcat(liquid_flow(top, mea), boil, mixer_t, tr, pressure)
         nodes = self.column.add(system, "stripper", inlet, seed["stripper"], height_m=height_m, area_m2=area_m2)
