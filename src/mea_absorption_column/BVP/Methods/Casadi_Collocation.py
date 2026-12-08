@@ -6,10 +6,11 @@ import numpy as np
 
 
 def trapezoidal_defects(evaluated, physical, grid, scale, temperature_scale,
-                        coolers, source_multiplier=None):
+                        coolers, source_multiplier=None, *, length_factor=1.):
+    """Scale physical cell widths by H/H_ref while keeping row scales fixed."""
     widths = np.diff(grid)
     defects = ca.horzcat(*[
-        right[0] - left[0] - .5 * width
+        right[0] - left[0] - .5 * width * length_factor
         * ((right[1] + left[1]) if source_multiplier is None
            else source_multiplier * (right[1] + left[1]))
         for left, right, width in zip(evaluated[:-1], evaluated[1:], widths, strict=True)
