@@ -34,10 +34,22 @@ def flooding_fraction_expression(mass_flow_l, mass_flow_v, rho_mass_l, rho_mass_
     return (mass_flow_v / rho_mass_v) / (area_m2 * flooding_velocity)
 
 
+def _high_re_pressure_drop(h_l, rho_l, rho_v, mu_l, mu_v, area, ul, uv, packing):
+    """Evaluate the pinned pressure drop on its high-Re branch for every positive Re."""
+    a_p = packing[0]
+    re_reference = 10.
+    viscosity_reference = ul * rho_l / (a_p * re_reference)
+    gradient = pressure_drop_expression(h_l, rho_l, rho_v, viscosity_reference, mu_v, area, ul, uv, packing)
+    # At fixed ul, high-Re h_Ls scales as mu_l^(1/3) Re^(1/6) = const * Re^(-1/6).
+    # The gradient contains h_Ls^(-0.3), so its only remaining Re dependence is Re^0.05.
+    return gradient * (viscosity_reference / mu_l) ** .05
+
+
 def build_column_balance_functions(
     liquid, vapor, *, liquid_feed_mol_s, vapor_feed_mol_s,
     liquid_temperature_k, vapor_temperature_k, bottom_pressure_pa, area_m2, packing, liquid_density_source="solved_state", prescribed_closures=None, inlet=None,
     liquid_viscosity_multiplier=1., transport=None, wall=None, isobaric=False, area_from_inlet=False,
+    smooth_high_re_pressure_drop=False,
 ):
     """Build native balance(state, transfer) and boundary(bottom, top).
 
@@ -137,7 +149,8 @@ def build_column_balance_functions(
         sigma = surface_tension(state[4], apparent_x[lp], mass_fraction[lf[roles["amines"][0]]], mass_fraction[lf[roles["water"]]])
         _, area_per_length = interfacial_area_expression(mass_density_l, sigma, ul, area_m2, packing)
         raw_holdup, _ = holdup_expression(ul, mul, mass_density_l, packing)
-        gradient = 0. if isobaric else pressure_drop_expression(
+        gradient_law = _high_re_pressure_drop if smooth_high_re_pressure_drop else pressure_drop_expression
+        gradient = 0. if isobaric else gradient_law(
             state[7], mass_density_l, mass_density_v, mul, muv, area_m2, ul, uv, packing)
     if isobaric:
         gradient = 0.

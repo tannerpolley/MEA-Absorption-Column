@@ -14,12 +14,16 @@ from .stripper import Equations, TOLERANCE
 from .units import COMMERCIAL_PRESSURE_SCALE, COMMERCIAL_TEMPERATURE_MIN, TEMPERATURE_MAX
 
 DESIGN_NAMES = ("alpha_lean", "p_reb_pa", "dt_hx_k", "h_a_m", "d_a_m", "h_s_m", "d_s_m")
+B31B_REV1_INITIAL_DESIGN = (.22, 150e3, 10., 20., 12.25, 12., 4.)
 B31B_PREFLIGHT_DESIGN = (.22, 150e3, 10., 20., 14., 12., 6.5)
 DESIGN_SCALES = (1., 2e5, 10., 20., 10., 20., 10.)
+HARDWARE_NAMES = (*DESIGN_NAMES[3:], "hx_area_m2")
+HX_AREA_SCALE = 4000.
 DESIGN_BOUNDS = ((.14, .36), (110e3, 220e3), (3., 25.), (8., 35.), (6., 18.), (4., 25.), (2., 10.))
 FLASH_BRANCHES = {"flashing": "two_phase", "subcooled": "liquid"}
 _FREE = {
     "preflight": (),
+    "preflight_diagnostic": (),
     "stage1_thermal": DESIGN_NAMES[:3],
     "stage2_fixed_geom_econ": DESIGN_NAMES[:3],
     "stage3_full_7dof": DESIGN_NAMES,
@@ -63,6 +67,8 @@ class EconomicProblem:
             raise ValueError("Paper 2 design values must be within the declared bounds")
         if self.mode == "preflight" and self.design != B31B_PREFLIGHT_DESIGN:
             raise ValueError("B31B admission uses the common fixed design")
+        if self.mode == "preflight_diagnostic" and self.design != B31B_REV1_INITIAL_DESIGN:
+            raise ValueError("The preflight diagnostic uses the original Revision 1 design")
         if self.mode in ("stage1_thermal", "stage2_fixed_geom_econ") and self.design[3:] != B31B_PREFLIGHT_DESIGN[3:]:
             raise ValueError("Stages 1 and 2 use the common fixed geometry")
         if self.mode in _TRANSFER:
@@ -158,9 +164,10 @@ class EconomicNLP:
         self.loop = ClosedLoop(
             dataset, inputs, pressure, loading=alpha, approach=approach, warm=warm,
             absorber_nodes=problem.nodes[0], stripper_nodes=problem.nodes[1], wall_limit_s=wall_limit_s,
-            flash_branch=FLASH_BRANCHES[problem.flash_branch], flood_max=problem.f_flood_max,
+            flash_branch=FLASH_BRANCHES[problem.flash_branch],
+            flood_max=None if problem.mode == "preflight_diagnostic" else problem.f_flood_max,
             absorber_film=problem.absorber_film, stripper_film=stripper_film,
-            enforce_re_l_min=False, enforce_stripper_re_l_min=True,
+            enforce_absorber_re_l_max=True, enforce_stripper_re_l_min=True,
         )
         self.system = system = Equations(common_commercial_scales=True)
         free = _FREE[problem.mode]
@@ -180,7 +187,7 @@ class EconomicNLP:
         )
         hx_area = self.ledger["sizes"]["9.3"]
         if problem.hx_area_m2 is not None:
-            system.add(hx_area - problem.hx_area_m2, 4000., name="fixed_cross_hx_area_m2")
+            system.add(hx_area - problem.hx_area_m2, HX_AREA_SCALE, name="fixed_cross_hx_area_m2")
         o.update(zip(DESIGN_NAMES, decisions, strict=True))
         o.update(hx_area_m2=hx_area, c_cap_usd_per_t=self.ledger["c_cap_usd_per_t"])
         self.objective = 0.
@@ -215,6 +222,15 @@ class EconomicNLP:
         except (ValueError, RuntimeError) as error:
             result.update(plant_accepted=False, certificate_error=str(error))
         self._acceptance(result)
+        if self.problem.mode == "preflight_diagnostic":
+            result["accepted_without_flood_limit"] = result["accepted"]
+            result["flood_violation"] = {
+                bed: max(0., details["all"]["flood_max"] - self.problem.f_flood_max)
+                for bed, details in result["re_l_branch"].items()
+            }
+            result.update(accepted=False, failure_signature=[
+                *result["failure_signature"], "diagnostic_flood_limit_not_enforced",
+            ])
         result["elapsed_s"] = perf_counter() - start
         return result
 
@@ -246,16 +262,8 @@ class EconomicNLP:
             ))
             cursor = row.stop
         result["active_bounds"] = bounds
-        kettle_multiplier = next((b["multiplier"] for b in bounds
-                                  if b["name"] == "reboiler_temperature" and b["side"] == "upper"), 0.)
-        result["lambda_t_reb_kettle_bound"] = kettle_multiplier
-        # The stripper bottom vapor copies the kettle temperature. At the
-        # common trial cap the two active bounds can share the same multiplier.
-        bottom_vapor_multiplier = next((b["multiplier"] for b in bounds
-                                        if b["name"] == "stripper" and b["index"] == 5
-                                        and b["side"] == "upper"), 0.)
-        result["lambda_t_reb"] = (kettle_multiplier + bottom_vapor_multiplier
-                                  if self.problem.t_reb_max_k == TEMPERATURE_MAX else kettle_multiplier)
+        if self.problem.dof and self.problem.mode != "stage1_thermal":
+            result.update(_temperature_ceiling_sensitivities(bounds))
         if "scaled_rows" not in result:
             return
         cursor = 0
@@ -276,12 +284,17 @@ class EconomicNLP:
     def _acceptance(self, result):
         obs = result.get("observables", {})
         reasons = []
+        reynolds = result.get("reynolds_regime_accepted", {})
+        for bed in ("absorber", "stripper"):
+            if not reynolds.get(bed):
+                reasons.append(f"{bed}_reynolds_regime")
         scaled_kkt = ("scaled_kkt_stationarity_inf", "scaled_kkt_complementarity_inf", "scaled_kkt_dual_sign_inf")
-        result["kkt_accepted"] = bool(
+        numerical_kkt = (
             result["numerical_accepted"] and result.get("equality_jacobian_rank") == result["equality_count"]
             and all(result.get(key) is not None and result[key] <= KKT_TOLERANCE for key in scaled_kkt)
         )
-        if not result["kkt_accepted"]:
+        result["kkt_accepted"] = bool(numerical_kkt and not reasons)
+        if not numerical_kkt:
             reasons.append("KKT")
         if not result["plant_accepted"]:
             reasons.append("plant_certificate")
@@ -307,6 +320,21 @@ class EconomicNLP:
             if (audit := result.get("hydraulic_audit", {}).get(bed)) is not None
         }
         result.update(accepted=not reasons, failure_signature=reasons)
+
+
+def _temperature_ceiling_sensitivities(bounds):
+    upper = {(b["name"], b["index"]): b for b in bounds if b["side"] == "upper"}
+    kettle = upper.get(("reboiler_temperature", 0))
+    # The six bulk-flow/temperature slots of the first stripper node end at bottom vapor.
+    bottom_vapor = upper.get(("stripper", 5))
+    both_active = kettle is not None and bottom_vapor is not None and kettle["bound"] == bottom_vapor["bound"]
+    return dict(
+        common_ceiling_usd_per_t_k=kettle["multiplier"] + bottom_vapor["multiplier"] if both_active else None,
+        common_ceiling_sensitivity="tightening_both_active_bounds" if both_active else None,
+        kettle_only_relaxation_usd_per_t_k=(kettle["multiplier"] if kettle is not None else 0.)
+        if bottom_vapor is None else None,
+        kettle_only_relaxation_reason="bottom_vapor_bound_active" if bottom_vapor is not None else None,
+    )
 
 
 def _hydraulic_summary(audit, nodes):

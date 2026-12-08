@@ -21,6 +21,7 @@ from .units import (
 B31B_TRAIN_COUNT = 4
 MIN_WETTING_M_S = 5.56e-4
 MIN_REYNOLDS_L = 5.01
+MAX_LOW_REYNOLDS_L = 4.99
 
 
 def b31b_reference_inputs(transport_inputs, *, loading=.25):
@@ -71,22 +72,25 @@ def bubble_pressure(liquid, vapor, temperature, feed, pressure):
 class ClosedLoop:
     """Pilot recycle or commercial recycle with one smooth flash branch per NLP.
 
-    Commercial hydraulics retain the native Reynolds switch and audit the
-    accepted regime independently in each bed.
+    Commercial hydraulics audit the Reynolds regime independently in each bed.
     """
 
     def __init__(self, dataset, inputs, pressure, *, absorber_nodes=17, stripper_nodes=17,
                  approach=10., capture=.9, fixed_mea=None, water_ratio=None, absorber_film="enhancement_reference",
                  stripper_film="enhancement_reference", loading=.25, wall_limit_s=300., warm=None,
                  hx_mode="hot_approach", stripper_isobaric=None, commercial=None, flash_branch="two_phase",
-                 flood_max=.80, enforce_re_l_min=False, enforce_stripper_re_l_min=False):
+                 flood_max=.80, enforce_re_l_min=False, enforce_stripper_re_l_min=False,
+                 enforce_absorber_re_l_max=False):
         dataset = Path(dataset)
         self.commercial = inputs.get("commercial", False) if commercial is None else commercial
         if flash_branch not in ("liquid", "two_phase"):
             raise ValueError("Flash branch must be liquid or two_phase")
         self.flash_branch, self.flood_max = flash_branch, flood_max
         self.enforce_re_l_min = enforce_re_l_min
-        self.enforce_stripper_re_l_min = enforce_stripper_re_l_min
+        self.enforce_stripper_re_l_min = enforce_re_l_min or enforce_stripper_re_l_min
+        self.enforce_absorber_re_l_max = enforce_absorber_re_l_max
+        if enforce_re_l_min and enforce_absorber_re_l_max:
+            raise ValueError("The absorber requires exactly one Reynolds regime when constrained")
         self.temperature_min = COMMERCIAL_TEMPERATURE_MIN if self.commercial else TEMPERATURE_MIN
         isobaric = not self.commercial if stripper_isobaric is None else stripper_isobaric
         caloric = dataset / "ideal-gas-thermochemistry.json"
@@ -145,7 +149,8 @@ class ClosedLoop:
                                  film=stripper_film, liquid=self.liquid, warm=warm,
                                  height_m=inputs.get("stripper_height_m", 12.),
                                  area_m2=inputs.get("stripper_area_m2", STRIPPER_AREA),
-                                 isobaric=isobaric, commercial=self.commercial)
+                                 isobaric=isobaric, commercial=self.commercial,
+                                 smooth_high_re_pressure_drop=self.commercial and self.enforce_stripper_re_l_min)
         if warm is None:
             stripper = self.stripper.solve(wall_limit_s)
             self.initialization["stripper"] = stripper
@@ -219,6 +224,14 @@ class ClosedLoop:
                           flash_liquid_flow_mol_s=liquid_flow(liquid_pair, rich[1]))
         return (liquid_pair, t_f, vapor_flow, vapor_h), references
 
+    def _reynolds_bounds(self, bed):
+        enforce_minimum = self.enforce_stripper_re_l_min if bed == "stripper" else self.enforce_re_l_min
+        if enforce_minimum:
+            return MIN_REYNOLDS_L, np.inf
+        if bed == "absorber" and self.enforce_absorber_re_l_max:
+            return -np.inf, MAX_LOW_REYNOLDS_L
+        return -np.inf, np.inf
+
     def add_hydraulic_limits(self, system, observables):
         for prefix in ("absorber", "stripper"):
             if self.flood_max is not None:
@@ -226,11 +239,23 @@ class ClosedLoop:
                 system.add(observables[key], 1., lbg=-np.inf, ubg=self.flood_max, name=key)
             key = f"{prefix}_velocity_l_m_s"
             system.add(observables[key], 1e-3, lbg=MIN_WETTING_M_S, ubg=np.inf, name=key)
-            if self.enforce_re_l_min or self.enforce_stripper_re_l_min:
-                # Keep the Reynolds rows on both beds while admitting the absorber's low-Re branch.
-                minimum = MIN_REYNOLDS_L if self.enforce_re_l_min or prefix == "stripper" else 0.
+            lower, upper = self._reynolds_bounds(prefix)
+            if np.isfinite(lower) or np.isfinite(upper):
                 key = f"{prefix}_reynolds_l"
-                system.add(observables[key], 5., lbg=minimum, ubg=np.inf, name=key)
+                system.add(observables[key], 5., lbg=lower, ubg=upper, name=key)
+
+    def _hydraulic_certificate(self, audits):
+        branches, reynolds_accepted = {}, {}
+        hydraulic_ok = True
+        for name, audit in audits.items():
+            re = audit["reynolds_l"]
+            branches[name] = "low" if max(re) < 5. else "high" if min(re) >= 5. else "crosses_5"
+            lower, upper = self._reynolds_bounds(name)
+            reynolds_accepted[name] = bool(np.all((lower <= re) & (re <= upper)))
+            hydraulic_ok &= reynolds_accepted[name]
+            hydraulic_ok &= (self.flood_max is None or max(audit["flooding_fraction"]) <= self.flood_max + TOLERANCE)
+            hydraulic_ok &= min(audit["velocity_l_m_s"]) >= MIN_WETTING_M_S - 1e-3 * TOLERANCE
+        return branches, reynolds_accepted, bool(hydraulic_ok)
 
     def build(self, system, loading, *, pressure=None, approach=None, absorber_geometry=None,
               stripper_geometry=None, trim_inlet_temperature=False, reboiler_temperature_max=TEMPERATURE_MAX):
@@ -504,15 +529,7 @@ class ClosedLoop:
         ):
             area = None if geometry is None else np.pi * geometry[1]**2 / 4
             audits[name] = column.hydraulic_audit(profile, inlet, area)
-        branch = {}
-        hydraulic_ok = True
-        for name, audit in audits.items():
-            re = audit["reynolds_l"]
-            branch[name] = "low" if max(re) < 5. else "high" if min(re) >= 5. else "crosses_5"
-            hydraulic_ok &= (self.flood_max is None or max(audit["flooding_fraction"]) <= self.flood_max + TOLERANCE)
-            hydraulic_ok &= min(audit["velocity_l_m_s"]) >= MIN_WETTING_M_S - 1e-3 * TOLERANCE
-            if self.enforce_re_l_min or (name == "stripper" and self.enforce_stripper_re_l_min):
-                hydraulic_ok &= min(re) >= MIN_REYNOLDS_L - 5. * TOLERANCE
+        branch, reynolds_accepted, hydraulic_ok = self._hydraulic_certificate(audits)
         temperature_values = np.r_[a[4:6].ravel(), s[4:6].ravel(), t_hot, t_flash,
                                    *(scalar(name) for name in ("lean_cold", "trim_inlet_temperature",
                                        "overhead_mixed_temperature", "reboiler_temperature", "mixer_temperature",
@@ -525,7 +542,9 @@ class ClosedLoop:
             flash_bubble_pressure_pa=flash_bubble_pa, rich_hx_path_min_pressure_margin_pa=hx_path_margin,
             re_l_branch=branch, hydraulic_audit=audits, flood_max=self.flood_max,
             re_l_min_enforced=self.enforce_re_l_min, flash_vapor_fraction=float(sum(flashed_vapor) / sum(rich)),
-            stripper_re_l_min_enforced=self.enforce_re_l_min or self.enforce_stripper_re_l_min,
+            stripper_re_l_min_enforced=self.enforce_stripper_re_l_min,
+            absorber_re_l_max_enforced=self.enforce_absorber_re_l_max,
+            reynolds_regime_accepted=reynolds_accepted,
             commercial_temperature_range_k=(float(min(temperature_values)), float(max(temperature_values))),
             commercial_accepted=bool(
                 phase_ok and max(material.values()) <= TOLERANCE

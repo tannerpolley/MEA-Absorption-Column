@@ -185,7 +185,7 @@ class Equations:
 class PackedColumn:
     def __init__(self, liquid, vapor, nominal, grid, area, packing, diffusion, *,
                  isobaric=False, film="enhancement_reference", quadrature_points=5, coolers=None,
-                 commercial=False, top_pressure=None):
+                 commercial=False, top_pressure=None, smooth_high_re_pressure_drop=False):
         self.liquid, self.vapor = liquid, vapor
         self.nominal, self.grid, self.void, self.area = np.asarray(nominal), np.asarray(grid), packing[1], area
         self.vapor_size = len(vapor.feed_ids)
@@ -196,6 +196,7 @@ class PackedColumn:
         self._inputs = dict(
             species_diffusivities=diffusion, quadrature_points=quadrature_points,
             co2_model=film, henry_basis="epcsaft_free_co2", isobaric=isobaric,
+            smooth_high_re_pressure_drop=smooth_high_re_pressure_drop,
             liquid_feed_mol_s=nominal[:3], vapor_feed_mol_s=nominal[3:-3],
             liquid_temperature_k=nominal[-3], vapor_temperature_k=nominal[-2],
             bottom_pressure_pa=nominal[-1], area_m2=area, packing=packing,
@@ -343,7 +344,8 @@ def charge_defect(liquid, temperature, pressure, flow):
 class Stripper:
     def __init__(self, dataset, pressure, rich, rich_temperature, loading, diffusion, *,
                  nodes=17, film="enhancement_reference", isobaric=True, liquid=None, warm=None,
-                 height_m=12., area_m2=STRIPPER_AREA, packing=PACKING, commercial=False):
+                 height_m=12., area_m2=STRIPPER_AREA, packing=PACKING, commercial=False,
+                 smooth_high_re_pressure_drop=False):
         dataset = Path(dataset)
         self.pressure, self.rich, self.rich_temperature = pressure, np.asarray(rich), rich_temperature
         self.loading = loading
@@ -361,7 +363,8 @@ class Stripper:
             if commercial:
                 inlet[-3:-1] = np.clip(inlet[-3:-1], self.temperature_min, TEMPERATURE_MAX)
             self.column = PackedColumn(self.liquid, self.vapor, inlet, grid, area_m2, packing,
-                                       diffusion, isobaric=isobaric, film=film, commercial=commercial)
+                                       diffusion, isobaric=isobaric, film=film, commercial=commercial,
+                                       smooth_high_re_pressure_drop=smooth_high_re_pressure_drop)
             self.energy_scale = (COMMERCIAL_ENERGY_SCALE if commercial else
                                  max(abs(warm["reboiler_duty"][0]), abs(warm["condenser_duty"][0]), 1e4))
             return
@@ -379,7 +382,8 @@ class Stripper:
             ca.DM(top), t, m, ca.DM(reflux))[1]), CONDENSER_TEMPERATURE, rich_temperature)
         inlet = np.r_[top[0], m, top[1], boil, mix_temperature, temperature, pressure]
         self.column = PackedColumn(self.liquid, self.vapor, inlet, grid,
-                                   area_m2, packing, diffusion, isobaric=isobaric, film=film, commercial=commercial)
+                                   area_m2, packing, diffusion, isobaric=isobaric, film=film, commercial=commercial,
+                                   smooth_high_re_pressure_drop=smooth_high_re_pressure_drop)
         profile = self.column.seed(inlet, loading * m + boil[0], w + boil[1] - product[1],
                                    product[0] + reflux[0], temperature)
         lean = np.array([loading * m, w - product[1]])

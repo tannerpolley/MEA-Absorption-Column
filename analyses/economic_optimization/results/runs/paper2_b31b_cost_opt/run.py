@@ -1,12 +1,19 @@
-"""Run one single-threaded model/slice shard of the Paper 2 B31B campaign."""
+"""Run one single-threaded model/slice shard of the Paper 2 B31B campaign.
+
+Run both models' preflight slices before Stages 1–4. The optional
+preflight_diagnostic slice audits flooding at the original fixed geometry.
+Run it before preflight to link its evidence in the admission record.
+"""
 
 import argparse
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, replace
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import NamedTemporaryFile
@@ -15,7 +22,8 @@ import traceback
 
 import numpy as np
 from mea_absorption_column.Flowsheet.economic_opt import (
-    B31B_PREFLIGHT_DESIGN, DESIGN_NAMES, FLASH_BRANCHES, EconomicNLP, EconomicProblem, select_flash_candidate,
+    B31B_PREFLIGHT_DESIGN, B31B_REV1_INITIAL_DESIGN, DESIGN_NAMES, FLASH_BRANCHES, HARDWARE_NAMES,
+    EconomicNLP, EconomicProblem, select_flash_candidate,
 )
 from mea_absorption_column.Thermodynamics.reactive_bundle import BULK_VAPOR, PAS_PRIME
 from mea_absorption_column.Thermodynamics.thermo_models import ensure_epcsaft_importable
@@ -34,12 +42,19 @@ SLICES = {
     "stage3": STAGE3[:1],
     "stage3_multistart": STAGE3[1:],
     "stage3_regret": ("stage3_transfer_regret",),
-    "stage4_tariffs": ("steam_3", "steam_10", "fcf_0p055", "fcf_0p10", "fcf_0p13", "mea_0p5", "mea_3p0"),
-    "stage4_limits": ("t_reb_383p15", "t_reb_388p15", "t_reb_391p15", "flood_0p70"),
-    "stage4_boundary": ("compression_drying", "wash_and_pretreatment"),
+    "stage4_tariffs": ("steam_3", "steam_10", "fcf_0p10", "fcf_0p13", "mea_0p5", "mea_3p0"),
+    "stage4_limits": ("t_reb_383p15", "t_reb_388p15", "flood_0p70"),
+    "stage4_boundary": ("compression_drying",),
     "stage4_mesh": ("mesh_33x33",),
     "stage4_film": ("film_33x33",),
 }
+CAMPAIGN_CASES = tuple(case for group in SLICES.values() for case in group)
+SLICES.update(
+    stage4_extra=("fcf_0p055", "t_reb_391p15", "wash_and_pretreatment"),
+    preflight_diagnostic=("preflight_diagnostic",),
+    stage3_start_low=("stage3_start_low",),
+    stage3_start_high=("stage3_start_high",),
+)
 TARIFFS = {
     "steam_3": ("steam_usd_gj", 3.), "steam_10": ("steam_usd_gj", 10.),
     "fcf_0p055": ("fcf", .055), "fcf_0p10": ("fcf", .10), "fcf_0p13": ("fcf", .13),
@@ -65,6 +80,8 @@ class Start:
     seed: dict | None = None
     seed_id: str | None = None
     source_hardware_id: str | None = None
+    transfer_reference: dict | None = None
+    admission: dict | None = None
 
 
 def _json_value(value):
@@ -103,6 +120,23 @@ def design(result):
     return tuple(result["design"][name] for name in DESIGN_NAMES)
 
 
+def hardware(result):
+    return {**{name: result["design"][name] for name in HARDWARE_NAMES[:-1]}, "hx_area_m2": result["hx_area_m2"]}
+
+
+def cost_basis(specification):
+    keys = ("nodes", "basis", "boundary", "t_reb_max_k", "f_flood_max", "absorber_film", "stripper_film")
+    return _json_value({key: specification[key] for key in keys})
+
+
+def result_reference(record, result):
+    reference = dict(case_id=record["case_id"], generation=len(record.get("previous_runs", [])) + 1,
+                     finished_at=record.get("finished_at"), selected_branch=result["flash_branch"])
+    if "artifact_modified_at" in record:
+        reference["artifact_modified_at"] = record["artifact_modified_at"]
+    return reference
+
+
 def candidate(case):
     selected = case.get("selected_branch")
     return next((r for r in reversed(case.get("attempts", [])) if r["flash_branch"] == selected and r["accepted"]), None)
@@ -112,7 +146,13 @@ def read_case(model, case, paths):
     for directory in paths:
         path = directory / f"{model}_{case}.json"
         if path.is_file():
-            return read_json(path)
+            with path.open(encoding="utf-8") as source:
+                record = json.load(source)
+                if not record.get("finished_at"):
+                    modified = os.fstat(source.fileno()).st_mtime
+                    record["artifact_modified_at"] = datetime.fromtimestamp(modified, timezone.utc).isoformat()
+            if (record.get("case_id"), record.get("model"), record.get("case")) == (path.stem, model, case):
+                return record
     return None
 
 
@@ -124,51 +164,96 @@ def _required(model, case, paths):
     return result, record["case_id"]
 
 
+def stage3_candidates(cases):
+    return sorted(
+        ((case, result) for case in cases if case["state"] == "complete"
+         for result in case["attempts"] if result["accepted"]),
+        key=lambda pair: (pair[1]["c_cap_usd_per_t"], pair[0]["case_id"],
+                          pair[1]["flash_branch"] != pair[0].get("selected_branch"), pair[1]["flash_branch"]),
+    )
+
+
 def _incumbent(model, paths):
     cases = [read_case(model, name, paths) for name in STAGE3]
     if any(case is None or case.get("state") != "complete" for case in cases):
         raise ValueError(f"Requires all three completed {model} Stage 3 starts")
-    choices = [(result["c_cap_usd_per_t"], case["case_id"], result)
-               for case in cases if (result := candidate(case)) is not None]
+    choices = stage3_candidates(cases)
     if not choices:
         raise ValueError(f"No accepted Stage 3 result for {model}")
-    _, case_id, result = min(choices)
-    return result, case_id
+    return choices[0]
 
 
 def _with_seed(problem, seed, seed_id, source_hardware_id=None):
     return Start(replace(problem, flash_branch=seed["flash_branch"]), seed, seed_id, source_hardware_id)
 
 
-def plan_case(model, case, paths, explicit_seed=None):
+def _admitted_preflights(paths):
+    preflights = {}
+    spec = _json_value(asdict(EconomicProblem("preflight")))
+    del spec["flash_branch"]
+    admitted_design = dict(zip(DESIGN_NAMES, B31B_PREFLIGHT_DESIGN, strict=True))
+    for model in MODELS:
+        record = read_case(model, "preflight", paths) or {}
+        result = candidate(record)
+        if record.get("state") != "complete" or result is None:
+            raise ValueError(f"Requires an accepted {model}_preflight result")
+        recorded = {key: value for key, value in record.get("specification", {}).items() if key != "flash_branch"}
+        if recorded != spec or result.get("design") != admitted_design:
+            raise ValueError(f"{model}_preflight differs from the common fixed B31B admission design or basis")
+        preflights[model] = record, result
+    return preflights
+
+
+def plan_case(model, case, paths, *, diagnostic_retry=False, explicit_seed=False):
     if case == "preflight":
         return Start(EconomicProblem(case))
+    if case == "preflight_diagnostic":
+        return Start(EconomicProblem(case, design=B31B_REV1_INITIAL_DESIGN))
+    preflights = _admitted_preflights(paths)
+    admission = {name: result_reference(*pair) for name, pair in preflights.items()}
     if case in INDEPENDENT_STARTS:
-        if explicit_seed is None:
-            _required(model, "preflight", paths)
-        return Start(EconomicProblem("stage3_full_7dof", design=INDEPENDENT_STARTS[case]))
+        if explicit_seed and not diagnostic_retry:
+            raise ValueError("Independent Stage 3 starts require a cold seed. Use --retry-tag for a separate diagnostic.")
+        return Start(EconomicProblem("stage3_full_7dof", design=INDEPENDENT_STARTS[case]), admission=admission)
     previous = {"stage1_thermal": "preflight", "stage2_fixed_geom_econ": "stage1_thermal", "stage3": "stage2_fixed_geom_econ"}
     if case in previous:
-        seed, seed_id = _required(model, previous[case], paths) if explicit_seed is None else (explicit_seed, None)
+        if case == "stage1_thermal":
+            record, seed = preflights[model]
+            seed_id = record["case_id"]
+        elif explicit_seed:
+            seed, seed_id = {}, None
+        else:
+            seed, seed_id = _required(model, previous[case], paths)
         mode = "stage3_full_7dof" if case == "stage3" else case
         initial = B31B_PREFLIGHT_DESIGN
         if "design" in seed:
             initial = design(seed) if case == "stage3" else (*design(seed)[:3], *initial[3:])
         problem = EconomicProblem(mode, design=initial)
-        return _with_seed(problem, seed, seed_id) if seed_id else Start(problem)
+        start = _with_seed(problem, seed, seed_id) if seed_id else Start(problem)
+        return replace(start, admission=admission)
     if case == "film_33x33":
         seed, seed_id = _required(model, "mesh_33x33", paths)
         problem = EconomicProblem("stage4_fixed_design_film", design=design(seed), hx_area_m2=seed["hx_area_m2"],
                                   nodes=(33, 33), absorber_film="finite_rate_film", stripper_film="equilibrium_manifold")
-        return _with_seed(problem, seed, seed_id, seed_id)
+        return replace(_with_seed(problem, seed, seed_id, seed_id), admission=admission)
 
-    seed, seed_id = _incumbent(model, paths)
+    incumbent, seed = _incumbent(model, paths)
+    seed_id = incumbent["case_id"]
     if case == "stage3_transfer_regret":
         donor = next(other for other in MODELS if other != model)
-        source, source_id = _incumbent(donor, paths)
+        donor_record, source = _incumbent(donor, paths)
+        source_id = donor_record["case_id"]
         transferred_design = (*design(seed)[:2], *design(source)[2:])
         problem = EconomicProblem(case, design=transferred_design, hx_area_m2=source["hx_area_m2"])
-        return _with_seed(problem, seed, seed_id, source_id)
+        transfer_reference = dict(
+            frozen_at=datetime.now(timezone.utc).isoformat(),
+            donor=dict(**result_reference(donor_record, source), hardware=hardware(source),
+                       cost_basis=cost_basis(donor_record["specification"])),
+            receiver=dict(**result_reference(incumbent, seed), c_cap_usd_per_t=seed["c_cap_usd_per_t"],
+                          cost_basis=cost_basis(incumbent["specification"])),
+        )
+        return replace(_with_seed(problem, seed, seed_id, source_id),
+                       transfer_reference=transfer_reference, admission=admission)
 
     problem = EconomicProblem("stage4_sensitivity", design=design(seed))
     if case in TARIFFS:
@@ -187,7 +272,7 @@ def plan_case(model, case, paths, explicit_seed=None):
         problem = replace(problem, nodes=(33, 33))
     else:
         raise ValueError(f"Unknown case {case}")
-    return _with_seed(problem, seed, seed_id)
+    return replace(_with_seed(problem, seed, seed_id), admission=admission)
 
 
 def _sha(path):
@@ -237,22 +322,42 @@ def _case_log(path):
             os.close(stderr)
 
 
-def run_case(model, case, output, seed_dir, seed_from, wall_limit, identity):
+def run_case(model, case, output, seed_dir, seed_from, wall_limit, identity, *, retry_tag=None):
     case_id = f"{model}_{case}"
+    if retry_tag is not None:
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", retry_tag):
+            raise ValueError("Retry tags must use letters, digits, hyphens or underscores")
+        case_id += f"__retry_{retry_tag}"
     directory = output / "attempts"
     path = directory / f"{case_id}.json"
     log = directory / f"{case_id}.log"
     old = read_json(path) if path.exists() else {}
     record = dict(case_id=case_id, model=model, case=case, state="running", selected_branch=None,
-                  attempts=[], provenance=identity, log=log.name, previous_runs=old.get("previous_runs", []))
+                  attempts=[], provenance=identity, log=log.name, retry_tag=retry_tag,
+                  previous_runs=old.get("previous_runs", []))
     if old:
         record["previous_runs"].append({key: value for key, value in old.items() if key != "previous_runs"})
     atomic_json(path, record)
     try:
         directories = (directory,) if seed_dir is None else (directory, seed_dir, seed_dir / "attempts")
+        start = plan_case(model, case, directories, diagnostic_retry=retry_tag is not None,
+                          explicit_seed=seed_from is not None)
+        if case == "preflight":
+            diagnostic = read_case(model, "preflight_diagnostic", directories) or {}
+            record["geometry_selection"] = dict(
+                revision_1_design=B31B_REV1_INITIAL_DESIGN, admitted_design=B31B_PREFLIGHT_DESIGN,
+                reason="increase_diameters_to_address_flooding_at_revision_1_geometry",
+                diagnostic_case_id=f"{model}_preflight_diagnostic",
+                diagnostic_state=diagnostic.get("state", "pending"),
+                diagnostic_flood_violations=[
+                    dict(**result_reference(diagnostic, result), **result["flood_violation"])
+                    for result in diagnostic.get("attempts", []) if result.get("accepted_without_flood_limit")
+                ],
+            )
         seed_override = None
         if seed_from is not None:
-            payload = read_json(seed_from)
+            seed_bytes = seed_from.read_bytes()
+            payload = json.loads(seed_bytes)
             if "attempts" in payload:
                 seed_override = candidate(payload) or next(
                     (result for result in reversed(payload["attempts"]) if "blocks" in result), None,
@@ -261,7 +366,6 @@ def run_case(model, case, output, seed_dir, seed_from, wall_limit, identity):
                 seed_override = payload
             if not seed_override or "blocks" not in seed_override:
                 raise ValueError(f"No physical state to seed from in {seed_from}")
-        start = plan_case(model, case, directories, seed_override)
         record["comparison_case_id"] = start.seed_id
         if seed_override is not None:
             p = start.problem
@@ -273,9 +377,10 @@ def run_case(model, case, output, seed_dir, seed_from, wall_limit, identity):
             if named_branch is not None:
                 p = replace(p, flash_branch=named_branch)
             start = replace(start, problem=p, seed=seed_override, seed_id=str(seed_from))
-            record["explicit_seed_sha256"] = _sha(seed_from)
+            record["explicit_seed_sha256"] = hashlib.sha256(seed_bytes).hexdigest()
         record.update(specification=asdict(start.problem), seed_id=start.seed_id,
-                      source_hardware_id=start.source_hardware_id)
+                      source_hardware_id=start.source_hardware_id, admission=start.admission,
+                      transfer_reference=start.transfer_reference)
         budget = wall_limit if wall_limit is not None else (900. if max(start.problem.nodes) == 33 else 600.)
         record["wall_limit_s"] = budget
         transport = read_json(TRANSPORT)["physical_inputs"]
@@ -283,8 +388,10 @@ def run_case(model, case, output, seed_dir, seed_from, wall_limit, identity):
         alternative = next(branch for branch in FLASH_BRANCHES if branch != preferred)
         seed = start.seed
         for branch in (preferred, alternative):
-            if branch != preferred and start.problem.dof == 0 and record["attempts"][0]["accepted"]:
-                break
+            if branch != preferred and start.problem.dof == 0:
+                first = record["attempts"][0]
+                if first["accepted"] or first.get("accepted_without_flood_limit"):
+                    break
             record["running_branch"] = branch
             atomic_json(path, record)
             clock = perf_counter()
@@ -301,7 +408,7 @@ def run_case(model, case, output, seed_dir, seed_from, wall_limit, identity):
                 result["branch_elapsed_s"] = perf_counter() - clock
                 print(f"{result['status']} in {result['branch_elapsed_s']:.2f} s; {result['failure_signature']}", flush=True)
             record["attempts"].append(result)
-            if seed is None and "blocks" in result:
+            if seed is None and case not in INDEPENDENT_STARTS and "blocks" in result:
                 seed = result
             atomic_json(path, record)
         selected = select_flash_candidate(record["attempts"])
@@ -312,6 +419,7 @@ def run_case(model, case, output, seed_dir, seed_from, wall_limit, identity):
     except (OSError, ValueError, RuntimeError) as error:
         record.update(state="blocked", failure_signature=[str(error)])
     record.pop("running_branch", None)
+    record["finished_at"] = datetime.now(timezone.utc).isoformat()
     atomic_json(path, record)
     print(f"{case_id}: {record['selected_branch'] or record.get('failure_signature', 'no accepted branch')}", flush=True)
     return record
@@ -324,15 +432,20 @@ def main():
     parser.add_argument("--wall-limit-s", type=float)
     parser.add_argument("--seed-dir", type=Path)
     parser.add_argument("--seed-from", type=Path)
+    parser.add_argument("--retry-tag", help="Write a separate diagnostic attempt for a single case.")
     parser.add_argument("--output-dir", type=Path, default=RUN)
     parser.add_argument("--list", action="store_true", help="Print the shard's case IDs and exit.")
     args = parser.parse_args()
-    cases = tuple(case for group in SLICES.values() for case in group) if args.slice == "all" else SLICES[args.slice]
+    cases = CAMPAIGN_CASES if args.slice == "all" else SLICES[args.slice]
     if args.list:
         print("\n".join(f"{args.model}_{case}" for case in cases))
         return 0
     if args.wall_limit_s is not None and (args.wall_limit_s <= 0 or not np.isfinite(args.wall_limit_s)):
         parser.error("--wall-limit-s must be finite and positive")
+    if args.retry_tag is not None and (len(cases) != 1 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.retry_tag)):
+        parser.error("--retry-tag requires a single-case slice and a tag of letters, digits, hyphens or underscores")
+    if args.seed_from is not None and cases[0] in INDEPENDENT_STARTS and args.retry_tag is None:
+        parser.error("Independent Stage 3 starts cannot use --seed-from")
     try:
         identity = provenance(args.model)
     except (OSError, ValueError, RuntimeError) as error:
@@ -340,8 +453,12 @@ def main():
     passed = []
     for case in cases:
         record = run_case(args.model, case, args.output_dir, args.seed_dir, args.seed_from,
-                          args.wall_limit_s, identity)
-        passed.append(record["selected_branch"] is not None)
+                          args.wall_limit_s, identity, retry_tag=args.retry_tag)
+        if case == "preflight_diagnostic":
+            passed.append(any(result.get("accepted_without_flood_limit") and any(result["flood_violation"].values())
+                              for result in record["attempts"]))
+        else:
+            passed.append(record["selected_branch"] is not None)
         # A manual seed launches the shard. Subsequent cases use their continuation.
         args.seed_from = None
     return int(not all(passed))

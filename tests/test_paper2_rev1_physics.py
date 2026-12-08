@@ -1,5 +1,9 @@
 """Native commercial unit balances and smooth branch derivatives (Issue #121)."""
 
+from hashlib import sha256
+import json
+from pathlib import Path
+
 import casadi as ca
 import numpy as np
 import pytest
@@ -13,9 +17,12 @@ from mea_absorption_column.Flowsheet.units import (
     makeup_trim_rows, mixer_rows, phase_at, rich_hx_pressure, vapor_composition, vapor_fugacity_gap,
 )
 from mea_absorption_column.Thermodynamics.reactive_bundle import (
-    BULK_VAPOR, FIT_A, PAS_PRIME, engine_condenser_liquid, engine_liquid, engine_pure_water_liquid,
+    BULK_VAPOR, PAS_PRIME, engine_condenser_liquid, engine_liquid, engine_pure_water_liquid,
     engine_stripper_vapor, engine_vapor,
 )
+
+P0 = (Path(__file__).resolve().parents[1] /
+      "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0")
 
 
 def directional_check(name, point, scales, direction, rows, *, at_boundary=False):
@@ -41,11 +48,16 @@ def directional_check(name, point, scales, direction, rows, *, at_boundary=False
         np.testing.assert_allclose(ad, one_sided, rtol=1e-5, atol=2e-7)
 
 
-@pytest.fixture(scope="module", params=[FIT_A, PAS_PRIME], ids=["P0", "PAS-prime"])
+@pytest.fixture(scope="module", params=[P0, PAS_PRIME], ids=["P0", "PAS-prime"])
 def phases(request):
     dataset = request.param
     return (engine_liquid(dataset, dataset / "ideal-gas-thermochemistry.json"),
             engine_stripper_vapor(dataset), engine_condenser_liquid(dataset))
+
+
+def test_p0_flash_bundle_matches_issue_120_adoption():
+    expected = json.loads((PAS_PRIME / "provenance.json").read_text())["upstream_p0_sha256"]
+    assert {name: sha256((P0 / name).read_bytes()).hexdigest() for name in expected} == expected
 
 
 @pytest.mark.parametrize("temperature", [368.149, 387.])
@@ -122,8 +134,8 @@ def test_pressure_routing_and_unit_jacobians(phases):
 
 
 def test_blower_bound_and_mixed_trim_jacobians():
-    caloric = FIT_A / "ideal-gas-thermochemistry.json"
-    liquid, water, vapor = engine_liquid(FIT_A, caloric), engine_pure_water_liquid(FIT_A), engine_vapor(BULK_VAPOR, caloric)
+    caloric = P0 / "ideal-gas-thermochemistry.json"
+    liquid, water, vapor = engine_liquid(P0, caloric), engine_pure_water_liquid(P0), engine_vapor(BULK_VAPOR, caloric)
     gas = ca.DM(9279.1 * np.array([.04226, .05480, .77864, .12430]))
     pressure = ca.MX.sym("absorber_bottom_pressure")
     _, shaft, _, discharge = blower_balance(vapor, gas, pressure, 318.)

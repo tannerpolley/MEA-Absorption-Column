@@ -1,5 +1,6 @@
 """Issue #121 GPDC parity, geometry derivatives and bounded EO rows."""
 
+from hashlib import sha256
 import json
 from math import pi
 from pathlib import Path
@@ -8,13 +9,14 @@ import casadi as ca
 import numpy as np
 import pytest
 
-from mea_absorption_column.BVP.Coupled_Column import flooding_fraction_expression
+from mea_absorption_column.BVP.Coupled_Column import _high_re_pressure_drop, flooding_fraction_expression
 from mea_absorption_column.Flowsheet import B31B_TRAIN_COUNT, b31b_reference_inputs
 from mea_absorption_column.Flowsheet.closed_loop import declared_diffusion
 from mea_absorption_column.Flowsheet.stripper import Equations, PACKING, PackedColumn
 from mea_absorption_column.Thermodynamics.reactive_bundle import (
     BULK_VAPOR, FIT_A, engine_liquid, engine_stripper_vapor, engine_vapor,
 )
+from mea_absorption_column.Transport import Pressure_Drop
 from mea_absorption_column.config.column import _column_grid
 
 
@@ -71,6 +73,34 @@ def test_gpdc_parity_mass_basis_and_flooding_derivatives():
         assert ad[0, -1] < 0.
     print("IDAES GPDC max relative parity error", max(errors))
     assert max(errors) < 1e-10
+
+
+def test_smooth_high_re_pressure_drop_preserves_pinned_law():
+    assert sha256(Path(Pressure_Drop.__file__).read_bytes()).hexdigest() == (
+        "3c5e82117033a744032f7d7d64155e9175143134195fd926432f0e0e4abaa707"
+    )
+    re = ca.MX.sym("reynolds")
+    rho_l, mu_l = 1024., .001
+    args = (.06, rho_l, 1.4, mu_l, 1.8e-5, 33., re * (PACKING[0] * mu_l / rho_l), 1.2, PACKING)
+    trial = _high_re_pressure_drop(*args)
+    native = Pressure_Drop.pressure_drop_expression(*args)
+    evaluate = ca.Function("pressure_drop", [re], [trial, native, ca.jacobian(trial, re), ca.jacobian(native, re)])
+    for value in (5., 5.01, 6., 10., 25., 100.):
+        dp, expected, ad, expected_ad = map(float, evaluate(value))
+        assert dp == pytest.approx(expected, rel=3e-15)
+        assert ad == pytest.approx(expected_ad, rel=3e-14)
+    for value in (.25, 3., 4.99, 5., 5.01, 25.):
+        dp, _, ad, _ = map(float, evaluate(value))
+        # At fixed viscosity the gradient still varies with superficial liquid velocity.
+        reference = float(evaluate(10.)[1])
+        exponent = 13300. / PACKING[0]**1.5 * (PACKING[0] / 9.80665)**.5 * (PACKING[0] * mu_l / rho_l)
+        expected = reference * (value / 10.)**(-.15) * np.exp(exponent * (value - 10.))
+        assert dp == pytest.approx(expected, rel=3e-15)
+        centered = [(float(evaluate(value + h)[0]) - float(evaluate(value - h)[0])) / (2 * h)
+                    for h in (1e-6, .5e-6)]
+        error = 1e-5 * max(abs(ad), abs(centered[1])) + abs(centered[1] - centered[0]) / 3
+        error += 8 * np.finfo(float).eps * max(1., abs(dp)) / 1e-6
+        assert abs(ad - centered[1]) <= error
 
 
 @pytest.fixture(scope="module")
