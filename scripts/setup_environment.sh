@@ -15,14 +15,29 @@ check_wheel_hash() {
 }
 
 if [[ ! -f "$wheel" ]]; then
-  repo=tannerpolley/epcsaft-validation
+  case "$tag" in
+    v*)
+      repo=tannerpolley/epcsaft
+      tag_target="repos/$repo/commits/refs/tags/$tag"
+      tag_sha_query=.sha
+      ;;
+    main-*)
+      repo=tannerpolley/epcsaft-validation
+      tag_target="repos/$repo/git/ref/tags/$tag"
+      tag_sha_query=.object.sha
+      ;;
+    *)
+      echo "unsupported ePC-SAFT release tag: $tag" >&2
+      exit 1
+      ;;
+  esac
   release="repos/$repo/releases/tags/$tag"
   mkdir -p "$dir"
   download="$(mktemp -d "$dir/.download.XXXXXX")"
   trap 'rm -f -- "$download/$name"; rmdir -- "$download"' EXIT
   if download_error="$(gh release download "$tag" --repo "$repo" --dir "$download" --pattern "$name" 2>&1)"; then
     digest="$(gh api "$release" --jq ".assets[] | select(.name == \"$name\") | .digest")"
-    target="$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)"
+    target="$(gh api "$tag_target" --jq "$tag_sha_query")"
     [[ "$digest" == "sha256:$sha" ]] || { echo "release digest $digest != contract $sha" >&2; exit 1; }
     [[ "$target" == "$commit" ]] || { echo "tag target $target != contract $commit" >&2; exit 1; }
   else
