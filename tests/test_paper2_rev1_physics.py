@@ -48,7 +48,7 @@ def phases(request):
             engine_stripper_vapor(dataset), engine_condenser_liquid(dataset))
 
 
-@pytest.mark.parametrize("temperature", [370., 387.])
+@pytest.mark.parametrize("temperature", [368.149, 387.])
 def test_flash_branches_meet_at_incipient_vapor(phases, temperature):
     liquid, vapor, _ = phases
     rich = np.array([530., 1500., 11500.])
@@ -56,9 +56,15 @@ def test_flash_branches_meet_at_incipient_vapor(phases, temperature):
     h = float(phase_at(liquid, temperature, bubble, rich)[-1])
     scales = np.r_[100., 1., 1., 1., FLASH_FLOW_SCALES]
     initial = np.r_[temperature, y, 0., 0., rich[[0, 2]]] / scales
-    for branch, p in (("liquid", bubble * 1.12), ("two_phase", bubble * .88),
-                      ("liquid", bubble), ("two_phase", bubble)):
-        def equations(state, pressure=p, h_in=h):
+    trials = [("liquid", bubble * 1.12, h), ("two_phase", bubble * .88, h),
+              ("liquid", bubble, h), ("two_phase", bubble, h)]
+    if temperature == 368.149:
+        # Rich HX outlet at the kettle ceiling and 25 K hot approach.
+        top_pressure = 219.5e3
+        hx_pressure = float(rich_hx_pressure(bubble, 110e3, top_pressure, 1050., 12.))
+        trials.append(("liquid", top_pressure, float(phase_at(liquid, temperature, hx_pressure, rich)[-1])))
+    for branch, p, inlet_h in trials:
+        def equations(state, pressure=p, h_in=inlet_h):
             raw, _, _ = flash_rows(liquid, vapor, pressure, ca.DM(rich), h_in, *ca.vertsplit(state[:4]),
                                    state[4:], branch=branch)
             return raw[0] / ca.DM(FLASH_FLOW_SCALES), raw[1], raw[2] / COMMERCIAL_ENERGY_SCALE, raw[3]
@@ -81,10 +87,10 @@ def test_flash_branches_meet_at_incipient_vapor(phases, temperature):
         v = b * np.array([y_flash, 1. - y_flash])
         np.testing.assert_allclose(l + np.r_[v[0], 0., v[1]], rich, rtol=1e-9)
         h_out = float(phase_at(liquid, t, p, l)[-1] + b * phase_at(vapor, t, p, [y_flash, 1. - y_flash])[-1])
-        assert h_out == pytest.approx(h, abs=1.)
+        assert h_out == pytest.approx(inlet_h, abs=1.)
         if p == bubble:
             np.testing.assert_allclose(point, initial * scales, rtol=0., atol=1e-8)
-        directional_check(f"{branch} flash {temperature:g} K at {p:g} Pa", [*point, p, h],
+        directional_check(f"{branch} flash {temperature:g} K at {p:g} Pa", [*point, p, inlet_h],
                           [*scales, 2e5, 1e8], [.03, .18, .003, .05, .05, .07, .03, .1],
                           lambda x: equations(x[:6], x[6], x[7]), at_boundary=p == bubble)
 

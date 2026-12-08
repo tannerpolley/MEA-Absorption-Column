@@ -71,9 +71,8 @@ def bubble_pressure(liquid, vapor, temperature, feed, pressure):
 class ClosedLoop:
     """Pilot recycle or commercial recycle with one smooth flash branch per NLP.
 
-    Commercial hydraulics retain the native Reynolds switch unless the correlation
-    is qualified on a single regime. The high-Re inequality is optional and the
-    solved regime is always audited independently for each commercial bed.
+    Commercial hydraulics retain the native Reynolds switch. The high-Re
+    inequality is optional and the solved regime is audited for each bed.
     """
 
     def __init__(self, dataset, inputs, pressure, *, absorber_nodes=17, stripper_nodes=17,
@@ -321,7 +320,7 @@ class ClosedLoop:
         result.update(
             q_reb_gj_per_t=qr / (captured * 1e6), reboiler_duty_w=qr, condenser_duty_w=qc,
             trim_duty_w=trim, hx_duty_w=hh - hc, captured_co2_kg_s=captured,
-            dry_co2_mol_s=prod[0], lean_mea_kg_s=m * MWs_l[1],
+            dry_co2_mol_s=prod[0], lean_mea_kg_s=m * self.liquid.molar_masses[1],
             absorber_height_m=self.absorber.grid[-1] if ha is None else ha,
             absorber_area_m2=self.absorber.area if area_a is None else area_a,
             stripper_height_m=stripper_height,
