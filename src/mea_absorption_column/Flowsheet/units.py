@@ -4,10 +4,21 @@ import casadi as ca
 import numpy as np
 from scipy.optimize import brentq, least_squares
 
+from ..config.Constants import g
+
 TEMPERATURE_MIN = 293.15
+COMMERCIAL_TEMPERATURE_MIN = 298.15
 TEMPERATURE_CEILING = 393.15
 TEMPERATURE_MAX = 393.149
 CONDENSER_TEMPERATURE = 313.15
+COMMERCIAL_PRESSURE_SCALE = 2e5
+COMMERCIAL_ENERGY_SCALE = 1e8
+FLASH_FLOW_SCALES = (1e3, 1e4)
+VAPOR_FRACTION_MIN = 1e-8
+BLOWER_FIXED_DROP = 5e3
+BLOWER_SUCTION_PA = 105e3
+BLOWER_SUCTION_K = 313.15
+RICH_BUBBLE_MARGIN = 50e3
 
 
 class StripperEnvelopeRefusal(ValueError):
@@ -35,15 +46,16 @@ def reboiler_rows(liquid, vapor, pressure, mea, bottom, lean, boil, temperature,
             duty - (l[-1] + v[-1] - inlet[-1]))
 
 
-def condenser_rows(vapor, condensate, top, product, reflux, duty):
+def condenser_rows(vapor, condensate, top, product, reflux, duty, *, extra_vapor=None, extra_enthalpy=0.):
     temperature = CONDENSER_TEMPERATURE
     pressure = top[6]
     v = phase_at(vapor, temperature, pressure, product)
     l = phase_at(condensate, temperature, pressure, reflux)
     inlet = phase_at(vapor, top[5], pressure, top[2:4])
-    return (product + reflux - top[2:4],
+    feed = top[2:4] if extra_vapor is None else top[2:4] + extra_vapor
+    return (product + reflux - feed,
             fugacities(vapor, v) - fugacities(condensate, l),
-            duty - (v[-1] + l[-1] - inlet[-1]))
+            duty - (v[-1] + l[-1] - inlet[-1] - extra_enthalpy))
 
 
 def mixer_rows(liquid, condensate, pressure, rich, rich_temperature, top, top_temperature, mea, reflux,
@@ -55,9 +67,12 @@ def mixer_rows(liquid, condensate, pressure, rich, rich_temperature, top, top_te
     return top - rich - reflux, h_top - h_rich - h_reflux
 
 
-def exchanger_enthalpies(liquid, pressure, rich, lean, rich_cold, rich_hot, lean_hot, lean_cold):
-    return tuple(phase_at(liquid, temperature, pressure, flow)[-1] for temperature, flow in (
-        (rich_cold, rich), (rich_hot, rich), (lean_hot, lean), (lean_cold, lean)))
+def exchanger_enthalpies(liquid, pressure, rich, lean, rich_cold, rich_hot, lean_hot, lean_cold, *,
+                         rich_pressure=None):
+    rich_pressure = pressure if rich_pressure is None else rich_pressure
+    return tuple(phase_at(liquid, temperature, p, flow)[-1] for temperature, p, flow in (
+        (rich_cold, rich_pressure, rich), (rich_hot, rich_pressure, rich),
+        (lean_hot, pressure, lean), (lean_cold, pressure, lean)))
 
 
 def rich_pump_work(liquid, temperature, inlet_pressure, outlet_pressure, rich):
@@ -66,11 +81,60 @@ def rich_pump_work(liquid, temperature, inlet_pressure, outlet_pressure, rich):
 
 
 def makeup_trim_rows(liquid, water, absorber_feed, temperature, pressure, lean_water, cold_lean_enthalpy,
-                     makeup, duty):
+                     makeup, duty, *, mixed_temperature=None):
     h_water = phase_at(water, CONDENSER_TEMPERATURE, pressure, 1.)[-1]
     h_lean_in = phase_at(liquid, temperature, pressure, absorber_feed)[-1]
+    feed_enthalpy = cold_lean_enthalpy + makeup * h_water
+    if mixed_temperature is not None:
+        mixed_enthalpy = phase_at(liquid, mixed_temperature, pressure, absorber_feed)[-1]
+        return (makeup - absorber_feed[2] + lean_water, duty - h_lean_in + mixed_enthalpy,
+                mixed_enthalpy - feed_enthalpy)
     return (makeup - absorber_feed[2] + lean_water,
-            duty - (h_lean_in - cold_lean_enthalpy - makeup * h_water))
+            duty - (h_lean_in - feed_enthalpy))
+
+
+def vapor_composition(co2_fraction):
+    return ca.vertcat(co2_fraction, 1. - co2_fraction)
+
+
+def vapor_fugacity_gap(liquid, vapor, temperature, pressure, flow, composition):
+    args = (temperature, pressure)
+    return ca.log(vapor.fugacities(ca.vertcat(*args, composition))
+                  / liquid.fugacities(ca.vertcat(*args, flow)))
+
+
+def rich_hx_pressure(bubble_pressure, absorber_pressure, stripper_top_pressure, rich_density, stripper_height):
+    def maximum(a, b):
+        return .5 * (a + b + ca.sqrt((a - b)**2 + 100.**2))
+
+    hydraulic_pressure = (maximum(absorber_pressure, stripper_top_pressure)
+                          + rich_density * g * stripper_height + 25e3 + 30e3)
+    return maximum(bubble_pressure + RICH_BUBBLE_MARGIN, hydraulic_pressure)
+
+
+def flash_rows(liquid, vapor, pressure, rich, rich_enthalpy, temperature, fraction, beta, gap, liquid_pair, *,
+               branch):
+    """Return flash equations and downstream streams, with EOS on unit vapor flow."""
+    composition = vapor_composition(fraction)
+    pair = rich[[0, 2]]
+    vapor_amount = 0. if branch == "liquid" else beta * ca.sum1(pair)
+    vapor_flow = vapor_amount * composition
+    liquid_out = liquid_flow(liquid_pair, rich[1])
+    vapor_h = vapor_amount * phase_at(vapor, temperature, pressure, composition)[-1]
+    liquid_h = phase_at(liquid, temperature, pressure, liquid_out)[-1]
+    rows = (liquid_pair + vapor_flow - pair,
+            vapor_fugacity_gap(liquid, vapor, temperature, pressure, liquid_out, composition) - gap,
+            liquid_h + vapor_h - rich_enthalpy, beta if branch == "liquid" else gap)
+    return rows, vapor_flow, vapor_h
+
+
+def blower_balance(vapor, feed, bottom_pressure, temperature):
+    suction = phase_at(vapor, BLOWER_SUCTION_K, BLOWER_SUCTION_PA, feed)
+    volume = ca.sum1(feed) / suction[vapor.output_index["molar-density"]]
+    discharge = bottom_pressure + BLOWER_FIXED_DROP
+    shaft = volume * (discharge - BLOWER_SUCTION_PA) / .75
+    outlet = phase_at(vapor, temperature, bottom_pressure, feed)
+    return outlet[-1] - suction[-1] - shaft, shaft, volume, discharge
 
 
 def _vapor_at_total_pressure(liquid_fugacity, vapor, temperature, pressure):
@@ -89,7 +153,7 @@ def _vapor_at_total_pressure(liquid_fugacity, vapor, temperature, pressure):
     return composition, float(vf[other] - liquid_fugacity[other])
 
 
-def bubble_seed(liquid, vapor, pressure, lean):
+def bubble_seed(liquid, vapor, pressure, lean, *, temperature_min=TEMPERATURE_MIN):
     """Solve both fugacity equations below the strict NLP temperature bound."""
     def trial(temperature):
         lf = np.asarray(liquid.fugacities(ca.vertcat(temperature, pressure, lean))).ravel()
@@ -101,7 +165,7 @@ def bubble_seed(liquid, vapor, pressure, lean):
         raise StripperEnvelopeRefusal(
             f"Liquid bubble point exceeds {TEMPERATURE_MAX} K at {pressure} Pa. "
             f"Unmatched vapor-minus-liquid fugacity at {TEMPERATURE_CEILING} K is {ceiling:.9g} Pa.")
-    temperature = brentq(lambda t: trial(t)[1], TEMPERATURE_MIN, TEMPERATURE_MAX, xtol=1e-9)
+    temperature = brentq(lambda t: trial(t)[1], temperature_min, TEMPERATURE_MAX, xtol=1e-9)
     return temperature, trial(temperature)[0]
 
 
