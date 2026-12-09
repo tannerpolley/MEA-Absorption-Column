@@ -30,7 +30,7 @@ the task needs before selecting the evidence-justified route.
 - pse:write — turn accepted evidence into manuscript or report prose
 - pse:prose — inspect scientific writing without editing it
 - pse:zotero, pse:data, pse:digitize — sources, datasets, figure values, and PDF transcription
-- pse:plot, pse:tikz, pse:flowsheet, pse:latex, pse:quarto, pse:beamer — figures, flowsheets, diagrams, and documents. For PowerPoint .pptx/.potx decks, read the PSE reference `references/visualize/slide-decks.md` first, then use pptx.
+- pse:plot, pse:tikz, pse:flowsheet, pse:latex, pse:quarto, pse:beamer — figures, flowsheets, diagrams, and documents. For PowerPoint .pptx/.potx decks, read the PSE reference `references/visualize/slide-decks.md`.
 - pse:audit — inspect software ceremony, duplicated values, misplaced records, or untraced numerical limits read-only
 
 For a writing retrospective, invoke the skill for the work under review (`pse:write`, `pse:prose`, or `pse:review`) and read the installed `references/workflow/retrospective.md`. For other retrospectives, invoke `pse:audit` and use the same reference.
