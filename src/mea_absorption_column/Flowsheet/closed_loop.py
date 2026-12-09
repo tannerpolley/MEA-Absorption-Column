@@ -209,9 +209,11 @@ class ClosedLoop:
         t_f = system.variable("flash_temperature", seed.get("flash_temperature", [seed["rich_hot"][0] - 2.]),
                               100., self.temperature_min, TEMPERATURE_MAX)
         y_f = system.variable("flash_vapor_fraction", seed.get("flash_vapor_fraction", [.5]), 1., y_low, y_high)
+        beta_bounds = (0., 1.) if self.flash_branch == "two_phase" else (-np.inf, np.inf)
+        gap_bounds = (-np.inf, np.inf) if self.flash_branch == "two_phase" else (0., np.inf)
         beta = system.variable("flash_beta", seed.get("flash_beta", [.005 if self.flash_branch == "two_phase" else 0.]),
-                               1., 0., 1.)
-        gap = system.variable("flash_gap", seed.get("flash_gap", [0.]), 1., 0.)
+                               1., *beta_bounds)
+        gap = system.variable("flash_gap", seed.get("flash_gap", [0.]), 1., *gap_bounds)
         liquid_pair = system.variable("flash_liquid", seed.get("flash_liquid", rough_rich),
                                       FLASH_FLOW_SCALES, np.array(FLASH_FLOW_SCALES) * 1e-6)
         rich_h = phase_at(liquid, t_rich, p_r, rich)[-1]
