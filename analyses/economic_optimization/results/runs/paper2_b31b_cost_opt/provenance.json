@@ -1,0 +1,3334 @@
+{
+  "basins": {
+    "P0": {
+      "basin_agreement": true,
+      "incumbent": {
+        "case_id": "P0_stage3_start_high",
+        "finished_at": "2026-12-09T00:40:20.746472+00:00",
+        "generation": 1,
+        "selected_branch": "flashing"
+      },
+      "multistart_spread_usd_per_t": 2.8432083354346105e-09,
+      "starts_accepted": 3,
+      "starts_completed": 3,
+      "stationary_points": [
+        {
+          "accepted": true,
+          "alpha_lean": 0.24700800460529312,
+          "attempts": [
+            {
+              "case_id": "P0_stage3_start_high",
+              "finished_at": "2026-12-09T00:40:20.746472+00:00",
+              "generation": 1,
+              "selected_branch": "flashing"
+            }
+          ],
+          "c_cap_usd_per_t": 47.916297735357645,
+          "case": "stage3_start_high",
+          "case_id": "P0_stage3_start_high",
+          "common_ceiling_sensitivity": "tightening_both_active_bounds",
+          "common_ceiling_usd_per_t_k": 0.15662624411123766,
+          "d_a_m": 13.605728636440606,
+          "d_s_m": 5.359387572393106,
+          "dt_hx_k": 4.824598500977833,
+          "flash_branch": "flashing",
+          "h_a_m": 8.00000000139428,
+          "h_s_m": 12.379249755448035,
+          "hx_area_m2": 16451.379021596582,
+          "iterations": 36,
+          "kettle_only_relaxation_reason": "bottom_vapor_bound_active",
+          "kettle_only_relaxation_usd_per_t_k": null,
+          "lambda_f_flood": 2.546009284612914,
+          "model": "P0",
+          "p_reb_pa": 186242.08088111045,
+          "plant_charge_defect": 2.9326016906042094e-14,
+          "plant_energy_residual_w": 1.3709068298339844e-06,
+          "plant_relative_material_error": 6.113386415272699e-16,
+          "q_reb_gj_per_t": 3.3984710717695896,
+          "rich_hx_bubble_pressure_margin_pa": 50000.01304943161,
+          "scaled_bound_violation_inf": 0.0,
+          "scaled_kkt_complementarity_inf": 5.818790508181771e-08,
+          "scaled_kkt_dual_sign_inf": 6.146161355300532e-09,
+          "scaled_kkt_stationarity_inf": 1.1513732221239737e-08,
+          "scaled_residual_inf": 8.127236470617527e-08,
+          "status": "Solve_Succeeded",
+          "wall_time_s": 93.7408820779965
+        },
+        {
+          "accepted": true,
+          "alpha_lean": 0.24700766146563619,
+          "attempts": [
+            {
+              "case_id": "P0_stage3",
+              "finished_at": "2026-12-09T00:36:48.309974+00:00",
+              "generation": 1,
+              "selected_branch": "flashing"
+            }
+          ],
+          "c_cap_usd_per_t": 47.916297738114636,
+          "case": "stage3",
+          "case_id": "P0_stage3",
+          "common_ceiling_sensitivity": "tightening_both_active_bounds",
+          "common_ceiling_usd_per_t_k": 0.15662690196184031,
+          "d_a_m": 13.605726676322785,
+          "d_s_m": 5.359386724142671,
+          "dt_hx_k": 4.824619217824444,
+          "flash_branch": "flashing",
+          "h_a_m": 8.000000001394286,
+          "h_s_m": 12.379296338151349,
+          "hx_area_m2": 16451.27095282733,
+          "iterations": 23,
+          "kettle_only_relaxation_reason": "bottom_vapor_bound_active",
+          "kettle_only_relaxation_usd_per_t_k": null,
+          "lambda_f_flood": 2.5459999137479463,
+          "model": "P0",
+          "p_reb_pa": 186242.01582534375,
+          "plant_charge_defect": 2.935176163015064e-14,
+          "plant_energy_residual_w": 6.020069122314453e-06,
+          "plant_relative_material_error": 2.1379385635125097e-15,
+          "q_reb_gj_per_t": 3.3984717941559084,
+          "rich_hx_bubble_pressure_margin_pa": 50000.01304964407,
+          "scaled_bound_violation_inf": 0.0,
+          "scaled_kkt_complementarity_inf": 9.001456378130804e-08,
+          "scaled_kkt_dual_sign_inf": 1.2871339235155132e-08,
+          "scaled_kkt_stationarity_inf": 1.9601461871601028e-08,
+          "scaled_residual_inf": 1.4455043571258892e-08,
+          "status": "Solve_Succeeded",
+          "wall_time_s": 56.33682789000159
+        },
+        {
+          "accepted": true,
+          "alpha_lean": 0.24700788933347556,
+          "attempts": [
+            {
+              "case_id": "P0_stage3_start_low",
+              "finished_at": "2026-12-09T00:33:18.143491+00:00",
+              "generation": 1,
+              "selected_branch": "flashing"
+            }
+          ],
+          "c_cap_usd_per_t": 47.91629773820085,
+          "case": "stage3_start_low",
+          "case_id": "P0_stage3_start_low",
+          "common_ceiling_sensitivity": "tightening_both_active_bounds",
+          "common_ceiling_usd_per_t_k": 0.15662582975864608,
+          "d_a_m": 13.605727977991775,
+          "d_s_m": 5.359387279845324,
+          "dt_hx_k": 4.824602676766757,
+          "flash_branch": "flashing",
+          "h_a_m": 8.00000000139428,
+          "h_s_m": 12.379261346798474,
+          "hx_area_m2": 16451.353784602743,
+          "iterations": 29,
+          "kettle_only_relaxation_reason": "bottom_vapor_bound_active",
+          "kettle_only_relaxation_usd_per_t_k": null,
+          "lambda_f_flood": 2.5460069412412327,
+          "model": "P0",
+          "p_reb_pa": 186242.05902772726,
+          "plant_charge_defect": 2.9341336135584235e-14,
+          "plant_energy_residual_w": -7.68899917602539e-06,
+          "plant_relative_material_error": 4.412118309993953e-15,
+          "q_reb_gj_per_t": 3.398471299339712,
+          "rich_hx_bubble_pressure_margin_pa": 50000.013059272664,
+          "scaled_bound_violation_inf": 9.738408800043196e-48,
+          "scaled_kkt_complementarity_inf": 1.581747315421123e-08,
+          "scaled_kkt_dual_sign_inf": 3.1347710505648153e-09,
+          "scaled_kkt_stationarity_inf": 3.5142476358955465e-09,
+          "scaled_residual_inf": 2.8980348213784407e-10,
+          "status": "Solve_Succeeded",
+          "wall_time_s": 90.00127456900373
+        }
+      ]
+    },
+    "PAS_prime": {
+      "basin_agreement": true,
+      "incumbent": {
+        "case_id": "PAS_prime_stage3_start_high",
+        "finished_at": "2026-12-09T01:28:31.295030+00:00",
+        "generation": 1,
+        "selected_branch": "flashing"
+      },
+      "multistart_spread_usd_per_t": 4.104165896023915e-09,
+      "starts_accepted": 3,
+      "starts_completed": 3,
+      "stationary_points": [
+        {
+          "accepted": true,
+          "alpha_lean": 0.22152151725709435,
+          "attempts": [
+            {
+              "case_id": "PAS_prime_stage3_start_high",
+              "finished_at": "2026-12-09T01:28:31.295030+00:00",
+              "generation": 1,
+              "selected_branch": "flashing"
+            }
+          ],
+          "c_cap_usd_per_t": 47.195605346257054,
+          "case": "stage3_start_high",
+          "case_id": "PAS_prime_stage3_start_high",
+          "common_ceiling_sensitivity": "tightening_both_active_bounds",
+          "common_ceiling_usd_per_t_k": 0.14004925658473777,
+          "d_a_m": 13.489696690773554,
+          "d_s_m": 5.265300788759864,
+          "dt_hx_k": 5.028745578741447,
+          "flash_branch": "flashing",
+          "h_a_m": 8.000000001293856,
+          "h_s_m": 11.186893567759542,
+          "hx_area_m2": 16720.85913985594,
+          "iterations": 35,
+          "kettle_only_relaxation_reason": "bottom_vapor_bound_active",
+          "kettle_only_relaxation_usd_per_t_k": null,
+          "lambda_f_flood": 2.56230487320239,
+          "model": "PAS_prime",
+          "p_reb_pa": 185182.2271654428,
+          "plant_charge_defect": 3.640151494867733e-14,
+          "plant_energy_residual_w": -7.271766662597656e-06,
+          "plant_relative_material_error": 4.2758771270250195e-15,
+          "q_reb_gj_per_t": 3.3418822414835896,
+          "rich_hx_bubble_pressure_margin_pa": 50000.009287718916,
+          "scaled_bound_violation_inf": 0.0,
+          "scaled_kkt_complementarity_inf": 6.30128885049558e-08,
+          "scaled_kkt_dual_sign_inf": 1.915726433039457e-08,
+          "scaled_kkt_stationarity_inf": 1.7041974602338694e-08,
+          "scaled_residual_inf": 6.668047487142874e-08,
+          "status": "Solve_Succeeded",
+          "wall_time_s": 91.79683045600541
+        },
+        {
+          "accepted": true,
+          "alpha_lean": 0.22152127187898274,
+          "attempts": [
+            {
+              "case_id": "PAS_prime_stage3",
+              "finished_at": "2026-12-09T00:42:43.070978+00:00",
+              "generation": 1,
+              "selected_branch": "flashing"
+            }
+          ],
+          "c_cap_usd_per_t": 47.19560535018624,
+          "case": "stage3",
+          "case_id": "PAS_prime_stage3",
+          "common_ceiling_sensitivity": "tightening_both_active_bounds",
+          "common_ceiling_usd_per_t_k": 0.14005041579247404,
+          "d_a_m": 13.489695381004005,
+          "d_s_m": 5.265299893847569,
+          "dt_hx_k": 5.028745753767935,
+          "flash_branch": "flashing",
+          "h_a_m": 8.00000000129385,
+          "h_s_m": 11.186960756437909,
+          "hx_area_m2": 16720.8415204406,
+          "iterations": 18,
+          "kettle_only_relaxation_reason": "bottom_vapor_bound_active",
+          "kettle_only_relaxation_usd_per_t_k": null,
+          "lambda_f_flood": 2.562337439603887,
+          "model": "PAS_prime",
+          "p_reb_pa": 185182.17829967712,
+          "plant_charge_defect": 1.993643411304174e-14,
+          "plant_energy_residual_w": -1.4901161193847656e-07,
+          "plant_relative_material_error": 2.8296245693547922e-15,
+          "q_reb_gj_per_t": 3.341881953462713,
+          "rich_hx_bubble_pressure_margin_pa": 50000.00931209978,
+          "scaled_bound_violation_inf": 0.0,
+          "scaled_kkt_complementarity_inf": 5.922481425039596e-09,
+          "scaled_kkt_dual_sign_inf": 1.3159522796436576e-09,
+          "scaled_kkt_stationarity_inf": 2.4968194334383233e-09,
+          "scaled_residual_inf": 1.816049336374655e-09,
+          "status": "Solve_Succeeded",
+          "wall_time_s": 45.060287410000456
+        },
+        {
+          "accepted": true,
+          "alpha_lean": 0.22152128034778365,
+          "attempts": [
+            {
+              "case_id": "PAS_prime_stage3_start_low",
+              "finished_at": "2026-12-09T00:34:59.748748+00:00",
+              "generation": 1,
+              "selected_branch": "flashing"
+            }
+          ],
+          "c_cap_usd_per_t": 47.19560535036122,
+          "case": "stage3_start_low",
+          "case_id": "PAS_prime_stage3_start_low",
+          "common_ceiling_sensitivity": "tightening_both_active_bounds",
+          "common_ceiling_usd_per_t_k": 0.14005045440879238,
+          "d_a_m": 13.489695426213654,
+          "d_s_m": 5.265299951794126,
+          "dt_hx_k": 5.028747765326517,
+          "flash_branch": "flashing",
+          "h_a_m": 8.00000000129385,
+          "h_s_m": 11.186958295032344,
+          "hx_area_m2": 16720.833412012627,
+          "iterations": 35,
+          "kettle_only_relaxation_reason": "bottom_vapor_bound_active",
+          "kettle_only_relaxation_usd_per_t_k": null,
+          "lambda_f_flood": 2.5623365841709953,
+          "model": "PAS_prime",
+          "p_reb_pa": 185182.17998653284,
+          "plant_charge_defect": 1.993463445708923e-14,
+          "plant_energy_residual_w": -2.9206275939941406e-06,
+          "plant_relative_material_error": 4.171076217048916e-15,
+          "q_reb_gj_per_t": 3.3418820168663097,
+          "rich_hx_bubble_pressure_margin_pa": 50000.00931288721,
+          "scaled_bound_violation_inf": 2.8117887747897598e-49,
+          "scaled_kkt_complementarity_inf": 1.52936067516871e-08,
+          "scaled_kkt_dual_sign_inf": 3.3862608751608677e-09,
+          "scaled_kkt_stationarity_inf": 6.195771824915245e-09,
+          "scaled_residual_inf": 2.527307067327437e-10,
+          "status": "Solve_Succeeded",
+          "wall_time_s": 106.11118886299664
+        }
+      ]
+    }
+  },
+  "boundary": "B31B capture island at the partial-condenser outlet unless labeled",
+  "case_provenance": {
+    "P0_compression_drying": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "794a7115f965ab98d81dd060c6a0a0392b8acf70",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_fcf_0p10": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "f35cb5313717cf66aacf5daad838afce095f6ebc",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_fcf_0p13": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "794a7115f965ab98d81dd060c6a0a0392b8acf70",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_film_33x33": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "582c86e4a231e7b4a31dcfa8a20a548965514d07",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_flood_0p70": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "582c86e4a231e7b4a31dcfa8a20a548965514d07",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_mea_0p5": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "f35cb5313717cf66aacf5daad838afce095f6ebc",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_mea_3p0": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "f35cb5313717cf66aacf5daad838afce095f6ebc",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_mesh_33x33": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "582c86e4a231e7b4a31dcfa8a20a548965514d07",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_preflight": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "4a1523333b539b9861f784f814e98ce363adeb8b",
+      "runner_sha256": "2287f1e33547385523bbf7434e6c5aedf478969aa6802e5dab590954c740b450",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_preflight_diagnostic": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "4a1523333b539b9861f784f814e98ce363adeb8b",
+      "runner_sha256": "2287f1e33547385523bbf7434e6c5aedf478969aa6802e5dab590954c740b450",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_stage1_thermal": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "efdc301065078f224229260f986261ab7e4e891e",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_stage2_fixed_geom_econ": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "efdc301065078f224229260f986261ab7e4e891e",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_stage3": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "efdc301065078f224229260f986261ab7e4e891e",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_stage3_start_high": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "efdc301065078f224229260f986261ab7e4e891e",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_stage3_start_low": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "efdc301065078f224229260f986261ab7e4e891e",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_stage3_transfer_regret": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "18acabf06481c3822729e84c88dd65a68aedc7ae",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_steam_10": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "f35cb5313717cf66aacf5daad838afce095f6ebc",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_steam_3": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "f35cb5313717cf66aacf5daad838afce095f6ebc",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_t_reb_383p15": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "582c86e4a231e7b4a31dcfa8a20a548965514d07",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "P0_t_reb_388p15": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "582c86e4a231e7b4a31dcfa8a20a548965514d07",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_compression_drying": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "18acabf06481c3822729e84c88dd65a68aedc7ae",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_fcf_0p10": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "18acabf06481c3822729e84c88dd65a68aedc7ae",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_fcf_0p13": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "18acabf06481c3822729e84c88dd65a68aedc7ae",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_film_33x33": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "9af981f7a64e57de5d713209f9a653167d25fb10",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_flood_0p70": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "0bdf06bb56fd96016383d5530083022ecd242883",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_mea_0p5": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "18acabf06481c3822729e84c88dd65a68aedc7ae",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_mea_3p0": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "18acabf06481c3822729e84c88dd65a68aedc7ae",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_mesh_33x33": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "9af981f7a64e57de5d713209f9a653167d25fb10",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_preflight": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "4a1523333b539b9861f784f814e98ce363adeb8b",
+      "runner_sha256": "2287f1e33547385523bbf7434e6c5aedf478969aa6802e5dab590954c740b450",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_preflight_diagnostic": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "4a1523333b539b9861f784f814e98ce363adeb8b",
+      "runner_sha256": "2287f1e33547385523bbf7434e6c5aedf478969aa6802e5dab590954c740b450",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_stage1_thermal": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "efdc301065078f224229260f986261ab7e4e891e",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_stage2_fixed_geom_econ": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "efdc301065078f224229260f986261ab7e4e891e",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_stage3": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "efdc301065078f224229260f986261ab7e4e891e",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_stage3_start_high": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "582c86e4a231e7b4a31dcfa8a20a548965514d07",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_stage3_start_low": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "efdc301065078f224229260f986261ab7e4e891e",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_stage3_transfer_regret": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "18acabf06481c3822729e84c88dd65a68aedc7ae",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_steam_10": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "18acabf06481c3822729e84c88dd65a68aedc7ae",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_steam_3": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "18acabf06481c3822729e84c88dd65a68aedc7ae",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_t_reb_383p15": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "0bdf06bb56fd96016383d5530083022ecd242883",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    },
+    "PAS_prime_t_reb_388p15": {
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_upstream_commit": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "economic_nlp_sha256": "7a518a2af47b0ab56b9b3f212a58b3dc5804909fc88470b8037c668bc7030ff1",
+      "engine_pin": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "engine_wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "git_commit": "0bdf06bb56fd96016383d5530083022ecd242883",
+      "runner_sha256": "6be04179bc62e665f55385538984d02e90c06cc9b9f5abde279871bc2d16c71b",
+      "thread_counts": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "wash_replay_sha256": "2801dc6d5e1117ba7780c726d3e5d880dcaa81ffaef60c1338c247c761bc2b4f"
+    }
+  },
+  "case_specifications": {
+    "P0_compression_drying": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": true,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_fcf_0p10": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.1,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_fcf_0p13": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.13,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_film_33x33": {
+      "absorber_film": "finite_rate_film",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24722025198524686,
+        186287.0374643658,
+        4.819745980739408,
+        8.000000001388173,
+        13.607322375907875,
+        12.3084832236645,
+        5.36106684233922
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": 16493.305983806393,
+      "mode": "stage4_fixed_design_film",
+      "nodes": [
+        33,
+        33
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "equilibrium_manifold",
+      "t_reb_max_k": 393.149
+    },
+    "P0_flood_0p70": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.7,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_mea_0p5": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 0.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_mea_3p0": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 3.0,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_mesh_33x33": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        33,
+        33
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_preflight": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22,
+        150000.0,
+        10.0,
+        20.0,
+        14.0,
+        12.0,
+        6.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "preflight",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_preflight_diagnostic": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22,
+        150000.0,
+        10.0,
+        20.0,
+        12.25,
+        12.0,
+        4.0
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "preflight_diagnostic",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_stage1_thermal": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22,
+        150000.0,
+        10.0,
+        20.0,
+        14.0,
+        12.0,
+        6.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage1_thermal",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_stage2_fixed_geom_econ": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.3189694511533569,
+        207114.94379559637,
+        3.0000000146862558,
+        20.0,
+        14.0,
+        12.0,
+        6.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage2_fixed_geom_econ",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_stage3": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.23965739630756644,
+        184824.89852616246,
+        4.8973886259339645,
+        20.0,
+        14.0,
+        12.0,
+        6.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage3_full_7dof",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_stage3_start_high": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.3,
+        175000.0,
+        18.0,
+        16.0,
+        12.0,
+        9.0,
+        4.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage3_full_7dof",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_stage3_start_low": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.2,
+        125000.0,
+        7.0,
+        24.0,
+        14.0,
+        15.0,
+        5.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage3_full_7dof",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_stage3_transfer_regret": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": 16720.85913985594,
+      "mode": "stage3_transfer_regret",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_steam_10": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 10.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_steam_3": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 3.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "P0_t_reb_383p15": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 383.15
+    },
+    "P0_t_reb_388p15": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.24700800460529312,
+        186242.08088111045,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 388.15
+    },
+    "PAS_prime_compression_drying": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": true,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_fcf_0p10": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.1,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_fcf_0p13": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.13,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_film_33x33": {
+      "absorber_film": "finite_rate_film",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22166540221520223,
+        185215.87795744036,
+        5.024769283145735,
+        8.000000001288948,
+        13.490865077113819,
+        11.127550348194653,
+        5.266689506292861
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": 16753.124827148516,
+      "mode": "stage4_fixed_design_film",
+      "nodes": [
+        33,
+        33
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "equilibrium_manifold",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_flood_0p70": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.7,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_mea_0p5": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 0.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_mea_3p0": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 3.0,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_mesh_33x33": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        33,
+        33
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_preflight": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22,
+        150000.0,
+        10.0,
+        20.0,
+        14.0,
+        12.0,
+        6.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "preflight",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_preflight_diagnostic": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22,
+        150000.0,
+        10.0,
+        20.0,
+        12.25,
+        12.0,
+        4.0
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "preflight_diagnostic",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_stage1_thermal": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22,
+        150000.0,
+        10.0,
+        20.0,
+        14.0,
+        12.0,
+        6.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage1_thermal",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_stage2_fixed_geom_econ": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.30524852957903914,
+        213078.3717442092,
+        3.618672311144238,
+        20.0,
+        14.0,
+        12.0,
+        6.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage2_fixed_geom_econ",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_stage3": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.20574546197879845,
+        182224.24590132784,
+        5.234673027800991,
+        20.0,
+        14.0,
+        12.0,
+        6.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage3_full_7dof",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_stage3_start_high": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.3,
+        175000.0,
+        18.0,
+        16.0,
+        12.0,
+        9.0,
+        4.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage3_full_7dof",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_stage3_start_low": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.2,
+        125000.0,
+        7.0,
+        24.0,
+        14.0,
+        15.0,
+        5.5
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage3_full_7dof",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_stage3_transfer_regret": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        4.824598500977833,
+        8.00000000139428,
+        13.605728636440606,
+        12.379249755448035,
+        5.359387572393106
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": 16451.379021596582,
+      "mode": "stage3_transfer_regret",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_steam_10": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 10.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_steam_3": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 3.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 393.149
+    },
+    "PAS_prime_t_reb_383p15": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 383.15
+    },
+    "PAS_prime_t_reb_388p15": {
+      "absorber_film": "enhancement_reference",
+      "basis": {
+        "capacity_factor": 0.85,
+        "cooling_water_usd_m3": null,
+        "electricity_usd_mwh": 60.0,
+        "fcf": 0.0707,
+        "labor_burden": 0.3,
+        "labor_usd_h": 38.5,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "n_trains": 4,
+        "operators_per_shift": 6.3,
+        "raw_water_usd_m3": 0.501926899480482,
+        "steam_usd_gj": 6.0,
+        "tasc_toc_factor": 1.093
+      },
+      "boundary": {
+        "idaes_replay_mode": false,
+        "include_compression_drying": false,
+        "include_wash_and_pretreatment": false
+      },
+      "dcc_pump_power_w": null,
+      "design": [
+        0.22152151725709435,
+        185182.2271654428,
+        5.028745578741447,
+        8.000000001293856,
+        13.489696690773554,
+        11.186893567759542,
+        5.265300788759864
+      ],
+      "f_flood_max": 0.8,
+      "flash_branch": "flashing",
+      "hx_area_m2": null,
+      "mode": "stage4_sensitivity",
+      "nodes": [
+        17,
+        17
+      ],
+      "pretreatment_cooling_w": null,
+      "stripper_film": "enhancement_reference",
+      "t_reb_max_k": 388.15
+    }
+  },
+  "cost_currency": "2018 USD",
+  "cost_maturity": "AACE Class 4 conceptual estimate",
+  "hsl_acknowledgment": "HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/",
+  "missing_cases": [],
+  "packing_cost": "B&V packing-volume proxy"
+}
