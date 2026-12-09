@@ -331,7 +331,7 @@ def _temperature_ceiling_sensitivities(bounds):
     return dict(
         common_ceiling_usd_per_t_k=kettle["multiplier"] + bottom_vapor["multiplier"] if both_active else None,
         common_ceiling_sensitivity="tightening_both_active_bounds" if both_active else None,
-        kettle_only_relaxation_usd_per_t_k=(kettle["multiplier"] if kettle is not None else 0.)
+        kettle_only_relaxation_usd_per_t_k=(-kettle["multiplier"] if kettle is not None else 0.)
         if bottom_vapor is None else None,
         kettle_only_relaxation_reason="bottom_vapor_bound_active" if bottom_vapor is not None else None,
     )

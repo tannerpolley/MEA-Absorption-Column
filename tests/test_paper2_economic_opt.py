@@ -191,7 +191,7 @@ def test_temperature_ceiling_keeps_common_and_kettle_only_multipliers_separate()
                           kettle_only_relaxation_reason="bottom_vapor_bound_active")
     independent = _temperature_ceiling_sensitivities([dict(kettle, bound=388.15), dict(bottom_vapor, index=17)])
     assert independent == dict(common_ceiling_usd_per_t_k=None, common_ceiling_sensitivity=None,
-                               kettle_only_relaxation_usd_per_t_k=1.25, kettle_only_relaxation_reason=None)
+                               kettle_only_relaxation_usd_per_t_k=-1.25, kettle_only_relaxation_reason=None)
     assert _temperature_ceiling_sensitivities([bottom_vapor])["kettle_only_relaxation_usd_per_t_k"] is None
 
 
@@ -205,10 +205,19 @@ def campaign(monkeypatch):
 def retained_attempt(model, case, problem, cost=50., *, branch="flashing", finished_at="2026-12-08T22:20:00+00:00"):
     result = dict(design=dict(zip(DESIGN_NAMES, problem.design, strict=True)), c_cap_usd_per_t=cost,
                   hx_area_m2=problem.hx_area_m2 or 4000., accepted=True, status="Solve_Succeeded",
-                  flash_branch=branch, failure_signature=[], ledger={}, blocks={"flash_beta": [.01]})
-    return dict(case_id=f"{model}_{case}", model=model, case=case, state="complete",
-                attempts=[result], selected_branch=branch, specification=asdict(problem), provenance={},
-                log=f"{model}_{case}.log", finished_at=finished_at)
+                  flash_branch=branch, failure_signature=[], ledger={}, blocks={"flash_beta": [.01]},
+                  reynolds_regime_accepted={"absorber": True, "stripper": True},
+                  re_l_branch={"absorber": {"all": {"regime": "low"}}, "stripper": {"all": {"regime": "high"}}})
+    record = dict(case_id=f"{model}_{case}", model=model, case=case, state="complete",
+                  attempts=[result], selected_branch=branch, specification=asdict(problem), provenance={},
+                  log=f"{model}_{case}.log", finished_at=finished_at)
+    if case == "preflight":
+        record["geometry_selection"] = dict(
+            diagnostic_case_id=f"{model}_preflight_diagnostic", diagnostic_state="complete",
+            diagnostic_flood_violations=[dict(case_id=f"{model}_preflight_diagnostic", generation=1,
+                                              selected_branch=branch, absorber=.155, stripper=1.16)],
+        )
+    return record
 
 
 def write_attempt(run, output, record):
@@ -230,6 +239,16 @@ def test_campaign_requires_both_exact_preflights_even_with_an_explicit_seed(camp
     with pytest.raises(ValueError, match="differs from the common fixed B31B admission design"):
         run.plan_case("P0", "stage1_thermal", (attempts,))
     pas["attempts"][0]["design"]["d_s_m"] = 6.5
+    pas["attempts"][0].pop("reynolds_regime_accepted")
+    write_attempt(run, tmp_path, pas)
+    with pytest.raises(ValueError, match="lacks the revised Reynolds-regime certificate"):
+        run.plan_case("P0", "stage1_thermal", (attempts,), explicit_seed=True)
+    pas["attempts"][0]["reynolds_regime_accepted"] = {"absorber": True, "stripper": True}
+    pas["geometry_selection"]["diagnostic_flood_violations"] = [dict(absorber=0., stripper=0.)]
+    write_attempt(run, tmp_path, pas)
+    with pytest.raises(ValueError, match="lacks a linked positive flood violation"):
+        run.plan_case("P0", "stage1_thermal", (attempts,), explicit_seed=True)
+    pas["geometry_selection"]["diagnostic_flood_violations"] = [dict(absorber=.155, stripper=.886)]
     write_attempt(run, tmp_path, pas)
     stage1 = run.plan_case("P0", "stage1_thermal", (attempts,), explicit_seed=True)
     assert set(stage1.admission) == {"P0", "PAS_prime"}
@@ -273,6 +292,22 @@ def test_default_case_matrix_and_all_distinct_stage3_branches(campaign, tmp_path
     assert basin["incumbent"]["selected_branch"] == "flashing"
     assert [(point["flash_branch"], len(point["attempts"])) for point in basin["stationary_points"]] == [
         ("flashing", 3), ("subcooled", 1),
+    ]
+    # Moving a distinct accepted point into an earlier canonical generation must preserve it in the basin summary.
+    old_low = retained_attempt("P0", "stage3_start_low", base, cost=65.35)
+    old_low["attempts"][0]["design"]["h_s_m"] = 4.
+    new_low = retained_attempt("P0", "stage3_start_low", base, cost=50.0, finished_at="2026-12-08T23:00:00+00:00")
+    new_low["previous_runs"] = [old_low]
+    write_attempt(run, tmp_path, new_low)
+    tables.summarize(tmp_path)
+    preserved = run.read_json(tmp_path / "provenance.json")["basins"]["P0"]
+    assert preserved["starts_completed"] == preserved["starts_accepted"] == 3
+    assert preserved["basin_agreement"] is False
+    by_cost = {round(point["c_cap_usd_per_t"], 2): point for point in preserved["stationary_points"]}
+    assert 65.35 in by_cost
+    assert [ref["generation"] for ref in by_cost[65.35]["attempts"]] == [1]
+    assert sorted((ref["case_id"], ref["generation"]) for ref in by_cost[50.0]["attempts"]) == [
+        ("P0_stage3", 1), ("P0_stage3_start_high", 1), ("P0_stage3_start_low", 2),
     ]
 
 

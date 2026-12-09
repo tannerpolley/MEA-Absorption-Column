@@ -105,9 +105,15 @@ def basin_summary(starts, ordered):
         else:
             distinct.append((result, dict(**result_row(record, result), attempts=[reference])))
     accepted_starts = len({record["case_id"] for record, _ in ordered})
+    completed_starts = sum(
+        any(run.get("state") == "complete" and run.get("retry_tag") is None
+            and cost_basis(run["specification"]) == cost_basis(row["specification"])
+            for run in (*row.get("previous_runs", []), row))
+        for row in starts
+    )
     spread = ordered[-1][1]["c_cap_usd_per_t"] - ordered[0][1]["c_cap_usd_per_t"] if len(ordered) > 1 else None
     return dict(
-        starts_completed=sum(row["state"] == "complete" for row in starts), starts_accepted=accepted_starts,
+        starts_completed=completed_starts, starts_accepted=accepted_starts,
         multistart_spread_usd_per_t=spread,
         basin_agreement=spread < .05 if accepted_starts == len(STAGE3) else None,
         incumbent=result_reference(*ordered[0]) if ordered else None,

@@ -129,8 +129,9 @@ def cost_basis(specification):
     return _json_value({key: specification[key] for key in keys})
 
 
-def result_reference(record, result):
-    reference = dict(case_id=record["case_id"], generation=len(record.get("previous_runs", [])) + 1,
+def result_reference(record, result, generation=None):
+    resolved = generation if generation is not None else record.get("generation") or (len(record.get("previous_runs", [])) + 1)
+    reference = dict(case_id=record["case_id"], generation=resolved,
                      finished_at=record.get("finished_at"), selected_branch=result["flash_branch"])
     if "artifact_modified_at" in record:
         reference["artifact_modified_at"] = record["artifact_modified_at"]
@@ -165,10 +166,21 @@ def _required(model, case, paths):
 
 
 def stage3_candidates(cases):
+    entries = []
+    for case in cases:
+        current_basis = cost_basis(case["specification"])
+        for generation, run in enumerate([*case.get("previous_runs", []), case], start=1):
+            if run.get("state") != "complete" or run.get("retry_tag") is not None:
+                continue
+            if cost_basis(run["specification"]) != current_basis:
+                continue
+            view = {**run, "generation": generation}
+            for result in run.get("attempts", []):
+                if result.get("accepted"):
+                    entries.append((view, result))
     return sorted(
-        ((case, result) for case in cases if case["state"] == "complete"
-         for result in case["attempts"] if result["accepted"]),
-        key=lambda pair: (pair[1]["c_cap_usd_per_t"], pair[0]["case_id"],
+        entries,
+        key=lambda pair: (pair[1]["c_cap_usd_per_t"], pair[0]["case_id"], pair[0]["generation"],
                           pair[1]["flash_branch"] != pair[0].get("selected_branch"), pair[1]["flash_branch"]),
     )
 
@@ -200,6 +212,18 @@ def _admitted_preflights(paths):
         recorded = {key: value for key, value in record.get("specification", {}).items() if key != "flash_branch"}
         if recorded != spec or result.get("design") != admitted_design:
             raise ValueError(f"{model}_preflight differs from the common fixed B31B admission design or basis")
+        regimes = result.get("reynolds_regime_accepted")
+        branches = result.get("re_l_branch")
+        if regimes != {"absorber": True, "stripper": True} or not isinstance(branches, dict) or not {"absorber", "stripper"} <= set(branches):
+            raise ValueError(f"{model}_preflight lacks the revised Reynolds-regime certificate")
+        selection = record.get("geometry_selection") or {}
+        violations = selection.get("diagnostic_flood_violations") or []
+        has_positive_violation = any(
+            float(entry.get("absorber", 0.) or 0.) > 0. or float(entry.get("stripper", 0.) or 0.) > 0.
+            for entry in violations if isinstance(entry, dict)
+        )
+        if selection.get("diagnostic_state") != "complete" or not has_positive_violation:
+            raise ValueError(f"{model}_preflight lacks a linked positive flood violation for the geometry adjustment")
         preflights[model] = record, result
     return preflights
 
