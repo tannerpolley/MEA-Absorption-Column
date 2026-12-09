@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "repo": "MEA-Absorption-Column",
+  "commit": "f8e3ef45d2420fa43ab57beb621556195a2fb379",
+  "generated_at": "2026-12-09T00:06:29Z",
+  "artifacts": {
+    "seven_case_capture": {
+      "path": "analyses/species_film/results/runs/seven_case/capture.csv",
+      "sha256": "93a2a2e2e2e9140414f7d8d06ee83d28e80668685583f1836210678d6eb0d94c"
+    },
+    "seven_case_axial_profiles": {
+      "path": "analyses/species_film/results/runs/seven_case/axial_profiles.csv",
+      "sha256": "07aab32fcc00bd6ca66b14114ff1a9541b850e5b0a5ea98e3002fbb0a14d3c1c"
+    },
+    "seven_case_temperature_taps": {
+      "path": "analyses/species_film/results/runs/seven_case/temperature_taps.csv",
+      "sha256": "da4ec758c909b50cea8c95b6f3a894ff01d5fe209d445b6f70efb59323407b81"
+    },
+    "issue117_axial_profiles": {
+      "path": "analyses/nccc_validation/results/runs/issue117_wider_nccc/axial_profiles.csv",
+      "sha256": "ff85df21c9f95cd8de224de532e1776a832a1ad13798dd02e8a377ec11c74102"
+    },
+    "issue117_temperature_taps": {
+      "path": "analyses/nccc_validation/results/runs/issue117_wider_nccc/temperature_taps.csv",
+      "sha256": "ac9e74d152766cc64d45a0aa22fe021d550c091c88ef66c9fba115c85281b2b9"
+    }
+  }
+}

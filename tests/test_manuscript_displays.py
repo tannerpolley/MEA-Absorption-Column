@@ -1,5 +1,9 @@
 import importlib.util
+import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -65,3 +69,28 @@ def test_check_reports_one_changed_byte_without_writing(tmp_path, monkeypatch, c
     assert displays.main([*args, "--check"]) == 1
     assert relative in capsys.readouterr().err
     assert changed.read_bytes() == b"retaineD"
+
+
+def test_tracked_manifest_passes_without_publications(tmp_path):
+    missing = str(tmp_path / "missing")
+    result = subprocess.run(
+        [sys.executable, SCRIPT, "--check-manifest"],
+        cwd=tmp_path,
+        env={**os.environ, "MEA_PUBLICATIONS_ROOT": missing, "PUBLICATIONS_ROOT": missing},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_check_manifest_rejects_tampered_digest(tmp_path, monkeypatch, capsys):
+    manifest = json.loads((displays.ROOT / "displays/export/manifest.json").read_text(encoding="utf-8"))
+    capture = manifest["artifacts"]["seven_case_capture"]
+    digest = capture["sha256"]
+    capture["sha256"] = ("1" if digest[0] == "0" else "0") + digest[1:]
+    tampered = tmp_path / "manifest.json"
+    tampered.write_text(json.dumps(manifest), encoding="utf-8")
+    monkeypatch.setattr(displays, "EXPORT_MANIFEST", tampered)
+
+    assert displays.main(["--check-manifest"]) == 1
+    assert "seven_case_capture SHA-256 mismatch" in capsys.readouterr().err
