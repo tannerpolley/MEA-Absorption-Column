@@ -591,7 +591,7 @@ def plot_optimal_design_and_regret() -> None:
 
     ax_reg.text(0.761, 0.234, "Feasible ($f_{\\mathrm{flood}} \\leq 0.80$)", ha="left", va="top",
                 fontsize=7.8, fontweight="bold", color="#1b5e20")
-    ax_reg.text(0.858, 0.234, "Cap exceeded\n(infeasible)", ha="right", va="top",
+    ax_reg.text(0.858, 0.234, "Cap exceeded\n($f_{\\mathrm{flood}} > 0.80$)", ha="right", va="top",
                 fontsize=7.8, fontweight="bold", color="#8c2d19")
 
     ax_reg.annotate(
@@ -608,12 +608,12 @@ def plot_optimal_design_and_regret() -> None:
         zorder=7,
     )
     ax_reg.annotate(
-        f"P0 on PAS′ hardware\nCapacity-limited (infeasible)\n"
-        f"$f_{{\\mathrm{{flood,min}}}}$ = {minimax_flood_peak:.4f} > {flood_cap:.2f}\n"
+        f"P0 on PAS′ hardware\nLocal flashing min. {minimax_flood_peak:.4f} > {flood_cap:.2f}\n"
+        f"Transfer regret unresolved\n"
         f"Relaxed diag.: {minimax_cost:.2f} USD/t",
         xy=(minimax_flood_peak, minimax_delta - 0.008),
-        xytext=(0.809, 0.068),
-        fontsize=7.4,
+        xytext=(0.805, 0.068),
+        fontsize=7.0,
         color=MODELS["P0"]["dark"],
         ha="left",
         va="center",
