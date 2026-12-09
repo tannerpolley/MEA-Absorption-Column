@@ -172,11 +172,11 @@ attempts are reused by reference. The new closures use the checked case brackets
 including [0, 1.5] for 1C and [0, 1] elsewhere, and start from their own interface
 seed. The initial runs used a 600 s wall limit and a 20-iteration cap.
 The 1C reruns used a 900 s wall limit and raised the cap to 60, following
-the [#91 iteration-cap rule](../nccc_validation/results/runs/joint_fit_f2_20261123/f2/inputs/run_policy.json).
+the [#91 iteration-cap rule](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/nccc_validation/issue127-pre-cleanup/analyses/nccc_validation/results/runs/joint_fit_f2_20261123/f2/inputs/run_policy.json).
 They used the original requests and seeds with those two limits changed.
 The runs use `nice -n 10` and at most two concurrent workers. The rerun
 records include [CPU and memory samples](results/runs/finite_rate_film_cp4_2026-11-23/machine_samples.log).
-The [6C manifold](../nccc_validation/results/runs/joint_fit_f2_20261123/bridge/6C/17/cosine/summary.json)
+The [6C manifold](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/nccc_validation/issue127-pre-cleanup/analyses/nccc_validation/results/runs/joint_fit_f2_20261123/bridge/6C/17/cosine/summary.json)
 qualified the inputs on an existing closure before the first finite-rate solve.
 The original enhancement attempts passed numerical acceptance and recorded a
 physical rejection because the runner supplied only a subset of the checks.
@@ -551,7 +551,7 @@ $$
 
 Concentrations are mol m$^{-3}$, diffusivities m$^2$ s$^{-1}$, $k_L$ m s$^{-1}$,
 $k_G$ mol m$^{-2}$ s$^{-1}$ Pa$^{-1}$, and fugacities Pa. The retained source trace
-is [issue 17's source inventory](../nccc_validation/scripts/analyze_issue17_enhancement_comparison.py),
+is [issue 17's source inventory](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/nccc_validation/issue127-pre-cleanup/analyses/nccc_validation/scripts/analyze_issue17_enhancement_comparison.py),
 which separates the current explicit approximation from the complete
 [Gaspar and Fosbøl 2015 model](https://doi.org/10.1016/j.ces.2015.08.023).
 Luo kinetics are the conventional coefficient choice, not coefficients refitted
@@ -568,7 +568,9 @@ The native enhancement expression takes its three diffusivities from
 The MEA correlation is the Snijder form; its retained source reconstruction covers
 297.9–333 K and 43–5016 mol m$^{-3}$. The complete transport source distinctions
 and missing ionic quantities remain in
-[issue 42's inventory](../nccc_validation/results/final/tables/issue42_transport_inputs.csv).
+the [bundle-3 inventory](../nccc_validation/results/runs/issue78_bundle3/transport/transport_inputs.csv).
+The [issue 42 reconstruction](../nccc_validation/results/reference/issue42_transport_inputs.csv)
+preserves the historical source inventory.
 The liquid CO2 and ion expressions in the current implementation are retained
 correlations; this stage does not establish their complete primary-source
 qualification for loaded nine-species transport. No parameters are fitted here.
@@ -592,7 +594,7 @@ and harmonic cross coefficients are estimates. The water/other-ion values
 and full mobility matrix are not measured loaded-solvent transport inputs.
 
 The finite-rate source record remains
-[issue 41's rate table](../nccc_validation/results/final/tables/issue41_source_rate_evidence.csv):
+[issue 41's rate table](../nccc_validation/results/reference/issue41_source_rate_evidence.csv):
 Putta2016 F1/F2 source equations, printed coefficient-unit rejection and unresolved
 provider standard-state conversion, plus missing Gondal2015 F3 coefficient.
 Its source domain is 293.15–343.15 K, loading 0–0.4 and discrete 1 M/5 M MEA

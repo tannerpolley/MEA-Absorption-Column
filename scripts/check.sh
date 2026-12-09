@@ -41,7 +41,7 @@ printf 'Retained study and figure checks\n'
 check_study research_options/scripts/check_capabilities.py "$scratch/capabilities"
 check_study bvp_solution_methods/scripts/check_adapters.py --output "$scratch/adapters"
 check_study bvp_solution_methods/scripts/check_native_adapter.py --output "$scratch/native.json"
-check_study nccc_validation/scripts/validate_results.py --checkout-only
+check_study nccc_validation/scripts/check_issue78_bundle3.py --check-retained
 check_study nccc_validation/scripts/check_epcsaft_properties.py "$scratch/epcsaft"
 check_study reactive_film_evidence/scripts/check_closure_limits.py --output "$scratch/closure.json"
 check_study species_film/scripts/check_film.py "$scratch/species" analytic

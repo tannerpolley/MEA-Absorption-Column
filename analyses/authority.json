@@ -495,9 +495,37 @@
           "issue78_transport_comparison": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/transport_comparison.csv",
           "issue78_transport_inputs": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/transport_inputs.csv",
           "issue78_transport_report": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/transport.md",
-          "issue78_transport_summary": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/summary.json"
+          "issue78_transport_summary": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/summary.json",
+          "runs_issue105_htc_7case_README_md": {
+            "path": "analyses/nccc_validation/results/runs/issue105_htc_7case/README.md"
+          },
+          "runs_issue105_htc_7case_summary_csv": {
+            "path": "analyses/nccc_validation/results/runs/issue105_htc_7case/summary.csv"
+          },
+          "runs_issue105_htc_7case_summary_json": {
+            "path": "analyses/nccc_validation/results/runs/issue105_htc_7case/summary.json",
+            "allow_large": true
+          },
+          "runs_issue105_htc_7case_tap_errors_csv": {
+            "path": "analyses/nccc_validation/results/runs/issue105_htc_7case/tap_errors.csv"
+          },
+          "runs_issue107_common_basis_README_md": {
+            "path": "analyses/nccc_validation/results/runs/issue107_common_basis/README.md"
+          },
+          "runs_issue107_common_basis_captures_csv": {
+            "path": "analyses/nccc_validation/results/runs/issue107_common_basis/captures.csv"
+          },
+          "runs_issue107_common_basis_delta_metrics_csv": {
+            "path": "analyses/nccc_validation/results/runs/issue107_common_basis/delta_metrics.csv"
+          },
+          "runs_issue107_common_basis_metrics_csv": {
+            "path": "analyses/nccc_validation/results/runs/issue107_common_basis/metrics.csv"
+          },
+          "runs_issue107_common_basis_parity_csv": {
+            "path": "analyses/nccc_validation/results/runs/issue107_common_basis/parity.csv"
+          }
         },
-        "fingerprint": "15892f07eb196d7a3b0cd502b5f0f0d29447daf89f5be7fb03f7fd483801dd20"
+        "fingerprint": "9a45abe9b788d75d4f2a720aa632e1002da3bd287ba159dbc8ec061063560bf2"
       },
       "supporting": {
         "reactive_column_output_comparison.pdf": {
@@ -760,6 +788,511 @@
         "twelve_state_output_twelve-state-capture-temperatures.pdf": {
           "path": "analyses/nccc_validation/figures/twelve_state/output/twelve-state-capture-temperatures.pdf",
           "reader": "analyses/nccc_validation/README.md (retained display and exact plotted source rows)"
+        },
+        "reference_issue16_provisional_reactive_film_probe_csv": {
+          "path": "analyses/nccc_validation/results/reference/issue16_provisional_reactive_film_probe.csv",
+          "reader": "analyses/issue16_reactive_film_runtime/scripts/render_summary.py"
+        },
+        "reference_issue34_rate_observation_comparisons_csv": {
+          "path": "analyses/nccc_validation/results/reference/issue34_rate_observation_comparisons.csv",
+          "reader": "analyses/reactive_film_evidence/scripts/build_reactive_film_evidence.py"
+        },
+        "reference_issue35_transport_correlations_csv": {
+          "path": "analyses/nccc_validation/results/reference/issue35_transport_correlations.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml"
+        },
+        "reference_issue41_source_rate_evidence_csv": {
+          "path": "analyses/nccc_validation/results/reference/issue41_source_rate_evidence.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml"
+        },
+        "reference_issue42_transport_inputs_csv": {
+          "path": "analyses/nccc_validation/results/reference/issue42_transport_inputs.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (historical transport reconstruction)"
+        },
+        "reference_nccc_one_bed_case_scope_csv": {
+          "path": "analyses/nccc_validation/results/reference/nccc_one_bed_case_scope.csv",
+          "reader": "analyses/nccc_validation/README.md (measured case-source lookup)"
+        },
+        "reference_raw_c_case_thermo_benchmark_csv": {
+          "path": "analyses/nccc_validation/results/reference/raw_c_case_thermo_benchmark.csv",
+          "reader": "analyses/research_options/scripts/check_seven_state_balances.py"
+        },
+        "runs_chapter3_mea_20261128_inputs_thermodynamics_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+          "reader": "tests/test_paper2_{economic_opt,hydraulics_geometry}.py and tests/test_stripper_flowsheet.py (exact Fit-A inputs)"
+        },
+        "runs_chapter3_mea_20261128_inputs_transport_1c_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/transport_1c.json",
+          "reader": "tests/test_paper2_{economic_opt,hydraulics_geometry}.py and tests/test_stripper_flowsheet.py (exact Fit-A inputs)"
+        },
+        "runs_chapter3_mea_20261128_inputs_transport_2c_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/transport_2c.json",
+          "reader": "tests/test_paper2_{economic_opt,hydraulics_geometry}.py and tests/test_stripper_flowsheet.py (exact Fit-A inputs)"
+        },
+        "runs_chapter3_mea_20261128_inputs_transport_3c_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/transport_3c.json",
+          "reader": "tests/test_paper2_{economic_opt,hydraulics_geometry}.py and tests/test_stripper_flowsheet.py (exact Fit-A inputs)"
+        },
+        "runs_chapter3_mea_20261128_inputs_transport_4c_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/transport_4c.json",
+          "reader": "tests/test_paper2_{economic_opt,hydraulics_geometry}.py and tests/test_stripper_flowsheet.py (exact Fit-A inputs)"
+        },
+        "runs_chapter3_mea_20261128_inputs_transport_5c_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/transport_5c.json",
+          "reader": "tests/test_paper2_{economic_opt,hydraulics_geometry}.py and tests/test_stripper_flowsheet.py (exact Fit-A inputs)"
+        },
+        "runs_chapter3_mea_20261128_inputs_transport_6c_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/transport_6c.json",
+          "reader": "tests/test_paper2_{economic_opt,hydraulics_geometry}.py and tests/test_stripper_flowsheet.py (exact Fit-A inputs)"
+        },
+        "runs_chapter3_mea_20261128_inputs_transport_7c_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/transport_7c.json",
+          "reader": "tests/test_paper2_{economic_opt,hydraulics_geometry}.py and tests/test_stripper_flowsheet.py (exact Fit-A inputs)"
+        },
+        "runs_chapter3_mea_20261128_twelve_state_epcsaft_henry_case_3c_b0_9_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json",
+          "reader": "tests/test_paper2_{economic_opt,hydraulics_geometry}.py and tests/test_stripper_flowsheet.py (exact Fit-A inputs)"
+        },
+        "runs_chapter3_mea_20261128_twelve_state_epcsaft_henry_case_7c_b0_5_json": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_7c_b0.5.json",
+          "reader": "tests/test_liquid_heat_resistance.py via the 7C solver-cost seed request"
+        },
+        "runs_fitA_article_20261128_campaign_1C_Fl_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/campaign_1C/Fl.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_campaign_1C_Fv_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/campaign_1C/Fv.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_campaign_1C_T_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/campaign_1C/T.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_campaign_1C_transport_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/campaign_1C/transport.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_campaign_7C_Fl_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/campaign_7C/Fl.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_campaign_7C_Fv_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/campaign_7C/Fv.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_campaign_7C_T_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/campaign_7C/T.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_campaign_7C_transport_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/campaign_7C/transport.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_coarse_Fl_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/coarse/Fl.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_coarse_Fv_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/coarse/Fv.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_coarse_T_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/coarse/T.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_coarse_initial_scaled_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/coarse/initial_scaled.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_article_20261128_coarse_transport_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_article_20261128/coarse/transport.csv",
+          "reader": "analyses/nccc_validation/scripts/check_epcsaft_properties.py (retained Fit-A profiles) and tests/test_enrtl_column.py (exact initialization)"
+        },
+        "runs_fitA_epcsaft_properties_20261128_C5_json": {
+          "path": "analyses/nccc_validation/results/runs/fitA_epcsaft_properties_20261128/C5.json",
+          "reader": "analyses/nccc_validation/README.md (Fit-A heat of absorption evidence)"
+        },
+        "runs_fitA_epcsaft_properties_20261128_C5_absorption_enthalpy_csv": {
+          "path": "analyses/nccc_validation/results/runs/fitA_epcsaft_properties_20261128/C5_absorption_enthalpy.csv",
+          "reader": "analyses/nccc_validation/README.md (Fit-A heat of absorption evidence)"
+        },
+        "runs_issue105_continuation_htc_attempts_htc_restart_result_json": {
+          "path": "analyses/nccc_validation/results/runs/issue105_continuation_htc/attempts/htc_restart/result.json",
+          "reader": "tests/test_liquid_heat_resistance.py (exact profile state)"
+        },
+        "runs_issue105_htc_7case_seeds_7C_n65_json_gz": {
+          "path": "analyses/nccc_validation/results/runs/issue105_htc_7case/seeds/7C_n65.json.gz",
+          "reader": "tests/test_liquid_heat_resistance.py (complete archived restart and solvent identity)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_1C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/1C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_1C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/1C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_1C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/1C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_1C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/1C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_2C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/2C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_2C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/2C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_2C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/2C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_2C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/2C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_3C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/3C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_3C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/3C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_3C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/3C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_3C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/3C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_4C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/4C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_4C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/4C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_4C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/4C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_4C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/4C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_5C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/5C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_5C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/5C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_5C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/5C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_5C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/5C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_6C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/6C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_6C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/6C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_6C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/6C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_enhancement_6C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/enhancement/6C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_1C_from_upwind_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/1C/from_upwind/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_1C_from_upwind_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/1C/from_upwind/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_1C_from_upwind_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/1C/from_upwind/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_1C_from_upwind_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/1C/from_upwind/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_2C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/2C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_2C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/2C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_2C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/2C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_2C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/2C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_3C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/3C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_3C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/3C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_3C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/3C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_3C_n65_attempt_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/3C/n65/attempt.json",
+          "reader": "analyses/species_film/scripts/compare_dugas.py (resolved 3C transport and 65-node initialization)",
+          "allow_large": true
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_3C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/3C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_4C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/4C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_4C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/4C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_4C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/4C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_4C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/4C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_5C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/5C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_5C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/5C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_5C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/5C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_5C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/5C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_6C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/6C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_6C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/6C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_6C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/6C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_6C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/6C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_7C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/7C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_7C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/7C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_7C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/7C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_finite_rate_7C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/7C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_1C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/1C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_1C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/1C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_1C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/1C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_1C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/1C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_2C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/2C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_2C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/2C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_2C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/2C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_2C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/2C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_3C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/3C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_3C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/3C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_3C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/3C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_3C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/3C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_4C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/4C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_4C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/4C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_4C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/4C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_4C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/4C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_5C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/5C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_5C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/5C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_5C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/5C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_5C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/5C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_6C_n129_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/6C/n129.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_6C_n129_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/6C/n129/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_6C_n65_request_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/6C/n65.request.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue109_twelve_state_baseline_manifold_6C_n65_resolved_config_json": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/manifold/6C/n65/resolved_config.json",
+          "reader": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md (65/129-node initialization basis)"
+        },
+        "runs_issue117_wider_nccc_inputs_akula_S17_S18_K4_csv": {
+          "path": "analyses/nccc_validation/results/runs/issue117_wider_nccc/inputs/akula_S17_S18_K4.csv",
+          "reader": "scripts/manuscript_displays.py and analyses/nccc_validation/notebook.qmd (#117 case and regime evidence)"
+        },
+        "runs_issue117_wider_nccc_inputs_morgan2020_table_a1_2bed_csv": {
+          "path": "analyses/nccc_validation/results/runs/issue117_wider_nccc/inputs/morgan2020_table_a1_2bed.csv",
+          "reader": "scripts/manuscript_displays.py and analyses/nccc_validation/notebook.qmd (#117 case and regime evidence)"
+        },
+        "runs_issue117_wider_nccc_inputs_morgan2020_table_c3_2bed_taps_csv": {
+          "path": "analyses/nccc_validation/results/runs/issue117_wider_nccc/inputs/morgan2020_table_c3_2bed_taps.csv",
+          "reader": "scripts/manuscript_displays.py and analyses/nccc_validation/notebook.qmd (#117 case and regime evidence)"
+        },
+        "runs_k4_species_diagnosis_README_md": {
+          "path": "analyses/nccc_validation/results/runs/k4_species_diagnosis/README.md",
+          "reader": "analyses/nccc_validation/results/runs/issue117_wider_nccc/README.md (K4 failure evidence)"
+        },
+        "runs_k4_species_diagnosis_attempts_csv": {
+          "path": "analyses/nccc_validation/results/runs/k4_species_diagnosis/attempts.csv",
+          "reader": "analyses/nccc_validation/results/runs/issue117_wider_nccc/README.md (K4 failure evidence)"
+        },
+        "runs_k4_species_diagnosis_coarse_certificate_probe_json": {
+          "path": "analyses/nccc_validation/results/runs/k4_species_diagnosis/coarse_certificate_probe.json",
+          "reader": "analyses/nccc_validation/results/runs/issue117_wider_nccc/README.md (K4 failure evidence)"
+        },
+        "runs_k4_species_diagnosis_fine_certificate_probe_json": {
+          "path": "analyses/nccc_validation/results/runs/k4_species_diagnosis/fine_certificate_probe.json",
+          "reader": "analyses/nccc_validation/results/runs/issue117_wider_nccc/README.md (K4 failure evidence)"
+        },
+        "runs_k4_species_diagnosis_near_root_probe_json": {
+          "path": "analyses/nccc_validation/results/runs/k4_species_diagnosis/near_root_probe.json",
+          "reader": "analyses/nccc_validation/results/runs/issue117_wider_nccc/README.md (K4 failure evidence)"
+        },
+        "runs_k4_species_diagnosis_precision_probe_json": {
+          "path": "analyses/nccc_validation/results/runs/k4_species_diagnosis/precision_probe.json",
+          "reader": "analyses/nccc_validation/results/runs/issue117_wider_nccc/README.md (K4 failure evidence)"
+        },
+        "runs_k4_species_diagnosis_summary_json": {
+          "path": "analyses/nccc_validation/results/runs/k4_species_diagnosis/summary.json",
+          "reader": "analyses/nccc_validation/results/runs/issue117_wider_nccc/README.md (K4 failure evidence)"
+        },
+        "issue109_3c_reference_transport": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/3C/transport.json",
+          "reader": "analyses/species_film/scripts/compare_dugas.py (SHA-256 matches the retained #109 resolved 3C configuration)"
+        },
+        "issue109_tap_temperatures_n65": {
+          "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/tap_temperatures_n65.csv",
+          "reader": "analyses/species_film/scripts/summarize_nccc.py (65-node reduced-film reference taps)"
+        },
+        "species_114_4c_case_input": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_4c_b0.9.json",
+          "reader": "analyses/species_film/results/runs/seven_case/4C/reduced_n33.request.json (exact physical input for the retained seven-case requests)"
+        },
+        "species_114_5c_case_input": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_5c_b0.9.json",
+          "reader": "analyses/species_film/results/runs/seven_case/5C/reduced_n33.request.json (exact physical input for the retained seven-case requests)"
+        },
+        "species_114_6c_case_input": {
+          "path": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_6c_b0.5.json",
+          "reader": "analyses/species_film/results/runs/seven_case/6C/reduced_n33.request.json (exact physical input for the retained seven-case requests)"
         }
       }
     },
@@ -915,7 +1448,7 @@
     "species_film": {
       "root": "analyses/species_film",
       "current": {
-        "intended_use": "Compare four film closures on measured NCCC Cases 1C–7C and replay the capture and 7C temperature display. Species film uses 65 axial nodes and 96 film cells. Preserve the documented transport and thermal limits.",
+        "intended_use": "Compare four film closures on measured NCCC Cases 1C\u20137C and replay the capture and 7C temperature display. Species film uses 65 axial nodes and 96 film cells. Preserve the documented transport and thermal limits.",
         "review": "https://github.com/tannerpolley/MEA-Absorption-Column/issues/113 and analyses/species_film/results/runs/seven_case/README.md",
         "inputs": {
           "1c_species_request": "analyses/species_film/results/runs/seven_case/1C/species_n65_m96.request.json",
@@ -1015,8 +1548,6 @@
     "analyses/enrtl_comparison/results/runs",
     "analyses/liquid_density/results/runs",
     "analyses/mdea_shahid_r2/results/runs",
-    "analyses/nccc_validation/results/final",
-    "analyses/nccc_validation/results/runs",
     "analyses/reactive_film_evidence/results/runs",
     "analyses/research_options/results/runs",
     "analyses/solver_cost/results/runs",

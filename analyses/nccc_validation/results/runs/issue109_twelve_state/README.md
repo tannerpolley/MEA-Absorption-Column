@@ -20,17 +20,18 @@ The density comparison changes only the density used for hydraulic volume, holdu
 
 The baseline summary traces each capture, sampled temperature maximum and boundary comparison to its attempt. The computed temperature comparisons interpolate the native profiles at the five reported taps per case, from the bottom of the packing. The sensitivity responses subtract the unperturbed prediction on the same grid. Their difference from 65 to 129 nodes measures numerical resolution of the response. The seven dry-gas conditions also report dry minus wet at the same PC-SAFT saturation.
 
-To replay one solve from the repository root, use the retained `n*.request.json` with a fresh output directory and the same wall limit. Set `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1` and redirect the command output to a new log.
+Use the [archived campaign](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/nccc_validation/issue127-pre-cleanup/analyses/nccc_validation/results/runs/issue109_twelve_state)
+and its recorded Engine identity to rerun a solve or reconstruct the complete
+attempt summaries. Retained 65- and 129-node request and configuration files
+document the initialization basis.
 
 ```bash
-uv run --frozen python -c 'import json, sys; from mea_absorption_column.column import run_column; run_column(json.load(open(sys.argv[1])))' request.json
-uv run --frozen python analyses/nccc_validation/results/runs/issue109_twelve_state/summarize_studies.py
-uv run --frozen python analyses/nccc_validation/results/runs/issue109_twelve_state/case_3c_profiles.py
-uv run --frozen python analyses/nccc_validation/results/runs/issue109_twelve_state/render_study_figures.py
-uv run --frozen python analyses/nccc_validation/figures/twelve_state/scripts/render.py --table /path/to/twelve_state_capture.tex
+uv run --frozen python analyses/nccc_validation/scripts/issue109_twelve_state/render_study_figures.py
+uv run --frozen python analyses/nccc_validation/scripts/twelve_state/render.py --table /path/to/twelve_state_capture.tex
 ```
 
-The renderer's `--table` option accepts any writable file path.
+The renderers read the retained summaries and selected profiles. The
+`--table` option accepts any writable file path.
 
 The Case 3C design summaries in `analyses/absorber_optimization/results/runs/issue109_twelve_state/` identify the original certified #103 attempts. The 65- and 129-node values are 2.12089 and 2.12311 kg/s at 90% capture, with the capture constraint active and positive multipliers at both meshes. Their difference is +0.00222 kg/s.
 

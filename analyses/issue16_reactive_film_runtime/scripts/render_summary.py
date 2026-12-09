@@ -8,7 +8,7 @@ from matplotlib.ticker import FuncFormatter
 
 
 ROOT = Path(__file__).resolve().parents[3]
-TABLE = ROOT / "analyses/nccc_validation/results/final/tables/issue16_provisional_reactive_film_probe.csv"
+TABLE = ROOT / "analyses/nccc_validation/results/reference/issue16_provisional_reactive_film_probe.csv"
 OUTPUT = ROOT / "analyses/issue16_reactive_film_runtime/figures/output/issue16_runtime_summary"
 
 

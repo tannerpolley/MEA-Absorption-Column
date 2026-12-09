@@ -6,13 +6,13 @@ owner: project
 inputs:
   - path: inputs/source_data_availability.csv
     kind: source_availability_matrix
-  - path: ../nccc_validation/results/final/tables/issue34_rate_observation_comparisons.csv
+  - path: ../nccc_validation/results/reference/issue34_rate_observation_comparisons.csv
     kind: retained_putta2016_table4_aggregate_aard
-  - path: ../nccc_validation/results/final/tables/issue35_transport_correlations.csv
+  - path: ../nccc_validation/results/reference/issue35_transport_correlations.csv
     kind: retained_transport_correlations
-  - path: ../nccc_validation/results/final/tables/issue41_source_rate_evidence.csv
+  - path: ../nccc_validation/results/reference/issue41_source_rate_evidence.csv
     kind: retained_finite_rate_kinetics
-  - path: ../nccc_validation/results/final/tables/issue42_transport_inputs.csv
+  - path: ../nccc_validation/results/reference/issue42_transport_inputs.csv
     kind: retained_species_transport_inventory
   - path: inputs/dugas2011_table1_mea.csv
     kind: exact_local_film_observations

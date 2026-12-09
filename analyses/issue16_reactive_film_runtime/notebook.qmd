@@ -117,7 +117,7 @@ An independent CSE Review on 2026-09-01 checked this working-tree analysis again
 The QMD is hand-authored from the retained Position 1 CSV, summary, and identity manifest. The figure script reads only the retained CSV. Rendering does not run the film, column, chemistry, or ePC-SAFT calculation.
 
 The four-panel figure is generated from
-`analyses/nccc_validation/results/final/tables/issue16_provisional_reactive_film_probe.csv`
+`analyses/nccc_validation/results/reference/issue16_provisional_reactive_film_probe.csv`
 (SHA-256 `0e070f1731faefcecbbe683b5b583203f3829d299937650e1aa1381882637be0`).
 
 - Probe CSV SHA-256: `0e070f1731faefcecbbe683b5b583203f3829d299937650e1aa1381882637be0`

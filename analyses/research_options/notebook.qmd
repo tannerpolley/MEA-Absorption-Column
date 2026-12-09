@@ -120,7 +120,7 @@ Maximum drift from the bottom native node is:
 | Pressure | 0 Pa | 0 / specified pressure |
 
 The retained seven-state ionic row for 3C in
-`analyses/nccc_validation/results/final/tables/raw_c_case_thermo_benchmark.csv`
+`analyses/nccc_validation/results/reference/raw_c_case_thermo_benchmark.csv`
 reports 88.74708790292281% capture: the new result is higher by
 3.334775256814794 percentage points. That row points to
 `c_case_campaign_temperature_overlay_metrics.csv`. The independent check
