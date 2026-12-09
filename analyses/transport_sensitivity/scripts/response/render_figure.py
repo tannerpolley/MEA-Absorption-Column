@@ -13,15 +13,12 @@ import pandas as pd
 
 
 def _resolve_retained_input(recorded, root):
-    path = Path(recorded)
-    if path.exists():
-        return path
     marker = 'analyses/'
     if marker in recorded:
         candidate = root / (marker + recorded.split(marker, 1)[1])
         if candidate.exists():
             return candidate
-    return path
+    return Path(recorded)
 
 
 def main():

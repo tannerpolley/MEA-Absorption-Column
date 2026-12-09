@@ -87,7 +87,7 @@ uv run --frozen python analyses/nccc_validation/scripts/reactive_operating/rende
 quarto render analyses/nccc_validation/figures/reactive_operating/notebook.qmd --no-execute --to html
 ```
 
-To rerun the historical column sweep from the archived 21-node seed, check out tag `archive/nccc_validation/issue127-pre-cleanup` (which preserves `analyses/nccc_validation/results/runs/reactive_native_21/solution_scaled.csv` and the raw campaign runs) and curate from an explicit scratch run directory:
+To rerun the historical column sweep from the archived 21-node seed, run the current checkout's scripts under `analyses/nccc_validation/scripts/reactive_operating/` from this repository root while supplying the seed from a separate checkout `<archive-checkout>` of tag `archive/nccc_validation/issue127-pre-cleanup` (which preserves `analyses/nccc_validation/results/runs/reactive_native_21/solution_scaled.csv` and the raw campaign runs; inside `<archive-checkout>` itself, the historical scripts live under `analyses/nccc_validation/figures/reactive_operating/scripts/` without `--output`). Reproducing the historical September 2026 numbers requires installing the recorded Engine wheel (`9e1bef97fbea5c6f465612ae27b054192f91f19c`, SHA-256 `b011d0f9d492e9db197f67cc0ae6781ac636fa3278805ddf1d6a05ecd167074b`) rather than the current checkout's pinned wheel:
 
 ```bash
 uv run --frozen python scripts/check_epcsaft_integration.py --mode final

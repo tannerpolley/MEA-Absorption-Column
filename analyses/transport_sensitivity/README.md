@@ -68,10 +68,9 @@ perturbation, not every axial profile point. This independent check uses
 centered differences; the actual solver Jacobian uses native
 thermodynamic derivatives and differentiated absorber expressions.
 
-Use `analyses/transport_sensitivity/scripts/response/render_figure.py --model-root ...
---diffusivity-minus-run diffusivity_090_seeded` to read the seven completed
+Run `uv run --frozen python analyses/transport_sensitivity/scripts/response/render_figure.py --model-root . --diffusivity-minus-run diffusivity_090_seeded` from the repository root to read the seven completed
 runs, check their identities and numerical evidence, retain `summary.csv` and
-`profiles.csv`, and write the two-panel SVG/PNG/PDF figure. It never runs a column.
+`profiles.csv` in `.pse-runs/transport_sensitivity/response/`, and write the two-panel SVG/PNG/PDF figure. It never runs a column.
 
 Render the study notebook individually with Quarto and execution disabled.
 Update it from the retained values before rendering.

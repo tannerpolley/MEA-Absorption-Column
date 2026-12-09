@@ -104,7 +104,7 @@ Use the scoped hardware/settings statement and exact wheel identities in
 `../../results/runs/runtime_diagnostics_20260904/notebook.qmd` for R1.11.
 The seven-case campaign is not being rerun just to replace its runtime example.
 The fast Engine retains one explicitly accepted, separately documented
-temperature-boundary test regression; do not describe the whole Engine suite
+temperature-boundary test failure; do not describe the whole Engine suite
 as passing or this implementation as universally optimal.
 
 ## Explicit manuscript-agent instructions: replace outdated runtime reporting
