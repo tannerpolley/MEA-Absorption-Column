@@ -18,8 +18,8 @@ RUN = Path(__file__).resolve().parent
 DPI = 300
 
 MODELS = {
-    "P0": {"color": "#0072B2", "dark": "#004c78", "marker": "o", "line": "-", "label": "P0 (Fit A)", "short": "P0"},
-    "PAS_prime": {"color": "#D55E00", "dark": "#964000", "marker": "s", "line": "--", "label": "PAS′", "short": "PAS′"},
+    "P0": {"color": "#0072B2", "dark": "#004c78", "marker": "o", "line": "-", "label": "Baseline", "short": "Baseline"},
+    "PAS_prime": {"color": "#D55E00", "dark": "#964000", "marker": "s", "line": "--", "label": "Full-Range", "short": "Full-Range"},
 }
 
 COST_COMPONENTS = (
@@ -100,15 +100,15 @@ def plot_cost_breakdown() -> None:
             parts = sum(breakdown[cid][f"cost_per_t/{k}"] for k, *_ in COST_COMPONENTS)
             assert abs(parts - float(row["c_cap_usd_per_t"])) < 1e-9, f"Cost mismatch in {cid}"
 
-    fig = plt.figure(figsize=(10.9, 5.2), layout="constrained")
-    gs = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.50, 1.0], wspace=0.08)
+    fig = plt.figure(figsize=(11.3, 5.2), layout="constrained")
+    gs = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.44, 1.06], wspace=0.08)
     ax_bar = fig.add_subplot(gs[0, 0])
     ax_traj = fig.add_subplot(gs[0, 1])
 
     # Panel (a): Grouped stacked bars
     x_centers = np.arange(len(stages), dtype=float)
-    offsets = {"P0": -0.19, "PAS_prime": 0.19}
-    bar_width = 0.33
+    offsets = {"P0": -0.20, "PAS_prime": 0.20}
+    bar_width = 0.34
 
     legend_handles = [
         mpatches.Patch(facecolor=comp_color, edgecolor="white", linewidth=0.5, label=comp_label)
@@ -174,7 +174,7 @@ def plot_cost_breakdown() -> None:
                 MODELS[model]["short"],
                 ha="center",
                 va="top",
-                fontsize=8.3,
+                fontsize=7.6,
                 fontweight="bold",
                 color=MODELS[model]["dark"],
             )
@@ -182,7 +182,7 @@ def plot_cost_breakdown() -> None:
     ax_bar.set_xticks(x_centers)
     ax_bar.set_xticklabels([label for _, label in stages], fontsize=9.0)
     ax_bar.tick_params(axis="x", length=0, pad=18)
-    ax_bar.set_xlim(-0.55, len(stages) - 0.45)
+    ax_bar.set_xlim(-0.58, len(stages) - 0.42)
     ax_bar.set_ylim(0.0, 66.5)
     ax_bar.set_ylabel("Capture cost (2018 USD/t CO₂)")
     ax_bar.set_title("(a) Capture-cost breakdown across stages", loc="left", fontweight="bold", pad=10)
@@ -288,29 +288,29 @@ def plot_cost_breakdown() -> None:
     gap_s3 = c_pas[2] - c_p0[2]
     summary = (
         "Stage 1 → Stage 3 shift:\n"
-        f"  P0:    {fmt_signed(dc_p0, 2)} USD/t, {fmt_signed(dq_p0, 2)} GJ/t\n"
-        f"  PAS′: {fmt_signed(dc_pas, 2)} USD/t, {fmt_signed(dq_pas, 2)} GJ/t\n"
-        f"Stage 3 gap (PAS′ − P0): {fmt_signed(gap_s3, 2)} USD/t"
+        f"  Baseline: {fmt_signed(dc_p0, 2)} USD/t, {fmt_signed(dq_p0, 2)} GJ/t\n"
+        f"  Full-Range: {fmt_signed(dc_pas, 2)} USD/t, {fmt_signed(dq_pas, 2)} GJ/t\n"
+        f"Stage 3 gap (Full-Range − Baseline): {fmt_signed(gap_s3, 2)} USD/t"
     )
     ax_traj.text(
-        0.03,
-        0.04,
+        0.025,
+        0.035,
         summary,
         transform=ax_traj.transAxes,
         ha="left",
         va="bottom",
-        fontsize=7.3,
+        fontsize=6.9,
         linespacing=1.35,
         color="0.18",
-        bbox={"boxstyle": "round,pad=0.38", "facecolor": "#f7f7f7", "edgecolor": "0.78", "linewidth": 0.7},
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#f7f7f7", "edgecolor": "0.78", "linewidth": 0.7},
     )
 
-    ax_traj.set_xlim(3.09, 3.455)
-    ax_traj.set_ylim(44.8, 57.2)
+    ax_traj.set_xlim(3.08, 3.455)
+    ax_traj.set_ylim(44.5, 57.2)
     ax_traj.set_xlabel("Specific reboiler duty, $q_{\\mathrm{reb}}$ (GJ/t CO₂)")
     ax_traj.set_ylabel("Capture cost, $C_{\\mathrm{cap}}$ (2018 USD/t CO₂)")
     ax_traj.set_title("(b) Thermal vs. economic divergence", loc="left", fontweight="bold", pad=10)
-    ax_traj.legend(frameon=False, fontsize=8.4, loc="lower left", bbox_to_anchor=(0.01, 0.28))
+    ax_traj.legend(frameon=False, fontsize=8.4, loc="lower left", bbox_to_anchor=(0.01, 0.30))
     style_axis(ax_traj, grid_axis="both")
 
     save_figure(fig, "cost_breakdown_thermal_vs_economic")
@@ -342,8 +342,8 @@ def plot_optimal_design_and_regret() -> None:
     minimax_flood_peak = max(minimax_flood_abs, minimax_flood_str)
     assert minimax_flood_peak > flood_cap
 
-    fig = plt.figure(figsize=(12.8, 7.7), layout="constrained")
-    outer = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.22, 1.38], wspace=0.07)
+    fig = plt.figure(figsize=(13.2, 7.8), layout="constrained")
+    outer = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.28, 1.32], wspace=0.07)
     left_gs = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=outer[0, 0], height_ratios=[1.34, 1.0], hspace=0.14)
     right_gs = gridspec.GridSpecFromSubplotSpec(2, 2, subplot_spec=outer[0, 1], hspace=0.12, wspace=0.13)
 
@@ -366,9 +366,9 @@ def plot_optimal_design_and_regret() -> None:
     ys = np.arange(len(design_specs))[::-1]
     ax_des.axvline(0.0, color="0.35", linewidth=0.95, linestyle="--", zorder=2)
 
-    x_sep = 8.4
-    x_pipe = 14.0
-    x_limit = 19.6
+    x_sep = 8.6
+    x_pipe = 16.6
+    x_limit = 26.2
 
     for y_pos, (col, label, scale, fmt, note) in zip(ys, design_specs, strict=True):
         v_p0 = float(r_p0[col]) * scale
@@ -410,26 +410,26 @@ def plot_optimal_design_and_regret() -> None:
         if note:
             ax_des.text(x_limit, y_pos, note, ha="left", va="center", fontsize=7.1, color="0.35", style="italic")
 
-    ax_des.text(x_pipe - 0.65, len(design_specs) - 0.12, "P0", ha="right", va="bottom",
-                fontsize=7.9, fontweight="bold", color=MODELS["P0"]["dark"])
+    ax_des.text(x_pipe - 0.65, len(design_specs) - 0.12, "Baseline", ha="right", va="bottom",
+                fontsize=7.6, fontweight="bold", color=MODELS["P0"]["dark"])
     ax_des.text(x_pipe, len(design_specs) - 0.12, "|", ha="center", va="bottom",
-                fontsize=7.9, color="0.65")
-    ax_des.text(x_pipe + 0.65, len(design_specs) - 0.12, "PAS′", ha="left", va="bottom",
-                fontsize=7.9, fontweight="bold", color=MODELS["PAS_prime"]["dark"])
+                fontsize=7.6, color="0.65")
+    ax_des.text(x_pipe + 0.65, len(design_specs) - 0.12, "Full-Range", ha="left", va="bottom",
+                fontsize=7.6, fontweight="bold", color=MODELS["PAS_prime"]["dark"])
     ax_des.text(x_limit, len(design_specs) - 0.12, "Active limit", ha="left", va="bottom",
-                fontsize=7.5, fontweight="bold", color="0.35")
+                fontsize=7.4, fontweight="bold", color="0.35")
     ax_des.axvline(x_sep, color="0.82", linewidth=0.75, zorder=1)
 
     ax_des.set_yticks(ys)
     ax_des.set_yticklabels([label for _, label, *_ in design_specs], fontsize=8.4)
-    ax_des.set_xlim(-16.0, 28.4)
+    ax_des.set_xlim(-16.2, 36.2)
     ax_des.set_xticks([-12, -8, -4, 0, 4])
     ax_des.set_ylim(-0.65, len(design_specs) + 0.18)
-    # Center x-label under the plotted shift region (-16 to +8.4)
-    ax_des.set_xlabel("PAS′ shift relative to P0 (%)", x=0.28)
-    ax_des.set_title("(a) Optimal Stage 3 design (P0 vs. PAS′)", loc="left", fontweight="bold", pad=8)
+    # Center x-label under the plotted shift region (-16.2 to +8.6)
+    ax_des.set_xlabel("Full-Range shift relative to Baseline (%)", x=0.26, fontsize=8.8)
+    ax_des.set_title("(a) Optimal Stage 3 design (Baseline vs. Full-Range)", loc="left", fontweight="bold", pad=8)
     style_axis(ax_des, grid_axis="x")
-    ax_des.axvspan(x_sep, 28.4, facecolor="white", zorder=0.5)
+    ax_des.axvspan(x_sep, 36.2, facecolor="white", zorder=0.5)
 
     # --- Panel (b): Active axial flooding & temperature profiles (2x2) ---
     ax_fa = fig.add_subplot(right_gs[0, 0])
@@ -466,7 +466,7 @@ def plot_optimal_design_and_regret() -> None:
 
     ax_fa.set_ylim(0.58, 0.835)
     ax_fa.set_xlim(-0.35, 8.45)
-    ax_fs.set_xlim(-0.55, 13.1)
+    ax_fs.set_xlim(-0.55, 13.8)
     ax_fa.set_ylabel("Flooding fraction, $f_{\\mathrm{flood}}$")
     ax_fa.set_title("(b) Absorber profiles", loc="left", fontweight="bold", pad=8)
     ax_fs.set_title("Stripper profiles", loc="left", fontweight="bold", pad=8)
@@ -480,7 +480,7 @@ def plot_optimal_design_and_regret() -> None:
     hs_p0 = float(att_p0["observables"]["stripper_height_m"])
     hs_pas = float(att_pas["observables"]["stripper_height_m"])
     ax_fs.annotate(
-        f"PAS′\n{hs_pas:.1f} m",
+        f"Full-Range\n{hs_pas:.1f} m",
         xy=(hs_pas, att_pas["observables"]["stripper_flooding_fraction"][-1]),
         xytext=(hs_pas - 2.3, 0.605),
         fontsize=7.3,
@@ -490,9 +490,9 @@ def plot_optimal_design_and_regret() -> None:
         arrowprops={"arrowstyle": "-", "color": MODELS["PAS_prime"]["color"], "lw": 0.75},
     )
     ax_fs.annotate(
-        f"P0\n{hs_p0:.1f} m",
+        f"Baseline\n{hs_p0:.1f} m",
         xy=(hs_p0, att_p0["observables"]["stripper_flooding_fraction"][-1]),
-        xytext=(hs_p0 - 0.5, 0.675),
+        xytext=(hs_p0 - 0.35, 0.680),
         fontsize=7.3,
         color=MODELS["P0"]["dark"],
         ha="center",
@@ -522,10 +522,10 @@ def plot_optimal_design_and_regret() -> None:
     style_axis(ax_ta, grid_axis="both")
     style_axis(ax_ts, grid_axis="both")
 
-    # --- Panel (c): Asymmetric P0 <-> PAS' hardware transfer regret ---
+    # --- Panel (c): Asymmetric Baseline <-> Full-Range hardware transfer regret ---
     ax_reg = fig.add_subplot(left_gs[1, 0])
 
-    ax_reg.axvspan(flood_cap, 0.862, facecolor="#f4e6e6", hatch="///", edgecolor="#d4b4b4", linewidth=0.0, zorder=0.5)
+    ax_reg.axvspan(flood_cap, 0.865, facecolor="#f4e6e6", hatch="///", edgecolor="#d4b4b4", linewidth=0.0, zorder=0.5)
     ax_reg.axvline(flood_cap, color="0.20", linestyle="--", linewidth=1.15, zorder=2)
 
     ax_reg.scatter(flood_cap, 0.0, color=MODELS["P0"]["color"], marker="o", s=64, edgecolor="white", lw=0.8, zorder=5)
@@ -589,17 +589,17 @@ def plot_optimal_design_and_regret() -> None:
         color=MODELS["P0"]["dark"],
     )
 
-    ax_reg.text(0.761, 0.234, "Feasible ($f_{\\mathrm{flood}} \\leq 0.80$)", ha="left", va="top",
-                fontsize=7.8, fontweight="bold", color="#1b5e20")
-    ax_reg.text(0.858, 0.234, "Cap exceeded\n($f_{\\mathrm{flood}} > 0.80$)", ha="right", va="top",
-                fontsize=7.8, fontweight="bold", color="#8c2d19")
+    ax_reg.text(0.746, 0.234, "Feasible ($f_{\\mathrm{flood}} \\leq 0.80$)", ha="left", va="top",
+                fontsize=7.6, fontweight="bold", color="#1b5e20")
+    ax_reg.text(0.860, 0.234, "Cap exceeded\n($f_{\\mathrm{flood}} > 0.80$)", ha="right", va="top",
+                fontsize=7.6, fontweight="bold", color="#8c2d19")
 
     ax_reg.annotate(
-        f"PAS′ on P0 hardware\nFeasible: {fmt_signed(pas_tr_regret, 3)} USD/t\n"
+        f"Full-Range on Baseline hardware\nFeasible: {fmt_signed(pas_tr_regret, 3)} USD/t\n"
         f"(peak $f_{{\\mathrm{{flood}}}}$ = {pas_tr_flood:.3f})",
         xy=(pas_tr_flood, pas_tr_regret),
-        xytext=(0.758, 0.135),
-        fontsize=7.6,
+        xytext=(0.746, 0.144),
+        fontsize=7.0,
         color=MODELS["PAS_prime"]["dark"],
         ha="left",
         va="center",
@@ -608,12 +608,12 @@ def plot_optimal_design_and_regret() -> None:
         zorder=7,
     )
     ax_reg.annotate(
-        f"P0 on PAS′ hardware\nLocal flashing min. {minimax_flood_peak:.4f} > {flood_cap:.2f}\n"
+        f"Baseline on Full-Range hardware\nLocal flashing min. {minimax_flood_peak:.4f} > {flood_cap:.2f}\n"
         f"Transfer regret unresolved\n"
-        f"Relaxed diag.: {minimax_cost:.2f} USD/t",
+        f"Relaxed diagnostic {minimax_cost:.2f} USD/t",
         xy=(minimax_flood_peak, minimax_delta - 0.008),
-        xytext=(0.805, 0.068),
-        fontsize=7.0,
+        xytext=(0.804, 0.068),
+        fontsize=6.9,
         color=MODELS["P0"]["dark"],
         ha="left",
         va="center",
@@ -622,21 +622,21 @@ def plot_optimal_design_and_regret() -> None:
         zorder=7,
     )
     ax_reg.annotate(
-        "Native optima\n(P0 & PAS′, Δ = 0)",
+        "Native optima\n(Baseline & Full-Range, Δ = 0)",
         xy=(flood_cap - 0.001, 0.0),
-        xytext=(0.761, 0.012),
-        fontsize=7.4,
+        xytext=(0.746, 0.008),
+        fontsize=7.0,
         color="0.28",
         ha="left",
         va="bottom",
         arrowprops={"arrowstyle": "-", "color": "0.5", "lw": 0.75},
     )
 
-    ax_reg.set_xlim(0.755, 0.861)
+    ax_reg.set_xlim(0.742, 0.864)
     ax_reg.set_ylim(-0.022, 0.250)
     ax_reg.set_xlabel("Peak column flooding fraction, $\\max\\,f_{\\mathrm{flood}}$")
     ax_reg.set_ylabel("Cost shift vs. native opt.\n(2018 USD/t CO₂)")
-    ax_reg.set_title("(c) Asymmetric hardware transfer regret (P0 ↔ PAS′)", loc="left", fontweight="bold", pad=8)
+    ax_reg.set_title("(c) Asymmetric hardware transfer regret (Baseline ↔ Full-Range)", loc="left", fontweight="bold", pad=8)
     style_axis(ax_reg, grid_axis="both")
 
     save_figure(fig, "optimal_design_and_regret")
@@ -763,26 +763,26 @@ def plot_sensitivity_and_ceiling() -> None:
     base_p0 = float(by_key[("P0", "stage3_start_high")]["c_cap_usd_per_t"])
     base_pas = float(by_key[("PAS_prime", "stage3_start_high")]["c_cap_usd_per_t"])
     base_note = (
-        f"Base: {base_p0:.2f} (P0), {base_pas:.2f} USD/t (PAS′)\n"
-        f"{float(baselines[('P0', 'steam_usd_gj')]):.0f} USD/GJ, FCF {float(baselines[('P0', 'fcf')]):.4f}, "
-        f"{float(baselines[('P0', 'mea_kg_t_co2')]):.1f} kg/t, $f_{{\\mathrm{{flood}}}} \\leq {float(baselines[('P0', 'f_flood_max')]):.2f}$"
+        f"Base: {base_p0:.2f} Baseline | {base_pas:.2f} Full-Range\n"
+        f"(2018 USD/t; {float(baselines[('P0', 'steam_usd_gj')]):.0f} USD/GJ, FCF {float(baselines[('P0', 'fcf')]):.4f})\n"
+        f"{float(baselines[('P0', 'mea_kg_t_co2')]):.1f} kg/t MEA, $f_{{\\mathrm{{flood}}}} \\leq {float(baselines[('P0', 'f_flood_max')]):.2f}$"
     )
     ax_tor.text(
         0.985,
-        0.04,
+        0.03,
         base_note,
         transform=ax_tor.transAxes,
         ha="right",
         va="bottom",
-        fontsize=7.0,
+        fontsize=6.9,
         color="0.28",
-        linespacing=1.35,
+        linespacing=1.28,
         bbox={"boxstyle": "round,pad=0.34", "facecolor": "#f7f7f7", "edgecolor": "0.80", "linewidth": 0.7},
     )
 
     ax_tor.set_yticks(ys)
     ax_tor.set_yticklabels([c[0] for c in categories], fontsize=8.4)
-    ax_tor.set_xlim(-14.6, 19.0)
+    ax_tor.set_xlim(-14.6, 19.6)
     ax_tor.set_ylim(-0.62, len(categories) - 0.35)
     ax_tor.set_xlabel("Capture cost shift, $\\Delta C_{\\mathrm{cap}}$ (2018 USD/t CO₂)")
     ax_tor.set_title("(a) Economic & boundary sensitivities", loc="left", fontweight="bold", pad=10)
