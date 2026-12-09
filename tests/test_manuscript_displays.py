@@ -1,5 +1,9 @@
 import importlib.util
+import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -65,3 +69,91 @@ def test_check_reports_one_changed_byte_without_writing(tmp_path, monkeypatch, c
     assert displays.main([*args, "--check"]) == 1
     assert relative in capsys.readouterr().err
     assert changed.read_bytes() == b"retaineD"
+
+
+def test_tracked_manifest_passes_without_publications(tmp_path):
+    missing = str(tmp_path / "missing")
+    result = subprocess.run(
+        [sys.executable, SCRIPT, "--check-manifest"],
+        cwd=tmp_path,
+        env={**os.environ, "MEA_PUBLICATIONS_ROOT": missing, "PUBLICATIONS_ROOT": missing},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+
+
+def test_check_manifest_rejects_tampered_digest(tmp_path, monkeypatch, capsys):
+    manifest = json.loads((displays.ROOT / "displays/export/manifest.json").read_text(encoding="utf-8"))
+    capture = manifest["artifacts"]["seven_case_capture"]
+    digest = capture["sha256"]
+    capture["sha256"] = ("1" if digest[0] == "0" else "0") + digest[1:]
+    tampered = tmp_path / "manifest.json"
+    tampered.write_text(json.dumps(manifest), encoding="utf-8")
+    monkeypatch.setattr(displays, "EXPORT_MANIFEST", tampered)
+
+    assert displays.main(["--check-manifest"]) == 1
+    assert "seven_case_capture SHA-256 mismatch" in capsys.readouterr().err
+
+
+def test_check_manifest_rejects_ancestor_with_different_artifact(tmp_path, monkeypatch, capsys):
+    outer = tmp_path / "outer"
+    research = tmp_path / "research"
+    outer.mkdir()
+    research.mkdir()
+    monkeypatch.setattr(displays, "ROOT", research)
+    env = displays.git_environment()
+
+    def git(repo, *args):
+        return subprocess.run(
+            ["git", *args], cwd=repo, env=env, check=True, capture_output=True, text=True
+        ).stdout.strip()
+
+    for repo in (outer, research):
+        git(repo, "init")
+        git(repo, "config", "user.name", "Manifest Test")
+        git(repo, "config", "user.email", "manifest@example.invalid")
+    (outer / "README").write_text("Outer repository\n", encoding="utf-8")
+    git(outer, "add", "README")
+    git(outer, "commit", "-m", "Track outer README")
+    outer_head = git(outer, "rev-parse", "HEAD")
+    outer_status = git(outer, "status", "--porcelain")
+
+    git_dir = outer / ".git"
+    alternates = tmp_path / "alternate-objects"
+    alternates.mkdir()
+    for name, value in {
+        "GIT_DIR": git_dir,
+        "GIT_WORK_TREE": outer,
+        "GIT_INDEX_FILE": git_dir / "index",
+        "GIT_COMMON_DIR": git_dir,
+        "GIT_OBJECT_DIRECTORY": git_dir / "objects",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES": alternates,
+    }.items():
+        monkeypatch.setenv(name, str(value))
+
+    for path in displays.EXPORT_ARTIFACTS.values():
+        artifact = research / path
+        artifact.parent.mkdir(parents=True, exist_ok=True)
+        artifact.write_bytes(b"older result\n")
+    git(research, "add", "analyses")
+    git(research, "commit", "-m", "Retain initial results")
+    ancestor = git(research, "rev-parse", "HEAD")
+
+    path = displays.EXPORT_ARTIFACTS["seven_case_capture"]
+    (research / path).write_bytes(b"updated result\n")
+    git(research, "add", str(path))
+    git(research, "commit", "-m", "Update capture result")
+    assert displays.main(["--export-manifest"]) == 0
+    assert displays.main(["--check-manifest"]) == 0
+
+    manifest_path = research / displays.EXPORT_MANIFEST
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["commit"] == git(research, "rev-parse", "HEAD")
+    manifest["commit"] = ancestor
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    assert displays.main(["--check-manifest"]) == 1
+    assert f"{path} SHA-256 mismatch against {ancestor}" in capsys.readouterr().err
+    assert git(outer, "rev-parse", "HEAD") == outer_head
+    assert git(outer, "status", "--porcelain") == outer_status
