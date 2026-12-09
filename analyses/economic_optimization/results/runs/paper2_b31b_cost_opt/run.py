@@ -82,6 +82,7 @@ class Start:
     source_hardware_id: str | None = None
     transfer_reference: dict | None = None
     admission: dict | None = None
+    comparison_reference: dict | None = None
 
 
 def _json_value(value):
@@ -165,17 +166,28 @@ def _required(model, case, paths):
     return result, record["case_id"]
 
 
+def canonical_generations(case):
+    specified = [
+        (generation, run)
+        for generation, run in enumerate([*case.get("previous_runs", []), case], start=1)
+        if "specification" in run
+    ]
+    if not specified:
+        return []
+    current_basis = cost_basis(specified[-1][1]["specification"])
+    return [
+        (generation, {**run, "generation": generation})
+        for generation, run in specified
+        if run.get("state") == "complete" and run.get("retry_tag") is None
+        and cost_basis(run["specification"]) == current_basis
+    ]
+
+
 def stage3_candidates(cases):
     entries = []
     for case in cases:
-        current_basis = cost_basis(case["specification"])
-        for generation, run in enumerate([*case.get("previous_runs", []), case], start=1):
-            if run.get("state") != "complete" or run.get("retry_tag") is not None:
-                continue
-            if cost_basis(run["specification"]) != current_basis:
-                continue
-            view = {**run, "generation": generation}
-            for result in run.get("attempts", []):
+        for _, view in canonical_generations(case):
+            for result in view.get("attempts", []):
                 if result.get("accepted"):
                     entries.append((view, result))
     return sorted(
@@ -187,7 +199,7 @@ def stage3_candidates(cases):
 
 def _incumbent(model, paths):
     cases = [read_case(model, name, paths) for name in STAGE3]
-    if any(case is None or case.get("state") != "complete" for case in cases):
+    if any(case is None or not canonical_generations(case) for case in cases):
         raise ValueError(f"Requires all three completed {model} Stage 3 starts")
     choices = stage3_candidates(cases)
     if not choices:
@@ -256,10 +268,12 @@ def plan_case(model, case, paths, *, diagnostic_retry=False, explicit_seed=False
         start = _with_seed(problem, seed, seed_id) if seed_id else Start(problem)
         return replace(start, admission=admission)
     if case == "film_33x33":
+        mesh_record = read_case(model, "mesh_33x33", paths) or {}
         seed, seed_id = _required(model, "mesh_33x33", paths)
         problem = EconomicProblem("stage4_fixed_design_film", design=design(seed), hx_area_m2=seed["hx_area_m2"],
                                   nodes=(33, 33), absorber_film="finite_rate_film", stripper_film="equilibrium_manifold")
-        return replace(_with_seed(problem, seed, seed_id, seed_id), admission=admission)
+        return replace(_with_seed(problem, seed, seed_id, seed_id), admission=admission,
+                       comparison_reference=result_reference(mesh_record, seed))
 
     incumbent, seed = _incumbent(model, paths)
     seed_id = incumbent["case_id"]
@@ -296,7 +310,8 @@ def plan_case(model, case, paths, *, diagnostic_retry=False, explicit_seed=False
         problem = replace(problem, nodes=(33, 33))
     else:
         raise ValueError(f"Unknown case {case}")
-    return replace(_with_seed(problem, seed, seed_id), admission=admission)
+    return replace(_with_seed(problem, seed, seed_id), admission=admission,
+                   comparison_reference=result_reference(incumbent, seed))
 
 
 def _sha(path):
@@ -391,6 +406,7 @@ def run_case(model, case, output, seed_dir, seed_from, wall_limit, identity, *, 
             if not seed_override or "blocks" not in seed_override:
                 raise ValueError(f"No physical state to seed from in {seed_from}")
         record["comparison_case_id"] = start.seed_id
+        record["comparison_reference"] = start.comparison_reference
         if seed_override is not None:
             p = start.problem
             if p.dof and case not in INDEPENDENT_STARTS and "design" in seed_override:

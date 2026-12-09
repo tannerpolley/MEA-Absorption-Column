@@ -309,6 +309,30 @@ def test_default_case_matrix_and_all_distinct_stage3_branches(campaign, tmp_path
     assert sorted((ref["case_id"], ref["generation"]) for ref in by_cost[50.0]["attempts"]) == [
         ("P0_stage3", 1), ("P0_stage3_start_high", 1), ("P0_stage3_start_low", 2),
     ]
+    # A failed planning rerun without specification must not break basin reporting or incumbent lookup,
+    # and Stage 4 must compare against the winning earlier generation rather than a worse newer generation.
+    for model in ("P0", "PAS_prime"):
+        write_attempt(run, tmp_path, retained_attempt(model, "preflight", EconomicProblem("preflight")))
+    failed_low = dict(case_id="P0_stage3_start_low", model="P0", case="stage3_start_low", state="failed",
+                      selected_branch=None, attempts=[], retry_tag=None, provenance={}, log="P0_stage3_start_low.log",
+                      previous_runs=[old_low, {k: v for k, v in new_low.items() if k != "previous_runs"}])
+    write_attempt(run, tmp_path, failed_low)
+    worse_stage3 = retained_attempt("P0", "stage3", base, cost=60.0, finished_at="2026-12-08T23:30:00+00:00")
+    gen1_stage3 = run.read_case("P0", "stage3", (tmp_path / "attempts",))
+    worse_stage3["previous_runs"] = [{k: v for k, v in gen1_stage3.items() if k != "previous_runs"}]
+    write_attempt(run, tmp_path, worse_stage3)
+    planned_steam = run.plan_case("P0", "steam_3", (tmp_path / "attempts",))
+    assert planned_steam.comparison_reference["generation"] == 1
+    steam_rec = retained_attempt("P0", "steam_3", planned_steam.problem, cost=49.0)
+    steam_rec["comparison_case_id"] = planned_steam.seed_id
+    steam_rec["comparison_reference"] = planned_steam.comparison_reference
+    write_attempt(run, tmp_path, steam_rec)
+    tables.summarize(tmp_path)
+    rechecked = run.read_json(tmp_path / "provenance.json")["basins"]["P0"]
+    assert rechecked["starts_completed"] == rechecked["starts_accepted"] == 3
+    with (tmp_path / "sensitivity_summary.csv").open() as handle:
+        steam_row = next(csv.DictReader(handle))
+    assert float(steam_row["delta_c_cap_usd_per_t"]) == -1.0
 
 
 def test_transfer_regret_uses_frozen_attempts_and_checks_all_hardware(campaign, tmp_path):

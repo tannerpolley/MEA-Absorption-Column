@@ -8,7 +8,7 @@ import numpy as np
 
 from run import (
     BOUNDARIES, CAMPAIGN_CASES, LIMITS, MODELS, RUN, SLICES, STAGE3, TARIFFS, atomic_json, candidate,
-    cost_basis, design, hardware, read_json, result_reference, stage3_candidates,
+    canonical_generations, cost_basis, design, hardware, read_json, result_reference, stage3_candidates,
 )
 from mea_absorption_column.Flowsheet.economic_opt import DESIGN_NAMES, DESIGN_SCALES, HX_AREA_SCALE, KKT_TOLERANCE
 from mea_absorption_column.Flowsheet.stripper import TOLERANCE
@@ -43,11 +43,31 @@ def result_row(record, result=None):
                 **result["design"], **{key: result.get(key) for key in METRICS})
 
 
+def _referenced_result(baseline, reference):
+    if not baseline:
+        return None
+    if reference and reference.get("generation"):
+        generations = [*baseline.get("previous_runs", []), baseline]
+        index = int(reference["generation"]) - 1
+        if 0 <= index < len(generations):
+            run = generations[index]
+            branch = reference.get("selected_branch")
+            return next(
+                (r for r in reversed(run.get("attempts", [])) if r.get("accepted") and r["flash_branch"] == branch),
+                None,
+            )
+    return candidate(baseline)
+
+
 def difference(record, baseline, *, result=None):
     left = result if result is not None else candidate(record)
-    right = result if record is baseline and result is not None else candidate(baseline or {})
+    reference = record.get("comparison_reference")
+    right = result if record is baseline and result is not None else _referenced_result(baseline, reference)
     row = result_row(record, left)
     row["comparison_case_id"] = baseline["case_id"] if baseline else record.get("comparison_case_id")
+    if reference:
+        row["comparison_generation"] = reference.get("generation")
+        row["comparison_branch"] = reference.get("selected_branch")
     if left and right:
         row["delta_c_cap_usd_per_t"] = left["c_cap_usd_per_t"] - right["c_cap_usd_per_t"]
     return row
@@ -105,12 +125,7 @@ def basin_summary(starts, ordered):
         else:
             distinct.append((result, dict(**result_row(record, result), attempts=[reference])))
     accepted_starts = len({record["case_id"] for record, _ in ordered})
-    completed_starts = sum(
-        any(run.get("state") == "complete" and run.get("retry_tag") is None
-            and cost_basis(run["specification"]) == cost_basis(row["specification"])
-            for run in (*row.get("previous_runs", []), row))
-        for row in starts
-    )
+    completed_starts = sum(bool(canonical_generations(row)) for row in starts)
     spread = ordered[-1][1]["c_cap_usd_per_t"] - ordered[0][1]["c_cap_usd_per_t"] if len(ordered) > 1 else None
     return dict(
         starts_completed=completed_starts, starts_accepted=accepted_starts,
@@ -192,7 +207,12 @@ def summarize(directory):
         if len(pair) != len(MODELS) or not all("delta_c_cap_usd_per_t" in row for row in pair.values()):
             continue
         left, right = (pair[model] for model in MODELS)
-        reference = [result_row(records[row["comparison_case_id"]]) for row in (left, right)]
+        reference = [
+            result_row(records[row["comparison_case_id"]],
+                       _referenced_result(records[row["comparison_case_id"]],
+                                          records[row["case_id"]].get("comparison_reference")))
+            for row in (left, right)
+        ]
         low_left, low_right = reference
         left["ordering_preserved"] = right["ordering_preserved"] = (
             (left["c_cap_usd_per_t"] - right["c_cap_usd_per_t"])
@@ -214,9 +234,10 @@ def summarize(directory):
                "comparison_branch", "source_hardware_case_id", "source_hardware_generation", "source_hardware_branch",
                "same_cost_basis", "donor_hardware_matches", "negative_regret", "transfer_regret_unavailable_reason"), regret)
     write_csv(directory / "sensitivity_summary.csv",
-              (*RESULT_COLUMNS, *BASIS_COLUMNS[3:], "parameter", "parameter_value"), sensitivities)
+              (*RESULT_COLUMNS, *BASIS_COLUMNS[3:], "comparison_generation", "comparison_branch", "parameter", "parameter_value"),
+              sensitivities)
     write_csv(directory / "mesh_and_closure_verification.csv",
-              (*RESULT_COLUMNS, *BASIS_COLUMNS[3:], "absorber_nodes", "stripper_nodes",
+              (*RESULT_COLUMNS, *BASIS_COLUMNS[3:], "comparison_generation", "comparison_branch", "absorber_nodes", "stripper_nodes",
                "mesh_target_met", "ordering_preserved", "design_shift_signs_preserved"), meshes)
     write_csv(directory / "attempt_summary.csv",
               (*RESULT_COLUMNS, "generation", "branch_attempt", "state", "selected", "failure_signature", "log", "seed_id"),
@@ -225,7 +246,7 @@ def summarize(directory):
         "cost_currency": "2018 USD", "boundary": "B31B capture island at the partial-condenser outlet unless labeled",
         "cost_maturity": "AACE Class 4 conceptual estimate", "packing_cost": "B&V packing-volume proxy",
         "hsl_acknowledgment": "HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/",
-        "basins": basins, "case_provenance": {key: record["provenance"] for key, record in records.items()},
+        "basins": basins, "case_provenance": {key: record.get("provenance") for key, record in records.items()},
         "case_specifications": {key: record.get("specification") for key, record in records.items()},
         "missing_cases": [f"{model}_{case}" for model in MODELS for case in CAMPAIGN_CASES
                           if f"{model}_{case}" not in records],
