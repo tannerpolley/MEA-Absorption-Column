@@ -74,7 +74,7 @@ box, and the largest equilibrium residual was 3.82 × 10⁻¹³. Turning Gondal 
 at the fitted rates changed Dugas slopes by at most 0.043% (Zhang) and 0.054%
 (Local6).
 
-[Dugas flux comparison](dugas_comparison.png)
+[Dugas flux comparison](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/enrtl_comparison/issue127-pre-cleanup/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/dugas_comparison.png)
 
 ## NCCC capture and axial temperature
 
@@ -102,7 +102,7 @@ has the lower capture MAE and Zhang has the lower vapor tap RMSE. The opposite
 rankings, the weaker 60 °C Dugas holdout and the large multipliers support a
 conditional comparison.
 
-[NCCC capture and temperature comparison](nccc_capture_temperature.png)
+[NCCC capture and temperature comparison](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/enrtl_comparison/issue127-pre-cleanup/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/nccc_capture_temperature.png)
 
 ## Numerical checks
 
@@ -184,11 +184,11 @@ repository-relative script paths. To reproduce
 the triggered expansion, run `run.py nccc --checks gondal-off --cases 1C 2C 4C 5C 6C`
 before summarizing. The run script accepts up to four single-thread workers.
 
-[Provenance](provenance.json) binds the input table to #114 and gives the wheel,
+[Provenance](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/enrtl_comparison/issue127-pre-cleanup/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/provenance.json) binds the input table to #114 and gives the wheel,
 control and seed identities. The group records and companion pressure-solve logs
-are in [dugas](dugas/). [Dugas group scores](dugas_groups.csv) and
-[predictions](dugas_predictions.csv) include both 0.496 holdouts and the
-Gondal-off check. [Cases](cases.csv), [taps](taps.csv),
-[attempts](attempts.csv), and [sensitivities](sensitivities.csv) tie each column
-result to its full compressed record. [Previous attempts](previous_attempts/)
+are in [dugas](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/enrtl_comparison/issue127-pre-cleanup/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/dugas). [Dugas group scores](dugas_groups.csv) and
+[predictions](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/enrtl_comparison/issue127-pre-cleanup/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/dugas_predictions.csv) include both 0.496 holdouts and the
+Gondal-off check. [Cases](cases.csv), [taps](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/enrtl_comparison/issue127-pre-cleanup/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/taps.csv),
+[attempts](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/enrtl_comparison/issue127-pre-cleanup/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/attempts.csv), and [sensitivities](sensitivities.csv) tie each column
+result to its full compressed record. [Previous attempts](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/enrtl_comparison/issue127-pre-cleanup/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/previous_attempts)
 retain launch refusals, seed admission refusals and comparison runs.

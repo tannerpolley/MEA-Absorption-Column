@@ -1,8 +1,8 @@
 # Issue 114 · Provisional PAS on the Dugas film and Case 3C
 
-This study uses the corrected [#111 Dugas calibration](../transport_basis/dugas_slope/) and the reported fit-A reference `MEA_A_196faf11`. PAS is the selected provisional endpoint from [Amine-Thermodynamics #450](https://github.com/tannerpolley/Amine-Thermodynamics/issues/450). Both film arms use ePC-SAFT Engine `10b6a052768833e38cb6ee24ebe2098fa1dd5834`, the absorber's pinned wheel. The upstream fit used Engine `c8867574c4d1dc4f9f35ff9f2186a13c3208c1d3`. The [provenance receipt](provenance.json) records both the downstream wheel checksum and the source CSV and fit-chart checksums.
+This study uses the corrected [#111 Dugas calibration](../transport_basis/dugas_slope/) and the reported fit-A reference `MEA_A_196faf11`. PAS is the selected provisional endpoint from [Amine-Thermodynamics #450](https://github.com/tannerpolley/Amine-Thermodynamics/issues/450). Both film arms use ePC-SAFT Engine `10b6a052768833e38cb6ee24ebe2098fa1dd5834`, the absorber's pinned wheel. The upstream fit used Engine `c8867574c4d1dc4f9f35ff9f2186a13c3208c1d3`. The [provenance receipt](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas/provenance.json) records both the downstream wheel checksum and the source CSV and fit-chart checksums.
 
-The selected CSV rows supply 11 fitted coordinates. Each of the two ion diameter coordinates sets its segment, Debye–Hückel and Born diameters directly and its packing diameter at 0.88 of the fitted diameter, as specified by the upstream chart. The 11 coordinates map to 17 coefficient targets, of which 16 change. All other parameter magnitudes, reaction equations and reference inputs retain the fit-A values. The candidate is in [MEA_PAS_provisional_unadopted](MEA_PAS_provisional_unadopted/). The PAS transport declaration updates the bound thermodynamics path and checksum, with the physical transport declarations preserved.
+The selected CSV rows supply 11 fitted coordinates. Each of the two ion diameter coordinates sets its segment, Debye–Hückel and Born diameters directly and its packing diameter at 0.88 of the fitted diameter, as specified by the upstream chart. The 11 coordinates map to 17 coefficient targets, of which 16 change. All other parameter magnitudes, reaction equations and reference inputs retain the fit-A values. The candidate is in [MEA_PAS_provisional_unadopted](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted). The PAS transport declaration updates the bound thermodynamics path and checksum, with the physical transport declarations preserved.
 
 ## Common comparison basis
 
@@ -12,7 +12,7 @@ The Case 3C check uses the corrected #111 request at 33 axial nodes and 96 film 
 
 ## Retained results
 
-[Fit and LOGO results](dugas_summary.json) · [Group metrics](dugas_groups.csv) · [All 48 matched predictions per arm](dugas_predictions.csv) · [Case 3C results](case_3c.csv)
+[Fit and LOGO results](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas/dugas_summary.json) · [Group metrics](dugas_groups.csv) · [All 48 matched predictions per arm](dugas_predictions.csv) · [Case 3C results](case_3c.csv)
 
 | Slope-only metric | Fit A | Provisional PAS |
 |---|---:|---:|
@@ -37,9 +37,9 @@ At 40 °C the range between the lowest and highest training loadings shrinks by 
 | Bulk p* error against the tabulated 16.157 kPa | −54.9% | −36.2% |
 | Six-point linear zero crossing (kPa) | 9.367 | 13.658 |
 
-The six-point linear fit to measured flux crosses zero at 16.161 kPa. The model's bulk thermodynamic zero and the fitted zero crossing differ because the six model fluxes are nonlinear in inlet pressure. PAS gives the observed desorption sign at 7.690 kPa. At 15.381 kPa both arms predict absorption while the measured flux remains negative. At the highest pressure (38.452 kPa), the measured 6.750 mmol m⁻² s⁻¹ compares with 4.065 for fit A (−39.8%) and 3.173 for PAS (−53.0%). The [matched figure](dugas_comparison.png) shows those pressure-dependent errors.
+The six-point linear fit to measured flux crosses zero at 16.161 kPa. The model's bulk thermodynamic zero and the fitted zero crossing differ because the six model fluxes are nonlinear in inlet pressure. PAS gives the observed desorption sign at 7.690 kPa. At 15.381 kPa both arms predict absorption while the measured flux remains negative. At the highest pressure (38.452 kPa), the measured 6.750 mmol m⁻² s⁻¹ compares with 4.065 for fit A (−39.8%) and 3.173 for PAS (−53.0%). The [matched figure](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas/dugas_comparison.png) shows those pressure-dependent errors.
 
-Each arm completed 896 profile and 102 frozen pressure solves. Both stayed below the #111 scaled residual and conservation limit of 10⁻⁶. The corrected PAS maximum residual is 1.16 × 10⁻⁸, and its largest scaled elemental flux defect is below 10⁻⁸. The [bulk pressure probe](bulk_pressure_probe.json) evaluates the two rich states at the Dugas apparatus pressure and at the upstream total bubble-point pressure. At the latter pressure, the PAS fugacities are within 0.1% of the upstream partial pressures.
+Each arm completed 896 profile and 102 frozen pressure solves. Both stayed below the #111 scaled residual and conservation limit of 10⁻⁶. The corrected PAS maximum residual is 1.16 × 10⁻⁸, and its largest scaled elemental flux defect is below 10⁻⁸. The [bulk pressure probe](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas/bulk_pressure_probe.json) evaluates the two rich states at the Dugas apparatus pressure and at the upstream total bubble-point pressure. At the latter pressure, the PAS fugacities are within 0.1% of the upstream partial pressures.
 
 | Case 3C at 33 axial nodes / 96 film cells | Rate multiplier | Capture | Error vs. 89.50% measured | Change vs. fit A |
 |---|---:|---:|---:|---:|
@@ -59,6 +59,11 @@ The upstream calculation retains three interactions on parameter bounds. Its gra
 ## Replay
 
 Run from the repository root. Copy the four Python scripts to a new sibling run directory for a fresh replay.
+
+Render the retained calibration and holdout curves with
+`uv run --frozen python analyses/species_film/scripts/issue114_pas_dugas/plot.py`.
+Run the original campaign commands below from the
+[archive checkout](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas).
 
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
@@ -84,8 +89,8 @@ uv run --frozen python "$run/plot.py"
 
 The fit-A replay reused the retained reduced-film state after checking the dependency hashes and relocating the archived paths to this worktree. The first replay was refused at the seed check, before any new profile was computed. That attempt and its diagnostic are retained with the column results.
 
-The raw Dugas group and Newton-solve records are in [pas_dugas](pas_dugas/). The raw group files preserve the earlier runner's schema key `fit_a_equilibrium_fugacity_pa`, which holds the fugacity of the dataset used for that run. The matched table calls it `bulk_zero_flux_pa`. The archived [first transfer](diagnostic_incomplete_chart/) applied both ion diameters only to their primary coefficient. At 40 °C and loading 0.496 it gave 415 Pa bulk fugacity and left 17 pressure solves above the scaled residual limit in the interrupted profile, with a maximum residual of 23.2 at 2× and 4,928 Pa. The full chart transfer gives 2,070 Pa and isolates the error to the omitted linked coefficients. The diagnostic tree preserves the original output paths as recorded at execution. Its fixed-rate column attempt was stopped during setup after the missing links were identified. It contains no solved column profile.
+The raw Dugas group and Newton-solve records are in [pas_dugas](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas/pas_dugas). The raw group files preserve the earlier runner's schema key `fit_a_equilibrium_fugacity_pa`, which holds the fugacity of the dataset used for that run. The matched table calls it `bulk_zero_flux_pa`. The archived [first transfer](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas/diagnostic_incomplete_chart) applied both ion diameters only to their primary coefficient. At 40 °C and loading 0.496 it gave 415 Pa bulk fugacity and left 17 pressure solves above the scaled residual limit in the interrupted profile, with a maximum residual of 23.2 at 2× and 4,928 Pa. The full chart transfer gives 2,070 Pa and isolates the error to the omitted linked coefficients. The diagnostic tree preserves the original output paths as recorded at execution. Its fixed-rate column attempt was stopped during setup after the missing links were identified. It contains no solved column profile.
 
-The [final Engine integration check](engine_integration.log) passed with the pinned non-editable wheel, and the [focused pytest run](pytest.log) passed all 93 tests. An independent parameter-record comparison verified the 17 targets and exact equality of all other parameter content, the reaction data apart from the binding checksum, and the calorics. It also verified that only the two thermodynamics binding fields differ in the transport declaration.
+The [final Engine integration check](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas/engine_integration.log) passed with the pinned non-editable wheel, and the [focused pytest run](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_pas_dugas/pytest.log) passed all 93 tests. An independent parameter-record comparison verified the 17 targets and exact equality of all other parameter content, the reaction data apart from the binding checksum, and the calorics. It also verified that only the two thermodynamics binding fields differ in the transport declaration.
 
 HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/

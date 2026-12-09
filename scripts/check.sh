@@ -55,10 +55,7 @@ check_study transport_sensitivity/scripts/response/check_derivatives.py \
   --model-root . --output "$scratch/derivatives.json"
 check_study nccc_validation/scripts/reactive_parallel/render.py --render-only --output "$scratch/parallel"
 check_study nccc_validation/scripts/twelve_state/render.py --output "$scratch/one-bed"
-intercooled=species_film/results/runs/issue114_pas_intercooled
-mkdir "$scratch/intercooled"
-cp "analyses/$intercooled"/{summary,driving_force,3A_taps}.csv "$scratch/intercooled"
-check_study "$intercooled/plot.py" --output "$scratch/intercooled"
+check_study species_film/scripts/issue114_pas_intercooled/plot.py --output "$scratch/intercooled"
 
 printf 'Unit tests and retained comparison/figure pipeline\n'
 uv run --frozen pytest tests analyses/bvp_solution_methods/tests

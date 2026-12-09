@@ -332,10 +332,138 @@
     "enrtl_comparison": {
       "root": "analyses/enrtl_comparison",
       "supporting": {
-        "dugas_recalibration_summary": {
-          "path": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/summary.csv",
-          "reader": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/README.md"
+        "runs_issue115_calorics_README_md": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_calorics/README.md",
+          "reader": "analyses/enrtl_comparison/results/runs/issue115_calorics/README.md (liquid caloric and differential heat comparison)"
+        },
+        "runs_issue115_calorics_attribution_csv": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_calorics/attribution.csv",
+          "reader": "analyses/enrtl_comparison/results/runs/issue115_calorics/README.md (liquid caloric and differential heat comparison)"
+        },
+        "runs_issue115_calorics_cases_csv": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_calorics/cases.csv",
+          "reader": "analyses/enrtl_comparison/results/runs/issue115_calorics/README.md (liquid caloric and differential heat comparison)"
+        },
+        "runs_issue115_calorics_differential_heats_csv": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_calorics/differential_heats.csv",
+          "reader": "analyses/enrtl_comparison/results/runs/issue115_calorics/README.md (liquid caloric and differential heat comparison)"
+        },
+        "runs_issue115_calorics_summary_csv": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_calorics/summary.csv",
+          "reader": "analyses/enrtl_comparison/results/runs/issue115_calorics/README.md (liquid caloric and differential heat comparison)"
+        },
+        "runs_issue115_species_film_README_md": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/README.md",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_attempts_3C_local6_33_seed_attempt_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/attempts/3C_local6_33_seed/attempt.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)",
+          "allow_large": true
+        },
+        "runs_issue115_species_film_attempts_3C_zhang_33_seed_attempt_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/attempts/3C_zhang_33_seed/attempt.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)",
+          "allow_large": true
+        },
+        "runs_issue115_species_film_cases_csv": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/cases.csv",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_inputs_1C_transport_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/1C.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_inputs_2C_transport_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/2C.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_inputs_3C_transport_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/3C.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_inputs_4C_transport_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/4C.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_inputs_5C_transport_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/5C.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_inputs_6C_transport_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/6C.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_inputs_6C_zhang_case_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/6C.zhang.case.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_inputs_6C_zhang_transport_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/6C.zhang.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_inputs_7C_transport_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/7C.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_previous_attempts_2C_zhang_33_seed_1796259919890485340_attempt_json": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/previous_attempts/2C_zhang_33_seed_1796259919890485340/attempt.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)",
+          "allow_large": true
+        },
+        "runs_issue115_species_film_sensitivities_csv": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/sensitivities.csv",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue115_species_film_summary_csv": {
+          "path": "analyses/enrtl_comparison/results/runs/issue115_species_film/summary.csv",
+          "reader": "analyses/research_options/scripts/check_capabilities.py and tests/test_enrtl_film_calorics.py (preset and exact certification inputs)"
+        },
+        "runs_issue118_enrtl_dugas_recalibration_sensitivities_csv": {
+          "path": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/sensitivities.csv",
+          "reader": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/README.md (Dugas and NCCC comparison)"
+        },
+        "runs_issue92_mea_enrtl_v010_README_md": {
+          "path": "analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/README.md",
+          "reader": "analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/README.md (fixed-state attribution)"
+        },
+        "runs_issue92_mea_enrtl_v010_attribution_csv": {
+          "path": "analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/attribution.csv",
+          "reader": "analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/README.md (fixed-state attribution)"
+        },
+        "runs_issue92_mea_enrtl_v010_fixed_state_csv_gz": {
+          "path": "analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/fixed_state.csv.gz",
+          "reader": "analyses/enrtl_comparison/results/runs/issue92_mea_enrtl_v010/README.md (fixed-state attribution)"
         }
+      },
+      "current": {
+        "intended_use": "Record the independently calibrated Zhang and Local6 Dugas slopes and the conditional 1C-7C column comparisons, including the open 7C thermal comparison.",
+        "review": "https://github.com/tannerpolley/MEA-Absorption-Column/issues/118 and analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/README.md",
+        "artifacts": {
+          "issue118_report": {
+            "path": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/README.md"
+          },
+          "issue118_dugas_group_comparison": {
+            "path": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/dugas_groups.csv"
+          },
+          "issue118_dugas_summary": {
+            "path": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/dugas_summary.json"
+          },
+          "dugas_recalibration_summary": {
+            "path": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/summary.csv"
+          },
+          "issue118_cases": {
+            "path": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/cases.csv"
+          }
+        },
+        "inputs": {
+          "dugas_wet_pressure_settings": "analyses/reactive_film_evidence/inputs/dugas2009_7m_mea_settings.csv",
+          "column_thermodynamics": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json",
+          "liquid_transport_3c": "analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/3C.transport.json",
+          "one_bed_temperatures": "analyses/nccc_validation/figures/reactive_parallel/inputs/morgan2020_table_c2.csv",
+          "enrtl_runtime_identity": "integration/mea_enrtl.json"
+        },
+        "fingerprint": "53c91fe2c3dfd131f5b24a1cbb9c0fbe3e57df8860f2dd94c5de0614e9c70298"
       }
     },
     "greenfield_node_qualification": {
@@ -1442,7 +1570,108 @@
         "column_wall_time.svg": {
           "path": "analyses/solver_cost/figures/column_wall_time.svg",
           "reader": "analyses/solver_cost/README.md (retained wall-time comparison)"
+        },
+        "runs_issue21_38fba6d4_7case_README_md": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_issue21_38fba6d4_7case_candidate_3C_3C_33_1_seed_1_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/3C/3C-33-1-seed-1.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_issue21_38fba6d4_7case_candidate_7C_7C_65_1_seed_1_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/7C/7C-65-1-seed-1.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)",
+          "allow_large": true
+        },
+        "runs_issue21_38fba6d4_7case_candidate_inputs_1C_transport_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/1C.transport.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_issue21_38fba6d4_7case_candidate_inputs_2C_transport_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/2C.transport.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_issue21_38fba6d4_7case_candidate_inputs_3C_transport_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/3C.transport.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_issue21_38fba6d4_7case_candidate_inputs_4C_transport_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/4C.transport.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_issue21_38fba6d4_7case_candidate_inputs_5C_transport_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/5C.transport.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_issue21_38fba6d4_7case_candidate_inputs_6C_transport_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/6C.transport.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_issue21_38fba6d4_7case_candidate_inputs_7C_transport_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/7C.transport.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_issue21_38fba6d4_7case_candidate_inputs_thermodynamics_json": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json",
+          "reader": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/README.md and tests/test_enrtl_film_calorics.py (reference requests and exact continuation states)"
+        },
+        "runs_ryzen_5900xt_machine_json": {
+          "path": "analyses/solver_cost/results/runs/ryzen_5900xt/machine.json",
+          "reader": "analyses/solver_cost/README.md (same-machine solver-cost comparison)"
+        },
+        "runs_ryzen_5900xt_measurements_csv": {
+          "path": "analyses/solver_cost/results/runs/ryzen_5900xt/measurements.csv",
+          "reader": "analyses/solver_cost/README.md (same-machine solver-cost comparison)"
+        },
+        "runs_ryzen_5900xt_summary_json": {
+          "path": "analyses/solver_cost/results/runs/ryzen_5900xt/summary.json",
+          "reader": "analyses/solver_cost/README.md (same-machine solver-cost comparison)"
+        },
+        "runs_ryzen_5900xt_validation_json": {
+          "path": "analyses/solver_cost/results/runs/ryzen_5900xt/validation.json",
+          "reader": "analyses/solver_cost/README.md (same-machine solver-cost comparison)"
+        },
+        "issue21_3c_seed_numerical_record": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/3C/numerical/07f8320e96d7c6e6c11d29b4de2b5a1a54a7b2b9fb530f1dff67679ba03e426e.json.gz",
+          "reader": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
+        },
+        "issue21_3c_species_numerical_record": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/3C/numerical/0acc2eeccab489b869ae50e8871106df136f9ccfda80a911b7b542c943f64c0c.json.gz",
+          "reader": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
+        },
+        "issue21_3c_species_header": {
+          "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/3C/3C-33-1-species-1.json",
+          "reader": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
         }
+      },
+      "current": {
+        "intended_use": "Report solver-cost and numerical parity on the recorded hardware and input bases. The quick-wins timing pertains to its recorded Engine and selected cases.",
+        "review": "https://github.com/tannerpolley/MEA-Absorption-Column/issues/21 and analyses/solver_cost/results/runs/quick_wins/README.md",
+        "artifacts": {
+          "issue21_7case_parity": {
+            "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/parity.csv"
+          },
+          "issue21_7case_measurements": {
+            "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/measurements.csv"
+          },
+          "quick_wins_report": {
+            "path": "analyses/solver_cost/results/runs/quick_wins/README.md"
+          },
+          "quick_wins_measurements": {
+            "path": "analyses/solver_cost/results/runs/quick_wins/measurements.csv"
+          },
+          "quick_wins_summary": {
+            "path": "analyses/solver_cost/results/runs/quick_wins/summary.json"
+          }
+        },
+        "inputs": {
+          "candidate_thermodynamics": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json",
+          "three_c_transport": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/3C.transport.json",
+          "seven_c_transport": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/7C.transport.json",
+          "measured_conditions": "src/mea_absorption_column/data/NCCC_2017_cases.csv"
+        },
+        "fingerprint": "d3e6c1140987e6a4bc67bcb8a30f9a08c0bdf06c8678334441c5def74a7bc7c8"
       }
     },
     "species_film": {
@@ -1479,7 +1708,438 @@
           "seven_case_summary": "analyses/species_film/results/runs/seven_case/summary.json",
           "seven_case_temperature_taps": "analyses/species_film/results/runs/seven_case/temperature_taps.csv"
         },
-        "fingerprint": "b2b072aa8c8ca4d74ef067f107f216068aca7f06e734b4ee0317847f7599b667"
+        "fingerprint": "2fe2af83586a9aee9083ea38a218b7bf64595ab4eb625ebb22fd8d01ecc5ec63"
+      },
+      "supporting": {
+        "runs_dugas_calibration_comparison_json": {
+          "path": "analyses/species_film/results/runs/dugas_calibration/comparison.json",
+          "reader": "analyses/species_film/README.md (fit and independent validation comparisons)"
+        },
+        "runs_dugas_calibration_predictions_csv": {
+          "path": "analyses/species_film/results/runs/dugas_calibration/predictions.csv",
+          "reader": "analyses/species_film/README.md (fit and independent validation comparisons)"
+        },
+        "runs_dugas_calibration_profile_json": {
+          "path": "analyses/species_film/results/runs/dugas_calibration/profile.json",
+          "reader": "analyses/species_film/README.md (fit and independent validation comparisons)"
+        },
+        "runs_dugas_slope_comparison_json": {
+          "path": "analyses/species_film/results/runs/dugas_slope/comparison.json",
+          "reader": "analyses/species_film/README.md (partner closure comparison)"
+        },
+        "runs_dugas_slope_profile_json": {
+          "path": "analyses/species_film/results/runs/dugas_slope/profile.json",
+          "reader": "analyses/species_film/README.md (partner closure comparison)"
+        },
+        "runs_fast_limit_refined_fast_7_jsonl": {
+          "path": "analyses/species_film/results/runs/fast_limit_refined/fast_7.jsonl",
+          "reader": "analyses/species_film/README.md (refined fast-limit comparison)"
+        },
+        "runs_issue114_independent_crosschecks_README_md": {
+          "path": "analyses/species_film/results/runs/issue114_independent_crosschecks/README.md",
+          "reader": "analyses/species_film/README.md (retained issue114_independent_crosschecks comparison)"
+        },
+        "runs_issue114_independent_crosschecks_flux_comparison_csv": {
+          "path": "analyses/species_film/results/runs/issue114_independent_crosschecks/flux_comparison.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_independent_crosschecks comparison)"
+        },
+        "runs_issue114_independent_crosschecks_flux_mesh_check_csv": {
+          "path": "analyses/species_film/results/runs/issue114_independent_crosschecks/flux_mesh_check.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_independent_crosschecks comparison)"
+        },
+        "runs_issue114_independent_crosschecks_solubility_comparison_csv": {
+          "path": "analyses/species_film/results/runs/issue114_independent_crosschecks/solubility_comparison.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_independent_crosschecks comparison)"
+        },
+        "runs_issue114_pas_dugas_README_md": {
+          "path": "analyses/species_film/results/runs/issue114_pas_dugas/README.md",
+          "reader": "analyses/species_film/README.md (retained issue114_pas_dugas comparison)"
+        },
+        "runs_issue114_pas_dugas_case_3c_csv": {
+          "path": "analyses/species_film/results/runs/issue114_pas_dugas/case_3c.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_pas_dugas comparison)"
+        },
+        "runs_issue114_pas_dugas_dugas_groups_csv": {
+          "path": "analyses/species_film/results/runs/issue114_pas_dugas/dugas_groups.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_pas_dugas comparison)"
+        },
+        "runs_issue114_pas_dugas_dugas_predictions_csv": {
+          "path": "analyses/species_film/results/runs/issue114_pas_dugas/dugas_predictions.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_pas_dugas comparison)"
+        },
+        "runs_issue114_pas_intercooled_3A_taps_csv": {
+          "path": "analyses/species_film/results/runs/issue114_pas_intercooled/3A_taps.csv",
+          "reader": "analyses/species_film/scripts/issue114_pas_intercooled/plot.py"
+        },
+        "runs_issue114_pas_intercooled_README_md": {
+          "path": "analyses/species_film/results/runs/issue114_pas_intercooled/README.md",
+          "reader": "analyses/species_film/scripts/issue114_pas_intercooled/plot.py"
+        },
+        "runs_issue114_pas_intercooled_driving_force_csv": {
+          "path": "analyses/species_film/results/runs/issue114_pas_intercooled/driving_force.csv",
+          "reader": "analyses/species_film/scripts/issue114_pas_intercooled/plot.py"
+        },
+        "runs_issue114_pas_intercooled_summary_csv": {
+          "path": "analyses/species_film/results/runs/issue114_pas_intercooled/summary.csv",
+          "reader": "analyses/species_film/scripts/issue114_pas_intercooled/plot.py"
+        },
+        "runs_issue114_pas_intercooled_summary_json": {
+          "path": "analyses/species_film/results/runs/issue114_pas_intercooled/summary.json",
+          "reader": "analyses/species_film/scripts/issue114_pas_intercooled/plot.py"
+        },
+        "runs_issue114_pas_nccc_7case_README_md": {
+          "path": "analyses/species_film/results/runs/issue114_pas_nccc_7case/README.md",
+          "reader": "analyses/species_film/README.md (retained issue114_pas_nccc_7case comparison)"
+        },
+        "runs_issue114_pas_nccc_7case_inputs_3C_pas_transport_json": {
+          "path": "analyses/species_film/results/runs/issue114_pas_nccc_7case/inputs/3C.pas_transport.json",
+          "reader": "analyses/species_film/scripts/issue114_pas_intercooled/run.py (matched PAS thermodynamics identity)"
+        },
+        "runs_issue114_pas_nccc_7case_inputs_pas_thermodynamics_json": {
+          "path": "analyses/species_film/results/runs/issue114_pas_nccc_7case/inputs/pas_thermodynamics.json",
+          "reader": "analyses/species_film/scripts/issue114_pas_intercooled/run.py (matched PAS thermodynamics identity)"
+        },
+        "runs_issue114_pas_nccc_7case_summary_csv": {
+          "path": "analyses/species_film/results/runs/issue114_pas_nccc_7case/summary.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_pas_nccc_7case comparison)"
+        },
+        "runs_issue114_pas_nccc_7case_temperature_taps_csv": {
+          "path": "analyses/species_film/results/runs/issue114_pas_nccc_7case/temperature_taps.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_pas_nccc_7case comparison)"
+        },
+        "runs_issue114_puxty2010_README_md": {
+          "path": "analyses/species_film/results/runs/issue114_puxty2010/README.md",
+          "reader": "analyses/species_film/README.md (retained issue114_puxty2010 comparison)"
+        },
+        "runs_issue114_puxty2010_kg_checks_csv": {
+          "path": "analyses/species_film/results/runs/issue114_puxty2010/kg_checks.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_puxty2010 comparison)"
+        },
+        "runs_issue114_puxty2010_kg_comparison_csv": {
+          "path": "analyses/species_film/results/runs/issue114_puxty2010/kg_comparison.csv",
+          "reader": "analyses/species_film/README.md (retained issue114_puxty2010 comparison)"
+        },
+        "runs_issue120_pas_prime_absorber_README_md": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/README.md",
+          "reader": "analyses/species_film/results/runs/issue120_pas_prime_absorber/README.md (retained PAS-prime comparisons)"
+        },
+        "runs_issue120_pas_prime_absorber_dugas_profile_json": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/dugas/profile.json",
+          "reader": "analyses/species_film/results/runs/issue120_pas_prime_absorber/README.md (retained PAS-prime comparisons)"
+        },
+        "runs_issue120_pas_prime_absorber_dugas_groups_csv": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/dugas_groups.csv",
+          "reader": "analyses/species_film/results/runs/issue120_pas_prime_absorber/README.md (retained PAS-prime comparisons)"
+        },
+        "runs_issue120_pas_prime_absorber_inputs_3C_transport_json": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/3C.transport.json",
+          "reader": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/run.py (SHA-bound Part 1 absorber case snapshots)"
+        },
+        "runs_issue120_pas_prime_absorber_inputs_5C_transport_json": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/5C.transport.json",
+          "reader": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/run.py (SHA-bound Part 1 absorber case snapshots)"
+        },
+        "runs_issue120_pas_prime_absorber_inputs_K6_corrected_transport_json": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/K6-corrected.transport.json",
+          "reader": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/run.py (SHA-bound Part 1 absorber case snapshots)"
+        },
+        "runs_issue120_pas_prime_absorber_inputs_P0_engine_reactions_json": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/engine-reactions.json",
+          "reader": "analyses/species_film/scripts/issue120_pas_prime_absorber/plot.py and tests/test_paper2_rev1_physics.py (exact adopted P0 data)"
+        },
+        "runs_issue120_pas_prime_absorber_inputs_P0_ideal_gas_thermochemistry_json": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/ideal-gas-thermochemistry.json",
+          "reader": "analyses/species_film/scripts/issue120_pas_prime_absorber/plot.py and tests/test_paper2_rev1_physics.py (exact adopted P0 data)"
+        },
+        "runs_issue120_pas_prime_absorber_inputs_P0_parameters_json": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/parameters.json",
+          "reader": "analyses/species_film/scripts/issue120_pas_prime_absorber/plot.py and tests/test_paper2_rev1_physics.py (exact adopted P0 data)"
+        },
+        "runs_issue120_pas_prime_absorber_summary_csv": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/summary.csv",
+          "reader": "analyses/species_film/results/runs/issue120_pas_prime_absorber/README.md (retained PAS-prime comparisons)"
+        },
+        "runs_issue120_pas_prime_absorber_temperature_taps_csv": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/temperature_taps.csv",
+          "reader": "analyses/species_film/results/runs/issue120_pas_prime_absorber/README.md (retained PAS-prime comparisons)"
+        },
+        "runs_issue120_pas_prime_intercooled_bottom_README_md": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_intercooled_bottom/README.md",
+          "reader": "analyses/species_film/README.md (fixed-state bottom comparison)"
+        },
+        "runs_issue120_pas_prime_intercooled_bottom_fixed_state_csv": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_intercooled_bottom/fixed_state.csv",
+          "reader": "analyses/species_film/README.md (fixed-state bottom comparison)"
+        },
+        "runs_issue120_pas_prime_intercooled_bottom_summary_csv": {
+          "path": "analyses/species_film/results/runs/issue120_pas_prime_intercooled_bottom/summary.csv",
+          "reader": "analyses/species_film/README.md (fixed-state bottom comparison)"
+        },
+        "runs_reaction_off_analytic_json": {
+          "path": "analyses/species_film/results/runs/reaction_off/analytic.json",
+          "reader": "analyses/species_film/README.md (reaction-off analytic limit)"
+        },
+        "runs_seven_case_1C_reduced_n33_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/1C/reduced_n33.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_1C_reduced_n33_attempt_json": {
+          "path": "analyses/species_film/results/runs/seven_case/1C/reduced_n33/attempt.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_1C_reduced_n65_seed_json": {
+          "path": "analyses/species_film/results/runs/seven_case/1C/reduced_n65_seed.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_1C_species_n33_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/1C/species_n33_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_1C_species_n65_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/1C/species_n65_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_1C_transport_json": {
+          "path": "analyses/species_film/results/runs/seven_case/1C/transport.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_2C_reduced_n33_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/2C/reduced_n33.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_2C_reduced_n33_attempt_json": {
+          "path": "analyses/species_film/results/runs/seven_case/2C/reduced_n33/attempt.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_2C_reduced_n65_seed_json": {
+          "path": "analyses/species_film/results/runs/seven_case/2C/reduced_n65_seed.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_2C_species_n33_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/2C/species_n33_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_2C_species_n65_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/2C/species_n65_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_2C_transport_json": {
+          "path": "analyses/species_film/results/runs/seven_case/2C/transport.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_3C_species_n33_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/3C/species_n33_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_3C_species_n33_m96_ions_lower_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/3C/species_n33_m96_ions_lower.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_3C_species_n33_m96_ions_upper_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/3C/species_n33_m96_ions_upper.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_3C_species_n65_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/3C/species_n65_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_4C_reduced_n33_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/4C/reduced_n33.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_4C_reduced_n33_attempt_json": {
+          "path": "analyses/species_film/results/runs/seven_case/4C/reduced_n33/attempt.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_4C_reduced_n65_seed_json": {
+          "path": "analyses/species_film/results/runs/seven_case/4C/reduced_n65_seed.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_4C_species_n33_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/4C/species_n33_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_4C_species_n65_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/4C/species_n65_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_4C_transport_json": {
+          "path": "analyses/species_film/results/runs/seven_case/4C/transport.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_5C_reduced_n33_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/5C/reduced_n33.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_5C_reduced_n33_attempt_json": {
+          "path": "analyses/species_film/results/runs/seven_case/5C/reduced_n33/attempt.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_5C_reduced_n65_seed_json": {
+          "path": "analyses/species_film/results/runs/seven_case/5C/reduced_n65_seed.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_5C_species_n33_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/5C/species_n33_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_5C_species_n65_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/5C/species_n65_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_5C_transport_json": {
+          "path": "analyses/species_film/results/runs/seven_case/5C/transport.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_6C_reduced_n129_seed_json": {
+          "path": "analyses/species_film/results/runs/seven_case/6C/reduced_n129_seed.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_6C_reduced_n33_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/6C/reduced_n33.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_6C_reduced_n33_attempt_json": {
+          "path": "analyses/species_film/results/runs/seven_case/6C/reduced_n33/attempt.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_6C_reduced_n65_seed_json": {
+          "path": "analyses/species_film/results/runs/seven_case/6C/reduced_n65_seed.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_6C_species_n129_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/6C/species_n129_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_6C_species_n33_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/6C/species_n33_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_6C_species_n65_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/6C/species_n65_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_6C_transport_json": {
+          "path": "analyses/species_film/results/runs/seven_case/6C/transport.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_7C_reduced_n129_seed_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/reduced_n129_seed.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_7C_reduced_n33_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/reduced_n33.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_7C_reduced_n33_attempt_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/reduced_n33/attempt.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_7C_reduced_n65_seed_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/reduced_n65_seed.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (exact reduced-film seed for a retained species request)",
+          "allow_large": true
+        },
+        "runs_seven_case_7C_species_n129_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/species_n129_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_7C_species_n33_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/species_n33_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_7C_species_n33_m96_ions_lower_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/species_n33_m96_ions_lower.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_7C_species_n33_m96_ions_upper_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/species_n33_m96_ions_upper.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_7C_species_n65_m96_request_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/species_n65_m96.request.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_seven_case_7C_species_n65_m96_attempt_json_gz": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/species_n65_m96/attempt.json.gz",
+          "reader": "analyses/water_volatility/scripts/evaluate.py (exact 7C native species profile)",
+          "allow_large": true
+        },
+        "runs_seven_case_7C_transport_json": {
+          "path": "analyses/species_film/results/runs/seven_case/7C/transport.json",
+          "reader": "analyses/species_film/scripts/column_nccc.py (retained seven-case requests and input identity)"
+        },
+        "runs_three_c_fit_a_reference_request_json": {
+          "path": "analyses/species_film/results/runs/three_c_fit_a/reference.request.json",
+          "reader": "analyses/species_film/scripts/column_3c.py and README.md"
+        },
+        "runs_three_c_fit_a_summary_json": {
+          "path": "analyses/species_film/results/runs/three_c_fit_a/summary.json",
+          "reader": "analyses/species_film/scripts/column_3c.py and README.md"
+        },
+        "runs_three_c_fit_a_transport_json": {
+          "path": "analyses/species_film/results/runs/three_c_fit_a/transport.json",
+          "reader": "analyses/species_film/scripts/column_3c.py and exact seven-case 3C declarations"
+        },
+        "runs_transport_basis_dugas_slope_comparison_json": {
+          "path": "analyses/species_film/results/runs/transport_basis/dugas_slope/comparison.json",
+          "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        },
+        "runs_transport_basis_dugas_slope_profile_json": {
+          "path": "analyses/species_film/results/runs/transport_basis/dugas_slope/profile.json",
+          "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        },
+        "runs_transport_basis_equilibrium_checks_json": {
+          "path": "analyses/species_film/results/runs/transport_basis/equilibrium/checks.json",
+          "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        },
+        "runs_transport_basis_fast_fast_7_jsonl": {
+          "path": "analyses/species_film/results/runs/transport_basis/fast/fast_7.jsonl",
+          "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        },
+        "runs_transport_basis_fast7_diagnosis_json": {
+          "path": "analyses/species_film/results/runs/transport_basis/fast7_diagnosis.json",
+          "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        },
+        "runs_transport_basis_fast_comparison_json": {
+          "path": "analyses/species_film/results/runs/transport_basis/fast_comparison.json",
+          "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        },
+        "runs_transport_basis_fast_equilibrium_equilibrium_7_jsonl": {
+          "path": "analyses/species_film/results/runs/transport_basis/fast_equilibrium/equilibrium_7.jsonl",
+          "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        },
+        "runs_transport_basis_reaction_off_analytic_json": {
+          "path": "analyses/species_film/results/runs/transport_basis/reaction_off/analytic.json",
+          "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        },
+        "runs_transport_basis_reduced_n33_attempt_json": {
+          "path": "analyses/species_film/results/runs/transport_basis/reduced_n33/attempt.json",
+          "reader": "analyses/species_film/results/runs/seven_case/3C (retained species requests' exact reduced seeds)",
+          "allow_large": true
+        },
+        "runs_transport_basis_reduced_n65_attempt_json": {
+          "path": "analyses/species_film/results/runs/transport_basis/reduced_n65/attempt.json",
+          "reader": "analyses/species_film/results/runs/seven_case/3C (retained species requests' exact reduced seeds)",
+          "allow_large": true
+        },
+        "runs_transport_basis_summary_json": {
+          "path": "analyses/species_film/results/runs/transport_basis/summary.json",
+          "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        }
       }
     },
     "stripper_flowsheet": {
@@ -1545,13 +2205,10 @@
     "analyses/bvp_solution_methods/results/runs",
     "analyses/economic_optimization/results/runs",
     "analyses/engine_wheel_adoption/results/runs",
-    "analyses/enrtl_comparison/results/runs",
     "analyses/liquid_density/results/runs",
     "analyses/mdea_shahid_r2/results/runs",
     "analyses/reactive_film_evidence/results/runs",
     "analyses/research_options/results/runs",
-    "analyses/solver_cost/results/runs",
-    "analyses/species_film/results/runs",
     "analyses/stripper_flowsheet/results/runs",
     "analyses/stripper_scoping/results/runs",
     "analyses/transport_sensitivity/figures/response/output",

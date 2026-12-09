@@ -10,7 +10,7 @@ The base executable is `f0de830d06581e1f6e05fe8b64aaf409ee6746f9`. The Engine is
 
 ## Pressure-state reuse
 
-The 65-node mesh needs 6,370 cache entries for 96 cell centers, the interface and the bulk at each node. At the same initial iterate, the old cache incurred 6,370 misses in the residual and 12,740 more in the fused residual/Jacobian call. The mesh-sized cache incurred 6,370 in the residual and zero additional misses in the fused call. The iterate, residual, fused residual and sparse Jacobian hashes match across revisions. [Original cache](jacobian-before/residual_jacobian.json) and [mesh-sized cache](jacobian-after/residual_jacobian.json).
+The 65-node mesh needs 6,370 cache entries for 96 cell centers, the interface and the bulk at each node. At the same initial iterate, the old cache incurred 6,370 misses in the residual and 12,740 more in the fused residual/Jacobian call. The mesh-sized cache incurred 6,370 in the residual and zero additional misses in the fused call. The iterate, residual, fused residual and sparse Jacobian hashes match across revisions. [Original cache](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/solver_cost/issue127-pre-cleanup/analyses/solver_cost/results/runs/quick_wins/jacobian-before/residual_jacobian.json) and [mesh-sized cache](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/solver_cost/issue127-pre-cleanup/analyses/solver_cost/results/runs/quick_wins/jacobian-after/residual_jacobian.json).
 
 In full solves, total pressure-state misses fell from 140,140 to 38,220. The state matrix, capture, temperatures and IPOPT iteration count match exactly. The largest scaled column residual is 2.09 × 10⁻⁸ and the largest scaled film conservation defect is 2.96 × 10⁻⁹, within the existing 10⁻⁷ and 10⁻⁶ bounds. This change saves repeated pressure-state construction. The Engine's directional pressure actions still run when the Jacobian requests them.
 
@@ -26,7 +26,7 @@ The feed-initialized workflow took 251.5 s [248.7, 253.5]. With an accepted 65-n
 
 ## Axial mesh
 
-The retained 33-to-65-node refinements at 96 film cells give the following changes. The maximum tap change covers both phases. [Refinement values](../../../../species_film/results/runs/seven_case/axial_refinement.csv) and [capture values](../../../../species_film/results/runs/seven_case/capture.csv).
+The retained 33-to-65-node refinements at 96 film cells give the following changes. The maximum tap change covers both phases. [Refinement values](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/seven_case/axial_refinement.csv) and [capture values](../../../../species_film/results/runs/seven_case/capture.csv).
 
 | Case | Capture change, pp | Printed capture at 33 → 65 nodes, % | Max tap change, K |
 |---|---:|---:|---:|
@@ -42,7 +42,7 @@ For a case-specific configuration governed by an absolute 0.01 pp capture limit,
 
 ## Reproduction
 
-Run from the repository root with a new result-directory label. `base_checkout` is a checkout of the base executable with the pinned environment installed. The scripts write each request, measurement and exact compressed numerical record. A legacy seed for the cache comparison requires a checkout-relative path translation. The script checks that the translated dependencies and all input hashes match the resolved request before use. The original-path refusal is in [the preflight record](cache/preflight_original_path.json).
+Run from the repository root with a new result-directory label. `base_checkout` is a checkout of the base executable with the pinned environment installed. The scripts write each request, measurement and exact compressed numerical record. A legacy seed for the cache comparison requires a checkout-relative path translation. The script checks that the translated dependencies and all input hashes match the resolved request before use. The original-path refusal is in [the preflight record](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/solver_cost/issue127-pre-cleanup/analyses/solver_cost/results/runs/quick_wins/cache/preflight_original_path.json).
 
 ```bash
 root="$PWD"
