@@ -18,7 +18,10 @@ This analysis owns the reviewer-response validation evidence for the MEA absorbe
 ## Commands
 
 The [twelve-state renderer](scripts/twelve_state/render.py) reads the
-reviewed summaries and exact plotted attempts from the analysis inventory.
+reviewed summaries and exact plotted attempts from the analysis inventory. The
+[retained figure](figures/twelve_state/output/twelve-state-capture-temperatures.pdf)
+and its [source rows](figures/twelve_state/output/twelve-state-capture-temperatures.csv)
+record the displayed curves.
 
 ### Fit-A density, enthalpy and water transfer
 

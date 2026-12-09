@@ -429,6 +429,7 @@
           "one_bed_measured_taps": "analyses/nccc_validation/figures/reactive_parallel/inputs/morgan2020_table_c2.csv",
           "reduced_film_parity": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/parity.csv",
           "species_capture": "analyses/species_film/results/runs/seven_case/capture.csv",
+          "species_capture_and_tap_statistics": "analyses/species_film/results/runs/seven_case/summary.json",
           "species_temperature_taps": "analyses/species_film/results/runs/seven_case/temperature_taps.csv",
           "wider_comparison_fit_a": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json"
         },
@@ -496,141 +497,141 @@
           "issue78_transport_report": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/transport.md",
           "issue78_transport_summary": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/summary.json"
         },
-        "fingerprint": "7c4d5adac5c7a7b715fae4aee44d609481dc248e7ee303268dff3fee082ab4f8"
+        "fingerprint": "15892f07eb196d7a3b0cd502b5f0f0d29447daf89f5be7fb03f7fd483801dd20"
       },
       "supporting": {
         "reactive_column_output_comparison.pdf": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/comparison.pdf",
-          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (retained column refinement and numerical verification)"
         },
         "reactive_column_output_comparison.png": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/comparison.png",
-          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (retained column refinement and numerical verification)"
         },
         "reactive_column_output_comparison.svg": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/comparison.svg",
-          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (retained column refinement and numerical verification)"
         },
         "reactive_column_output_iteration_history.csv": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/iteration_history.csv",
-          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (retained column refinement and numerical verification)"
         },
         "reactive_column_output_profiles.csv": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/profiles.csv",
-          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (retained column refinement and numerical verification)"
         },
         "reactive_column_output_provenance.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/provenance.json",
-          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (retained column refinement and numerical verification)"
         },
         "reactive_column_output_refinement_confirmation.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/refinement_confirmation.json",
-          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (retained column refinement and numerical verification)"
         },
         "reactive_column_output_sensitivity_comparison.pdf": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/comparison.pdf",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_comparison.png": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/comparison.png",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_failed_state.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/failed_state.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_fresh_state.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/fresh_state.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_profiles.csv": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/profiles.csv",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_provenance.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/provenance.json",
           "allow_large": true,
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_r18_co2_water_095-parameters.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_co2_water_095-parameters.json",
           "allow_large": true,
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_r18_co2_water_105_guarded-parameters.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_co2_water_105_guarded-parameters.json",
           "allow_large": true,
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_r18_mea_water_095-parameters.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_mea_water_095-parameters.json",
           "allow_large": true,
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_r18_mea_water_105-parameters.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_mea_water_105-parameters.json",
           "allow_large": true,
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_r18_r4_095-reactions.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_r4_095-reactions.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_r18_r4_105-reactions.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_r4_105-reactions.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_r18_r5_095-reactions.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_r5_095-reactions.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_r18_r5_105-reactions.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_r5_105-reactions.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_summary.csv": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/summary.csv",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_thermo_R4_0.95-reactions.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_R4_0.95-reactions.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_thermo_R4_1.05-reactions.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_R4_1.05-reactions.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_thermo_R5_0.95-reactions.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_R5_0.95-reactions.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_thermo_R5_1.05-reactions.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_R5_1.05-reactions.json",
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_thermo_co2_water_0.95-parameters.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_co2_water_0.95-parameters.json",
           "allow_large": true,
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_thermo_co2_water_1.05-parameters.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_co2_water_1.05-parameters.json",
           "allow_large": true,
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_thermo_mea_water_0.95-parameters.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_mea_water_0.95-parameters.json",
           "allow_large": true,
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_sensitivity_thermo_mea_water_1.05-parameters.json": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_mea_water_1.05-parameters.json",
           "allow_large": true,
-          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (exact evaluated perturbations and their provenance)"
         },
         "reactive_column_output_summary.csv": {
           "path": "analyses/nccc_validation/figures/reactive_column/output/summary.csv",
-          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+          "reader": "analyses/transport_sensitivity/scripts/response/render_figure.py (refinement comparison basis)"
         },
         "reactive_operating_.gitignore": {
           "path": "analyses/nccc_validation/figures/reactive_operating/.gitignore",
@@ -754,11 +755,11 @@
         },
         "twelve_state_output_twelve-state-capture-temperatures.csv": {
           "path": "analyses/nccc_validation/figures/twelve_state/output/twelve-state-capture-temperatures.csv",
-          "reader": "scripts/manuscript_displays.py (retained twelve-state display reference)"
+          "reader": "analyses/nccc_validation/README.md (retained display and exact plotted source rows)"
         },
         "twelve_state_output_twelve-state-capture-temperatures.pdf": {
           "path": "analyses/nccc_validation/figures/twelve_state/output/twelve-state-capture-temperatures.pdf",
-          "reader": "scripts/manuscript_displays.py (retained twelve-state display reference)"
+          "reader": "analyses/nccc_validation/README.md (retained display and exact plotted source rows)"
         }
       }
     },
@@ -929,7 +930,10 @@
           "ionic_diffusivities": "analyses/rigorous_film_inputs/transport/ionic_diffusivities.json",
           "kinetic_rates": "analyses/rigorous_film_inputs/rate_coefficients.csv",
           "measured_taps": "analyses/nccc_validation/figures/reactive_parallel/inputs/morgan2020_table_c2.csv",
-          "molecular_diffusivities": "analyses/rigorous_film_inputs/diffusivity_correlations.json"
+          "molecular_diffusivities": "analyses/rigorous_film_inputs/diffusivity_correlations.json",
+          "reference_capture": "analyses/nccc_validation/results/runs/issue109_twelve_state/capture_comparison.csv",
+          "reference_taps_n129": "analyses/nccc_validation/results/runs/issue109_twelve_state/tap_temperatures.csv",
+          "reference_taps_n65": "analyses/nccc_validation/results/runs/issue109_twelve_state/tap_temperatures_n65.csv"
         },
         "artifacts": {
           "seven_case_axial_profiles": {
@@ -942,7 +946,7 @@
           "seven_case_summary": "analyses/species_film/results/runs/seven_case/summary.json",
           "seven_case_temperature_taps": "analyses/species_film/results/runs/seven_case/temperature_taps.csv"
         },
-        "fingerprint": "0c1ccbb25906c4231eedb1918840b0ff241d11555a00e1907bffa629eda2155b"
+        "fingerprint": "b2b072aa8c8ca4d74ef067f107f216068aca7f06e734b4ee0317847f7599b667"
       }
     },
     "stripper_flowsheet": {

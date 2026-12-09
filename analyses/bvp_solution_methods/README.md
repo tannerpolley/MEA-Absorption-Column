@@ -1,5 +1,9 @@
 # Boundary-value solution methods (Section 4.3)
 
+The [retained TRF source-homotopy probe](results/conserved_source_homotopy_trf_alpha03125_20260916/attempt.json)
+records its bounded attempt. The [probe script](scripts/conserved_source_homotopy_trf_alpha03125_20260916/probe.py)
+writes a new diagnostic under study scratch.
+
 The four adapters are implemented and verified on an independent analytic DAE.
 The corrected 3C full-film interface has also passed recovery and the original
 algebraic equations. The corrected public two-node trapezoidal attempt in

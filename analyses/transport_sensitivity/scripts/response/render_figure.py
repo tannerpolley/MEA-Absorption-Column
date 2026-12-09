@@ -25,7 +25,7 @@ def main():
     sys.path.insert(0, str(root/'analyses/nccc_validation/scripts/reactive_column'))
     from render import read_run
     retained = Path(__file__).resolve().parents[2]/'figures/response'
-    output = (args.output or root/'.pse-runs/transport_sensitivity/response').resolve()
+    output = (args.output or Path(__file__).resolve().parents[4]/'.pse-runs/transport_sensitivity/response').resolve()
     output.mkdir(parents=True, exist_ok=True)
     runs = args.runs.resolve() if args.runs else retained/'output'
     names = ['baseline'] + [f'{q}_{f}' for q in ('viscosity', 'diffusivity', 'kl') for f in ('090', '110')]
