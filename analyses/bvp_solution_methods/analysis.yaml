@@ -41,5 +41,5 @@ outputs:
     kind: analytic_dae_verification_only
   - path: results/native_adapter_point.json
     kind: native_derivative_connection_not_consistent_root
-  - path: results/runs/
+  - path: .pse-runs/bvp_solution_methods/
     kind: future_per_attempt_records_and_reductions

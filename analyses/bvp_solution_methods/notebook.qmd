@@ -422,7 +422,7 @@ quadrature vectors, refusals, source hashes and Engine identity.
 | 65 | 0.0008333323385362933 | 1.19376e-6 | 10000.0099480 |
 | 129 | 0.0008333330846335338 | 2.98440e-7 | 10000.0024870 |
 
-![Fixed-quadrature error to the exact reference. Points are discrete numerical evaluations; the dashed line shows the allowed relative flux error at 129 points. The 0.1 Pa interface tolerance divided by its 10000 Pa reference gives the same relative line. No experimental uncertainty is represented.](results/runs/issue85_stage2_20261029/quadrature_errors.png)
+[Archived figure and notebook](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_solution_methods/issue127-pre-cleanup/analyses/bvp_solution_methods/notebook.qmd)
 
 At 129 points, the integral is $8.33333084633534\times10^{-8}$ mol/(m·s),
 the interface fugacity error is 0.002487 Pa, and gas/liquid closure is
@@ -579,7 +579,7 @@ from 65 to 129 changes capture by **0.0000103957 percentage point**, below
 0.001. The remaining discrepancy is dominated by spatial discretization in
 this tested sequence. This does not establish a grid-independent solution.
 
-![The ordered spatial refinement at 33 film points reduces capture error below the terminal 0.1-point limit at 129 nodes. Points are numerical cases, with lines connecting the ordered refinement sequence; no experimental uncertainty is assigned.](results/runs/issue85_stage3_final_20261029/refinement.png)
+[Archived figure and notebook](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_solution_methods/issue127-pre-cleanup/analyses/bvp_solution_methods/notebook.qmd)
 
 Temperature, water and energy fluxes retain their exact manufactured values
 within the prescribed checks. Pressure is 100000−100z Pa and holdup is 0.05.
@@ -695,7 +695,7 @@ Delivered independent review and investigator promotion remain separate.
 The [accepted design](https://github.com/tannerpolley/MEA-Absorption-Column/issues/85#issuecomment-6531482275)
 limits this checkpoint to thermodynamic construction and actions. The source
 files are retained under `src/mea_absorption_column/data/epcsaft_datasets/MDEA_B1_217026ab/`;
-[the run directory](results/runs/issue85_stage4_20261030/README.md) identifies
+[the run directory](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_solution_methods/issue127-pre-cleanup/analyses/bvp_solution_methods/results/runs/issue85_stage4_20261030/README.md) identifies
 inputs, source hashes, solver identity, attempts and verification records. The
 candidate is the non-editable Engine wheel at `217026ab`, SHA-256
 `b4c0f6d8eb8971abd3c0bd801cb9167b8ca602cb2a63b16a22e924d5b6727496`,

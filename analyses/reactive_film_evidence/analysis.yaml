@@ -77,7 +77,6 @@ commands:
   generate:
     - OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run python analyses/reactive_film_evidence/scripts/build_reactive_film_evidence.py
   render:
-    - uv run python analyses/reactive_film_evidence/scripts/promote_column_film_results.py
     - uv run python analyses/reactive_film_evidence/scripts/render_column_film_comparison.py
     - uv run python analyses/reactive_film_evidence/scripts/render_reactive_film_evidence.py
     - uv run python analyses/reactive_film_evidence/scripts/render_putta2016_aard.py

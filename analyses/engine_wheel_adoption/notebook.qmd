@@ -92,7 +92,7 @@ explicit enhancement factor and empirical energy balance. The initial mesh has
 21 points, collocation tolerance is 0.5, boundary tolerance is 0.001, and the
 maximum is 1000 nodes. A same-case Henry solution supplies only the starting
 profile; the accepted equations use nine-species reactive thermodynamics.
-The process has a 180 s external wall limit and a [log](results/runs/reactive_3c_verified.log).
+The process has a 180 s external wall limit and a [log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/engine_wheel_adoption/issue127-pre-cleanup/analyses/engine_wheel_adoption/results/runs/reactive_3c_verified.log).
 
 | Quantity | Result |
 |---|---:|
@@ -116,7 +116,7 @@ are 1.78×10⁻¹⁵ and 2.84×10⁻¹⁴ mol/s. Exact values are in
 The new run was executed from committed source `b1e46801fdec4c49685ba9a3b529d75074e37be5`.
 All 70 recorded files under `src/` match the delivered tree, including
 `reactive_bundle.py` SHA-256 `f191c15341f0d19ab54cf1b80d64c7d93a230b77912b4619dc996e34bd34db60`.
-The [source verification](results/runs/reactive_3c_verified/source_verification.json)
+The [source verification](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/engine_wheel_adoption/issue127-pre-cleanup/analyses/engine_wheel_adoption/results/runs/reactive_3c_verified/source_verification.json)
 also checks equal numerical settings. Capture differs from the earlier
 91.54332138374535% result by **0 percentage points**; the maximum RMS residual,
 scaled boundary residual and separate boundary residual norm each differ by zero.

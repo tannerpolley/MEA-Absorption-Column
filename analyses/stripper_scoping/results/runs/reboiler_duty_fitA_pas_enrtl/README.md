@@ -36,7 +36,7 @@ estimate enough to reduce total duty by 0.05–0.22 GJ/t on this basis.
 The full decomposition, approach sensitivity, and separate fixed-temperature
 screens are in [summary.csv](summary.csv).
 
-[NCCC duty breakdown PNG](reboiler_duty_breakdown.png) · [PDF](reboiler_duty_breakdown.pdf)
+[NCCC duty breakdown PNG](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/stripper_scoping/issue127-pre-cleanup/analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/reboiler_duty_breakdown.png) · [PDF](reboiler_duty_breakdown.pdf)
 
 ## Lean loading and calorics
 
@@ -87,7 +87,7 @@ Heats are in GJ/t CO₂. Fit A falls short by 0.20–0.52 GJ/t in these three
 intervals. The disparity is a caloric comparison at the studied loadings,
 with no correction applied to the duty calculation.
 
-[Lean loading and calorics PNG](lean_loading_optimum.png) · [PDF](lean_loading_optimum.pdf)
+[Lean loading and calorics PNG](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/stripper_scoping/issue127-pre-cleanup/analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/lean_loading_optimum.png) · [PDF](lean_loading_optimum.pdf)
 
 ## Thermodynamic basis
 
@@ -183,3 +183,8 @@ uv run --frozen python "$run/plot.py"
 uv run --frozen pytest -q "$run/test_study.py"
 uv run --frozen python scripts/check_epcsaft_integration.py --mode final
 ```
+
+The [runner](../../../scripts/reboiler_duty_fitA_pas_enrtl/run.py) writes to
+`.pse-runs/stripper_scoping/reboiler_duty_fitA_pas_enrtl`. The
+[renderer](../../../scripts/reboiler_duty_fitA_pas_enrtl/plot.py) uses the retained
+CSV tables and writes figures to the same scratch directory.

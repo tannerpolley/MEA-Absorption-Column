@@ -75,3 +75,7 @@ uv run python analyses/reactive_film_evidence/scripts/render_column_film_compari
 ```
 
 The main column outputs are `results/final/tables/column_film_capture_comparison.csv`, `results/final/tables/column_film_nodes.csv`, `results/final/tables/column_film_axial_profiles.csv`, `results/final/tables/column_film_temperature_metrics.csv`, and the `column_film_capture_comparison`, `column_film_temperature_overlay`, and `column_film_3c_temperature` figures in both PNG and PDF formats. The earlier source-evidence panels remain explicitly labeled non-predictive or non-validation where a physical scale or complete transport closure is missing.
+
+The full legacy reactive-film column campaign and its promotion command remain in
+the [archive checkout](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence).
+The live renderers read the retained comparison tables.

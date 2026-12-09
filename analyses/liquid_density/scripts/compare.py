@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / 'analyses/liquid_density/results/runs/current_pin'
+OUT = ROOT / '.pse-runs/liquid_density/current_pin'
 AMINE = Path('/home/tnnrpolley21/Workspaces/Engineering/Amine-Thermodynamics')
 BUNDLE = AMINE / 'data/reference/MEA/film_chemistry_inputs/3/input.json'
 DATA = ROOT / 'src/mea_absorption_column/data/epcsaft_datasets'

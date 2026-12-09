@@ -7,6 +7,14 @@
         "stage3_sensitivity": {
           "path": "analyses/absorber_optimization/results/runs/stage3_3c_n17_summary.json",
           "reader": "analyses/absorber_optimization/notebook.qmd"
+        },
+        "runs_issue109_twelve_state_optimum_129_json": {
+          "path": "analyses/absorber_optimization/results/runs/issue109_twelve_state/optimum_129.json",
+          "reader": "analyses/absorber_optimization/notebook.qmd (linked sensitivity and optima)"
+        },
+        "runs_issue109_twelve_state_optimum_65_json": {
+          "path": "analyses/absorber_optimization/results/runs/issue109_twelve_state/optimum_65.json",
+          "reader": "analyses/absorber_optimization/notebook.qmd (linked sensitivity and optima)"
         }
       }
     },
@@ -304,16 +312,485 @@
         "trapezoidal_axial_n3_20260915_run.json": {
           "path": "analyses/bvp_solution_methods/results/trapezoidal_axial_n3_20260915/run.json",
           "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "runs_issue19_slice_b_intercooled_3A_taps_csv": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/3A-taps.csv",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_K6_corrected_17_driving_force_csv": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/K6-corrected_17-driving-force.csv",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_K6_17_driving_force_csv": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/K6_17-driving-force.csv",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_README_md": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/README.md",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_attempts_csv": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts.csv",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_attempts_3A_17_attempt_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/3A_17/attempt.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and analyses/species_film/scripts/issue114_pas_intercooled/run.py",
+          "allow_large": true
+        },
+        "runs_issue19_slice_b_intercooled_attempts_3C_split_17_cooled_attempt_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/3C-split_17_cooled/attempt.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and analyses/species_film/scripts/issue114_pas_intercooled/run.py",
+          "allow_large": true
+        },
+        "runs_issue19_slice_b_intercooled_attempts_3C_33_attempt_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/3C_33/attempt.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and analyses/species_film/scripts/issue114_pas_intercooled/run.py",
+          "allow_large": true
+        },
+        "runs_issue19_slice_b_intercooled_attempts_K6_corrected_17_attempt_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/K6-corrected_17/attempt.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and analyses/species_film/scripts/issue114_pas_intercooled/run.py",
+          "allow_large": true
+        },
+        "runs_issue19_slice_b_intercooled_attempts_K6_17_attempt_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/K6_17/attempt.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and analyses/species_film/scripts/issue114_pas_intercooled/run.py",
+          "allow_large": true
+        },
+        "runs_issue19_slice_b_intercooled_attempts_K9_17_attempt_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/K9_17/attempt.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and analyses/species_film/scripts/issue114_pas_intercooled/run.py",
+          "allow_large": true
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3A_hot_17_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3A-hot_17.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3A_hot_33_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3A-hot_33.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3A_case_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3A.case.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3A_transport_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3A.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3A_17_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3A_17.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3A_33_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3A_33.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3C_default_33_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C-default_33.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3C_split_case_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C-split.case.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3C_split_transport_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C-split.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3C_split_17_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C-split_17.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3C_split_17_cooled_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C-split_17_cooled.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3C_split_17_cooled_species_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C-split_17_cooled_species.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3C_split_17_species_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C-split_17_species.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3C_33_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C_33.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_3C_33_species_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/3C_33_species.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K6_corrected_case_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6-corrected.case.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K6_corrected_transport_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6-corrected.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K6_corrected_17_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6-corrected_17.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K6_case_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6.case.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K6_transport_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K6_17_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6_17.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K6_17_species_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6_17_species.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K6_33_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6_33.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K6_65_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K6_65.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K9_full_17_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K9-full_17.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K9_swap_17_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K9-swap_17.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K9_case_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K9.case.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K9_transport_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K9.transport.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K9_17_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K9_17.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_K9_33_request_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/K9_33.request.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_akula_S17_S18_csv": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/akula_S17_S18.csv",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_inputs_source_locators_csv": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/source_locators.csv",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue19_slice_b_intercooled_summary_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/summary.json",
+          "reader": "analyses/research_options/scripts/check_capabilities.py, tests/test_column_config.py and the retained intercooled comparison"
+        },
+        "runs_issue85_current_pin_20261029_cosine_repeat_1_attempt_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue85_current_pin_20261029/cosine_repeat_1/attempt.json",
+          "reader": "tests/test_solvent_declarations.py",
+          "allow_large": true
+        },
+        "runs_issue85_stage4_20261030_declared_declaration_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue85_stage4_20261030/declared/declaration.json",
+          "reader": "tests/test_mdea_thermodynamic_references.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue85_stage4_20261030_declared_reactions_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue85_stage4_20261030/declared/reactions.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py"
+        },
+        "runs_issue85_stage4_20261030_inputs_caloric_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue85_stage4_20261030/inputs/caloric.json",
+          "reader": "tests/test_mdea_thermodynamic_references.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue85_stage4_20261030_inputs_handoff_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue85_stage4_20261030/inputs/handoff.json",
+          "reader": "tests/test_mdea_thermodynamic_references.py and tests/test_mdea_species_film.py",
+          "allow_large": true
+        },
+        "runs_issue85_stage4_20261030_inputs_parameters_json": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue85_stage4_20261030/inputs/parameters.json",
+          "reader": "tests/test_mdea_thermodynamic_references.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue85_stage4_20261030_inputs_speciation_csv": {
+          "path": "analyses/bvp_solution_methods/results/runs/issue85_stage4_20261030/inputs/speciation.csv",
+          "reader": "tests/test_mdea_thermodynamic_references.py and tests/test_mdea_species_film.py"
         }
       }
     },
     "economic_optimization": {
       "root": "analyses/economic_optimization",
       "supporting": {
-        "b31b_account_breakdown": {
-          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/account_breakdown_optima.csv",
-          "reader": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/README.md"
+        "runs_paper2_b31b_cost_opt_attempt_summary_csv": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempt_summary.csv",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)"
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_compression_drying_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_compression_drying.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_fcf_0p10_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_fcf_0p10.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_fcf_0p13_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_fcf_0p13.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_film_33x33_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_film_33x33.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_flood_0p70_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_flood_0p70.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_mea_0p5_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_mea_0p5.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_mea_3p0_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_mea_3p0.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_mesh_33x33_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_mesh_33x33.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_preflight_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_preflight.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_preflight_diagnostic_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_preflight_diagnostic.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_stage1_thermal_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_stage1_thermal.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_stage2_fixed_geom_econ_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_stage2_fixed_geom_econ.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_stage3_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_stage3.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_stage3_start_high_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_stage3_start_high.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_stage3_start_low_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_stage3_start_low.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_stage3_transfer_regret_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_stage3_transfer_regret.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_steam_10_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_steam_10.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_steam_3_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_steam_3.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_t_reb_383p15_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_t_reb_383p15.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_P0_t_reb_388p15_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_t_reb_388p15.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_compression_drying_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_compression_drying.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_fcf_0p10_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_fcf_0p10.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_fcf_0p13_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_fcf_0p13.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_film_33x33_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_film_33x33.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_flood_0p70_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_flood_0p70.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_mea_0p5_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_mea_0p5.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_mea_3p0_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_mea_3p0.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_mesh_33x33_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_mesh_33x33.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_preflight_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_preflight.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_preflight_diagnostic_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_preflight_diagnostic.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_stage1_thermal_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_stage1_thermal.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_stage2_fixed_geom_econ_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_stage2_fixed_geom_econ.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_stage3_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_stage3.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_stage3_start_high_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_stage3_start_high.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_stage3_start_low_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_stage3_start_low.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_stage3_transfer_regret_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_stage3_transfer_regret.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_steam_10_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_steam_10.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_steam_3_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_steam_3.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_t_reb_383p15_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_t_reb_383p15.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_attempts_PAS_prime_t_reb_388p15_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/PAS_prime_t_reb_388p15.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_cost_breakdown_thermal_vs_economic_pdf": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/cost_breakdown_thermal_vs_economic.pdf",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)"
+        },
+        "runs_paper2_b31b_cost_opt_diagnosis_transfer_minimax_json": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/diagnosis/transfer_minimax.json",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)",
+          "allow_large": true
+        },
+        "runs_paper2_b31b_cost_opt_optimal_design_and_regret_pdf": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/optimal_design_and_regret.pdf",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)"
+        },
+        "runs_paper2_b31b_cost_opt_sensitivity_tornado_and_ceiling_pdf": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/sensitivity_tornado_and_ceiling.pdf",
+          "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)"
         }
+      },
+      "current": {
+        "intended_use": "Replay the conceptual B31B capture-island comparison and stationary designs on their admitted branches, including the retained failed and withheld branches.",
+        "review": "https://github.com/tannerpolley/MEA-Absorption-Column/issues/121",
+        "artifacts": {
+          "report": {
+            "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/README.md"
+          },
+          "optima": {
+            "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/thermal_vs_economic_optima.csv"
+          },
+          "cost_accounts": {
+            "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/account_breakdown_optima.csv"
+          },
+          "regret": {
+            "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/cross_evaluation_regret.csv"
+          },
+          "sensitivity": {
+            "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/sensitivity_summary.csv"
+          },
+          "mesh_and_closure": {
+            "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/mesh_and_closure_verification.csv"
+          },
+          "provenance": {
+            "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/provenance.json",
+            "allow_large": true
+          }
+        },
+        "inputs": {
+          "transport_case": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json",
+          "p0_parameters": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/parameters.json",
+          "pas_prime_parameters": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/parameters.json",
+          "frozen_b31b_replay": "tests/fixtures/idaes_b31b_cost_replay.json",
+          "engine_contract": "integration/epcsaft_contract.json",
+          "p0_reactions": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/engine-reactions.json",
+          "p0_caloric": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/ideal-gas-thermochemistry.json",
+          "pas_prime_reactions": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/engine-reactions.json",
+          "pas_prime_caloric": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/ideal-gas-thermochemistry.json"
+        },
+        "fingerprint": "cd7dced5a68fb817b0bad8798565c6c64aebbaec879d93b74eb0f25cfcbc9c59"
       }
     },
     "engine_wheel_adoption": {
@@ -326,6 +803,22 @@
         "reactive_3c_vapor_balance": {
           "path": "analyses/engine_wheel_adoption/results/runs/reactive_3c_verified/Fv.csv",
           "reader": "analyses/engine_wheel_adoption/scripts/check_conservation.py"
+        },
+        "runs_reactive_3c_verified_conservation_json": {
+          "path": "analyses/engine_wheel_adoption/results/runs/reactive_3c_verified/conservation.json",
+          "reader": "analyses/engine_wheel_adoption/scripts/check_conservation.py"
+        },
+        "runs_reactive_3c_verified_identity_json": {
+          "path": "analyses/engine_wheel_adoption/results/runs/reactive_3c_verified/identity.json",
+          "reader": "analyses/transport_sensitivity/scripts/response/generate_data.py (identity and exact initial state)"
+        },
+        "runs_reactive_3c_verified_result_json": {
+          "path": "analyses/engine_wheel_adoption/results/runs/reactive_3c_verified/result.json",
+          "reader": "analyses/transport_sensitivity/scripts/response/generate_data.py (identity and exact initial state)"
+        },
+        "runs_reactive_3c_verified_solution_scaled_csv": {
+          "path": "analyses/engine_wheel_adoption/results/runs/reactive_3c_verified/solution_scaled.csv",
+          "reader": "analyses/transport_sensitivity/scripts/response/generate_data.py (identity and exact initial state)"
         }
       }
     },
@@ -520,10 +1013,66 @@
     "liquid_density": {
       "root": "analyses/liquid_density",
       "supporting": {
-        "fit_a_comparison": {
-          "path": "analyses/liquid_density/results/runs/fit_a/density.csv",
-          "reader": "analyses/liquid_density/notebook.qmd"
+        "runs_fit_a_correlation_request_json": {
+          "path": "analyses/liquid_density/results/runs/fit_a/correlation_request.json",
+          "reader": "analyses/liquid_density/scripts/compare_fit_a.py (case and dependency requests used to generate the retained comparison)"
+        },
+        "runs_fit_a_inputs_json": {
+          "path": "analyses/liquid_density/results/runs/fit_a/inputs.json",
+          "reader": "analyses/liquid_density/scripts/compare_fit_a.py and linked Fit-A density comparison"
+        },
+        "runs_fit_a_parameter_load_failures_json": {
+          "path": "analyses/liquid_density/results/runs/fit_a/parameter_load_failures.json",
+          "reader": "analyses/liquid_density/scripts/compare_fit_a.py and linked Fit-A density comparison"
+        },
+        "runs_fit_a_profiles_csv": {
+          "path": "analyses/liquid_density/results/runs/fit_a/profiles.csv",
+          "reader": "analyses/liquid_density/scripts/compare_fit_a.py and linked Fit-A density comparison"
+        },
+        "runs_fit_a_solved_state_request_json": {
+          "path": "analyses/liquid_density/results/runs/fit_a/solved_state_request.json",
+          "reader": "analyses/liquid_density/scripts/compare_fit_a.py (case and dependency requests used to generate the retained comparison)"
+        },
+        "runs_fit_a_transport_3c_correlation_json": {
+          "path": "analyses/liquid_density/results/runs/fit_a/transport_3c_correlation.json",
+          "reader": "analyses/liquid_density/scripts/compare_fit_a.py (case and dependency requests used to generate the retained comparison)"
+        },
+        "runs_issue109_twelve_state_density_responses_csv": {
+          "path": "analyses/liquid_density/results/runs/issue109_twelve_state/density_responses.csv",
+          "reader": "analyses/nccc_validation/scripts/issue109_twelve_state/render_study_figures.py (matched density response)"
+        },
+        "runs_issue109_twelve_state_responses_json": {
+          "path": "analyses/liquid_density/results/runs/issue109_twelve_state/responses.json",
+          "reader": "analyses/nccc_validation/scripts/issue109_twelve_state/render_study_figures.py (matched density response)"
         }
+      },
+      "current": {
+        "intended_use": "Track Fit-A loaded-density fit and held-out measurement differences and the Case 3C hydraulic density comparison on its original pinned basis.",
+        "review": "https://github.com/tannerpolley/MEA-Absorption-Column/issues/83",
+        "artifacts": {
+          "fit_split": {
+            "path": "analyses/liquid_density/results/runs/fit_a/density_fit_split.json"
+          },
+          "density_summary": {
+            "path": "analyses/liquid_density/results/runs/fit_a/density_summary.json"
+          },
+          "column_summary": {
+            "path": "analyses/liquid_density/results/runs/fit_a/column_summary.json"
+          },
+          "density": {
+            "path": "analyses/liquid_density/results/runs/fit_a/density.csv"
+          },
+          "comparison": {
+            "path": "analyses/liquid_density/results/runs/fit_a/comparison.svg"
+          }
+        },
+        "inputs": {
+          "density_input_receipt": "analyses/liquid_density/results/runs/fit_a/inputs.json",
+          "correlation_request": "analyses/liquid_density/results/runs/fit_a/correlation_request.json",
+          "solved_state_request": "analyses/liquid_density/results/runs/fit_a/solved_state_request.json",
+          "case_thermodynamics": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json"
+        },
+        "fingerprint": "eac022d2c0e30cb1a61b7156b0d6263c916cdc37f1bb0a1bd856b12425f5de94"
       }
     },
     "mdea_shahid_r2": {
@@ -532,6 +1081,258 @@
         "species_film_summary": {
           "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/summary.csv",
           "reader": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/README.md"
+        },
+        "runs_issue102_exploratory_r2_README_md": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/README.md",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_exploratory_r2_attempts_baseline_mesh2_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/attempts/baseline_mesh2.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_a_thermal_pinch/run_thermal.py"
+        },
+        "runs_issue102_exploratory_r2_basis_md": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/basis.md",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_exploratory_r2_comparison_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/comparison.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_exploratory_r2_liquid_reactions_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/liquid-reactions.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_exploratory_r2_methane_engine_record_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/methane-engine-record.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_exploratory_r2_profile_csv": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/profile.csv",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_exploratory_r2_sensitivity_csv": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/sensitivity.csv",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_exploratory_r2_shahid_table3_csv": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/shahid_table3.csv",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_exploratory_r2_vapor_caloric_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/vapor-caloric.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_exploratory_r2_vapor_parameters_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/vapor-parameters.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2/run_r2.py and tests/test_mdea_species_film.py"
+        },
+        "runs_issue102_part_a_thermal_pinch_README_md": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/README.md",
+          "reader": "tests/test_mdea_species_film.py and retained thermal pinch report"
+        },
+        "runs_issue102_part_a_thermal_pinch_attempts_wall_15_amb_298_15_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/attempts/wall_15_amb_298.15.json",
+          "reader": "tests/test_mdea_species_film.py and retained thermal pinch report"
+        },
+        "runs_issue102_part_a_thermal_pinch_attempts_zero_wall_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/attempts/zero_wall.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/run_species.py (adiabatic seed)"
+        },
+        "runs_issue102_part_a_thermal_pinch_checks_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/checks.json",
+          "reader": "tests/test_mdea_species_film.py and retained thermal pinch report"
+        },
+        "runs_issue102_part_a_thermal_pinch_isothermal_diagnosis_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/isothermal_diagnosis.json",
+          "reader": "tests/test_mdea_species_film.py and retained thermal pinch report"
+        },
+        "runs_issue102_part_a_thermal_pinch_scenarios_csv": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/scenarios.csv",
+          "reader": "tests/test_mdea_species_film.py and retained thermal pinch report"
+        },
+        "runs_issue102_part_a_thermal_pinch_taps_csv": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/taps.csv",
+          "reader": "tests/test_mdea_species_film.py and retained thermal pinch report"
+        },
+        "runs_issue102_part_b_species_film_README_md": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/README.md",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py and retained species-film report"
+        },
+        "runs_issue102_part_b_species_film_attempts_adiabatic35_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/adiabatic35.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_adiabatic35_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/adiabatic35.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_adiabatic_n35_m48_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/adiabatic_n35_m48.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_adiabatic_n35_m48_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/adiabatic_n35_m48.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_adiabatic_n35_m96_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/adiabatic_n35_m96.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_adiabatic_n35_m96_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/adiabatic_n35_m96.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_adiabatic_n69_m96_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/adiabatic_n69_m96.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_adiabatic_n69_m96_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/adiabatic_n69_m96.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_camacho_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/camacho.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_camacho_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/camacho.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cation_stokes_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cation_stokes.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cation_stokes_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cation_stokes.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cooled35_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cooled35.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cooled35_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cooled35.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cooled_n35_m48_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cooled_n35_m48.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cooled_n35_m48_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cooled_n35_m48.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cooled_n35_m96_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cooled_n35_m96.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cooled_n35_m96_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cooled_n35_m96.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cooled_n69_m96_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cooled_n69_m96.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_cooled_n69_m96_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/cooled_n69_m96.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_equilibrium_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/equilibrium.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_equilibrium_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/equilibrium.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_equilibrium_adiabatic_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/equilibrium_adiabatic.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_equilibrium_adiabatic_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/equilibrium_adiabatic.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_mobility_high_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/mobility_high.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_mobility_high_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/mobility_high.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_mobility_low_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/mobility_low.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_mobility_low_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/mobility_low.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_no_oh_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/no_oh.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_no_oh_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/no_oh.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_pacheco_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/pacheco.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_pacheco_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/pacheco.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_pinto_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/pinto.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_pinto_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/pinto.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_sigma_high_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/sigma_high.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_sigma_high_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/sigma_high.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_sigma_low_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/sigma_low.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_attempts_sigma_low_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/attempts/sigma_low.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (exact run options and seed snapshots)"
+        },
+        "runs_issue102_part_b_species_film_profiles_png": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/profiles.png",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py and retained species-film report"
+        },
+        "runs_issue102_part_b_species_film_qualification_bx_geometry_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/qualification/bx_geometry.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (packing start snapshots)"
+        },
+        "runs_issue102_part_b_species_film_qualification_bx_stage_final_npz": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/qualification/bx_stage_final.npz",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py (packing start snapshots)"
+        },
+        "runs_issue102_part_b_species_film_summary_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/summary.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py and retained species-film report"
+        },
+        "runs_issue102_part_b_species_film_verification_json": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/verification.json",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py and retained species-film report"
+        },
+        "runs_issue102_part_b_species_film_viscosity_csv": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/viscosity.csv",
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/campaign.py and retained species-film report"
         }
       }
     },
@@ -1535,6 +2336,30 @@
         "final_tables_ramezani_viscosity_sensitivity_plot.csv": {
           "path": "analyses/reactive_film_evidence/results/final/tables/ramezani_viscosity_sensitivity_plot.csv",
           "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "runs_engine100_enhancement_reference_attempt_json": {
+          "path": "analyses/reactive_film_evidence/results/runs/engine100/enhancement_reference/attempt.json",
+          "reader": "analyses/reactive_film_evidence/scripts/check_finite_rate_film.py and check_closure_limits.py"
+        },
+        "runs_engine100_enhancement_reference_request_json": {
+          "path": "analyses/reactive_film_evidence/results/runs/engine100/enhancement_reference_request.json",
+          "reader": "analyses/reactive_film_evidence/scripts/check_finite_rate_film.py and check_closure_limits.py"
+        },
+        "runs_engine100_equilibrium_manifold_attempt_json": {
+          "path": "analyses/reactive_film_evidence/results/runs/engine100/equilibrium_manifold/attempt.json",
+          "reader": "analyses/reactive_film_evidence/scripts/check_finite_rate_film.py and check_closure_limits.py"
+        },
+        "runs_engine100_equilibrium_manifold_request_json": {
+          "path": "analyses/reactive_film_evidence/results/runs/engine100/equilibrium_manifold_request.json",
+          "reader": "analyses/reactive_film_evidence/scripts/check_finite_rate_film.py and check_closure_limits.py"
+        },
+        "runs_finite_rate_film_cp1_2026_11_23_rf2_corrected_C6_C7_jsonl": {
+          "path": "analyses/reactive_film_evidence/results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/C6_C7.jsonl",
+          "reader": "tests/test_finite_rate_film.py"
+        },
+        "runs_finite_rate_film_cp1_2026_11_23_rf2_corrected_nodes_jsonl": {
+          "path": "analyses/reactive_film_evidence/results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/nodes.jsonl",
+          "reader": "tests/test_finite_rate_film.py"
         }
       }
     },
@@ -1544,6 +2369,10 @@
         "seven_state_conservation": {
           "path": "analyses/research_options/results/runs/engine_ionic_3c_verified_20261029/conservation_comparison.json",
           "reader": "analyses/research_options/notebook.qmd"
+        },
+        "runs_engine_ionic_3c_verified_20261029_attempt_json": {
+          "path": "analyses/research_options/results/runs/engine_ionic_3c_verified_20261029/attempt.json",
+          "reader": "analyses/research_options/scripts/check_seven_state_balances.py"
         }
       }
     },
@@ -1634,15 +2463,15 @@
         },
         "issue21_3c_seed_numerical_record": {
           "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/3C/numerical/07f8320e96d7c6e6c11d29b4de2b5a1a54a7b2b9fb530f1dff67679ba03e426e.json.gz",
-          "reader": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
         },
         "issue21_3c_species_numerical_record": {
           "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/3C/numerical/0acc2eeccab489b869ae50e8871106df136f9ccfda80a911b7b542c943f64c0c.json.gz",
-          "reader": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
         },
         "issue21_3c_species_header": {
           "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/3C/3C-33-1-species-1.json",
-          "reader": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
+          "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
         }
       },
       "current": {
@@ -1833,27 +2662,27 @@
         },
         "runs_issue120_pas_prime_absorber_inputs_3C_transport_json": {
           "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/3C.transport.json",
-          "reader": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/run.py (SHA-bound Part 1 absorber case snapshots)"
+          "reader": "analyses/stripper_flowsheet/scripts/issue120_closed_loop/run.py (SHA-bound Part 1 absorber case snapshots)"
         },
         "runs_issue120_pas_prime_absorber_inputs_5C_transport_json": {
           "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/5C.transport.json",
-          "reader": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/run.py (SHA-bound Part 1 absorber case snapshots)"
+          "reader": "analyses/stripper_flowsheet/scripts/issue120_closed_loop/run.py (SHA-bound Part 1 absorber case snapshots)"
         },
         "runs_issue120_pas_prime_absorber_inputs_K6_corrected_transport_json": {
           "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/K6-corrected.transport.json",
-          "reader": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/run.py (SHA-bound Part 1 absorber case snapshots)"
+          "reader": "analyses/stripper_flowsheet/scripts/issue120_closed_loop/run.py (SHA-bound Part 1 absorber case snapshots)"
         },
         "runs_issue120_pas_prime_absorber_inputs_P0_engine_reactions_json": {
           "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/engine-reactions.json",
-          "reader": "analyses/species_film/scripts/issue120_pas_prime_absorber/plot.py and tests/test_paper2_rev1_physics.py (exact adopted P0 data)"
+          "reader": "tests/test_paper2_rev1_physics.py (SHA-bound upstream P0 phase inputs) and analyses/stripper_flowsheet/scripts/issue120_closed_loop/run.py"
         },
         "runs_issue120_pas_prime_absorber_inputs_P0_ideal_gas_thermochemistry_json": {
           "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/ideal-gas-thermochemistry.json",
-          "reader": "analyses/species_film/scripts/issue120_pas_prime_absorber/plot.py and tests/test_paper2_rev1_physics.py (exact adopted P0 data)"
+          "reader": "tests/test_paper2_rev1_physics.py (SHA-bound upstream P0 phase inputs) and analyses/stripper_flowsheet/scripts/issue120_closed_loop/run.py"
         },
         "runs_issue120_pas_prime_absorber_inputs_P0_parameters_json": {
           "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/parameters.json",
-          "reader": "analyses/species_film/scripts/issue120_pas_prime_absorber/plot.py and tests/test_paper2_rev1_physics.py (exact adopted P0 data)"
+          "reader": "tests/test_paper2_rev1_physics.py (SHA-bound upstream P0 phase inputs) and analyses/stripper_flowsheet/scripts/issue120_closed_loop/run.py"
         },
         "runs_issue120_pas_prime_absorber_summary_csv": {
           "path": "analyses/species_film/results/runs/issue120_pas_prime_absorber/summary.csv",
@@ -2139,16 +2968,89 @@
         "runs_transport_basis_summary_json": {
           "path": "analyses/species_film/results/runs/transport_basis/summary.json",
           "reader": "analyses/species_film/README.md (transport source and fast-limit comparison)"
+        },
+        "provisional_pas_parameters": {
+          "path": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted/parameters.json",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/run.py and test_study.py (original provisional PAS thermodynamic model verified against the retained stripper provenance)",
+          "allow_large": true
+        },
+        "provisional_pas_engine_reactions": {
+          "path": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted/engine-reactions.json",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/run.py and test_study.py (original provisional PAS thermodynamic model verified against the retained stripper provenance)"
+        },
+        "provisional_pas_ideal_gas_thermochemistry": {
+          "path": "analyses/species_film/results/runs/issue114_pas_dugas/MEA_PAS_provisional_unadopted/ideal-gas-thermochemistry.json",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/run.py and test_study.py (original provisional PAS thermodynamic model verified against the retained stripper provenance)"
         }
       }
     },
     "stripper_flowsheet": {
       "root": "analyses/stripper_flowsheet",
       "supporting": {
-        "closed_loop_optima": {
-          "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/optima_summary.csv",
-          "reader": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/README.md"
+        "runs_issue120_closed_loop_attempt_summary_csv": {
+          "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/attempt_summary.csv",
+          "reader": "analyses/stripper_flowsheet/scripts/issue120_closed_loop/plot.py and retained closed-loop comparison"
+        },
+        "runs_issue120_closed_loop_closed_loop_lean_loading_optimum_pdf": {
+          "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/closed_loop_lean_loading_optimum.pdf",
+          "reader": "analyses/stripper_flowsheet/scripts/issue120_closed_loop/plot.py and retained closed-loop comparison"
+        },
+        "runs_issue120_closed_loop_hx_and_closure_sensitivity_pdf": {
+          "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/hx_and_closure_sensitivity.pdf",
+          "reader": "analyses/stripper_flowsheet/scripts/issue120_closed_loop/plot.py and retained closed-loop comparison"
+        },
+        "runs_issue120_closed_loop_nccc_stripper_parity_pdf": {
+          "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/nccc_stripper_parity.pdf",
+          "reader": "analyses/stripper_flowsheet/scripts/issue120_closed_loop/plot.py and retained closed-loop comparison"
+        },
+        "runs_issue120_closed_loop_stripper_profiles_p0_vs_pas_prime_pdf": {
+          "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/stripper_profiles_p0_vs_pas_prime.pdf",
+          "reader": "analyses/stripper_flowsheet/scripts/issue120_closed_loop/plot.py and retained closed-loop comparison"
         }
+      },
+      "current": {
+        "intended_use": "Replay the matched two-bundle closed-loop and standalone NCCC comparisons within the 393.15 K model envelope and reported mesh and balance checks.",
+        "review": "https://github.com/tannerpolley/MEA-Absorption-Column/issues/120",
+        "artifacts": {
+          "report": {
+            "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/README.md"
+          },
+          "optima": {
+            "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/optima_summary.csv"
+          },
+          "nccc_benchmark": {
+            "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/nccc_benchmark.csv"
+          },
+          "stripper_profiles": {
+            "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/stripper_profiles.csv"
+          },
+          "sweep_150kpa": {
+            "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/closed_loop_sweep_150kPa.csv"
+          },
+          "sweep_175kpa": {
+            "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/closed_loop_sweep_175kPa.csv"
+          },
+          "verification": {
+            "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/verification_spot_checks.csv"
+          },
+          "provenance": {
+            "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/provenance.json"
+          }
+        },
+        "inputs": {
+          "three_c_transport": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/3C.transport.json",
+          "five_c_transport": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/5C.transport.json",
+          "k6_transport": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/K6-corrected.transport.json",
+          "p0_parameters": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/parameters.json",
+          "pas_prime_parameters": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/parameters.json",
+          "measurements_2014": "src/mea_absorption_column/data/NCCC_2014_cases.csv",
+          "measurements_2017": "src/mea_absorption_column/data/NCCC_2017_cases.csv",
+          "p0_reactions": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/engine-reactions.json",
+          "p0_caloric": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/ideal-gas-thermochemistry.json",
+          "pas_prime_reactions": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/engine-reactions.json",
+          "pas_prime_caloric": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/ideal-gas-thermochemistry.json"
+        },
+        "fingerprint": "ea01660d750329297a62aba839ae84d41e4251379d39e93d754674f800c58303"
       }
     },
     "stripper_scoping": {
@@ -2157,6 +3059,38 @@
         "reboiler_duty_summary": {
           "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/summary.csv",
           "reader": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/README.md"
+        },
+        "runs_reboiler_duty_fitA_pas_enrtl_README_md": {
+          "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/README.md",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/plot.py and retained duty report"
+        },
+        "runs_reboiler_duty_fitA_pas_enrtl_differential_heats_csv": {
+          "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/differential_heats.csv",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/plot.py and retained duty report"
+        },
+        "runs_reboiler_duty_fitA_pas_enrtl_equilibrium_states_csv": {
+          "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/equilibrium_states.csv",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/plot.py and retained duty report"
+        },
+        "runs_reboiler_duty_fitA_pas_enrtl_lean_loading_optimum_pdf": {
+          "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/lean_loading_optimum.pdf",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/plot.py and retained duty report"
+        },
+        "runs_reboiler_duty_fitA_pas_enrtl_lean_loading_sweep_csv": {
+          "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/lean_loading_sweep.csv",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/plot.py and retained duty report"
+        },
+        "runs_reboiler_duty_fitA_pas_enrtl_nccc_swings_csv": {
+          "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/nccc_swings.csv",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/plot.py and retained duty report"
+        },
+        "runs_reboiler_duty_fitA_pas_enrtl_provenance_json": {
+          "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/provenance.json",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/plot.py and retained duty report"
+        },
+        "runs_reboiler_duty_fitA_pas_enrtl_reboiler_duty_breakdown_pdf": {
+          "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/reboiler_duty_breakdown.pdf",
+          "reader": "analyses/stripper_scoping/scripts/reboiler_duty_fitA_pas_enrtl/plot.py and retained duty report"
         }
       }
     },
@@ -2182,6 +3116,34 @@
         "response_input_run_scripts.tar.gz": {
           "path": "analyses/transport_sensitivity/figures/response/input/run_scripts.tar.gz",
           "reader": "analyses/transport_sensitivity/scripts/response/render_figure.py (identity and archived input verification)"
+        },
+        "runs_issue109_twelve_state_responses_json": {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/responses.json",
+          "reader": "analyses/nccc_validation/scripts/issue109_twelve_state/render_study_figures.py and transport response documentation"
+        },
+        "runs_issue109_twelve_state_transport_responses_csv": {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport_responses.csv",
+          "reader": "analyses/nccc_validation/scripts/issue109_twelve_state/render_study_figures.py and transport response documentation"
+        },
+        "runs_issue109_twelve_state_transport_responses_pdf": {
+          "path": "analyses/transport_sensitivity/results/runs/issue109_twelve_state/transport_responses.pdf",
+          "reader": "analyses/nccc_validation/scripts/issue109_twelve_state/render_study_figures.py and transport response documentation"
+        },
+        "runs_tsai_area_seven_chinen_summary_json": {
+          "path": "analyses/transport_sensitivity/results/runs/tsai_area/seven_chinen_summary.json",
+          "reader": "analyses/transport_sensitivity/README.md (retained area comparison)"
+        },
+        "runs_tsai_area_seven_tsai_summary_json": {
+          "path": "analyses/transport_sensitivity/results/runs/tsai_area/seven_tsai_summary.json",
+          "reader": "analyses/transport_sensitivity/README.md (retained area comparison)"
+        },
+        "runs_tsai_area_twelve_chinen_summary_json": {
+          "path": "analyses/transport_sensitivity/results/runs/tsai_area/twelve_chinen_summary.json",
+          "reader": "analyses/transport_sensitivity/README.md (retained area comparison)"
+        },
+        "runs_tsai_area_twelve_tsai_summary_json": {
+          "path": "analyses/transport_sensitivity/results/runs/tsai_area/twelve_tsai_summary.json",
+          "reader": "analyses/transport_sensitivity/README.md (retained area comparison)"
         }
       }
     },
@@ -2191,28 +3153,27 @@
         "case_7c_water_profile": {
           "path": "analyses/water_volatility/results/runs/fit_a/case_7c.csv",
           "reader": "analyses/water_volatility/results/runs/fit_a/README.md"
+        },
+        "runs_fit_a_README_md": {
+          "path": "analyses/water_volatility/results/runs/fit_a/README.md",
+          "reader": "analyses/water_volatility/scripts/evaluate.py and #101 measured water carryover comparison"
+        },
+        "runs_fit_a_inputs_json": {
+          "path": "analyses/water_volatility/results/runs/fit_a/inputs.json",
+          "reader": "analyses/water_volatility/scripts/evaluate.py and #101 measured water carryover comparison"
+        },
+        "runs_fit_a_measurements_csv": {
+          "path": "analyses/water_volatility/results/runs/fit_a/measurements.csv",
+          "reader": "analyses/water_volatility/scripts/evaluate.py and #101 measured water carryover comparison"
         }
       }
     }
   },
   "legacy_output_roots": [
-    "analyses/absorber_optimization/results/runs",
-    "analyses/bvp_derivative_trials/results/runs",
     "analyses/bvp_solution_methods/results/conserved_source_homotopy_binary_barrier_20260916",
     "analyses/bvp_solution_methods/results/k1_k2_148",
     "analyses/bvp_solution_methods/results/k2_upwind_176",
     "analyses/bvp_solution_methods/results/replay_149",
-    "analyses/bvp_solution_methods/results/runs",
-    "analyses/economic_optimization/results/runs",
-    "analyses/engine_wheel_adoption/results/runs",
-    "analyses/liquid_density/results/runs",
-    "analyses/mdea_shahid_r2/results/runs",
-    "analyses/reactive_film_evidence/results/runs",
-    "analyses/research_options/results/runs",
-    "analyses/stripper_flowsheet/results/runs",
-    "analyses/stripper_scoping/results/runs",
-    "analyses/transport_sensitivity/figures/response/output",
-    "analyses/transport_sensitivity/results/runs",
-    "analyses/water_volatility/results/runs"
+    "analyses/transport_sensitivity/figures/response/output"
   ]
 }

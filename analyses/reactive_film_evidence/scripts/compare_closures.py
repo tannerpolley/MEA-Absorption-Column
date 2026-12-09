@@ -10,7 +10,7 @@ from mea_absorption_column.column import run_column, _prepare_conserved_column_i
 from mea_absorption_column.config.column import resolve_column_config
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / 'analyses/reactive_film_evidence/results/runs/engine100'
+OUT = ROOT / '.pse-runs/reactive_film_evidence/engine100'
 FILMS = ('enhancement_reference', 'equilibrium_manifold')
 
 

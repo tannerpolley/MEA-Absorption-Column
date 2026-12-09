@@ -13,7 +13,7 @@ from mea_absorption_column.Transport.Enhancement_Factor import enhancement_refer
 
 SOURCE = Path('analyses/reactive_film_evidence/results/runs/engine100')
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--output', type=Path, default=SOURCE/'engine_limit_checks.json')
+parser.add_argument('--output', type=Path, default=Path('.pse-runs/reactive_film_evidence/engine_limit_checks.json'))
 args = parser.parse_args()
 case = json.loads(Path('analyses/bvp_solution_methods/input/case_3c.json').read_text())
 rows = []
@@ -53,6 +53,7 @@ e = ca.Function('enhancement_limit', [c], [enhancement_reference_expression(
     318.15, c, 1e-4, ca.DM([2e-9, 1e-9, 1e-9]))])
 concentrations = np.array([1., 1e-30, 5e4, 1., 1., 1., 1., 1., 1.])
 assert abs(float(e(concentrations))-1.) < 1e-12
+args.output.parent.mkdir(parents=True, exist_ok=True)
 args.output.write_text(json.dumps({
     'rows': rows, 'enhancement_no_reactant_limit_E': float(e(concentrations)),
     'limits': {'interface_relative': 1e-7, 'zero_drive_relative': 1e-8,
