@@ -99,8 +99,9 @@ def check_manifest() -> None:
         if (not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest)
                 or artifact.get("path") != path.as_posix()):
             raise ValueError(f"{name} requires path {path} and a lowercase SHA-256")
-        if artifact_digest("HEAD", path) != digest:
-            raise ValueError(f"{name} SHA-256 mismatch: {path}")
+        for revision in ("HEAD", commit):
+            if artifact_digest(revision, path) != digest:
+                raise ValueError(f"{name} SHA-256 mismatch: {path}")
 
 
 def resolve_latex_root(override: Path | None) -> Path:

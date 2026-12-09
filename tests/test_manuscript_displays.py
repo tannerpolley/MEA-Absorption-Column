@@ -94,3 +94,38 @@ def test_check_manifest_rejects_tampered_digest(tmp_path, monkeypatch, capsys):
 
     assert displays.main(["--check-manifest"]) == 1
     assert "seven_case_capture SHA-256 mismatch" in capsys.readouterr().err
+
+
+def test_check_manifest_rejects_ancestor_with_different_artifact(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(displays, "ROOT", tmp_path)
+
+    def git(*args):
+        return subprocess.run(
+            ["git", *args], cwd=tmp_path, check=True, capture_output=True, text=True
+        ).stdout.strip()
+
+    git("init")
+    git("config", "user.name", "Manifest Test")
+    git("config", "user.email", "manifest@example.invalid")
+    for path in displays.EXPORT_ARTIFACTS.values():
+        artifact = tmp_path / path
+        artifact.parent.mkdir(parents=True, exist_ok=True)
+        artifact.write_bytes(b"older result\n")
+    git("add", "analyses")
+    git("commit", "-m", "Retain initial results")
+    ancestor = git("rev-parse", "HEAD")
+
+    path = displays.EXPORT_ARTIFACTS["seven_case_capture"]
+    (tmp_path / path).write_bytes(b"updated result\n")
+    git("add", str(path))
+    git("commit", "-m", "Update capture result")
+    assert displays.main(["--export-manifest"]) == 0
+    assert displays.main(["--check-manifest"]) == 0
+
+    manifest_path = tmp_path / displays.EXPORT_MANIFEST
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["commit"] = ancestor
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    assert displays.main(["--check-manifest"]) == 1
+    assert f"{path} SHA-256 mismatch against {ancestor}" in capsys.readouterr().err
