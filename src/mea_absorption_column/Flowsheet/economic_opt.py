@@ -1,0 +1,375 @@
+"""Paper 2 B31B economic problems on the native commercial recycle."""
+
+from dataclasses import dataclass
+from time import perf_counter
+
+import casadi as ca
+import numpy as np
+
+from ..config.column import _column_grid
+from ..economics.accounts import CaptureIslandBoundary, EconomicBasis
+from ..economics.mea_costing import CostObservables, PretreatmentObservables, capture_island_cost
+from .closed_loop import B31B_TRAIN_COUNT, ClosedLoop, b31b_reference_inputs
+from .stripper import Equations, TOLERANCE
+from .units import COMMERCIAL_PRESSURE_SCALE, COMMERCIAL_TEMPERATURE_MIN, TEMPERATURE_MAX
+
+DESIGN_NAMES = ("alpha_lean", "p_reb_pa", "dt_hx_k", "h_a_m", "d_a_m", "h_s_m", "d_s_m")
+B31B_REV1_INITIAL_DESIGN = (.22, 150e3, 10., 20., 12.25, 12., 4.)
+B31B_PREFLIGHT_DESIGN = (.22, 150e3, 10., 20., 14., 12., 6.5)
+DESIGN_SCALES = (1., 2e5, 10., 20., 10., 20., 10.)
+HARDWARE_NAMES = (*DESIGN_NAMES[3:], "hx_area_m2")
+HX_AREA_SCALE = 4000.
+DESIGN_BOUNDS = ((.14, .36), (110e3, 220e3), (3., 25.), (8., 35.), (6., 18.), (4., 25.), (2., 10.))
+FLASH_BRANCHES = {"flashing": "two_phase", "subcooled": "liquid"}
+_FREE = {
+    "preflight": (),
+    "preflight_diagnostic": (),
+    "stage1_thermal": DESIGN_NAMES[:3],
+    "stage2_fixed_geom_econ": DESIGN_NAMES[:3],
+    "stage3_full_7dof": DESIGN_NAMES,
+    "stage3_transfer_regret": DESIGN_NAMES[:3],
+    "stage4_sensitivity": DESIGN_NAMES,
+    "stage4_fixed_design_film": DESIGN_NAMES[2:3],
+}
+_TRANSFER = ("stage3_transfer_regret", "stage4_fixed_design_film")
+KKT_TOLERANCE = 1e-6
+
+
+@dataclass(frozen=True)
+class EconomicProblem:
+    """Explicit design specification. The design supplies constants and free-variable starts.
+
+    Transferred hardware uses four column dimensions and the cross-HX area.
+    The hot approach remains a bounded dependent variable in both transfer modes.
+    """
+
+    mode: str
+    design: tuple[float, ...] = B31B_PREFLIGHT_DESIGN
+    hx_area_m2: float | None = None
+    nodes: tuple[int, int] = (17, 17)
+    absorber_film: str = "enhancement_reference"
+    stripper_film: str = "enhancement_reference"
+    flash_branch: str = "flashing"
+    t_reb_max_k: float = TEMPERATURE_MAX
+    f_flood_max: float = .80
+    basis: EconomicBasis = EconomicBasis()
+    boundary: CaptureIslandBoundary = CaptureIslandBoundary()
+    # Fixed per-train loads from the pinned B31B IDAES reference for the wash/DCC boundary.
+    pretreatment_cooling_w: float | None = None
+    dcc_pump_power_w: float | None = None
+
+    def __post_init__(self):
+        if self.mode not in _FREE or self.flash_branch not in FLASH_BRANCHES:
+            raise ValueError("Unknown Paper 2 mode or flash branch")
+        if len(self.design) != len(DESIGN_NAMES) or not all(
+            low <= value <= high for value, (low, high) in zip(self.design, DESIGN_BOUNDS, strict=True)
+        ):
+            raise ValueError("Paper 2 design values must be within the declared bounds")
+        if self.mode == "preflight" and self.design != B31B_PREFLIGHT_DESIGN:
+            raise ValueError("B31B admission uses the common fixed design")
+        if self.mode == "preflight_diagnostic" and self.design != B31B_REV1_INITIAL_DESIGN:
+            raise ValueError("The preflight diagnostic uses the original Revision 1 design")
+        if self.mode in ("stage1_thermal", "stage2_fixed_geom_econ") and self.design[3:] != B31B_PREFLIGHT_DESIGN[3:]:
+            raise ValueError("Stages 1 and 2 use the common fixed geometry")
+        if self.mode in _TRANSFER:
+            if self.hx_area_m2 is None or not 0. < self.hx_area_m2 < np.inf:
+                raise ValueError("Transferred hardware requires a positive cross-HX area")
+        elif self.hx_area_m2 is not None:
+            raise ValueError("A fixed cross-HX area belongs to a transfer or fixed-design film case")
+        if len(self.nodes) != 2 or min(self.nodes) < 3:
+            raise ValueError("Supply at least three nodes per bed")
+        if not COMMERCIAL_TEMPERATURE_MIN < self.t_reb_max_k <= TEMPERATURE_MAX:
+            raise ValueError("Kettle ceiling must be within the commercial caloric interval")
+        if not 0. < self.f_flood_max <= 1. or self.basis.n_trains != B31B_TRAIN_COUNT:
+            raise ValueError("Paper 2 requires a physical flood cap and the four-train B31B basis")
+        if self.boundary.include_wash_and_pretreatment and not all(
+            value is not None and np.isfinite(value) and value >= 0.
+            for value in (self.pretreatment_cooling_w, self.dcc_pump_power_w)
+        ):
+            raise ValueError("The wash/DCC comparison requires declared B31B pretreatment loads")
+
+    @property
+    def dof(self):
+        return len(_FREE[self.mode]) - (self.mode in _TRANSFER)
+
+    @property
+    def objective_scale(self):
+        return 4. if self.mode == "stage1_thermal" else 50.
+
+
+def warm_blocks(attempt, nodes):
+    """Read a result's physical blocks and interpolate profiles onto the requested mesh."""
+    if attempt is None:
+        return None
+    try:
+        blocks = {name: np.asarray(values, dtype=float) for name, values in attempt["blocks"].items()}
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        raise ValueError("The seed must contain numerical flowsheet blocks") from error
+    if any(not np.isfinite(values).all() for values in blocks.values()):
+        raise ValueError("The seed contains nonfinite flowsheet states")
+    for name, count in zip(("absorber", "stripper"), nodes, strict=True):
+        profile = blocks.get(name)
+        if profile is None or profile.ndim != 2 or profile.shape[0] != 12 or profile.shape[1] < 3:
+            raise ValueError(f"The seed requires a twelve-state {name} profile with at least three nodes")
+        if profile.shape[1] != count:
+            old, new = (_column_grid(1., n, 1.) for n in (profile.shape[1], count))
+            blocks[name] = np.stack([np.interp(new, old, row) for row in profile])
+    return blocks
+
+
+def _cost_inputs(o, problem):
+    pre = None
+    if problem.boundary.include_wash_and_pretreatment:
+        pre = PretreatmentObservables(o["absorber_offgas_kg_s"], problem.pretreatment_cooling_w,
+                                      problem.dcc_pump_power_w)
+    return CostObservables(
+        dry_co2_mol_s=o["dry_co2_mol_s"], flue_gas_m3_s=o["flue_gas_suction_volume_m3_s"],
+        rich_solvent_m3_s=o["rich_volume_m3_s"], lean_solvent_m3_s=o["lean_volume_m3_s"],
+        rich_density_kg_m3=o["rich_density_kg_m3"], lean_density_kg_m3=o["lean_density_kg_m3"],
+        lean_mea_kg_s=o["lean_mea_kg_s"], absorber_bottom_pa=o["absorber_bottom_pressure_pa"],
+        absorber_top_pa=o["absorber_top_pressure_pa"], reboiler_pa=o["reboiler_pressure_pa"],
+        reboiler_duty_w=o["reboiler_duty_w"], cross_hx_duty_w=o["hx_duty_w"],
+        condenser_duty_w=o["condenser_duty_w"], trim_duty_w=o["trim_duty_w"],
+        reboiler_k=o["reboiler_temperature_k"], rich_hot_k=o["rich_hot_temperature_k"],
+        rich_absorber_k=o["rich_absorber_temperature_k"], lean_cold_k=o["lean_cold_temperature_k"],
+        overhead_vapor_k=o["overhead_vapor_temperature_k"], condenser_k=o["condenser_temperature_k"],
+        trim_inlet_k=o["trim_inlet_k"], lean_inlet_k=o["lean_inlet_temperature_k"],
+        rich_hx_pa=o["rich_hx_pa"], pretreatment=pre,
+    )
+
+
+def _ledger_items(ledger, path=()):
+    for name, value in ledger.items():
+        if isinstance(value, dict):
+            yield from _ledger_items(value, (*path, name))
+        else:
+            yield "/".join((*path, name)), value
+
+
+class EconomicNLP:
+    """One smooth phase branch of a commercial feasibility or optimization problem."""
+
+    def __init__(self, dataset, transport_inputs, problem, *, seed=None, wall_limit_s=300.):
+        if not np.isfinite(wall_limit_s) or wall_limit_s <= 0.:
+            raise ValueError("The NLP requires a finite positive wall limit")
+        self.problem = problem
+        self.wall_limit_s = wall_limit_s
+        alpha, pressure, approach, ha, da, hs, ds = problem.design
+        inputs = b31b_reference_inputs(transport_inputs, loading=alpha)
+        inputs.update(height_m=ha, area_m2=np.pi * da**2 / 4,
+                      stripper_height_m=hs, stripper_area_m2=np.pi * ds**2 / 4)
+        warm = warm_blocks(seed, problem.nodes)
+        # The retained equilibrium-manifold closure is exposed as reactive_film.
+        stripper_film = "reactive_film" if problem.stripper_film == "equilibrium_manifold" else problem.stripper_film
+        self.loop = ClosedLoop(
+            dataset, inputs, pressure, loading=alpha, approach=approach, warm=warm,
+            absorber_nodes=problem.nodes[0], stripper_nodes=problem.nodes[1], wall_limit_s=wall_limit_s,
+            flash_branch=FLASH_BRANCHES[problem.flash_branch],
+            flood_max=None if problem.mode == "preflight_diagnostic" else problem.f_flood_max,
+            absorber_film=problem.absorber_film, stripper_film=stripper_film,
+            enforce_absorber_re_l_max=True, enforce_stripper_re_l_min=True,
+        )
+        self.system = system = Equations(common_commercial_scales=True)
+        free = _FREE[problem.mode]
+        decisions = [
+            system.variable(name, value, scale, low, high) if name in free else value
+            for name, value, scale, (low, high) in zip(
+                DESIGN_NAMES, problem.design, DESIGN_SCALES, DESIGN_BOUNDS, strict=True
+            )
+        ]
+        alpha, pressure, approach, ha, da, hs, ds = decisions
+        self.observables = o = self.loop.build(
+            system, alpha, pressure=pressure, approach=approach, absorber_geometry=(ha, da),
+            stripper_geometry=(hs, ds), reboiler_temperature_max=problem.t_reb_max_k,
+        )
+        self.ledger = capture_island_cost(
+            _cost_inputs(o, problem), ha, da, hs, ds, basis=problem.basis, boundary=problem.boundary,
+        )
+        hx_area = self.ledger["sizes"]["9.3"]
+        if problem.hx_area_m2 is not None:
+            system.add(hx_area - problem.hx_area_m2, HX_AREA_SCALE, name="fixed_cross_hx_area_m2")
+        o.update(zip(DESIGN_NAMES, decisions, strict=True))
+        o.update(hx_area_m2=hx_area, c_cap_usd_per_t=self.ledger["c_cap_usd_per_t"])
+        self.objective = 0.
+        if problem.dof:
+            key = "q_reb_gj_per_t" if problem.mode == "stage1_thermal" else "c_cap_usd_per_t"
+            self.objective = o[key] / problem.objective_scale
+
+    def solve(self):
+        start = perf_counter()
+        ledger = {f"ledger/{key}": value for key, value in _ledger_items(self.ledger)}
+        result = self.system.solve(
+            self.wall_limit_s, self.objective, expected_dof=self.problem.dof, audit_kkt=True,
+            observables={**self.observables, **ledger},
+        )
+        result.update(initialization=self.loop.initialization, flash_branch=self.problem.flash_branch,
+                      objective_scale=self.problem.objective_scale)
+        self._audit_multipliers(result)
+        if "observables" in result:
+            obs = result["observables"]
+            result["design"] = dict(zip(DESIGN_NAMES, (obs[name] for name in DESIGN_NAMES), strict=True))
+            result["c_cap_usd_per_t"], result["hx_area_m2"] = obs["c_cap_usd_per_t"], obs["hx_area_m2"]
+            result["ledger"] = {key.removeprefix("ledger/"): obs.pop(key) for key in ledger}
+        blocks = result["blocks"]
+        values = [float(blocks[name][0]) if name in blocks else initial
+                  for name, initial in zip(DESIGN_NAMES, self.problem.design, strict=True)]
+        _, pressure, _, ha, da, hs, ds = values
+        try:
+            result.update(self.loop.certificate(
+                blocks, pressure=pressure, absorber_geometry=(ha, da), stripper_geometry=(hs, ds),
+            ))
+            result["flash_branch"] = self.problem.flash_branch
+        except (ValueError, RuntimeError) as error:
+            result.update(plant_accepted=False, certificate_error=str(error))
+        self._acceptance(result)
+        if self.problem.mode == "preflight_diagnostic":
+            result["accepted_without_flood_limit"] = result["accepted"]
+            result["flood_violation"] = {
+                bed: max(0., details["all"]["flood_max"] - self.problem.f_flood_max)
+                for bed, details in result["re_l_branch"].items()
+            }
+            result.update(accepted=False, failure_signature=[
+                *result["failure_signature"], "diagnostic_flood_limit_not_enforced",
+            ])
+        result["elapsed_s"] = perf_counter() - start
+        return result
+
+    def _audit_multipliers(self, result):
+        """Return named active sides and unsqueezed physical multipliers in NLP order."""
+        system, scale = self.system, self.problem.objective_scale
+        result["physical_lam_g"] = scale * result["lam_g"] / np.concatenate(system.row_scales)
+        result["physical_lam_x"] = scale * result["lam_x"] / np.concatenate([
+            block[3].ravel(order="F") for block in system.blocks
+        ])
+
+        def active(name, value, lower, upper, row_scale, dual):
+            sides = []
+            for side, bound in (("lower", lower), ("upper", upper)):
+                for i in np.flatnonzero(np.isfinite(bound) & (lower != upper)
+                                        & (abs(value - bound) <= KKT_TOLERANCE)):
+                    sides.append(dict(name=name, index=int(i), side=side, value=float(value[i] * row_scale[i]),
+                                      bound=float(bound[i] * row_scale[i]), multiplier=float(dual[i])))
+            return sides
+
+        cursor = 0
+        bounds = []
+        for name, _, initial, variable_scale, lower, upper in system.blocks:
+            row = slice(cursor, cursor + initial.size)
+            flatten = lambda x: x.ravel(order="F")
+            bounds.extend(active(
+                name, flatten(result["blocks"][name] / variable_scale), flatten(lower / variable_scale),
+                flatten(upper / variable_scale), flatten(variable_scale), result["physical_lam_x"][row],
+            ))
+            cursor = row.stop
+        result["active_bounds"] = bounds
+        if self.problem.dof and self.problem.mode != "stage1_thermal":
+            result.update(_temperature_ceiling_sensitivities(bounds))
+        if "scaled_rows" not in result:
+            return
+        cursor = 0
+        constraints = []
+        flood_multiplier = 0.
+        for name, (lower, upper), row_scale in zip(
+            system.row_names, system.row_bounds, system.row_scales, strict=True
+        ):
+            row = slice(cursor, cursor + len(lower))
+            dual = result["physical_lam_g"][row]
+            if name and name.endswith("_flooding_fraction"):
+                flood_multiplier += float(np.sum(np.maximum(0., dual)))
+            constraints.extend(active(name, result["scaled_rows"][row], lower, upper, row_scale, dual))
+            cursor = row.stop
+        result["active_constraints"] = constraints
+        result["lambda_f_flood"] = flood_multiplier
+
+    def _acceptance(self, result):
+        obs = result.get("observables", {})
+        reasons = []
+        reynolds = result.get("reynolds_regime_accepted", {})
+        for bed in ("absorber", "stripper"):
+            if not reynolds.get(bed):
+                reasons.append(f"{bed}_reynolds_regime")
+        scaled_kkt = ("scaled_kkt_stationarity_inf", "scaled_kkt_complementarity_inf", "scaled_kkt_dual_sign_inf")
+        numerical_kkt = (
+            result["numerical_accepted"] and result.get("equality_jacobian_rank") == result["equality_count"]
+            and all(result.get(key) is not None and result[key] <= KKT_TOLERANCE for key in scaled_kkt)
+        )
+        result["kkt_accepted"] = bool(numerical_kkt and not reasons)
+        if not numerical_kkt:
+            reasons.append("KKT")
+        if not result["plant_accepted"]:
+            reasons.append("plant_certificate")
+        if not np.isfinite(result.get("c_cap_usd_per_t", np.nan)):
+            reasons.append("cost")
+        vapor = np.asarray(obs.get("flash_vapor_flow_mol_s", [np.nan, np.nan]))
+        beta, gap = obs.get("flash_beta", np.nan), obs.get("flash_gap", np.nan)
+        if self.problem.flash_branch == "flashing":
+            phase_stable = np.all(vapor > 0.)
+            incipient = abs(beta) <= TOLERANCE
+        else:
+            phase_stable = (abs(beta) <= TOLERANCE and result.get("flash_bubble_pressure_pa", np.inf)
+                            <= obs.get("stripper_top_pressure_pa", -np.inf) + COMMERCIAL_PRESSURE_SCALE * TOLERANCE)
+            incipient = abs(gap) <= TOLERANCE
+        if not phase_stable:
+            reasons.append("flash_phase_stability")
+        if incipient:
+            reasons.append("flash_incipience_requires_one_sided_check")
+        result.update(flash_phase_stable=bool(phase_stable), flash_incipience=bool(incipient))
+        result["re_l_branch"] = {
+            bed: _hydraulic_summary(audit, nodes)
+            for (bed, nodes) in zip(("absorber", "stripper"), self.problem.nodes, strict=True)
+            if (audit := result.get("hydraulic_audit", {}).get(bed)) is not None
+        }
+        result.update(accepted=not reasons, failure_signature=reasons)
+
+
+def _temperature_ceiling_sensitivities(bounds):
+    upper = {(b["name"], b["index"]): b for b in bounds if b["side"] == "upper"}
+    kettle = upper.get(("reboiler_temperature", 0))
+    # The six bulk-flow/temperature slots of the first stripper node end at bottom vapor.
+    bottom_vapor = upper.get(("stripper", 5))
+    both_active = kettle is not None and bottom_vapor is not None and kettle["bound"] == bottom_vapor["bound"]
+    return dict(
+        common_ceiling_usd_per_t_k=kettle["multiplier"] + bottom_vapor["multiplier"] if both_active else None,
+        common_ceiling_sensitivity="tightening_both_active_bounds" if both_active else None,
+        kettle_only_relaxation_usd_per_t_k=(-kettle["multiplier"] if kettle is not None else 0.)
+        if bottom_vapor is None else None,
+        kettle_only_relaxation_reason="bottom_vapor_bound_active" if bottom_vapor is not None else None,
+    )
+
+
+def _hydraulic_summary(audit, nodes):
+    def location(selection):
+        re = audit["reynolds_l"][selection]
+        gradient = float(max(abs(audit["pressure_gradient_pa_m"][selection])))
+        return dict(re_l_min=float(min(re)), re_l_max=float(max(re)),
+                    regime="low" if max(re) < 5. else "high" if min(re) >= 5. else "crosses_5",
+                    approaches_5=bool(np.any(np.abs(re - 5.) <= .01)),
+                    crosses_5=bool(min(re) < 5. <= max(re)),
+                    flood_max=float(max(audit["flooding_fraction"][selection])),
+                    min_wetting_m_s=float(min(audit["velocity_l_m_s"][selection])),
+                    max_pressure_drop_pa_m=gradient, exceeds_1200_pa_m=gradient > 1200.)
+
+    return dict(nodes=location(slice(0, nodes)), midpoints=location(slice(nodes, None)), all=location(slice(None)))
+
+
+def select_flash_candidate(attempts):
+    """Select a certified branch, requiring both one-sided KKT checks at incipience."""
+    by_branch = {result["flash_branch"]: result for result in attempts if result.get("flash_incipience")}
+    if by_branch.keys() == FLASH_BRANCHES.keys():
+        flashing, subcooled = (by_branch[branch] for branch in FLASH_BRANCHES)
+        boundary_rules = {"flash_incipience_requires_one_sided_check", "flash_phase_stability"}
+        one_sided = all(result["kkt_accepted"] and result["plant_accepted"]
+                        and set(result["failure_signature"]) <= boundary_rules for result in by_branch.values())
+        if one_sided:
+            # Compare the entire physical state. Each branch's signed KKT
+            # constraints certify its own side only at this shared point.
+            units = dict(zip(DESIGN_NAMES, DESIGN_SCALES, strict=True))
+            limit = KKT_TOLERANCE
+            same_state = all(
+                np.allclose(values, subcooled["blocks"][name], rtol=limit, atol=limit * units.get(name, 1.))
+                for name, values in flashing["blocks"].items()
+            )
+            if same_state and subcooled["flash_phase_stable"]:
+                subcooled.update(accepted=True, failure_signature=[], flash_boundary_one_sided_kkt=True)
+    accepted = [result for result in attempts if result["accepted"]]
+    return min(accepted, key=lambda result: result["objective"]) if accepted else None

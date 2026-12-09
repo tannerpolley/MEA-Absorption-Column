@@ -6,6 +6,7 @@ from time import perf_counter
 import casadi as ca
 import numpy as np
 
+from ..config.Constants import g
 from ..Properties.Thermophysical_Properties import surface_tension, density_expression
 from ..Properties.Thermophysical_Properties import henrys_law
 from ..Properties.Transport_Properties import viscosity, diffusivity
@@ -23,10 +24,32 @@ from ..Transport.Transfer_Coefficients import (
 )
 
 
+def flooding_fraction_expression(mass_flow_l, mass_flow_v, rho_mass_l, rho_mass_v, mu_l, area_m2, packing):
+    """IDAES MEAsolvent_column GPDC on positive mass-flow inputs in SI units."""
+    a_p, void = packing[:2]
+    x = (mass_flow_l / mass_flow_v) * (rho_mass_v / rho_mass_l) ** .5
+    exp = ca.exp if isinstance(x, (ca.MX, ca.SX, ca.DM)) else np.exp
+    flooding_velocity = (g * void ** 3 / a_p * rho_mass_l / rho_mass_v
+                         * (mu_l / .001) ** -.2 * exp(-4 * x ** .25)) ** .5
+    return (mass_flow_v / rho_mass_v) / (area_m2 * flooding_velocity)
+
+
+def _high_re_pressure_drop(h_l, rho_l, rho_v, mu_l, mu_v, area, ul, uv, packing):
+    """Evaluate the pinned pressure drop on its high-Re branch for every positive Re."""
+    a_p = packing[0]
+    re_reference = 10.
+    viscosity_reference = ul * rho_l / (a_p * re_reference)
+    gradient = pressure_drop_expression(h_l, rho_l, rho_v, viscosity_reference, mu_v, area, ul, uv, packing)
+    # At fixed ul, high-Re h_Ls scales as mu_l^(1/3) Re^(1/6) = const * Re^(-1/6).
+    # The gradient contains h_Ls^(-0.3), so its only remaining Re dependence is Re^0.05.
+    return gradient * (viscosity_reference / mu_l) ** .05
+
+
 def build_column_balance_functions(
     liquid, vapor, *, liquid_feed_mol_s, vapor_feed_mol_s,
     liquid_temperature_k, vapor_temperature_k, bottom_pressure_pa, area_m2, packing, liquid_density_source="solved_state", prescribed_closures=None, inlet=None,
-    liquid_viscosity_multiplier=1., transport=None, wall=None, isobaric=False,
+    liquid_viscosity_multiplier=1., transport=None, wall=None, isobaric=False, area_from_inlet=False,
+    smooth_high_re_pressure_drop=False,
 ):
     """Build native balance(state, transfer) and boundary(bottom, top).
 
@@ -59,6 +82,8 @@ def build_column_balance_functions(
     Prescribed transfer gives 8 states, 7 balances and 1 algebraic equation;
     Adding 3 fluxes and an interface loading requires 4 interface equations.
     The seven inlet conditions fix pressure only at the gas inlet (bottom).
+    With area_from_inlet, the symbolic inlet has one trailing area [m²]
+    after the feeds, two temperatures and pressure. area_m2 is the nominal area.
     """
     if liquid_density_source not in ("solved_state", "correlation"):
         raise ValueError("liquid_density_source must be solved_state or correlation")
@@ -79,10 +104,14 @@ def build_column_balance_functions(
         raise ValueError("Column requires native caloric callbacks")
 
     inlet_args = [] if inlet is None else [inlet]
+    if area_from_inlet and (inlet is None or inlet.numel() != fl.size + fv.size + 4):
+        raise ValueError("Variable area requires one trailing area in the column inlet")
     if inlet is not None:
         n_l, n_v = fl.size, fv.size
         fl, fv = inlet[:n_l], inlet[n_l:n_l + n_v]
-        liquid_temperature_k, vapor_temperature_k, bottom_pressure_pa = ca.vertsplit(inlet[-3:])
+        liquid_temperature_k, vapor_temperature_k, bottom_pressure_pa = ca.vertsplit(inlet[n_l + n_v:n_l + n_v + 3])
+        if area_from_inlet:
+            area_m2 = inlet[-1].attachAssert(inlet[-1] > 0., "Column area must be positive")
 
     state, transfer = ca.MX.sym("bulk", 8), ca.MX.sym("transfer", 3)
     liquid_flow = liquid.flow(state[0], state[1], fl)
@@ -120,7 +149,8 @@ def build_column_balance_functions(
         sigma = surface_tension(state[4], apparent_x[lp], mass_fraction[lf[roles["amines"][0]]], mass_fraction[lf[roles["water"]]])
         _, area_per_length = interfacial_area_expression(mass_density_l, sigma, ul, area_m2, packing)
         raw_holdup, _ = holdup_expression(ul, mul, mass_density_l, packing)
-        gradient = 0. if isobaric else pressure_drop_expression(
+        gradient_law = _high_re_pressure_drop if smooth_high_re_pressure_drop else pressure_drop_expression
+        gradient = 0. if isobaric else gradient_law(
             state[7], mass_density_l, mass_density_v, mul, muv, area_m2, ul, uv, packing)
     if isobaric:
         gradient = 0.
@@ -136,6 +166,17 @@ def build_column_balance_functions(
         ["state", "transfer"] + (["inlet"] if inlet_args else []), ["conserved", "sources", "holdup_residual", "liquid", "vapor", "hydraulics"])
     # CasADi graphs do not own Python Callback lifetimes.
     balance._thermodynamic_callbacks = (liquid, vapor)
+    if transport is None and prescribed_closures is None:
+        flood = flooding_fraction_expression(volume_l * mass_density_l, volume_v * mass_density_v,
+                                             mass_density_l, mass_density_v, mul, area_m2, packing)
+        reynolds = ul * mass_density_l / (packing[0] * mul)
+        balance.hydraulic_observables = ca.Function(
+            "column_hydraulics", [state, *inlet_args], [flood, reynolds, ul, volume_l, volume_v,
+                                                       mass_density_l, mass_density_v],
+            ["state"] + (["inlet"] if inlet_args else []),
+            ["flooding_fraction", "reynolds_l", "velocity_l_m_s", "volume_l_m3_s", "volume_v_m3_s",
+             "density_l_kg_m3", "density_v_kg_m3"],
+        )
 
     bottom, top = ca.MX.sym("bottom", 8), ca.MX.sym("top", 8)
     residual = ca.vertcat(top[0] - fl[lf[roles["co2"]]], top[1] - fl[lf[roles["water"]]], bottom[2] - fv[vf[roles["co2"]]], bottom[3] - fv[vf[roles["water"]]],
@@ -236,9 +277,11 @@ def build_coupled_column_functions(
     state, z = ca.MX.sym("coupled", count), ca.MX.sym("z")
     fl, fv = column_inputs["liquid_feed_mol_s"], column_inputs["vapor_feed_mol_s"]
     inlet_args = [] if inlet is None else [inlet]
-    if inlet is not None:
-        fl, fv = inlet[:len(fl)], inlet[len(fl):-3]
     packing, area = column_inputs["packing"], column_inputs["area_m2"]
+    if inlet is not None:
+        fl, fv = inlet[:len(fl)], inlet[len(fl):len(fl) + len(fv)]
+        if column_inputs.get("area_from_inlet"):
+            area = inlet[-1]
     liquid_flow = liquid.flow(state[0], state[1], fl)
     vapor_flow = vapor.flow(state[2], state[3], fv)
     liquid_inputs = ca.vertcat(state[4], state[6], liquid_flow)
