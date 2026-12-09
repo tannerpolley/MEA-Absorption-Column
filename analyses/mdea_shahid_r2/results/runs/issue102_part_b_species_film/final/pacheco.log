@@ -1,9 +1,0 @@
-solving pacheco 35 24 seed_extent 10.402322820233822
-
-******************************************************************************
-This program contains Ipopt, a library for large-scale nonlinear optimization.
- Ipopt is released as open source code under the Eclipse Public License (EPL).
-         For more information visit https://github.com/coin-or/Ipopt
-******************************************************************************
-
-{'status': 'Solve_Succeeded', 'iterations': 5, 'scaled_residual_inf': 7.147015263402269e-08, 'dry_removal': np.float64(54.444747450785755), 'energy_span_W': np.float64(2.9467628337442875e-10), 'film_max': {'scaled_omitted_balance_inf': 6.773392757556036e-10, 'scaled_charge': 1.768873454656968e-13, 'scaled_current_inf': 1.637680851179227e-14, 'scaled_element_flux_defect_inf': 9.199562252600171e-11}, 'failure': None}

@@ -1,9 +1,0 @@
-Traceback (most recent call last):
-  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue118-enrtl-dugas/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/run.py", line 219, in <module>
-    run_column(read(Path(sys.argv[2]) / "request.json"))
-    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue118-enrtl-dugas/src/mea_absorption_column/column.py", line 1650, in run_column
-    return _run_conserved_preparation(config)
-  File "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue118-enrtl-dugas/src/mea_absorption_column/column.py", line 1521, in _run_conserved_preparation
-    raise FileExistsError(f"Refusing overwrite existing output directory: {output_dir}")
-FileExistsError: Refusing overwrite existing output directory: /home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue118-enrtl-dugas/analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/attempts/1C_zhang_33_96_rate5.357672927654546_gondal1
