@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+import sys
 
 import matplotlib
 
@@ -13,11 +14,11 @@ import numpy as np
 from matplotlib.lines import Line2D
 
 
-FIGURE = Path(__file__).resolve().parents[1]
-REPO = FIGURE.parents[3]
-RUNS = FIGURE.parents[1] / "results/runs/issue109_twelve_state"
-OUTPUT = FIGURE / "output"
-SPECIES = REPO / "analyses/species_film/results/runs/seven_case"
+REPO = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / "scripts"))
+from check_analysis_authority import resolve_artifact
+
+OUTPUT = REPO / ".pse-runs/nccc_validation/twelve_state_display"
 SPECIES_NODES = "65"
 STEM = "twelve-state-capture-temperatures"
 NODES = 129
@@ -36,9 +37,8 @@ FIELDS = (
 )
 
 
-def capture_and_temperature(summary, mesh_index):
-    summary_source = (RUNS / "summary.json").relative_to(REPO)
-    tap_path = RUNS / "tap_temperatures.csv"
+def capture_and_temperature(summary, mesh_index, summary_path, tap_path, attempts):
+    summary_source = summary_path.relative_to(REPO)
     with tap_path.open(newline="") as stream:
         taps = [row for row in csv.DictReader(stream) if row["case_id"] in TEMPERATURE_CASES]
 
@@ -56,8 +56,10 @@ def capture_and_temperature(summary, mesh_index):
 
             if case not in TEMPERATURE_CASES or film not in TEMPERATURE_FILMS:
                 continue
-            # Use the attempt chosen by summarize.py, as recorded in summary.json.
-            attempt = json.loads((REPO / run["path"]).read_text())
+            attempt_path = attempts[film, case]
+            if attempt_path != REPO / run["path"]:
+                raise ValueError(f"{film}, {case}: {attempt_path} differs from the summary's {run['path']}")
+            attempt = json.loads(attempt_path.read_text())
             result = attempt["result"]
             z = np.asarray(result["grid"])
             liquid_K = np.asarray(result["profile"][4])  # Liquid temperature state.
@@ -150,19 +152,19 @@ def render(rows, summary, mesh_index, output):
     plt.close(fig)
 
 
-def capture_table(summary, tap_statistics, target):
+def capture_table(summary, summary_path, tap_statistics, species_capture, species_summary, target):
     films = tuple(FILMS)
     cases = {film: {r["case"]: r for r in summary["films"][film]} for film in films}
-    with (SPECIES / "capture.csv").open(newline="") as stream:
+    with species_capture.open(newline="") as stream:
         species = {r["case"]: float(r["capture_pct"]) for r in csv.DictReader(stream)
                    if r["film"] == "species_film" and r["axial_nodes"] == SPECIES_NODES}
-    metrics = {m["axial_nodes"]: m for m in json.loads((SPECIES / "summary.json").read_text())["metrics"]
+    metrics = {m["axial_nodes"]: m for m in json.loads(species_summary.read_text())["metrics"]
                if m["film"] == "species_film"}
     assert tuple(species) == CASES
-    source = RUNS.relative_to(REPO)
+    source = summary_path.relative_to(REPO)
     lines = [
-        f"% Source: {source}/summary.json and tap_temperatures.json;",
-        f"% species-resolved film: {SPECIES.relative_to(REPO)}/capture.csv and summary.json.",
+        f"% Source: {source} and tap_temperatures.json;",
+        f"% species-resolved film: {species_capture.relative_to(REPO)} and summary.json.",
         r"\begin{table}[pos=htbp]",
         r"\centering",
         r"\small",
@@ -203,9 +205,20 @@ def main():
     parser.add_argument("--table", type=Path, help="Write the LaTeX capture and temperature table")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
-    summary = json.loads((RUNS / "summary.json").read_text())
+
+    def artifact(study, key):
+        return Path(resolve_artifact(REPO, study, key, tier="current")["absolute_path"])
+
+    summary_path = artifact("nccc_validation", "issue109_summary")
+    taps = artifact("nccc_validation", "issue109_tap_temperatures")
+    attempts = {
+        (film, case): artifact("nccc_validation", f"{issue}_{case.lower()}_n129_attempt")
+        for film, issue in (("finite_rate_epcsaft_henry", "issue103"), ("finite_rate", "issue109"))
+        for case in TEMPERATURE_CASES
+    }
+    summary = json.loads(summary_path.read_text())
     mesh_index = summary["axial_nodes"].index(NODES)
-    rows = list(capture_and_temperature(summary, mesh_index))
+    rows = list(capture_and_temperature(summary, mesh_index, summary_path, taps, attempts))
     args.output.mkdir(parents=True, exist_ok=True)
     snapshot = args.output / f"{STEM}.csv"
     with snapshot.open("w", newline="") as stream:
@@ -215,7 +228,11 @@ def main():
     with snapshot.open(newline="") as stream:
         render(list(csv.DictReader(stream)), summary, mesh_index, args.output)
     if args.table:
-        capture_table(summary, json.loads((RUNS / "tap_temperatures.json").read_text()), args.table)
+        statistics = artifact("nccc_validation", "issue109_tap_statistics")
+        species_capture = artifact("species_film", "seven_case_capture")
+        species_summary = artifact("species_film", "seven_case_summary")
+        capture_table(summary, summary_path, json.loads(statistics.read_text()),
+                      species_capture, species_summary, args.table)
 
 
 if __name__ == "__main__":

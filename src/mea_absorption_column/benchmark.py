@@ -124,7 +124,7 @@ BENCHMARK_COLUMNS = [
 class BenchmarkSettings:
     methods: tuple[str, ...] = ("single", "scipy-bvp", "finite")
     thermo_models: tuple[str, ...] = ("ideal_henry",)
-    output_dir: Path = Path("analyses/nccc_validation/results/runs/benchmark")
+    output_dir: Path = Path(".pse-runs/nccc_validation/benchmark")
     c_case_limit: int | None = None
     nccc_case_limit: int | None = None
     srp_case_limit: int | None = 0

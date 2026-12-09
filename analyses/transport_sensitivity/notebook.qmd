@@ -9,7 +9,7 @@ resources:
   - figures/response/output/diffusivity_090_reinitialized/*.json
   - figures/response/output/diffusivity_090_seeded/*.json
   - figures/response/output/baseline/*.json
-  - figures/response/scripts/*.py
+  - scripts/response/*.py
 ---
 
 All seven study points and an additional initialization control converged.
@@ -201,12 +201,12 @@ area, kinetics, caloric inputs, correlated errors or other operating cases.
 
 ## Retained evidence and reproduction
 
-- [Generation](figures/response/scripts/generate_data.py): one column per process,
+- [Generation](scripts/response/generate_data.py): one column per process,
   reversible liquid-only multipliers in numeric and symbolic expressions.
-- [Failure capture and initial-profile selection](figures/response/scripts/capture_failure.py)
-  and [direct state probes](figures/response/scripts/diagnose_state.py).
-- [Assembled column-RHS derivative verification](figures/response/scripts/check_derivatives.py).
-- [Summary and figure rendering](figures/response/scripts/render_figure.py), from completed runs only.
+- [Failure capture and initial-profile selection](scripts/response/capture_failure.py)
+  and [direct state probes](scripts/response/diagnose_state.py).
+- [Assembled column-RHS derivative verification](scripts/response/check_derivatives.py).
+- [Summary and figure rendering](scripts/response/render_figure.py), from completed runs only.
 - [Model source](figures/response/input/manuscript_model.tar.gz) and
   [parameter bundle](figures/response/input/reactive_bundle.tar.gz); Engine wheel identified above.
 - [Original reference column and verification helpers](figures/response/input/reference_column.tar.gz),

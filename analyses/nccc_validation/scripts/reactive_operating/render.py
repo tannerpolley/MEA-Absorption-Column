@@ -1,4 +1,5 @@
 """Curate the Case 3C operating sweep and plot discrete model predictions."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -7,16 +8,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-FIGURE = Path(__file__).resolve().parents[1]
-RUNS = FIGURE.parents[1]/'results/runs/reactive_operating_rerun_20260904'
-RUNTIME = FIGURE.parents[3]
-BASE = RUNS/'baseline_current'
+RUNTIME = Path(__file__).resolve().parents[4]
+RUNS = RUNTIME/'.pse-runs/nccc_validation/reactive_operating'
 SCENARIOS = ('baseline','LG_low','LG_high','loading_low','loading_high','temperature_low','temperature_high')
 
 
-def select_run(name):
-    ordinary = BASE if name == 'baseline' else RUNS/name
-    seeded = RUNS/(name+'_native_seed')
+def select_run(name, runs):
+    ordinary = runs/'baseline_current' if name == 'baseline' else runs/name
+    seeded = runs/(name+'_native_seed')
     for run in (seeded, ordinary):
         path = run/'result.json'
         if path.exists() and json.loads(path.read_text()).get('success'):
@@ -25,24 +24,30 @@ def select_run(name):
 
 
 def main():
-    if not (BASE/'result.json').exists():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--runs', type=Path, default=RUNS)
+    parser.add_argument('--output', type=Path, default=RUNTIME/'.pse-runs/nccc_validation/reactive_operating_display')
+    args = parser.parse_args()
+    runs = args.runs.resolve()
+    base = runs/'baseline_current'
+    if not (base/'result.json').exists():
         raise RuntimeError('Wait for the current-source baseline before calculating operating responses')
-    output=FIGURE/'output'
+    output=args.output
     output.mkdir(parents=True,exist_ok=True)
     source=RUNTIME/'src/mea_absorption_column/data/NCCC_2017_model_inputs_mass.csv'
     chemistry_path=RUNTIME/'src/mea_absorption_column/data/epcsaft_datasets/MEA_reactive_epcsaft_bundle/reaction-system.json'
     chemistry=json.loads(chemistry_path.read_text())
     balances,charges=np.asarray(chemistry['balance_matrix']),np.asarray(chemistry['charges'])
-    base_identity=json.loads((BASE/'identity.json').read_text())
+    base_identity=json.loads((base/'identity.json').read_text())
     base_sources={p.split('src/mea_absorption_column/',1)[1]:h for p,h in base_identity['input_sha256'].items()
                   if 'src/mea_absorption_column/' in p and (p.endswith('.py') or '/MEA_reactive_epcsaft_bundle/' in p)}
     rows,profiles,sources=[],[],[Path(__file__),Path(__file__).with_name('generate_data.py'),source,chemistry_path]
-    sources += sorted(RUNS.glob('*.log')) + sorted(RUNS.glob('*/execution.json')) + sorted(RUNS.glob('*/identity.json'))
+    sources += sorted(runs.glob('*.log')) + sorted(runs.glob('*/execution.json')) + sorted(runs.glob('*/identity.json'))
     for name in SCENARIOS:
-        run=select_run(name)
+        run=select_run(name, runs)
         path=run/'result.json'
         row=dict(scenario=name,run_directory=str(run))
-        sources.append(RUNS/f'{run.name}.log')
+        sources.append(runs/f'{run.name}.log')
         row['newton_jacobian_policy']='SciPy default reuse after full steps'
         inputs=pd.read_csv(run/'inputs.csv',index_col=0).loc['3C']
         row.update(mass_L_over_reported_dry_G=float(inputs.L/inputs.G),lean_loading_mol_mol=float(inputs.alpha),

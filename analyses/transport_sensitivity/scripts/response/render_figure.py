@@ -22,19 +22,19 @@ def main():
     parser.add_argument('--refinement', type=Path, help='Paired Case 3C refinement summary')
     args = parser.parse_args()
     root = args.model_root.resolve()
-    sys.path.insert(0, str(root/'analyses/nccc_validation/figures/reactive_column/scripts'))
+    sys.path.insert(0, str(root/'analyses/nccc_validation/scripts/reactive_column'))
     from render import read_run
-    output = Path(__file__).resolve().parents[1]/'output'
-    output = (args.output or output).resolve()
+    retained = Path(__file__).resolve().parents[2]/'figures/response'
+    output = (args.output or root/'.pse-runs/transport_sensitivity/response').resolve()
     output.mkdir(parents=True, exist_ok=True)
-    runs = args.runs.resolve() if args.runs else output
+    runs = args.runs.resolve() if args.runs else retained/'output'
     names = ['baseline'] + [f'{q}_{f}' for q in ('viscosity', 'diffusivity', 'kl') for f in ('090', '110')]
     rows, profiles, inputs = [], [], []
     reference_run = runs/('transport_baseline' if args.runs else 'baseline')
     reference = json.loads((reference_run/'identity.json').read_text())
     if not args.runs:
         for name in ('diffusivity_090_diagnostic', 'diffusivity_090_reinitialized'):
-            folder = output/name
+            folder = runs/name
             records = [folder/p for p in ('identity.json', 'failure_trace.json', 'state_probe.json')]
             identity, failure, probe = [json.loads(p.read_text()) for p in records]
             assert identity['engine_identity'] == reference['engine_identity']
@@ -50,7 +50,7 @@ def main():
                 assert row['evidence']['sensitivity_status'] == 'available'
             inputs.extend(records)
         archived = set()
-        for archive in sorted((output.parent/'input').glob('*.tar.gz')):
+        for archive in sorted((retained/'input').glob('*.tar.gz')):
             inputs.append(archive)
             with tarfile.open(archive) as source:
                 for member in source.getmembers():
@@ -66,7 +66,7 @@ def main():
         elif name == 'baseline':
             run = reference_run
         else:
-            run = output/(args.diffusivity_minus_run if name == 'diffusivity_090' else name)
+            run = runs/(args.diffusivity_minus_run if name == 'diffusivity_090' else name)
         with chdir(root):
             profile, row, identity, paths = read_run(run)
             inputs.extend(p.resolve() for p in paths)
@@ -145,7 +145,7 @@ def main():
     assert control_identity['engine_identity'] == reference['engine_identity']
     assert control_result['source_unchanged_during_run']
     if not args.runs:
-        assert not json.loads((output/'baseline_seeded/failure_trace.json').read_text())['failures']
+        assert not json.loads((runs/'baseline_seeded/failure_trace.json').read_text())['failures']
     control.update(capture_change_pp=control['capture_pct']-data.capture_pct.iloc[0],
                    peak_temperature_change_K=control['peak_liquid_temperature_K']-data.peak_liquid_temperature_K.iloc[0],
                    max_liquid_temperature_profile_change_K=float(np.max(np.abs(control_profile.Tl-profiles[0].Tl))),
@@ -154,13 +154,13 @@ def main():
     assert abs(control['peak_temperature_change_K']) < temperature_refinement
     pd.DataFrame([control]).to_csv(output/'initialization_control.csv', index=False)
     if not args.runs:
-        inputs.extend([output/'baseline_seeded/initialization.json', output/'baseline_seeded/failure_trace.json',
-                       output/'derivative_checks.json', output.parent/'input/engine_check.txt'])
+        inputs.extend([runs/'baseline_seeded/initialization.json', runs/'baseline_seeded/failure_trace.json',
+                       runs/'derivative_checks.json', retained/'input/engine_check.txt'])
     data['capture_exceeds_previous_refinement_change'] = abs(data.capture_change_pp) > capture_refinement
     data['temperature_exceeds_previous_refinement_change'] = abs(data.peak_temperature_change_K) > temperature_refinement
     data.to_csv(output/'summary.csv', index=False)
     pd.concat(profiles, ignore_index=True).to_csv(output/'profiles.csv', index=False)
-    inputs.extend([refinement_path, Path(__file__), root/'analyses/nccc_validation/figures/reactive_column/scripts/render.py'])
+    inputs.extend([refinement_path, Path(__file__), root/'analyses/nccc_validation/scripts/reactive_column/render.py'])
     provenance = dict(input_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
         reference_identity=reference, previous_refinement_capture_pp=capture_refinement,
         previous_refinement_temperature_K=temperature_refinement,

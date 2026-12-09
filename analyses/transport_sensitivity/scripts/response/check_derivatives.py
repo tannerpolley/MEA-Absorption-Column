@@ -45,7 +45,8 @@ def main():
                 rows.append(dict(quantity=quantity, factor=factor, passed=True,
                                  seconds=time.perf_counter()-started, calls=calls))
                 print(rows[-1], flush=True)
-    output = args.output or Path(__file__).resolve().parents[1]/'output'/'derivative_checks.json'
+    output = args.output or root/'.pse-runs/transport_sensitivity/response/derivative_checks.json'
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(dict(reference_check=str(source), reference_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
         scope='Complete seven-state RHS directional derivative, exact-state reuse and failed-input isolation; '
               'existing check step 1e-3, rtol 2e-5, atol 2e-8 above native root noise. Lean Case 3C state.',

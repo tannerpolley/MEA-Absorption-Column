@@ -36,10 +36,10 @@ def test_nccc_validation_analysis_layout_exists():
     assert missing == []
 
 
-def test_benchmark_default_output_is_analysis_run_folder():
+def test_benchmark_default_output_is_study_scratch():
     default = BenchmarkSettings().output_dir.as_posix()
 
-    assert default == "analyses/nccc_validation/results/runs/benchmark"
+    assert default == ".pse-runs/nccc_validation/benchmark"
 
 
 def test_clean_profile_generator_defaults_to_sixty_second_case_timeout():

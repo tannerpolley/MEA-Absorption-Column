@@ -35,7 +35,7 @@ class PipelineCheck(unittest.TestCase):
         fixture = runpy.run_path(str(ANALYSIS / "tests/test_compare.py"))
         compare = fixture["compare"]
         runner = module("case_runner", ANALYSIS / "scripts/run_case.py")
-        renderer = module("comparison_renderer", ANALYSIS / "figures/method_comparison/scripts/render_comparison.py")
+        renderer = module("comparison_renderer", ANALYSIS / "scripts/method_comparison/render_comparison.py")
         records = []
         for method in renderer.COLORS:
             for count in (2, 3):

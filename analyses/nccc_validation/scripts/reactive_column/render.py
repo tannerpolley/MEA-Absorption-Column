@@ -70,7 +70,7 @@ def read_run(run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('runs', nargs='+', type=Path)
-    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parents[1]/'output')
+    parser.add_argument('--output', type=Path, default=Path('.pse-runs/nccc_validation/reactive_column'))
     args = parser.parse_args()
     output = args.output
     output.mkdir(parents=True, exist_ok=True)

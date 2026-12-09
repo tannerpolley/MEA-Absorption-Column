@@ -9,9 +9,8 @@ import sys
 
 import pandas as pd
 
-FIGURE = Path(__file__).resolve().parents[1]
-ROOT = FIGURE.parents[3]
-RUNS = FIGURE.parents[1] / 'results/runs/reactive_operating_rerun_20260904'
+ROOT = Path(__file__).resolve().parents[4]
+RUNS = ROOT / '.pse-runs/nccc_validation/reactive_operating'
 SCENARIOS = {
     'baseline_current': {}, 'LG_low': {'L': .9}, 'LG_high': {'L': 1.1},
     'loading_low': {'alpha': .225}, 'loading_high': {'alpha': .275},
@@ -19,10 +18,10 @@ SCENARIOS = {
 }
 
 
-def run(item, initial_profile=None):
+def run(item, runs, initial_profile=None):
     name, changes = item
-    output = RUNS / (name + '_native_seed' if initial_profile else name)
-    inputs = RUNS / f'{output.name}_inputs.csv'
+    output = runs / (name + '_native_seed' if initial_profile else name)
+    inputs = runs / f'{output.name}_inputs.csv'
     data = pd.read_csv(ROOT / 'src/mea_absorption_column/data/NCCC_2017_model_inputs_mass.csv', index_col=0).loc[['3C']]
     for column, value in changes.items():
         data.loc['3C', column] = data.loc['3C', column] * value if column == 'L' else value
@@ -32,7 +31,7 @@ def run(item, initial_profile=None):
     if initial_profile:
         command += ['--initial-profile', str(initial_profile.resolve())]
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1')
-    with (RUNS / f'{output.name}.log').open('w') as log:
+    with (runs / f'{output.name}.log').open('w') as log:
         try:
             result = subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=900)
             status = dict(returncode=result.returncode, timeout_s=900, command=command)
@@ -46,12 +45,14 @@ def run(item, initial_profile=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=RUNS)
     parser.add_argument('--initial-profile', type=Path)
     parser.add_argument('--scenarios', nargs='+', choices=SCENARIOS, default=list(SCENARIOS))
     args = parser.parse_args()
-    RUNS.mkdir(parents=True, exist_ok=bool(args.initial_profile))
+    runs = args.output.resolve()
+    runs.mkdir(parents=True, exist_ok=bool(args.initial_profile))
     with ThreadPoolExecutor(max_workers=6) as pool:
-        list(pool.map(lambda name: run((name, SCENARIOS[name]), args.initial_profile), args.scenarios))
+        list(pool.map(lambda name: run((name, SCENARIOS[name]), runs, args.initial_profile), args.scenarios))
 
 
 if __name__ == '__main__':

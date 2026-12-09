@@ -6,7 +6,8 @@ This analysis owns the reviewer-response validation evidence for the MEA absorbe
 
 ## Layout
 
-- `results/runs/`: disposable benchmark runs and long diagnostics. This folder is ignored by Git.
+- `.pse-runs/nccc_validation/<run>/` from the repository root holds new benchmark and study runs.
+- `results/runs/` holds frozen historical records during the [authority rollout](../README.md#store-and-promote-results).
 - `inputs/retained_reactive_case3c/`: tracked 21-state film input and certified 44-state reactive-speciation table used by the retained calculations.
 - `results/final/tables/`: accepted result CSVs, diagnostic CSVs, plot-ready tables, and profile indexes.
 - `results/final/figures/`: retained PDF benchmark figures.
@@ -15,6 +16,9 @@ This analysis owns the reviewer-response validation evidence for the MEA absorbe
 - `results/runs/<run_id>/profiles/<case_source>/<case_id>/<method>/<thermo_model>/`: requested dense profile CSV exports. These are the CSV replacement for the older `Profiles.xlsx` workbook: each old workbook sheet is written as its own CSV, with `Position`, `height_m`, `bed_id`, and `bed_position_m` coordinate columns.
 
 ## Commands
+
+The [twelve-state renderer](scripts/twelve_state/render.py) reads the
+reviewed summaries and exact plotted attempts from the analysis inventory.
 
 ### Fit-A density, enthalpy and water transfer
 
@@ -127,20 +131,20 @@ uv run python analyses/nccc_validation/scripts/collect_clean_profiles.py --colle
 Run one specific case and export dense per-variable profile CSVs:
 
 ```bash
-uv run python analyses/nccc_validation/scripts/run_case_profile.py --case-source C_cases_data --case-id 3C --method scipy-bvp --thermo-model ideal_henry --output-dir analyses/nccc_validation/results/runs/manual_case_profiles
+uv run python analyses/nccc_validation/scripts/run_case_profile.py --case-source C_cases_data --case-id 3C --method scipy-bvp --thermo-model ideal_henry --output-dir .pse-runs/nccc_validation/manual_case_profiles
 ```
 
 Full benchmark runs can also request these dense profile CSVs:
 
 ```bash
-uv run python -m mea_absorption_column.benchmark --methods scipy-bvp --thermo-models ideal_henry --c-case-ids 3C --nccc-case-limit 0 --profile-csvs --subprocess-timeout-s 60 --output-dir analyses/nccc_validation/results/runs/profile_csv_probe
+uv run python -m mea_absorption_column.benchmark --methods scipy-bvp --thermo-models ideal_henry --c-case-ids 3C --nccc-case-limit 0 --profile-csvs --subprocess-timeout-s 60 --output-dir .pse-runs/nccc_validation/profile_csv_probe
 ```
 
 Run the corrected one-bed NCCC C-case campaign table and regenerate the 1C--7C temperature overlay gallery:
 
 ```bash
 export MEA_EPCSAFT_DATASET_NAME="MEA_CO2_H2O_ionic_fit"
-uv run python -m mea_absorption_column.benchmark --methods scipy-bvp --thermo-models ideal_henry epcsaft_ionic --c-case-dataset campaign --c-case-ids 1C 2C 3C 4C 5C 6C 7C --nccc-case-limit 0 --srp-case-limit 0 --staged-beds false --mesh-points 51 --tol 0.5 --bc-tol 0.001 --max-nodes 1000 --subprocess-timeout-s 120 --profile-csvs --profile-pngs --output-dir analyses/nccc_validation/results/runs/c_case_campaign_temperature_gallery
+uv run python -m mea_absorption_column.benchmark --methods scipy-bvp --thermo-models ideal_henry epcsaft_ionic --c-case-dataset campaign --c-case-ids 1C 2C 3C 4C 5C 6C 7C --nccc-case-limit 0 --srp-case-limit 0 --staged-beds false --mesh-points 51 --tol 0.5 --bc-tol 0.001 --max-nodes 1000 --subprocess-timeout-s 120 --profile-csvs --profile-pngs --output-dir .pse-runs/nccc_validation/c_case_campaign_temperature_gallery
 uv run python analyses/nccc_validation/scripts/render_c_case_campaign_temperature_gallery.py --run-dir analyses/nccc_validation/results/runs/c_case_campaign_temperature_gallery
 ```
 
@@ -149,7 +153,7 @@ The campaign dataset is stored separately as `src/mea_absorption_column/data/C_c
 Run the favorable SRP-style method-comparison case across shooting, collocation BVP, and finite difference:
 
 ```bash
-uv run python -m mea_absorption_column.benchmark --methods single scipy-bvp finite --thermo-models ideal_henry --c-case-limit 0 --nccc-case-limit 0 --srp-case-limit 1 --mesh-points 21 --tol 0.5 --bc-tol 0.001 --max-runtime-s 30 --seed-from-shooting --subprocess-timeout-s 60 --output-dir analyses/nccc_validation/results/runs/srp_method_slice
+uv run python -m mea_absorption_column.benchmark --methods single scipy-bvp finite --thermo-models ideal_henry --c-case-limit 0 --nccc-case-limit 0 --srp-case-limit 1 --mesh-points 21 --tol 0.5 --bc-tol 0.001 --max-runtime-s 30 --seed-from-shooting --subprocess-timeout-s 60 --output-dir .pse-runs/nccc_validation/srp_method_slice
 ```
 
 The current SRP/NCCC method contrast is summarized in `results/final/reports/solver_method_contrast_srp_3c.md`.
@@ -159,7 +163,7 @@ Each generated profile folder includes `profile_manifest.json`, `profile_manifes
 Generate dense profile CSVs for the accepted validation rows with 60-second per-case timeouts and an incremental log:
 
 ```bash
-uv run python analyses/nccc_validation/scripts/generate_clean_profile_csvs.py --suite all --output-dir analyses/nccc_validation/results/runs/clean_profile_csvs
+uv run python analyses/nccc_validation/scripts/generate_clean_profile_csvs.py --suite all --output-dir .pse-runs/nccc_validation/clean_profile_csvs
 ```
 
 This script writes each case row as soon as it finishes. If a case exceeds the default 60-second subprocess timeout or errors, the row is logged as a failed diagnostic result and the script continues to the next case. Use `--per-case-timeout-s <seconds>` only when intentionally running a longer diagnostic probe.

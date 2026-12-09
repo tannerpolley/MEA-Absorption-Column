@@ -16,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('reference', type=Path)
     parser.add_argument('runs', type=Path, nargs='+')
-    parser.add_argument('--output', type=Path, default=Path(__file__).resolve().parents[1]/'output'/'sensitivity')
+    parser.add_argument('--output', type=Path, default=Path('.pse-runs/nccc_validation/reactive_column_sensitivity'))
     parser.add_argument('--initialization-check', type=Path,
                         help='Retained rejected state and fresh-loading-path comparison')
     args = parser.parse_args()

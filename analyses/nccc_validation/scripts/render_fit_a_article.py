@@ -14,6 +14,7 @@ import pandas as pd
 
 ANALYSIS = Path('analyses/nccc_validation')
 FIGURES = ANALYSIS/'figures'
+SCRIPTS = ANALYSIS/'scripts'
 TABLES = ANALYSIS/'results/runs/fitA_article_20261128/tables'
 INPUTS = Path('src/mea_absorption_column/data/NCCC_2017_model_inputs_mass.csv')
 
@@ -74,7 +75,7 @@ def campaign(runs, output):
     results.to_csv(output/'summary.csv', index=False)
     pd.concat(profiles, ignore_index=True).to_csv(output/'profiles.csv', index=False)
     pd.DataFrame(taps).to_csv(output/'temperature_observations.csv', index=False)
-    renderer = FIGURES/'reactive_parallel/scripts/render.py'
+    renderer = SCRIPTS/'reactive_parallel/render.py'
     runpy.run_path(str(renderer))['render_figures'](output)
     write_json(output/'provenance.json', dict(
         input_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [*sources, renderer]},
@@ -110,7 +111,7 @@ def operating(runs, output):
     result['peak_liquid_temperature_change_K'] = result.peak_liquid_temperature_K-result.peak_liquid_temperature_K.iloc[0]
     result.to_csv(output/'summary.csv', index=False)
     pd.concat(frames, ignore_index=True).to_csv(output/'temperature_profiles.csv', index=False)
-    renderer = FIGURES/'reactive_operating/scripts/render.py'
+    renderer = SCRIPTS/'reactive_operating/render.py'
     runpy.run_path(str(renderer))['render_figures'](output)
     write_json(output/'provenance.json', dict(
         input_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [*sources, renderer]},
@@ -226,11 +227,11 @@ def main():
     args = parser.parse_args()
     runs = args.runs
     figures = runs/'figures'
-    sys.path.insert(0, str(FIGURES/'reactive_column/scripts'))
+    sys.path.insert(0, str(SCRIPTS/'reactive_column'))
     cases = campaign(runs, figures/'campaign')
     operating_sweep = operating(runs, figures/'operating')
-    reactive_scripts = FIGURES/'reactive_column/scripts'
-    transport_scripts = ANALYSIS.parent/'transport_sensitivity/figures/response/scripts'
+    reactive_scripts = SCRIPTS/'reactive_column'
+    transport_scripts = ANALYSIS.parent/'transport_sensitivity/scripts/response'
     subprocess.run([sys.executable, str(reactive_scripts/'render.py'),
                     str(runs/'coarse'), str(runs/'refined'),
                     '--output', str(figures/'refinement')], check=True)
@@ -271,7 +272,7 @@ def main():
         'operating': FIGURES/'reactive_operating/output',
         'refinement': FIGURES/'reactive_column/output',
         'thermodynamics': FIGURES/'reactive_column/output/sensitivity',
-        'transport': transport_scripts.parent/'output',
+        'transport': ANALYSIS.parent/'transport_sensitivity/figures/response/output',
     }
     for study, destination in destinations.items():
         for artifact in (figures/study).iterdir():

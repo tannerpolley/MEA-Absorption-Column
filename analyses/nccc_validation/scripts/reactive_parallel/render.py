@@ -8,15 +8,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-FIGURE = Path(__file__).resolve().parents[1]
-ANALYSIS = FIGURE.parents[1]
+ANALYSIS = Path(__file__).resolve().parents[2]
+FIGURE = ANALYSIS/'figures/reactive_parallel'
+OUTPUT = ANALYSIS.parents[1]/'.pse-runs/nccc_validation/reactive_parallel'
 RUNS = ANALYSIS/'results/runs/reactive_parallel_20260904'
 RUNTIME = Path('/home/tnnrpolley21/.codex/worktrees/bad5/MEA-Absorption-Column')
 PAPER = Path('/home/tnnrpolley21/Zotero/storage/HX2358GV/Morgan et al. - 2020 - Development of a framework for sequential Bayesian design of experiments Application to a pilot-sca.pdf')
 
 
-def main():
-    output = FIGURE/'output'
+def main(output):
     output.mkdir(parents=True, exist_ok=True)
     reaction_path = RUNTIME/'src/mea_absorption_column/data/epcsaft_datasets/MEA_reactive_epcsaft_bundle/reaction-system.json'
     reactions = json.loads(reaction_path.read_text())
@@ -203,19 +203,20 @@ if __name__ == '__main__':
             parser.error('--output requires --render-only')
         render_figures(args.output, inputs=FIGURE/'output')
     elif args.render_only:
-        output = FIGURE/'output'
-        render_figures(output)
+        retained = FIGURE/'output'
+        output = OUTPUT
+        render_figures(output, inputs=retained)
         provenance_path = output/'provenance.json'
-        provenance = json.loads(provenance_path.read_text())
+        provenance = json.loads((retained/'provenance.json').read_text())
         provenance['rendering'] = {
             'source': str(Path(__file__).resolve()),
             'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'input_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                             for p in (output/name for name in ('summary.csv', 'profiles.csv', 'temperature_observations.csv'))},
+                             for p in (retained/name for name in ('summary.csv', 'profiles.csv', 'temperature_observations.csv'))},
             'output_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                               for stem in ('capture_comparison', 'temperature_profiles', 'case_3c_temperature')
                               for suffix in ('.pdf', '.png', '.svg') for p in [output/(stem+suffix)]},
             'coordinate_definition': 'Normalized height ζ = z/H = 1 − x; dimensional height z increases from bottom to top.'}
         provenance_path.write_text(json.dumps(provenance, indent=2)+'\n')
     else:
-        main()
+        main(OUTPUT)

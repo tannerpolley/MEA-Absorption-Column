@@ -22,7 +22,7 @@ from mea_absorption_column.config.column import resolve_column_config
 
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = Path(__file__).resolve().parent
+OUT = ROOT / ".pse-runs/bvp_solution_methods/conserved_source_homotopy_trf_alpha03125_20260916"
 SOURCE = ROOT / "analyses/bvp_solution_methods/results/conserved_source_homotopy_binary_barrier_20260916/accepted_alpha_0.304687500_profile.json"
 SOURCE_RUN = ROOT / "analyses/bvp_solution_methods/results/conserved_source_homotopy_binary_barrier_20260916/stage_00_alpha_0.304687500/run.json"
 TARGET = 0.3125
@@ -54,6 +54,7 @@ def save(path, payload):
 def main():
     source = json.loads(SOURCE.read_text())
     source_run = json.loads(SOURCE_RUN.read_text())
+    OUT.mkdir(parents=True, exist_ok=True)
     settings = source_run["settings"]
     profile = np.asarray(source["profile"], dtype=float)
     grid = np.asarray(source["grid"], dtype=float)

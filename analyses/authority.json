@@ -1,0 +1,1026 @@
+{
+  "schema": 1,
+  "studies": {
+    "absorber_optimization": {
+      "root": "analyses/absorber_optimization",
+      "supporting": {
+        "stage3_sensitivity": {
+          "path": "analyses/absorber_optimization/results/runs/stage3_3c_n17_summary.json",
+          "reader": "analyses/absorber_optimization/notebook.qmd"
+        }
+      }
+    },
+    "bvp_derivative_trials": {
+      "root": "analyses/bvp_derivative_trials",
+      "supporting": {
+        "final_figures_issue19_scipy_bvp_summary.png": {
+          "path": "analyses/bvp_derivative_trials/results/final/figures/issue19_scipy_bvp_summary.png",
+          "reader": "analyses/bvp_derivative_trials/analysis.yaml (retained solver comparison and typed failure details)"
+        },
+        "final_reports_issue22_casadi_comparison.md": {
+          "path": "analyses/bvp_derivative_trials/results/final/reports/issue22_casadi_comparison.md",
+          "reader": "analyses/bvp_derivative_trials/analysis.yaml (retained solver comparison and typed failure details)"
+        },
+        "final_tables_issue19_scipy_bvp_candidate_rows.csv": {
+          "path": "analyses/bvp_derivative_trials/results/final/tables/issue19_scipy_bvp_candidate_rows.csv",
+          "reader": "analyses/bvp_derivative_trials/analysis.yaml (retained solver comparison and typed failure details)"
+        },
+        "final_tables_issue19_scipy_bvp_summary.json": {
+          "path": "analyses/bvp_derivative_trials/results/final/tables/issue19_scipy_bvp_summary.json",
+          "reader": "analyses/bvp_derivative_trials/analysis.yaml (retained solver comparison and typed failure details)"
+        },
+        "final_tables_issue22_casadi_probe.json": {
+          "path": "analyses/bvp_derivative_trials/results/final/tables/issue22_casadi_probe.json",
+          "allow_large": true,
+          "reader": "analyses/bvp_derivative_trials/analysis.yaml (retained solver comparison and typed failure details)"
+        }
+      }
+    },
+    "bvp_solution_methods": {
+      "root": "analyses/bvp_solution_methods",
+      "supporting": {
+        "adapter_checks_balanced_actions.txt": {
+          "path": "analyses/bvp_solution_methods/results/adapter_checks_balanced_actions.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "adapter_checks_charge_seed.txt": {
+          "path": "analyses/bvp_solution_methods/results/adapter_checks_charge_seed.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "adapter_checks_cse_jacobian.txt": {
+          "path": "analyses/bvp_solution_methods/results/adapter_checks_cse_jacobian.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "adapter_checks_explicit_scaling.txt": {
+          "path": "analyses/bvp_solution_methods/results/adapter_checks_explicit_scaling.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "adapter_checks_profile_sampling.txt": {
+          "path": "analyses/bvp_solution_methods/results/adapter_checks_profile_sampling.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "adapter_checks_runtime_provenance.txt": {
+          "path": "analyses/bvp_solution_methods/results/adapter_checks_runtime_provenance.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "adapter_checks_shared_evaluation.txt": {
+          "path": "analyses/bvp_solution_methods/results/adapter_checks_shared_evaluation.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "analytic_analytic_methods.csv": {
+          "path": "analyses/bvp_solution_methods/results/analytic/analytic_methods.csv",
+          "reader": "analyses/bvp_solution_methods/README.md (analytic adapter checks and diagnostics)"
+        },
+        "analytic_analytic_methods.json": {
+          "path": "analyses/bvp_solution_methods/results/analytic/analytic_methods.json",
+          "reader": "analyses/bvp_solution_methods/README.md (analytic adapter checks and diagnostics)"
+        },
+        "analytic_cse_sampling_analytic_methods.csv": {
+          "path": "analyses/bvp_solution_methods/results/analytic_cse_sampling/analytic_methods.csv",
+          "reader": "analyses/bvp_solution_methods/README.md (analytic adapter checks and diagnostics)"
+        },
+        "analytic_cse_sampling_analytic_methods.json": {
+          "path": "analyses/bvp_solution_methods/results/analytic_cse_sampling/analytic_methods.json",
+          "allow_large": true,
+          "reader": "analyses/bvp_solution_methods/README.md (analytic adapter checks and diagnostics)"
+        },
+        "analytic_cse_sampling_summary.txt": {
+          "path": "analyses/bvp_solution_methods/results/analytic_cse_sampling_summary.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "analytic_dense_residual_analytic_methods.csv": {
+          "path": "analyses/bvp_solution_methods/results/analytic_dense_residual/analytic_methods.csv",
+          "reader": "analyses/bvp_solution_methods/README.md (analytic adapter checks and diagnostics)"
+        },
+        "analytic_dense_residual_analytic_methods.json": {
+          "path": "analyses/bvp_solution_methods/results/analytic_dense_residual/analytic_methods.json",
+          "reader": "analyses/bvp_solution_methods/README.md (analytic adapter checks and diagnostics)"
+        },
+        "analytic_dense_residual_summary.txt": {
+          "path": "analyses/bvp_solution_methods/results/analytic_dense_residual_summary.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "candidate_snapshot.json": {
+          "path": "analyses/bvp_solution_methods/results/candidate_snapshot.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "central_a1_charge_seed_process.txt": {
+          "path": "analyses/bvp_solution_methods/results/central_a1_charge_seed/process.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "central_a1_charge_seed_run.json": {
+          "path": "analyses/bvp_solution_methods/results/central_a1_charge_seed/run.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_axial_n3_20260915_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_axial_n3_20260915/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_axial_n3_20260915_resolved_config.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_axial_n3_20260915/resolved_config.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_axial_n3_seeded_20260915_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_axial_n3_seeded_20260915/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_axial_n3_seeded_20260915_resolved_config.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_axial_n3_seeded_20260915/resolved_config.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_central_n3_diagnosis_20260916_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_central_n3_diagnosis_20260916/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_central_n3_diagnosis_20260916_resolved_config.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_central_n3_diagnosis_20260916/resolved_config.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_physical_20260915T202356Z_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_physical_20260915T202356Z/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_physical_20260915T202356Z_resolved_config.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_physical_20260915T202356Z/resolved_config.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_physical_20260915T204019Z_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_physical_20260915T204019Z/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_physical_20260915T204019Z_resolved_config.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_physical_20260915T204019Z/resolved_config.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_source_homotopy_n3_20260916_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_source_homotopy_n3_20260916/attempt.json",
+          "allow_large": true,
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_public_source_homotopy_n3_20260916_resolved_config.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_public_source_homotopy_n3_20260916/resolved_config.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_runner_20260912_0700_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_runner_20260912_0700/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_runner_20260912_0700_resolved_config.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_runner_20260912_0700/resolved_config.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_source_homotopy_alpha03125_iter20_diagnosis_20260916_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_source_homotopy_alpha03125_iter20_diagnosis_20260916/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_source_homotopy_alpha03125_iter20_diagnosis_20260916_diagnosis.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_source_homotopy_alpha03125_iter20_diagnosis_20260916/diagnosis.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_source_homotopy_barrier_diagnosis_20260916_provenance.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_source_homotopy_barrier_diagnosis_20260916/provenance.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_source_homotopy_halfstep_two_stage_20260916_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_source_homotopy_halfstep_two_stage_20260916/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_source_homotopy_lastseed_alpha03125_iter8_cached_20260916_last_accepted_alpha028125_profile.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_source_homotopy_lastseed_alpha03125_iter8_cached_20260916/last_accepted_alpha028125_profile.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_source_homotopy_lastseed_alpha03125_iter8_cached_20260916_run.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_source_homotopy_lastseed_alpha03125_iter8_cached_20260916/run.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_source_homotopy_secant_alpha03125_iter8_cached_20260916_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_source_homotopy_secant_alpha03125_iter8_cached_20260916/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "conserved_source_homotopy_trf_alpha03125_20260916_attempt.json": {
+          "path": "analyses/bvp_solution_methods/results/conserved_source_homotopy_trf_alpha03125_20260916/attempt.json",
+          "reader": "analyses/bvp_solution_methods/README.md (retained source-homotopy diagnosis)"
+        },
+        "consistent_3c_interface_check_process.txt": {
+          "path": "analyses/bvp_solution_methods/results/consistent_3c_interface_check/process.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "consistent_3c_interface_check_run.json": {
+          "path": "analyses/bvp_solution_methods/results/consistent_3c_interface_check/run.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "consistent_3c_matrix.json": {
+          "path": "analyses/bvp_solution_methods/results/consistent_3c_matrix.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "consistent_3c_matrix_verified.json": {
+          "path": "analyses/bvp_solution_methods/results/consistent_3c_matrix_verified.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "consistent_3c_reduction_balanced_actions_process.txt": {
+          "path": "analyses/bvp_solution_methods/results/consistent_3c_reduction_balanced_actions/process.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "consistent_3c_reduction_balanced_actions_run.json": {
+          "path": "analyses/bvp_solution_methods/results/consistent_3c_reduction_balanced_actions/run.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "consistent_3c_reduction_check_process.txt": {
+          "path": "analyses/bvp_solution_methods/results/consistent_3c_reduction_check/process.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "consistent_3c_reduction_check_run.json": {
+          "path": "analyses/bvp_solution_methods/results/consistent_3c_reduction_check/run.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "evaluator_adoption.json": {
+          "path": "analyses/bvp_solution_methods/results/evaluator_adoption.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "initial_audit.json": {
+          "path": "analyses/bvp_solution_methods/results/initial_audit.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "integration_balanced_actions.txt": {
+          "path": "analyses/bvp_solution_methods/results/integration_balanced_actions.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "integration_charge_seed.txt": {
+          "path": "analyses/bvp_solution_methods/results/integration_charge_seed.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "integration_shared_evaluation.txt": {
+          "path": "analyses/bvp_solution_methods/results/integration_shared_evaluation.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "native_adapter_point.json": {
+          "path": "analyses/bvp_solution_methods/results/native_adapter_point.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "native_adapter_point_charge_seed.json": {
+          "path": "analyses/bvp_solution_methods/results/native_adapter_point_charge_seed.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "owner_3c_baseline_charge_seed.json": {
+          "path": "analyses/bvp_solution_methods/results/owner_3c_baseline_charge_seed.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "owner_3c_baseline_shared_evaluation.json": {
+          "path": "analyses/bvp_solution_methods/results/owner_3c_baseline_shared_evaluation.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "owner_3c_baseline_source.json": {
+          "path": "analyses/bvp_solution_methods/results/owner_3c_baseline_source.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "owner_shared_evaluation_verification.json": {
+          "path": "analyses/bvp_solution_methods/results/owner_shared_evaluation_verification.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "precision_runtime_adoption.json": {
+          "path": "analyses/bvp_solution_methods/results/precision_runtime_adoption.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "runtime_adoption.json": {
+          "path": "analyses/bvp_solution_methods/results/runtime_adoption.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "shared_evaluation_adoption.json": {
+          "path": "analyses/bvp_solution_methods/results/shared_evaluation_adoption.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "solver_graph_callbacks.json": {
+          "path": "analyses/bvp_solution_methods/results/solver_graph_callbacks.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "solver_startup_shared_evaluation.json": {
+          "path": "analyses/bvp_solution_methods/results/solver_startup_shared_evaluation.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "trapezoidal_axial_n3_20260915_process.txt": {
+          "path": "analyses/bvp_solution_methods/results/trapezoidal_axial_n3_20260915/process.txt",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        },
+        "trapezoidal_axial_n3_20260915_run.json": {
+          "path": "analyses/bvp_solution_methods/results/trapezoidal_axial_n3_20260915/run.json",
+          "reader": "analyses/bvp_solution_methods/README.md (historical adapter and solver diagnostic evidence)"
+        }
+      }
+    },
+    "economic_optimization": {
+      "root": "analyses/economic_optimization",
+      "supporting": {
+        "b31b_account_breakdown": {
+          "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/account_breakdown_optima.csv",
+          "reader": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/README.md"
+        }
+      }
+    },
+    "engine_wheel_adoption": {
+      "root": "analyses/engine_wheel_adoption",
+      "supporting": {
+        "reactive_3c_liquid_balance": {
+          "path": "analyses/engine_wheel_adoption/results/runs/reactive_3c_verified/Fl.csv",
+          "reader": "analyses/engine_wheel_adoption/scripts/check_conservation.py"
+        },
+        "reactive_3c_vapor_balance": {
+          "path": "analyses/engine_wheel_adoption/results/runs/reactive_3c_verified/Fv.csv",
+          "reader": "analyses/engine_wheel_adoption/scripts/check_conservation.py"
+        }
+      }
+    },
+    "enrtl_comparison": {
+      "root": "analyses/enrtl_comparison",
+      "supporting": {
+        "dugas_recalibration_summary": {
+          "path": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/summary.csv",
+          "reader": "analyses/enrtl_comparison/results/runs/issue118_enrtl_dugas_recalibration/README.md"
+        }
+      }
+    },
+    "greenfield_node_qualification": {
+      "root": "analyses/greenfield_node_qualification",
+      "supporting": {
+        "node-checks.csv": {
+          "path": "analyses/greenfield_node_qualification/results/node-checks.csv",
+          "reader": "analyses/greenfield_node_qualification/README.md"
+        },
+        "summary.json": {
+          "path": "analyses/greenfield_node_qualification/results/summary.json",
+          "reader": "analyses/greenfield_node_qualification/README.md"
+        }
+      }
+    },
+    "issue16_reactive_film_runtime": {
+      "root": "analyses/issue16_reactive_film_runtime",
+      "supporting": {
+        "output_issue16_runtime_summary.png": {
+          "path": "analyses/issue16_reactive_film_runtime/figures/output/issue16_runtime_summary.png",
+          "reader": "analyses/issue16_reactive_film_runtime/notebook.qmd (runtime and numerical-gate panels)"
+        }
+      }
+    },
+    "legacy_srp_lhc_probe": {
+      "root": "analyses/legacy_srp_lhc_probe",
+      "supporting": {
+        "bounded_failed_rows_legacy_srp_lhc_matrix.csv": {
+          "path": "analyses/legacy_srp_lhc_probe/results/bounded_failed_rows/legacy_srp_lhc_matrix.csv",
+          "reader": "analyses/legacy_srp_lhc_probe/README.md"
+        },
+        "bounded_failed_rows_legacy_srp_lhc_report.md": {
+          "path": "analyses/legacy_srp_lhc_probe/results/bounded_failed_rows/legacy_srp_lhc_report.md",
+          "reader": "analyses/legacy_srp_lhc_probe/README.md"
+        },
+        "bounded_failed_rows_legacy_srp_lhc_summary.csv": {
+          "path": "analyses/legacy_srp_lhc_probe/results/bounded_failed_rows/legacy_srp_lhc_summary.csv",
+          "reader": "analyses/legacy_srp_lhc_probe/README.md"
+        },
+        "legacy_srp_lhc_matrix.csv": {
+          "path": "analyses/legacy_srp_lhc_probe/results/legacy_srp_lhc_matrix.csv",
+          "reader": "analyses/legacy_srp_lhc_probe/README.md"
+        },
+        "legacy_srp_lhc_report.md": {
+          "path": "analyses/legacy_srp_lhc_probe/results/legacy_srp_lhc_report.md",
+          "reader": "analyses/legacy_srp_lhc_probe/README.md"
+        },
+        "legacy_srp_lhc_summary.csv": {
+          "path": "analyses/legacy_srp_lhc_probe/results/legacy_srp_lhc_summary.csv",
+          "reader": "analyses/legacy_srp_lhc_probe/README.md"
+        }
+      }
+    },
+    "liquid_density": {
+      "root": "analyses/liquid_density",
+      "supporting": {
+        "fit_a_comparison": {
+          "path": "analyses/liquid_density/results/runs/fit_a/density.csv",
+          "reader": "analyses/liquid_density/notebook.qmd"
+        }
+      }
+    },
+    "mdea_shahid_r2": {
+      "root": "analyses/mdea_shahid_r2",
+      "supporting": {
+        "species_film_summary": {
+          "path": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/summary.csv",
+          "reader": "analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/README.md"
+        }
+      }
+    },
+    "nccc_validation": {
+      "root": "analyses/nccc_validation",
+      "current": {
+        "intended_use": "Replay the twelve-state 129-node capture and 3C/6C/7C temperatures and the wider NCCC comparison on their recorded model and measurement bases. Preserve bundle-3 transport source verification and the release admission outcome of five declared, five blocked, zero admitted and zero release files. Loaded density and viscosity row uncertainties remain unset.",
+        "review": "https://github.com/tannerpolley/MEA-Absorption-Column/issues/109, https://github.com/tannerpolley/MEA-Absorption-Column/issues/103, https://github.com/tannerpolley/MEA-Absorption-Column/issues/117#issuecomment-7424860898 and https://github.com/tannerpolley/MEA-Absorption-Column/issues/78",
+        "inputs": {
+          "bundle3_concentration_basis": "analyses/nccc_validation/inputs/issue33_concentration_basis.json",
+          "bundle3_film_input_release": "analyses/nccc_validation/inputs/issue36_film_input_release.json",
+          "bundle3_film_transport": "analyses/nccc_validation/inputs/issue42_film_transport.json",
+          "case_conditions_2014": "src/mea_absorption_column/data/NCCC_2014_cases.csv",
+          "case_conditions_2017": "src/mea_absorption_column/data/NCCC_2017_cases.csv",
+          "fit_a_thermodynamics": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+          "intercooled_3a_taps": "analyses/species_film/results/runs/issue114_pas_intercooled/3A_taps.csv",
+          "intercooled_driving_force": "analyses/species_film/results/runs/issue114_pas_intercooled/driving_force.csv",
+          "intercooled_summary": "analyses/species_film/results/runs/issue114_pas_intercooled/summary.csv",
+          "issue117_akula_S17_S18_K4": "analyses/nccc_validation/results/runs/issue117_wider_nccc/inputs/akula_S17_S18_K4.csv",
+          "issue117_morgan2020_table_a1_2bed": "analyses/nccc_validation/results/runs/issue117_wider_nccc/inputs/morgan2020_table_a1_2bed.csv",
+          "issue117_morgan2020_table_c3_2bed_taps": "analyses/nccc_validation/results/runs/issue117_wider_nccc/inputs/morgan2020_table_c3_2bed_taps.csv",
+          "k6_reported_temperatures": "analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/inputs/akula_S17_S18.csv",
+          "one_bed_measured_taps": "analyses/nccc_validation/figures/reactive_parallel/inputs/morgan2020_table_c2.csv",
+          "reduced_film_parity": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/parity.csv",
+          "species_capture": "analyses/species_film/results/runs/seven_case/capture.csv",
+          "species_temperature_taps": "analyses/species_film/results/runs/seven_case/temperature_taps.csv",
+          "wider_comparison_fit_a": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs/thermodynamics.json"
+        },
+        "artifacts": {
+          "issue103_3c_n129_attempt": {
+            "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_3c_trapezoidal_129/attempt.json",
+            "allow_large": true
+          },
+          "issue103_6c_n129_attempt": {
+            "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_6c_trapezoidal_129/attempt.json",
+            "allow_large": true
+          },
+          "issue103_7c_n129_attempt": {
+            "path": "analyses/nccc_validation/results/runs/issue103_mesh/finite_rate_7c_trapezoidal_129/attempt.json",
+            "allow_large": true
+          },
+          "issue109_3c_n129_attempt": {
+            "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/3C/n129/attempt.json",
+            "allow_large": true
+          },
+          "issue109_6c_n129_attempt": {
+            "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/6C/n129/attempt.json",
+            "allow_large": true
+          },
+          "issue109_7c_n129_attempt": {
+            "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/baseline/finite_rate/7C/n129/attempt.json",
+            "allow_large": true
+          },
+          "issue109_article_number_comparison": "analyses/nccc_validation/results/runs/issue109_twelve_state/article_number_comparison.csv",
+          "issue109_capture_comparison": "analyses/nccc_validation/results/runs/issue109_twelve_state/capture_comparison.csv",
+          "issue109_case_3c_profiles": "analyses/nccc_validation/results/runs/issue109_twelve_state/case_3c_profiles.csv",
+          "issue109_gas_basis_responses": "analyses/nccc_validation/results/runs/issue109_twelve_state/gas_basis_responses.csv",
+          "issue109_humidity_responses": "analyses/nccc_validation/results/runs/issue109_twelve_state/humidity_responses.csv",
+          "issue109_operating_responses": "analyses/nccc_validation/results/runs/issue109_twelve_state/operating_responses.csv",
+          "issue109_report": "analyses/nccc_validation/results/runs/issue109_twelve_state/README.md",
+          "issue109_responses": {
+            "path": "analyses/nccc_validation/results/runs/issue109_twelve_state/responses.json",
+            "allow_large": true
+          },
+          "issue109_summary": "analyses/nccc_validation/results/runs/issue109_twelve_state/summary.json",
+          "issue109_tap_statistics": "analyses/nccc_validation/results/runs/issue109_twelve_state/tap_temperatures.json",
+          "issue109_tap_temperatures": "analyses/nccc_validation/results/runs/issue109_twelve_state/tap_temperatures.csv",
+          "issue109_thermodynamics_responses": "analyses/nccc_validation/results/runs/issue109_twelve_state/thermodynamics_responses.csv",
+          "issue117_attempts": "analyses/nccc_validation/results/runs/issue117_wider_nccc/attempts.csv",
+          "issue117_axial_profiles": "analyses/nccc_validation/results/runs/issue117_wider_nccc/axial_profiles.csv",
+          "issue117_capture_and_loading_summary": "analyses/nccc_validation/results/runs/issue117_wider_nccc/capture_and_loading_summary.csv",
+          "issue117_case_inventory_and_inputs": "analyses/nccc_validation/results/runs/issue117_wider_nccc/case_inventory_and_inputs.csv",
+          "issue117_fig1_nccc_parity_by_regime": "analyses/nccc_validation/results/runs/issue117_wider_nccc/fig1_nccc_parity_by_regime.pdf",
+          "issue117_provenance": {
+            "path": "analyses/nccc_validation/results/runs/issue117_wider_nccc/provenance.json",
+            "allow_large": true
+          },
+          "issue117_refinement_and_certificates": "analyses/nccc_validation/results/runs/issue117_wider_nccc/refinement_and_certificates.csv",
+          "issue117_regime_summary": "analyses/nccc_validation/results/runs/issue117_wider_nccc/regime_summary.csv",
+          "issue117_report": "analyses/nccc_validation/results/runs/issue117_wider_nccc/README.md",
+          "issue117_temperature_taps": "analyses/nccc_validation/results/runs/issue117_wider_nccc/temperature_taps.csv",
+          "issue78_comparison": "analyses/nccc_validation/results/runs/issue78_bundle3/comparison.json",
+          "issue78_loaded_density_uncertainty": "analyses/nccc_validation/results/runs/issue78_bundle3_correction/loaded_density_uncertainty_check.json",
+          "issue78_property_admission": "analyses/nccc_validation/results/runs/issue78_bundle3_correction/release/property_admission.json",
+          "issue78_release_states": "analyses/nccc_validation/results/runs/issue78_bundle3_correction/release/release_states.csv",
+          "issue78_release_summary": "analyses/nccc_validation/results/runs/issue78_bundle3_correction/release/summary.json",
+          "issue78_retained_bytes": "analyses/nccc_validation/results/runs/issue78_bundle3_correction/retained_bytes_check.json",
+          "issue78_transport_comparison": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/transport_comparison.csv",
+          "issue78_transport_inputs": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/transport_inputs.csv",
+          "issue78_transport_report": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/transport.md",
+          "issue78_transport_summary": "analyses/nccc_validation/results/runs/issue78_bundle3/transport/summary.json"
+        },
+        "fingerprint": "7c4d5adac5c7a7b715fae4aee44d609481dc248e7ee303268dff3fee082ab4f8"
+      },
+      "supporting": {
+        "reactive_column_output_comparison.pdf": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/comparison.pdf",
+          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+        },
+        "reactive_column_output_comparison.png": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/comparison.png",
+          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+        },
+        "reactive_column_output_comparison.svg": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/comparison.svg",
+          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+        },
+        "reactive_column_output_iteration_history.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/iteration_history.csv",
+          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+        },
+        "reactive_column_output_profiles.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/profiles.csv",
+          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+        },
+        "reactive_column_output_provenance.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/provenance.json",
+          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+        },
+        "reactive_column_output_refinement_confirmation.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/refinement_confirmation.json",
+          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+        },
+        "reactive_column_output_sensitivity_comparison.pdf": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/comparison.pdf",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_comparison.png": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/comparison.png",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_failed_state.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/failed_state.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_fresh_state.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/fresh_state.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_profiles.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/profiles.csv",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_provenance.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/provenance.json",
+          "allow_large": true,
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_r18_co2_water_095-parameters.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_co2_water_095-parameters.json",
+          "allow_large": true,
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_r18_co2_water_105_guarded-parameters.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_co2_water_105_guarded-parameters.json",
+          "allow_large": true,
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_r18_mea_water_095-parameters.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_mea_water_095-parameters.json",
+          "allow_large": true,
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_r18_mea_water_105-parameters.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_mea_water_105-parameters.json",
+          "allow_large": true,
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_r18_r4_095-reactions.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_r4_095-reactions.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_r18_r4_105-reactions.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_r4_105-reactions.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_r18_r5_095-reactions.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_r5_095-reactions.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_r18_r5_105-reactions.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/r18_r5_105-reactions.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_summary.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/summary.csv",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_thermo_R4_0.95-reactions.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_R4_0.95-reactions.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_thermo_R4_1.05-reactions.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_R4_1.05-reactions.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_thermo_R5_0.95-reactions.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_R5_0.95-reactions.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_thermo_R5_1.05-reactions.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_R5_1.05-reactions.json",
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_thermo_co2_water_0.95-parameters.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_co2_water_0.95-parameters.json",
+          "allow_large": true,
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_thermo_co2_water_1.05-parameters.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_co2_water_1.05-parameters.json",
+          "allow_large": true,
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_thermo_mea_water_0.95-parameters.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_mea_water_0.95-parameters.json",
+          "allow_large": true,
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_sensitivity_thermo_mea_water_1.05-parameters.json": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/sensitivity/thermo_mea_water_1.05-parameters.json",
+          "allow_large": true,
+          "reader": "analyses/nccc_validation/scripts/reactive_column/render_sensitivity.py (exact perturbation and figure provenance)"
+        },
+        "reactive_column_output_summary.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_column/output/summary.csv",
+          "reader": "analyses/nccc_validation/notebook.qmd (retained column-refinement evidence)"
+        },
+        "reactive_operating_.gitignore": {
+          "path": "analyses/nccc_validation/figures/reactive_operating/.gitignore",
+          "reader": "analyses/nccc_validation/figures/reactive_operating/notebook.qmd (retained operating response)"
+        },
+        "reactive_operating_notebook.qmd": {
+          "path": "analyses/nccc_validation/figures/reactive_operating/notebook.qmd",
+          "reader": "analyses/nccc_validation/figures/reactive_operating/notebook.qmd (retained operating response)"
+        },
+        "reactive_operating_output_operating_response.pdf": {
+          "path": "analyses/nccc_validation/figures/reactive_operating/output/operating_response.pdf",
+          "reader": "analyses/nccc_validation/figures/reactive_operating/notebook.qmd (retained operating response)"
+        },
+        "reactive_operating_output_operating_response.png": {
+          "path": "analyses/nccc_validation/figures/reactive_operating/output/operating_response.png",
+          "reader": "analyses/nccc_validation/figures/reactive_operating/notebook.qmd (retained operating response)"
+        },
+        "reactive_operating_output_operating_response.svg": {
+          "path": "analyses/nccc_validation/figures/reactive_operating/output/operating_response.svg",
+          "reader": "analyses/nccc_validation/figures/reactive_operating/notebook.qmd (retained operating response)"
+        },
+        "reactive_operating_output_provenance.json": {
+          "path": "analyses/nccc_validation/figures/reactive_operating/output/provenance.json",
+          "reader": "analyses/nccc_validation/figures/reactive_operating/notebook.qmd (retained operating response)"
+        },
+        "reactive_operating_output_summary.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_operating/output/summary.csv",
+          "reader": "analyses/nccc_validation/figures/reactive_operating/notebook.qmd (retained operating response)"
+        },
+        "reactive_operating_output_temperature_profiles.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_operating/output/temperature_profiles.csv",
+          "reader": "analyses/nccc_validation/figures/reactive_operating/notebook.qmd (retained operating response)"
+        },
+        "reactive_parallel_README.md": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/README.md",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_inputs_morgan2020_table_c2.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/inputs/morgan2020_table_c2.csv",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_capture_comparison.pdf": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/capture_comparison.pdf",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_capture_comparison.png": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/capture_comparison.png",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_capture_comparison.svg": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/capture_comparison.svg",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_case_3c_temperature.pdf": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/case_3c_temperature.pdf",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_case_3c_temperature.png": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/case_3c_temperature.png",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_case_3c_temperature.svg": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/case_3c_temperature.svg",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_profiles.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/profiles.csv",
+          "reader": "analyses/nccc_validation/scripts/reactive_parallel/render.py --render-only"
+        },
+        "reactive_parallel_output_provenance.json": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/provenance.json",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_summary.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/summary.csv",
+          "reader": "analyses/nccc_validation/scripts/reactive_parallel/render.py --render-only"
+        },
+        "reactive_parallel_output_temperature_observations.csv": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/temperature_observations.csv",
+          "reader": "analyses/nccc_validation/scripts/reactive_parallel/render.py --render-only"
+        },
+        "reactive_parallel_output_temperature_profiles.pdf": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/temperature_profiles.pdf",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_temperature_profiles.png": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/temperature_profiles.png",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reactive_parallel_output_temperature_profiles.svg": {
+          "path": "analyses/nccc_validation/figures/reactive_parallel/output/temperature_profiles.svg",
+          "reader": "analyses/nccc_validation/figures/reactive_parallel/README.md (retained parallel evidence and measurement basis)"
+        },
+        "reviewer_energy_README.md": {
+          "path": "analyses/nccc_validation/results/reviewer_energy/README.md",
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (reviewer energy-closure replay on its recorded basis)"
+        },
+        "reviewer_energy_comparison.png": {
+          "path": "analyses/nccc_validation/results/reviewer_energy/comparison.png",
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (reviewer energy-closure replay on its recorded basis)"
+        },
+        "reviewer_energy_current_column_attempt.csv": {
+          "path": "analyses/nccc_validation/results/reviewer_energy/current_column_attempt.csv",
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (reviewer energy-closure replay on its recorded basis)"
+        },
+        "reviewer_energy_nine_species_replay.csv": {
+          "path": "analyses/nccc_validation/results/reviewer_energy/nine_species_replay.csv",
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (reviewer energy-closure replay on its recorded basis)"
+        },
+        "reviewer_energy_provenance.json": {
+          "path": "analyses/nccc_validation/results/reviewer_energy/provenance.json",
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (reviewer energy-closure replay on its recorded basis)"
+        },
+        "reviewer_energy_summary.csv": {
+          "path": "analyses/nccc_validation/results/reviewer_energy/summary.csv",
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (reviewer energy-closure replay on its recorded basis)"
+        },
+        "reviewer_energy_temperature_profiles.csv": {
+          "path": "analyses/nccc_validation/results/reviewer_energy/temperature_profiles.csv",
+          "reader": "analyses/nccc_validation/results/reviewer_energy/README.md (reviewer energy-closure replay on its recorded basis)"
+        },
+        "twelve_state_output_twelve-state-capture-temperatures.csv": {
+          "path": "analyses/nccc_validation/figures/twelve_state/output/twelve-state-capture-temperatures.csv",
+          "reader": "scripts/manuscript_displays.py (retained twelve-state display reference)"
+        },
+        "twelve_state_output_twelve-state-capture-temperatures.pdf": {
+          "path": "analyses/nccc_validation/figures/twelve_state/output/twelve-state-capture-temperatures.pdf",
+          "reader": "scripts/manuscript_displays.py (retained twelve-state display reference)"
+        }
+      }
+    },
+    "physical_acceptance_149": {
+      "root": "analyses/physical_acceptance_149",
+      "supporting": {
+        "physical-checks.csv": {
+          "path": "analyses/physical_acceptance_149/results/physical-checks.csv",
+          "reader": "analyses/physical_acceptance_149/README.md"
+        },
+        "summary.json": {
+          "path": "analyses/physical_acceptance_149/results/summary.json",
+          "reader": "analyses/physical_acceptance_149/README.md"
+        }
+      }
+    },
+    "reactive_film_evidence": {
+      "root": "analyses/reactive_film_evidence",
+      "supporting": {
+        "final_figures_column_film_3c_temperature.pdf": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/column_film_3c_temperature.pdf",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_figures_column_film_3c_temperature.png": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/column_film_3c_temperature.png",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_figures_column_film_capture_comparison.pdf": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/column_film_capture_comparison.pdf",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_figures_column_film_capture_comparison.png": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/column_film_capture_comparison.png",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_figures_column_film_temperature_overlay.pdf": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/column_film_temperature_overlay.pdf",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_figures_column_film_temperature_overlay.png": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/column_film_temperature_overlay.png",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_figures_putta2016_table4_aard.pdf": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/putta2016_table4_aard.pdf",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_figures_putta2016_table4_aard.png": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/putta2016_table4_aard.png",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_figures_reactive_film_evidence_panels.pdf": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/reactive_film_evidence_panels.pdf",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_figures_reactive_film_evidence_panels.png": {
+          "path": "analyses/reactive_film_evidence/results/final/figures/reactive_film_evidence_panels.png",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_chemical_potential_definition_trace.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/chemical_potential_definition_trace.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_chemical_potential_isolation_plot.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/chemical_potential_isolation_plot.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_column_film_axial_profiles.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/column_film_axial_profiles.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_column_film_capture_comparison.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/column_film_capture_comparison.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_column_film_nodes.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/column_film_nodes.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_column_film_relaxation_sensitivity.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/column_film_relaxation_sensitivity.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_column_film_run_provenance.json": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/column_film_run_provenance.json",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_column_film_temperature_metrics.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/column_film_temperature_metrics.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_diffusion_anchor_plot.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/diffusion_anchor_plot.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_dugas2011_table1_mea_plot.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/dugas2011_table1_mea_plot.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_ganesan2026_si_model_choices_plot.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/ganesan2026_si_model_choices_plot.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_ganesan2026_si_rows_plot.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/ganesan2026_si_rows_plot.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_putta2016_table4_aard_plot.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/putta2016_table4_aard_plot.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        },
+        "final_tables_ramezani_viscosity_sensitivity_plot.csv": {
+          "path": "analyses/reactive_film_evidence/results/final/tables/ramezani_viscosity_sensitivity_plot.csv",
+          "reader": "analyses/reactive_film_evidence/analysis.yaml (retained film-method tables and figure provenance)"
+        }
+      }
+    },
+    "research_options": {
+      "root": "analyses/research_options",
+      "supporting": {
+        "seven_state_conservation": {
+          "path": "analyses/research_options/results/runs/engine_ionic_3c_verified_20261029/conservation_comparison.json",
+          "reader": "analyses/research_options/notebook.qmd"
+        }
+      }
+    },
+    "rigorous_film_inputs": {
+      "root": "analyses/rigorous_film_inputs",
+      "supporting": {
+        "ionic_diffusivities": {
+          "path": "analyses/rigorous_film_inputs/transport/ionic_diffusivities.json",
+          "reader": "analyses/species_film/scripts/film_cases.py (FilmTransport inputs)"
+        },
+        "kinetic_rates": {
+          "path": "analyses/rigorous_film_inputs/rate_coefficients.csv",
+          "reader": "analyses/species_film/scripts/film_cases.py (FilmTransport inputs)"
+        },
+        "molecular_diffusivities": {
+          "path": "analyses/rigorous_film_inputs/diffusivity_correlations.json",
+          "reader": "analyses/species_film/scripts/film_cases.py (FilmTransport inputs)"
+        }
+      }
+    },
+    "solver_cost": {
+      "root": "analyses/solver_cost",
+      "supporting": {
+        "column_wall_time.svg": {
+          "path": "analyses/solver_cost/figures/column_wall_time.svg",
+          "reader": "analyses/solver_cost/README.md (retained wall-time comparison)"
+        }
+      }
+    },
+    "species_film": {
+      "root": "analyses/species_film",
+      "current": {
+        "intended_use": "Compare four film closures on measured NCCC Cases 1C–7C and replay the capture and 7C temperature display. Species film uses 65 axial nodes and 96 film cells. Preserve the documented transport and thermal limits.",
+        "review": "https://github.com/tannerpolley/MEA-Absorption-Column/issues/113 and analyses/species_film/results/runs/seven_case/README.md",
+        "inputs": {
+          "1c_species_request": "analyses/species_film/results/runs/seven_case/1C/species_n65_m96.request.json",
+          "2c_species_request": "analyses/species_film/results/runs/seven_case/2C/species_n65_m96.request.json",
+          "3c_species_request": "analyses/species_film/results/runs/seven_case/3C/species_n65_m96.request.json",
+          "4c_species_request": "analyses/species_film/results/runs/seven_case/4C/species_n65_m96.request.json",
+          "5c_species_request": "analyses/species_film/results/runs/seven_case/5C/species_n65_m96.request.json",
+          "6c_species_request": "analyses/species_film/results/runs/seven_case/6C/species_n65_m96.request.json",
+          "7c_species_request": "analyses/species_film/results/runs/seven_case/7C/species_n65_m96.request.json",
+          "case_conditions": "src/mea_absorption_column/data/NCCC_2017_cases.csv",
+          "fit_a_thermodynamics": "analyses/nccc_validation/results/runs/chapter3_mea_20261128/inputs/thermodynamics.json",
+          "ionic_diffusivities": "analyses/rigorous_film_inputs/transport/ionic_diffusivities.json",
+          "kinetic_rates": "analyses/rigorous_film_inputs/rate_coefficients.csv",
+          "measured_taps": "analyses/nccc_validation/figures/reactive_parallel/inputs/morgan2020_table_c2.csv",
+          "molecular_diffusivities": "analyses/rigorous_film_inputs/diffusivity_correlations.json"
+        },
+        "artifacts": {
+          "seven_case_axial_profiles": {
+            "path": "analyses/species_film/results/runs/seven_case/axial_profiles.csv",
+            "allow_large": true
+          },
+          "seven_case_capture": "analyses/species_film/results/runs/seven_case/capture.csv",
+          "seven_case_cost": "analyses/species_film/results/runs/seven_case/cost.csv",
+          "seven_case_report": "analyses/species_film/results/runs/seven_case/README.md",
+          "seven_case_summary": "analyses/species_film/results/runs/seven_case/summary.json",
+          "seven_case_temperature_taps": "analyses/species_film/results/runs/seven_case/temperature_taps.csv"
+        },
+        "fingerprint": "0c1ccbb25906c4231eedb1918840b0ff241d11555a00e1907bffa629eda2155b"
+      }
+    },
+    "stripper_flowsheet": {
+      "root": "analyses/stripper_flowsheet",
+      "supporting": {
+        "closed_loop_optima": {
+          "path": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/optima_summary.csv",
+          "reader": "analyses/stripper_flowsheet/results/runs/issue120_closed_loop/README.md"
+        }
+      }
+    },
+    "stripper_scoping": {
+      "root": "analyses/stripper_scoping",
+      "supporting": {
+        "reboiler_duty_summary": {
+          "path": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/summary.csv",
+          "reader": "analyses/stripper_scoping/results/runs/reboiler_duty_fitA_pas_enrtl/README.md"
+        }
+      }
+    },
+    "transport_sensitivity": {
+      "root": "analyses/transport_sensitivity",
+      "supporting": {
+        "response_input_engine_check.txt": {
+          "path": "analyses/transport_sensitivity/figures/response/input/engine_check.txt",
+          "reader": "analyses/transport_sensitivity/scripts/response/render_figure.py (identity and archived input verification); analyses/transport_sensitivity/README.md"
+        },
+        "response_input_manuscript_model.tar.gz": {
+          "path": "analyses/transport_sensitivity/figures/response/input/manuscript_model.tar.gz",
+          "reader": "analyses/transport_sensitivity/scripts/response/render_figure.py (identity and archived input verification)"
+        },
+        "response_input_reactive_bundle.tar.gz": {
+          "path": "analyses/transport_sensitivity/figures/response/input/reactive_bundle.tar.gz",
+          "reader": "analyses/transport_sensitivity/scripts/response/render_figure.py (identity and archived input verification)"
+        },
+        "response_input_reference_column.tar.gz": {
+          "path": "analyses/transport_sensitivity/figures/response/input/reference_column.tar.gz",
+          "reader": "analyses/transport_sensitivity/scripts/response/render_figure.py (identity and archived input verification)"
+        },
+        "response_input_run_scripts.tar.gz": {
+          "path": "analyses/transport_sensitivity/figures/response/input/run_scripts.tar.gz",
+          "reader": "analyses/transport_sensitivity/scripts/response/render_figure.py (identity and archived input verification)"
+        }
+      }
+    },
+    "water_volatility": {
+      "root": "analyses/water_volatility",
+      "supporting": {
+        "case_7c_water_profile": {
+          "path": "analyses/water_volatility/results/runs/fit_a/case_7c.csv",
+          "reader": "analyses/water_volatility/results/runs/fit_a/README.md"
+        }
+      }
+    }
+  },
+  "legacy_output_roots": [
+    "analyses/absorber_optimization/results/runs",
+    "analyses/bvp_derivative_trials/results/runs",
+    "analyses/bvp_solution_methods/results/conserved_source_homotopy_binary_barrier_20260916",
+    "analyses/bvp_solution_methods/results/k1_k2_148",
+    "analyses/bvp_solution_methods/results/k2_upwind_176",
+    "analyses/bvp_solution_methods/results/replay_149",
+    "analyses/bvp_solution_methods/results/runs",
+    "analyses/economic_optimization/results/runs",
+    "analyses/engine_wheel_adoption/results/runs",
+    "analyses/enrtl_comparison/results/runs",
+    "analyses/liquid_density/results/runs",
+    "analyses/mdea_shahid_r2/results/runs",
+    "analyses/nccc_validation/results/final",
+    "analyses/nccc_validation/results/runs",
+    "analyses/reactive_film_evidence/results/runs",
+    "analyses/research_options/results/runs",
+    "analyses/solver_cost/results/runs",
+    "analyses/species_film/results/runs",
+    "analyses/stripper_flowsheet/results/runs",
+    "analyses/stripper_scoping/results/runs",
+    "analyses/transport_sensitivity/figures/response/output",
+    "analyses/transport_sensitivity/results/runs",
+    "analyses/water_volatility/results/runs"
+  ]
+}

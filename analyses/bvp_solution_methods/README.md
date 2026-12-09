@@ -370,7 +370,7 @@ fresh-process runs sequentially and retain failures alongside successful costs.
 
 ```bash
 uv run python analyses/bvp_solution_methods/scripts/compare.py RUN_JSON MORE_RUN_JSON --reference REFERENCE_RUN_ID --output NEW_COMPARISON_DIRECTORY
-uv run python analyses/bvp_solution_methods/figures/method_comparison/scripts/render_comparison.py NEW_COMPARISON_DIRECTORY/comparison.json --refinement axial --output NEW_FIGURE_DIRECTORY
+uv run python analyses/bvp_solution_methods/scripts/method_comparison/render_comparison.py NEW_COMPARISON_DIRECTORY/comparison.json --refinement axial --output NEW_FIGURE_DIRECTORY
 ```
 
 The figure-owned renderer supports `axial`, `film`, `ode` and `bvp` refinement,

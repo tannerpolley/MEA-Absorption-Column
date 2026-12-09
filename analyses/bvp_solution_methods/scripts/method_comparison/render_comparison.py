@@ -26,7 +26,7 @@ def write_csv(path, rows):
 def render(report, output, *, refinement=None, capture_limit=None, temperature_limit=None):
     """An explicit reference is already selected and certified by compare.py."""
     import sys
-    scripts = Path(__file__).resolve().parents[3] / "scripts"
+    scripts = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(scripts))
     from compare import reduce_records
     # Recompute the cheap reducer: do not trust edited eligibility flags/metrics.
@@ -152,7 +152,7 @@ def render(report, output, *, refinement=None, capture_limit=None, temperature_l
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("comparison", type=Path)
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1]/"output")
+    parser.add_argument("--output", type=Path, default=Path(".pse-runs/bvp_solution_methods/method_comparison"))
     parser.add_argument("--refinement", choices=("axial", "film", "ode", "bvp"))
     parser.add_argument("--capture-limit-pp", type=float)
     parser.add_argument("--temperature-limit-k", type=float)
