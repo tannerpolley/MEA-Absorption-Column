@@ -19,7 +19,7 @@ All cases use the Fit A MEA_A_196faf11 declarations, pinned Engine 38fba6d4, sol
 
 ## Limiting controls
 
-The unchanged single-bed 33-node 3C solve reproduced the entire Slice A profile and 86.82524% capture exactly. Both reference requests produced the same resolved dictionaries and configuration hashes as the starting revision. [Configuration comparison](uncooled_config_identity.json)
+The unchanged single-bed 33-node 3C solve reproduced the entire Slice A profile and 86.82524% capture exactly. Both reference requests produced the same resolved dictionaries and configuration hashes as the starting revision. [Configuration comparison](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_solution_methods/issue127-pre-cleanup/analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/uncooled_config_identity.json)
 
 | Uniform-grid 3C model | Single bed capture (%) | Two beds, zero draw (%) | Cooler duty (W) |
 |---|---:|---:|---:|
@@ -61,13 +61,13 @@ On the same 17-node K6 grid, resolving the species film increased capture by 1.3
 
 The warmer return reduced capture by 0.46 percentage point on the finer mesh and increased the liquid temperature RMSE by 0.50 K. Both scenarios overpredicted the two published captures. The largest temperature discrepancies occur around the rise through the middle and upper beds. These are sensitivities to assumed cooler operation. [All twelve tap comparisons](3A-taps.csv)
 
-![Liquid temperatures in K6, K9 and 3A, with 3A temperature observations](profiles.png)
+[Archived figure](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_solution_methods/issue127-pre-cleanup/analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/profiles.png)
 
 ## Certification and replay
 
 All 20 column solves passed the original-equation and physical checks. Across the campaign the largest scaled residual was 7.4 × 10⁻⁸ or smaller against 10⁻⁷. The global energy imbalance stayed below 0.001 W, and the maximum independently recomputed cooler blend error stayed below 10⁻⁷ K against 10⁻⁵ K. All four species-film runs passed the film conservation limit of 10⁻⁶. These checks establish discrete numerical consistency. The measured capture and temperature discrepancies limit predictive use on these intercooled cases.
 
-Five configuration calls were refused before a solver started. Two specified zero as an explicit clustering coefficient, two requested a species seed before its reduced profile existed, and the first K6 packet omitted its liquid branch policy. The uniform controls were rerun with the clustering option omitted, and the K6 packet was completed with the declared branch policy. All five diagnostics and their requests are retained alongside the solver attempts. [Attempt ledger](attempts.csv) · [Preflight records](attempts/preflight.json) · [Numerical summary](summary.json)
+Five configuration calls were refused before a solver started. Two specified zero as an explicit clustering coefficient, two requested a species seed before its reduced profile existed, and the first K6 packet omitted its liquid branch policy. The uniform controls were rerun with the clustering option omitted, and the K6 packet was completed with the declared branch policy. All five diagnostics and their requests are retained alongside the solver attempts. [Attempt ledger](attempts.csv) · [Preflight records](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_solution_methods/issue127-pre-cleanup/analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled/attempts/preflight.json) · [Numerical summary](summary.json)
 
 Each attempt contains the configuration, input and software identities, solver status, native profiles, certificates and worker output. Species-film attempts are losslessly gzip-compressed. To replay, copy the study scripts and the two source CSVs in inputs to a fresh run directory under analyses/bvp_solution_methods/results/runs. From the repository root, run run_study.py with prepare and then with each numerical label in the ledger. Run reduced profiles before species profiles and progress from coarse to fine for retained-profile starts. K6 used a direct 33-node start in this campaign. Its exact request is in inputs/K6_33.request.json. The larger accepted profiles can seed refinement within each bed. Run diagnose_pinch.py for K6_17 and K6-corrected_17, then summarize.py and plot_profiles.py. Use uv run --frozen and set OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS to 1.
 

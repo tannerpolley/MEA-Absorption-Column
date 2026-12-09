@@ -120,7 +120,7 @@ Maximum drift from the bottom native node is:
 | Pressure | 0 Pa | 0 / specified pressure |
 
 The retained seven-state ionic row for 3C in
-`analyses/nccc_validation/results/final/tables/raw_c_case_thermo_benchmark.csv`
+`analyses/nccc_validation/results/reference/raw_c_case_thermo_benchmark.csv`
 reports 88.74708790292281% capture: the new result is higher by
 3.334775256814794 percentage points. That row points to
 `c_case_campaign_temperature_overlay_metrics.csv`. The independent check
@@ -153,7 +153,7 @@ analyses/research_options/inputs/engine_ionic_3c.toml --run`, choosing a new
 output directory. The retained result is
 [attempt.json](results/runs/engine_ionic_3c_verified_20261029/attempt.json), with
 [conservation and comparison values](results/runs/engine_ionic_3c_verified_20261029/conservation_comparison.json)
-and [run log](results/runs/engine_ionic_3c_verified_20261029/run.log).
+and [run log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/engine_ionic_3c_verified_20261029/run.log).
 The balance-report command in `scripts/check_seven_state_balances.py` reads
 this retained native profile without running the model. A preceding repeat
 in `results/runs/engine_ionic_3c_20261029/attempt.json` returned the identical
@@ -181,8 +181,8 @@ rather than merely exercising the selected functions.
 This is issue #18's first-stage capability evidence, **not physical validation**,
 mesh refinement or a solver ranking. The real resolver was attempted on 13,608
 combinations: 13,554 explicitly refuse and 54 resolve for bounded execution.
-[Axis values and counts](results/runs/capability_20261029/resolution_summary.json)
-and [every cell's first refusal reason](results/runs/capability_20261029/capability.csv.gz)
+[Axis values and counts](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/resolution_summary.json)
+and [every cell's first refusal reason](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/capability.csv.gz)
 are retained. Arbitrary strings, numerical settings and study-supplied equations
 are outside this finite product.
 
@@ -194,7 +194,7 @@ are outside this finite product.
 Isothermal energy, other pressure equations, eNRTL and MDEA refuse. Thermodynamic
 labels are formulation-specific; `casadi-ipopt` is not a method token. Density is
 selected with `numerics.solver_settings.liquid_density_source`. The
-[48-cell legacy menu probe](results/runs/capability_20261029/legacy_resolution.json)
+[48-cell legacy menu probe](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/legacy_resolution.json)
 also identifies frozen-film input requirements. That legacy selection requires
 supplied positions, conductances and bulk fugacities; no new film was constructed.
 The seven-state preset does not expose this implemented legacy option. The generic
@@ -209,7 +209,7 @@ at most 1000 nodes, raw enthalpy states and numerical derivatives. Other
 seven-state methods retain their configured grid; their preset does not expose an
 11-node mesh. The wall limit is 60 s. Twelve-state methods use 11 uniform nodes,
 9 film quadrature points, tolerance 1e-7 and a 180 s wall limit. The
-[execution log](results/runs/capability_20261029/run.log) and numbered directories
+[execution log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/run.log) and numbered directories
 retain requests, returned values, failures, source/wheel identities and residuals.
 Wall times describe budgets on a shared desktop, not a performance comparison.
 
@@ -235,7 +235,7 @@ returned 92.08186315973761% capture with zero substitutions. The instrumented
 and NaN vapor composition. The corrected guard raises `CapabilityRefusal` with
 the state and original error; the outer balance guard preserves it. The final #52
 replay returns the identical capture and boundary residual,
-6.915441663935132e-14 percent-norm. See [counts and conditions](results/runs/capability_20261029/guard_measurement.json).
+6.915441663935132e-14 percent-norm. See [counts and conditions](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/guard_measurement.json).
 Henry remains an explicit selection; refusals do not increment substitution counts.
 
 Rejected implicit-enhancement subsolves previously became balance penalties. The
@@ -254,7 +254,7 @@ tracked `attempt.json`/`resolved_config.json` files records a pumparound selecti
 that would newly refuse replay. The K3 before/after native arrays are identical:
 both fail with a singular Jacobian, 95% initial capture iterate and 1542 penalties.
 This preserves a failed attempt, not a converged intercooler prediction
-([comparison](results/runs/capability_20261029/intercooler_comparison.json)).
+([comparison](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/intercooler_comparison.json)).
 
 One persistent independence check changes thermodynamics while preserving case,
 film, energy, pressure, initialization, numerics and execution choices; only the
@@ -264,10 +264,10 @@ checks remain. The twelve-state feed-matched seed, 0.97 packing void fraction,
 for #19/#31. General trial-state penalties remain; affected failed cells are
 identified rather than treated as clean model predictions.
 
-The [historical inventory](results/runs/capability_20261029/historical_penalties.json)
+The [historical inventory](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/historical_penalties.json)
 finds positive penalty counts in 12 initializer files and 3 diagnostic logs.
 Their hashes remain unchanged; none was rerun. A seed count alone does not show
-that its later reactive solution used penalties. The [initial matrix inventory](results/runs/capability_20261029/retained_penalties.json)
+that its later reactive solution used penalties. The [initial matrix inventory](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/retained_penalties.json)
 also preserves affected new probes. Independent review and investigator promotion
 remain with the issue owner.
 
@@ -281,30 +281,30 @@ At 11 nodes, Henry/neutral/ionic explicit enhancement reaches the unchanged
 500-evaluation limit and fails the boundary check (20.6977/48.2155/34.0100
 percent-norm). Corresponding implicit probes refuse. Both reactive-nine probes
 reach the temperature domain boundary (400.3011/399.1755 K against 293.15–393.15 K).
-See the [log](results/runs/capability_20261029/finite11.log) and
-[source/wheel identity](results/runs/capability_20261029/finite11_identity.json).
+See the [log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/finite11.log) and
+[source/wheel identity](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/finite11_identity.json).
 
 | Seven-state thermodynamics | Enhancement | Shooting | SciPy BVP | Finite differences |
 |---|---|---|---|---|
-| `ideal_henry` | explicit | [Timeout](results/runs/capability_20261029/cell_00/attempt.json) | [Runs 91.42846%](results/runs/capability_20261029/cell_01/attempt.json) | [Timeout](results/runs/capability_20261029/cell_02/attempt.json) |
-| `ideal_henry` | implicit | [Refuses](results/runs/capability_20261029/cell_03_strict_final/attempt.json) | [Refuses](results/runs/capability_20261029/cell_04_strict/attempt.json) | [Timeout](results/runs/capability_20261029/cell_05_strict/attempt.json) |
-| `epcsaft_neutral` | explicit | [Fails](results/runs/capability_20261029/cell_06/attempt.json) | [Runs 91.61218%](results/runs/capability_20261029/cell_07/attempt.json) | [Timeout](results/runs/capability_20261029/cell_08/attempt.json) |
-| `epcsaft_neutral` | implicit | [Refuses](results/runs/capability_20261029/cell_09_strict/attempt.json) | [Refuses](results/runs/capability_20261029/cell_10_strict/attempt.json) | [Timeout](results/runs/capability_20261029/cell_11/attempt.json) |
-| `epcsaft_ionic` | explicit | [Fails](results/runs/capability_20261029/cell_12/attempt.json) | [Runs 92.02999%](results/runs/capability_20261029/cell_13/attempt.json) | [Timeout](results/runs/capability_20261029/cell_14/attempt.json) |
-| `epcsaft_ionic` | implicit | [Refuses](results/runs/capability_20261029/cell_15/attempt.json) | [Refuses](results/runs/capability_20261029/cell_16/attempt.json) | [Timeout](results/runs/capability_20261029/cell_17/attempt.json) |
-| `epcsaft_reactive_nine` | explicit | [Fails](results/runs/capability_20261029/cell_18/attempt.json) | [Runs 92.62966%](results/runs/capability_20261029/cell_19/attempt.json) | [Timeout](results/runs/capability_20261029/cell_20/attempt.json) |
-| `epcsaft_reactive_nine` | implicit | [Refuses](results/runs/capability_20261029/cell_21/attempt.json) | [Refuses](results/runs/capability_20261029/cell_22/attempt.json) | [Timeout](results/runs/capability_20261029/cell_23/attempt.json) |
+| `ideal_henry` | explicit | [Timeout](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_00/attempt.json) | [Runs 91.42846%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_01/attempt.json) | [Timeout](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_02/attempt.json) |
+| `ideal_henry` | implicit | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_03_strict_final/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_04_strict/attempt.json) | [Timeout](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_05_strict/attempt.json) |
+| `epcsaft_neutral` | explicit | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_06/attempt.json) | [Runs 91.61218%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_07/attempt.json) | [Timeout](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_08/attempt.json) |
+| `epcsaft_neutral` | implicit | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_09_strict/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_10_strict/attempt.json) | [Timeout](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_11/attempt.json) |
+| `epcsaft_ionic` | explicit | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_12/attempt.json) | [Runs 92.02999%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_13/attempt.json) | [Timeout](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_14/attempt.json) |
+| `epcsaft_ionic` | implicit | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_15/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_16/attempt.json) | [Timeout](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_17/attempt.json) |
+| `epcsaft_reactive_nine` | explicit | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_18/attempt.json) | [Runs 92.62966%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_19/attempt.json) | [Timeout](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_20/attempt.json) |
+| `epcsaft_reactive_nine` | implicit | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_21/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_22/attempt.json) | [Timeout](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_23/attempt.json) |
 
 | Twelve-state film | Density | Trapezoidal | Central | Upwind | Reduced shooting | Reduced collocation |
 |---|---|---|---|---|---|---|
-| `equilibrium_manifold` | `default` | [Runs 91.11568%](results/runs/capability_20261029/cell_24/attempt.json) | [Fails](results/runs/capability_20261029/cell_27/attempt.json) | [Runs 93.41932%](results/runs/capability_20261029/cell_30/attempt.json) | [Refuses](results/runs/capability_20261029/cell_33/attempt.json) | [Refuses](results/runs/capability_20261029/cell_36/attempt.json) |
-| `equilibrium_manifold` | `solved_state` | [Runs 91.11568%](results/runs/capability_20261029/cell_25/attempt.json) | [Fails](results/runs/capability_20261029/cell_28/attempt.json) | [Runs 93.41932%](results/runs/capability_20261029/cell_31/attempt.json) | [Refuses](results/runs/capability_20261029/cell_34/attempt.json) | [Refuses](results/runs/capability_20261029/cell_37/attempt.json) |
-| `equilibrium_manifold` | `correlation` | [Runs 91.05272%](results/runs/capability_20261029/cell_26/attempt.json) | [Fails](results/runs/capability_20261029/cell_29/attempt.json) | [Runs 93.36752%](results/runs/capability_20261029/cell_32/attempt.json) | [Refuses](results/runs/capability_20261029/cell_35/attempt.json) | [Refuses](results/runs/capability_20261029/cell_38/attempt.json) |
-| `enhancement_reference` | `default` | [Runs 91.99487%](results/runs/capability_20261029/cell_39/attempt.json) | [Fails](results/runs/capability_20261029/cell_42/attempt.json) | [Runs 94.59822%](results/runs/capability_20261029/cell_45/attempt.json) | [Refuses](results/runs/capability_20261029/cell_48/attempt.json) | [Refuses](results/runs/capability_20261029/cell_51/attempt.json) |
-| `enhancement_reference` | `solved_state` | [Runs 91.99487%](results/runs/capability_20261029/cell_40/attempt.json) | [Fails](results/runs/capability_20261029/cell_43/attempt.json) | [Runs 94.59822%](results/runs/capability_20261029/cell_46/attempt.json) | [Refuses](results/runs/capability_20261029/cell_49/attempt.json) | [Refuses](results/runs/capability_20261029/cell_52/attempt.json) |
-| `enhancement_reference` | `correlation` | [Fails](results/runs/capability_20261029/cell_41/attempt.json) | [Fails](results/runs/capability_20261029/cell_44/attempt.json) | [Runs 94.81566%](results/runs/capability_20261029/cell_47/attempt.json) | [Refuses](results/runs/capability_20261029/cell_50/attempt.json) | [Refuses](results/runs/capability_20261029/cell_53/attempt.json) |
+| `equilibrium_manifold` | `default` | [Runs 91.11568%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_24/attempt.json) | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_27/attempt.json) | [Runs 93.41932%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_30/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_33/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_36/attempt.json) |
+| `equilibrium_manifold` | `solved_state` | [Runs 91.11568%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_25/attempt.json) | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_28/attempt.json) | [Runs 93.41932%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_31/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_34/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_37/attempt.json) |
+| `equilibrium_manifold` | `correlation` | [Runs 91.05272%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_26/attempt.json) | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_29/attempt.json) | [Runs 93.36752%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_32/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_35/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_38/attempt.json) |
+| `enhancement_reference` | `default` | [Runs 91.99487%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_39/attempt.json) | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_42/attempt.json) | [Runs 94.59822%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_45/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_48/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_51/attempt.json) |
+| `enhancement_reference` | `solved_state` | [Runs 91.99487%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_40/attempt.json) | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_43/attempt.json) | [Runs 94.59822%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_46/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_49/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_52/attempt.json) |
+| `enhancement_reference` | `correlation` | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_41/attempt.json) | [Fails](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_44/attempt.json) | [Runs 94.81566%](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_47/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_50/attempt.json) | [Refuses](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/cell_53/attempt.json) |
 
-Every summary cell links to its exact attempt. The [outcome table](results/runs/capability_20261029/outcomes.csv) retains each full cause and numerical diagnostic. Default twelve-state density is solved state; both requests were attempted explicitly.
+Every summary cell links to its exact attempt. The [outcome table](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/research_options/issue127-pre-cleanup/analyses/research_options/results/runs/capability_20261029/outcomes.csv) retains each full cause and numerical diagnostic. Default twelve-state density is solved state; both requests were attempted explicitly.
 
 The final source passes 311 tests (307 before this stage, four additional cases),
 the final Engine integration check, and the option-independence check. The only

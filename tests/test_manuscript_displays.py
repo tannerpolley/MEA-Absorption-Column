@@ -83,6 +83,15 @@ def test_tracked_manifest_passes_without_publications(tmp_path):
     assert result.returncode == 0, result.stderr
 
 
+def test_publications_export_inputs_resolve_from_checked_authority(monkeypatch):
+    monkeypatch.syspath_prepend(str(SCRIPT.parent))
+
+    manifest = json.loads((displays.ROOT / displays.EXPORT_MANIFEST).read_text(encoding="utf-8"))
+    assert displays.resolve_export_artifacts() == {
+        key: Path(entry["path"]) for key, entry in manifest["artifacts"].items()
+    }
+
+
 def test_check_manifest_rejects_tampered_digest(tmp_path, monkeypatch, capsys):
     manifest = json.loads((displays.ROOT / "displays/export/manifest.json").read_text(encoding="utf-8"))
     capture = manifest["artifacts"]["seven_case_capture"]
@@ -102,6 +111,7 @@ def test_check_manifest_rejects_ancestor_with_different_artifact(tmp_path, monke
     outer.mkdir()
     research.mkdir()
     monkeypatch.setattr(displays, "ROOT", research)
+    monkeypatch.setattr(displays, "resolve_export_artifacts", lambda: displays.EXPORT_ARTIFACTS)
     env = displays.git_environment()
 
     def git(repo, *args):

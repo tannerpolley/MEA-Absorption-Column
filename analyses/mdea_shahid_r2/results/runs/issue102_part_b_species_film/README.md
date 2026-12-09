@@ -54,7 +54,7 @@ Pinto lowers cooled removal by 1.64 points. The full BX proxy raises it by 3.62 
 | Cooled | 35×48 → 35×96 | 0.0009 | 0.001 / 0.001 |
 | Cooled | 35×96 → 69×96 | 0.0017 | 0.008 / 0.008 |
 
-From the coarsest to the finest mesh, the largest changes across both wall scenarios were 0.0063 pp in removal and 0.017 pp at a tap, within the 0.05 and 0.1 pp limits. All 26 final column cases passed their physical checks. Across them, the largest material span or cell defect was 2.8e-17 mol/s (limit 10⁻¹²), and the largest energy span or cell defect was 5.1e-10 W (limit 10⁻⁵). The maximum scaled film equation was 8.2e-07, and the worst omitted-cation, charge, current or elemental-flux check was 4.1e-09 (limit 10⁻⁶). The [final profiles and per-case logs](final/) preserve the full composition/source unknowns, grid, film faces, physical balance errors and wall limits. [Machine-readable summary](summary.csv)
+From the coarsest to the finest mesh, the largest changes across both wall scenarios were 0.0063 pp in removal and 0.017 pp at a tap, within the 0.05 and 0.1 pp limits. All 26 final column cases passed their physical checks. Across them, the largest material span or cell defect was 2.8e-17 mol/s (limit 10⁻¹²), and the largest energy span or cell defect was 5.1e-10 W (limit 10⁻⁵). The maximum scaled film equation was 8.2e-07, and the worst omitted-cation, charge, current or elemental-flux check was 4.1e-09 (limit 10⁻⁶). The [final profiles and per-case logs](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/mdea_shahid_r2/issue127-pre-cleanup/analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film/final) preserve the full composition/source unknowns, grid, film faces, physical balance errors and wall limits. [Machine-readable summary](summary.csv)
 
 ## Comparison basis
 
@@ -108,9 +108,10 @@ To reproduce the 25 final cases and regenerate the figure and tables, run the fo
 ```bash
 bash scripts/setup_environment.sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-r=analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film
-uv run --frozen python "$r/campaign.py" --workers 2 --output "$r/replay/cases"
-uv run --frozen python "$r/summarize.py" --attempts "$r/replay/cases" --output "$r/replay"
+r=analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film
+replay=.pse-runs/mdea_shahid_r2/issue102_part_b_species_film/replay
+uv run --frozen python "$r/campaign.py" --workers 2 --output "$replay/cases"
+uv run --frozen python "$r/summarize.py" --attempts "$replay/cases" --output "$replay"
 uv run --frozen python "$r/viscosity_check.py"
 timeout 360 uv run --frozen python "$r/check_mea.py" .tmp_local/mea3c.npz --solve
 timeout 120 uv run --frozen pytest -q tests/test_mdea_species_film.py

@@ -59,7 +59,7 @@ The colder inlet first reaches a non-positive molar-flow reactive trial, then co
 Lower liquid flow fails at an intermediate reactive equilibrium calculation from both initializations (`infeasible_problem_detected`, `ipopt_solve_failed`).
 That result does not establish physical infeasibility; it leaves the low-L/G prediction unavailable.
 Original attempt logs and both initialized attempts are retained alongside successful results.
-Two early interrupted trials under an insufficient 240-second budget remain separately under repository-relative `analyses/nccc_validation/results/runs/reactive_operating_budget_probe_20260904/` and contribute no plotted values.
+Two early interrupted trials under an insufficient 240-second budget remain archived on tag `archive/nccc_validation/issue127-pre-cleanup` at `analyses/nccc_validation/results/runs/reactive_operating_budget_probe_20260904/` and contribute no plotted values.
 
 These are discrete predictions at the specified conditions, without validation observations at perturbed conditions, joint uncertainty, interactions, or an energy/cost objective.
 No operating optimum is established.
@@ -77,17 +77,25 @@ Every accepted run has unchanged recorded source/input hashes and the same wheel
 
 - Numerical authority: [summary.csv](output/summary.csv), [temperature profiles](output/temperature_profiles.csv).
 - Input and render hashes: [provenance.json](output/provenance.json).
-- Raw inputs, identities, results, profiles, execution records and logs: repository-relative `analyses/nccc_validation/results/runs/reactive_operating_rerun_20260904/`.
+- Raw inputs, identities, results, profiles, execution records and logs: archived on tag `archive/nccc_validation/issue127-pre-cleanup` at `analyses/nccc_validation/results/runs/reactive_operating_rerun_20260904/`.
 - Figure: [PDF](output/operating_response.pdf), [SVG](output/operating_response.svg).
 
-From the repository root, run these commands into a new output directory or after explicitly preserving an earlier run:
+From the repository root, replay the figure from the retained `output/summary.csv` into ignored scratch (`.pse-runs/nccc_validation/reactive_operating_display/`) and render the notebook without executing model code:
+
+```bash
+uv run --frozen python analyses/nccc_validation/scripts/reactive_operating/render.py
+quarto render analyses/nccc_validation/figures/reactive_operating/notebook.qmd --no-execute --to html
+```
+
+To rerun the column sweep with the current checkout's pinned Engine wheel and moved scripts while reusing the archived 21-node seed from a separate checkout `<archive-checkout>` of tag `archive/nccc_validation/issue127-pre-cleanup`, run from this repository root:
 
 ```bash
 uv run --frozen python scripts/check_epcsaft_integration.py --mode final
-uv run --frozen python analyses/nccc_validation/figures/reactive_operating/scripts/generate_data.py
-uv run --frozen python analyses/nccc_validation/figures/reactive_operating/scripts/generate_data.py --initial-profile analyses/nccc_validation/results/runs/reactive_native_21/solution_scaled.csv --scenarios LG_low LG_high temperature_low
-uv run --frozen python analyses/nccc_validation/figures/reactive_operating/scripts/render.py
-quarto render analyses/nccc_validation/figures/reactive_operating/notebook.qmd --no-execute --to html
+uv run --frozen python analyses/nccc_validation/scripts/reactive_operating/generate_data.py --output .pse-runs/nccc_validation/reactive_operating
+uv run --frozen python analyses/nccc_validation/scripts/reactive_operating/generate_data.py --output .pse-runs/nccc_validation/reactive_operating --initial-profile <archive-checkout>/analyses/nccc_validation/results/runs/reactive_native_21/solution_scaled.csv --scenarios LG_low LG_high temperature_low
+uv run --frozen python analyses/nccc_validation/scripts/reactive_operating/render.py --runs .pse-runs/nccc_validation/reactive_operating --output .pse-runs/nccc_validation/reactive_operating_display
 ```
+
+To reproduce the original September 2026 numbers instead of the current pinned wheel, use an archive checkout of `archive/nccc_validation/issue127-pre-cleanup` (where the historical scripts live under `analyses/nccc_validation/figures/reactive_operating/scripts/` without `--output` and the raw campaign runs and 21-node seed are retained) with the recorded Engine wheel (`9e1bef97fbea5c6f465612ae27b054192f91f19c`, SHA-256 `b011d0f9d492e9db197f67cc0ae6781ac636fa3278805ddf1d6a05ecd167074b`) installed in a separate environment.
 
 Rendering reads retained results and does not run the model.

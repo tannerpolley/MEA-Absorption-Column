@@ -66,7 +66,7 @@ The pin is Engine commit `f4566b3d0c64d05822b41fe363de47ab5cfa6a0e`, wheel
 SHA-256 `57bdf6c4277722fdf378107fa940fd321a4e9caeed8875165a27c318239dbd4a`.
 The current MEA dataset is `MEA_greenfield_exploratory`, adopted record `868a5018…`.
 Full input hashes, paths and pressure assumption are retained in
-[inputs.json](results/runs/current_pin/inputs.json).
+[inputs.json](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/liquid_density/issue127-pre-cleanup/analyses/liquid_density/results/runs/current_pin/inputs.json).
 
 ## Density comparison
 
@@ -88,8 +88,8 @@ These are physical observation comparisons over the stated compositions and
 temperatures, not blanket physical validation. No row uncertainties are invented
 for the loaded data. No fitting, pressure correction or interpolation is performed.
 All row values, signed errors and unloaded uncertainty ratios are retained in
-[density.csv](results/runs/current_pin/density.csv); aggregate values are in
-[density_summary.json](results/runs/current_pin/density_summary.json).
+[density.csv](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/liquid_density/issue127-pre-cleanup/analyses/liquid_density/results/runs/current_pin/density.csv); aggregate values are in
+[density_summary.json](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/liquid_density/issue127-pre-cleanup/analyses/liquid_density/results/runs/current_pin/density_summary.json).
 
 ## Recovered candidate and scope
 
@@ -110,7 +110,7 @@ The current Engine rejects the unchanged candidate with
 `ParameterError: missing cross association or no_cross_association: carbon-dioxide/monoethanolamine`.
 No association rule is guessed to obtain a candidate prediction.
 The refusal is retained in
-[parameter_load_failures.json](results/runs/current_pin/parameter_load_failures.json).
+[parameter_load_failures.json](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/liquid_density/issue127-pre-cleanup/analyses/liquid_density/results/runs/current_pin/parameter_load_failures.json).
 The candidate therefore contributes no current-pin density or column result.
 Parameter adoption and repair remain with Amine-Thermodynamics; `work/160` is preserved.
 
@@ -139,8 +139,8 @@ The maximum absolute native-node temperature difference is **0.02766 K** for
 liquid and **0.01908 K** for vapor. Its hydraulic volume flow and holdup are
 lower, despite the small capture and temperature response. The range extrema
 need not occur at identical heights; complete matched-node values are retained
-in [profiles.csv](results/runs/current_pin/profiles.csv).
-The numerical summary is [column_summary.json](results/runs/current_pin/column_summary.json),
+in [profiles.csv](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/liquid_density/issue127-pre-cleanup/analyses/liquid_density/results/runs/current_pin/profiles.csv).
+The numerical summary is [column_summary.json](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/liquid_density/issue127-pre-cleanup/analyses/liquid_density/results/runs/current_pin/column_summary.json),
 with full attempts under `results/runs/current_pin/solved_state/` and
 `results/runs/current_pin/correlation/`.
 
@@ -171,7 +171,7 @@ The presentation stage is
 CSV values without rerunning thermodynamics. The figure uses discrete predictions
 at observation coordinates and native column nodes; it implies no interpolated curve.
 
-![At 30 wt% solvent MEA, the correlation and current ePC-SAFT density are compared with unloaded observations (±0.0005 g/cm³) and loaded observations at loading 0.3 (no row-level uncertainty). Case 3C temperatures are discrete native-node predictions.](results/runs/current_pin/comparison.svg)
+[Archived figure and notebook](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/liquid_density/issue127-pre-cleanup/analyses/liquid_density/notebook.qmd)
 
 The initial correlation graph construction refusal is retained under
 `results/runs/current_pin/correlation_expression_refusal/`; a symbolic vector
@@ -181,7 +181,7 @@ remain separate. No test, tolerance, reference value or default was changed.
 The persistent behavior check command `nice -n 10 uv run --frozen pytest -q` returned
 287 passed and the two documented #81 singular-Jacobian failures, with one
 existing transport-domain warning, in 83.33 s. The full log is
-[pytest.log](results/runs/current_pin/pytest.log).
+[pytest.log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/liquid_density/issue127-pre-cleanup/analyses/liquid_density/results/runs/current_pin/pytest.log).
 The final-mode Engine integration check passes without editable Engine state.
 
 HSL, a collection of Fortran codes for large-scale scientific computation.

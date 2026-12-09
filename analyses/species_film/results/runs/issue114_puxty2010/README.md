@@ -2,7 +2,7 @@
 
 On the reconstructed apparatus basis, all four species-film arms underpredict all ten reported overall CO₂ mass-transfer coefficients. The Dugas multipliers increase MARD and RMSE for both parameter sets. Unscaled Fit A gives 30.7% MARD and provisional PAS gives 32.4%. The difference between parameter sets is small compared with the common underprediction.
 
-[Table 2 transcription](inputs/puxty.csv) · [Source and apparatus provenance](inputs/sources.json) · [Comparison plot](comparison.png) · [All scores](kg_comparison.csv) · [Sensitivity checks](kg_checks.csv) · [Engine and parameter identities](predictions/model_inputs.json)
+[Table 2 transcription](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_puxty2010/inputs/puxty.csv) · [Source and apparatus provenance](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_puxty2010/inputs/sources.json) · [Comparison plot](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_puxty2010/comparison.png) · [All scores](kg_comparison.csv) · [Sensitivity checks](kg_checks.csv) · [Engine and parameter identities](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_puxty2010/predictions/model_inputs.json)
 
 ## Observations and scope
 
@@ -76,4 +76,4 @@ uv run --frozen pytest -q tests/test_epcsaft_contract.py tests/test_seven_state_
 uv run --frozen python scripts/check_epcsaft_integration.py --mode final
 ```
 
-The contract final check passed, as did all 25 requested and focused regression tests. An isolated replay of PAS 0.6430× at 333 K and loading 0.50 reproduced its slope CSV row byte for byte. Regenerating the plot and summary CSVs from the compressed logs also reproduced their hashes. The [prediction files](predictions/) retain every Table 2 condition and each computed pressure point, diagnostic and wall stop. The comparison awaits independent scientific review and investigator promotion.
+The contract final check passed, as did all 25 requested and focused regression tests. An isolated replay of PAS 0.6430× at 333 K and loading 0.50 reproduced its slope CSV row byte for byte. Regenerating the plot and summary CSVs from the compressed logs also reproduced their hashes. The [prediction files](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/species_film/issue127-pre-cleanup/analyses/species_film/results/runs/issue114_puxty2010/predictions) retain every Table 2 condition and each computed pressure point, diagnostic and wall stop. The comparison awaits independent scientific review and investigator promotion.

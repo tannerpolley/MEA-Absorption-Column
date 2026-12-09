@@ -51,7 +51,7 @@ The receiver reoptimizes lean loading and kettle pressure with the donor's two p
 | PAS′ on P0 | Accepted flashing stationary point | 47.26783 | +0.0722 |
 | P0 on PAS′ | No accepted point at the 0.80 flooding cap | Unresolved | Unresolved |
 
-For P0 on PAS′ hardware, the flashing minimax probe minimized peak flooding with the cap relaxed. At the 393.149 K ceiling it reached a local minimum stripper peak of **0.83330** with absorber peak 0.81100, exceeding the 0.80 cap in both beds. The scaled equality residual was 1.41 × 10⁻¹⁰. Along the temperature ceiling the stripper-flooding derivative was near zero and the curvature was positive (80.64 per squared unit of lean loading), agreeing under step halving. These checks locate a local capacity obstruction on the flashing branch. Its 48.09 USD/t is the cost of a diagnostic point outside the canonical cap. The subcooled minimax probe missed equality closure with a scaled residual of 0.573. Canonical regret in this direction and a global lower bound on attainable flooding remain unresolved. [Transfer table](cross_evaluation_regret.csv) · [Flashing minimax](diagnosis/transfer_minimax.json) · [Tangent curvature](diagnosis/tangent_curvature_transfer_minimax.json) · [Subcooled probe](diagnosis/transfer_minimax_liquid.json)
+For P0 on PAS′ hardware, the flashing minimax probe minimized peak flooding with the cap relaxed. At the 393.149 K ceiling it reached a local minimum stripper peak of **0.83330** with absorber peak 0.81100, exceeding the 0.80 cap in both beds. The scaled equality residual was 1.41 × 10⁻¹⁰. Along the temperature ceiling the stripper-flooding derivative was near zero and the curvature was positive (80.64 per squared unit of lean loading), agreeing under step halving. These checks locate a local capacity obstruction on the flashing branch. Its 48.09 USD/t is the cost of a diagnostic point outside the canonical cap. The subcooled minimax probe missed equality closure with a scaled residual of 0.573. Canonical regret in this direction and a global lower bound on attainable flooding remain unresolved. [Transfer table](cross_evaluation_regret.csv) · [Flashing minimax](diagnosis/transfer_minimax.json) · [Tangent curvature](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/economic_optimization/issue127-pre-cleanup/analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/diagnosis/tangent_curvature_transfer_minimax.json) · [Subcooled probe](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/economic_optimization/issue127-pre-cleanup/analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/diagnosis/transfer_minimax_liquid.json)
 
 ## Stage 4 sensitivities
 
@@ -92,7 +92,7 @@ All derivatives are in USD/t/K and apply locally to the stated perturbation. The
 
 The larger shift is about 17 times smaller than the 0.10 USD/t target. The full refined problem has 830 variables, 823 equalities and 202 inequalities per branch. The cost ordering and all seven numerical signs of the PAS′ minus P0 design shifts survive refinement. Both absorber heights are at the same 8 m bound at reported precision. [Mesh and film verification](mesh_and_closure_verification.csv)
 
-At each refined solution, the paired check fixes column dimensions, HX area, lean loading and kettle pressure and switches to a finite-rate absorber film (`finite_rate_film`) and equilibrium-manifold stripper film (`equilibrium_manifold`). Neither case received a certificate at the 0.80 flooding cap. With hydraulic caps relaxed, the fixed-design P0 loop closes at a scaled residual of **1.70 × 10⁻¹⁰** and gives **4.279 GJ/t** and **54.23 USD/t**, with peaks of **0.8123** in the absorber and **0.9649** in the stripper. A separate fixed-hardware P0 absorber probe reached the 0.80 cap near lean loading 0.23189 mol/mol, below the 0.24722 mol/mol refined design setting. The closed P0 point identifies excess flooding under the alternate closure. A linearized equality correction from the rejected PAS′ flashing iterate estimates peaks of **0.8122** and **0.9630**. It is a diagnostic prediction without a closed fixed-design PAS′ solve. These checks leave alternate-film economic ordering and reoptimized design unresolved. [Relaxed P0 loop](diagnosis/film_closed_33_relaxed.json) · [P0 absorber cap probe](diagnosis/absorber_loading_at_cap.json) · [PAS′ film attempt](attempts/PAS_prime_film_33x33.json)
+At each refined solution, the paired check fixes column dimensions, HX area, lean loading and kettle pressure and switches to a finite-rate absorber film (`finite_rate_film`) and equilibrium-manifold stripper film (`equilibrium_manifold`). Neither case received a certificate at the 0.80 flooding cap. With hydraulic caps relaxed, the fixed-design P0 loop closes at a scaled residual of **1.70 × 10⁻¹⁰** and gives **4.279 GJ/t** and **54.23 USD/t**, with peaks of **0.8123** in the absorber and **0.9649** in the stripper. A separate fixed-hardware P0 absorber probe reached the 0.80 cap near lean loading 0.23189 mol/mol, below the 0.24722 mol/mol refined design setting. The closed P0 point identifies excess flooding under the alternate closure. A linearized equality correction from the rejected PAS′ flashing iterate estimates peaks of **0.8122** and **0.9630**. It is a diagnostic prediction without a closed fixed-design PAS′ solve. These checks leave alternate-film economic ordering and reoptimized design unresolved. [Relaxed P0 loop](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/economic_optimization/issue127-pre-cleanup/analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/diagnosis/film_closed_33_relaxed.json) · [P0 absorber cap probe](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/economic_optimization/issue127-pre-cleanup/analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/diagnosis/absorber_loading_at_cap.json) · [PAS′ film attempt](attempts/PAS_prime_film_33x33.json)
 
 ## Retained results and replay
 
@@ -100,7 +100,7 @@ The campaign accepted **35 of 38 canonical cases**. The three rejected cases are
 
 The accepted designs are **KKT-verified stationary points** of the discretized reference model on their tested smooth branches. Global optimality is uncertified. The flash stability certificate is local and its scope excludes a global tangent-plane scan. The Engine's declared 313.15–353.15 K working-range advisory applies to high-temperature stripper evaluations. These states fall inside the modeled commercial temperature bounds and extend above the advisory fit interval. The absolute costs and the P0–PAS′ difference are conditional on the adopted thermodynamics, film closure, hydraulic correlation, boundary and conceptual cost proxies.
 
-Figures use the retained designs and ledgers. [Thermal and economic cost breakdown](cost_breakdown_thermal_vs_economic.png) ([PDF](cost_breakdown_thermal_vs_economic.pdf)) · [Design, active limits and transfer regret](optimal_design_and_regret.png) ([PDF](optimal_design_and_regret.pdf)) · [Cost and design sensitivities](sensitivity_tornado_and_ceiling.png) ([PDF](sensitivity_tornado_and_ceiling.pdf))
+Figures use the retained designs and ledgers. [Thermal and economic cost breakdown](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/economic_optimization/issue127-pre-cleanup/analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/cost_breakdown_thermal_vs_economic.png) ([PDF](cost_breakdown_thermal_vs_economic.pdf)) · [Design, active limits and transfer regret](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/economic_optimization/issue127-pre-cleanup/analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/optimal_design_and_regret.png) ([PDF](optimal_design_and_regret.pdf)) · [Cost and design sensitivities](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/economic_optimization/issue127-pre-cleanup/analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/sensitivity_tornado_and_ceiling.png) ([PDF](sensitivity_tornado_and_ceiling.pdf))
 
 The [attempt summary](attempt_summary.csv) indexes the canonical and rejected branch records. The [attempts directory](attempts/) preserves seeds, primal states, status, available multipliers and case identities. The [diagnosis directory](diagnosis/) holds the separate failure probes. The [provenance file](provenance.json) records the locked Engine wheel, bundle inputs, case specifications, source identities and selected starts.
 
@@ -108,9 +108,9 @@ Run from the checkout root after `bash scripts/setup_environment.sh`. Set `EPCSA
 
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
-study=analyses/economic_optimization/results/runs/paper2_b31b_cost_opt
-mkdir -p .tmp_local
-replay=$(mktemp -d .tmp_local/paper2_b31b_replay.XXXXXX)
+study=analyses/economic_optimization/scripts/paper2_b31b_cost_opt
+mkdir -p .pse-runs/economic_optimization
+replay=$(mktemp -d .pse-runs/economic_optimization/b31b.XXXXXX)
 
 for slice in preflight_diagnostic preflight stage1_2 stage3 stage3_multistart \
              stage3_regret stage4_tariffs stage4_limits stage4_boundary stage4_mesh stage4_film; do
@@ -123,17 +123,13 @@ done
 uv run --frozen python "$study/summarize.py" --output-dir "$replay"
 ```
 
-To replay the published figures, render from the retained tables, accepted states and diagnosis in a scratch directory. The plot script reads inputs and writes figures alongside its own file.
+The current renderer reads the retained tables, accepted states and
+diagnosis. The summarizer can also rebuild its tables from the retained
+attempts. Both write to ignored scratch by default.
 
 ```bash
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
-study=analyses/economic_optimization/results/runs/paper2_b31b_cost_opt
-mkdir -p .tmp_local
-display=$(mktemp -d .tmp_local/paper2_b31b_figures.XXXXXX)
-cp "$study/plot.py" "$study"/*.csv "$display/"
-ln -s "$(realpath "$study/attempts")" "$display/attempts"
-ln -s "$(realpath "$study/diagnosis")" "$display/diagnosis"
-uv run --frozen python "$display/plot.py"
+uv run --frozen python analyses/economic_optimization/scripts/paper2_b31b_cost_opt/plot.py
+uv run --frozen python analyses/economic_optimization/scripts/paper2_b31b_cost_opt/summarize.py
 ```
 
 HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/

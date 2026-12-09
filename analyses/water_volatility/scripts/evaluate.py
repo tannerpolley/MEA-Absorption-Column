@@ -202,7 +202,7 @@ def column_rows(profile, observations, liquid):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=STUDY / 'results/runs/fit_a')
+    parser.add_argument('--output', type=Path, default=ROOT / '.pse-runs/water_volatility/fit_a')
     output = parser.parse_args().output
     output.mkdir(parents=True, exist_ok=True)
 

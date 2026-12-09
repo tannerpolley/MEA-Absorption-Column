@@ -56,7 +56,24 @@ def artifact_digest(commit: str, path: Path) -> str:
     return digest
 
 
+def resolve_export_artifacts() -> dict[str, Path]:
+    from check_analysis_authority import AuthorityError, resolve_artifact
+
+    paths = {}
+    for name, contracted_path in EXPORT_ARTIFACTS.items():
+        study = "species_film" if name.startswith("seven_case_") else "nccc_validation"
+        try:
+            path = Path(resolve_artifact(ROOT, study, name, tier="current")["path"])
+        except AuthorityError as exc:
+            raise ValueError(str(exc)) from exc
+        if path != contracted_path:
+            raise ValueError(f"{name} requires the Publications locator {contracted_path}, got {path}")
+        paths[name] = path
+    return paths
+
+
 def export_manifest() -> None:
+    paths = resolve_export_artifacts()
     head = git("rev-parse", "HEAD")
     if head.returncode:
         raise ValueError("cannot resolve the research revision at HEAD")
@@ -68,7 +85,7 @@ def export_manifest() -> None:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "artifacts": {
             name: {"path": path.as_posix(), "sha256": artifact_digest(commit, path)}
-            for name, path in EXPORT_ARTIFACTS.items()
+            for name, path in paths.items()
         },
     }
     target = ROOT / EXPORT_MANIFEST
@@ -122,11 +139,13 @@ def resolve_latex_root(override: Path | None) -> Path:
 
 def render_displays(output: Path) -> None:
     species = ANALYSES / "species_film/scripts/plot_nccc.py"
-    twelve_state = ANALYSES / "nccc_validation/figures/twelve_state/scripts/render.py"
-    subprocess.run([sys.executable, species, "--output", output], cwd=ROOT, check=True)
+    twelve_state = ANALYSES / "nccc_validation/scripts/twelve_state/render.py"
+    env = git_environment()
+    subprocess.run([sys.executable, species, "--output", output], cwd=ROOT, env=env, check=True)
     subprocess.run(
         [sys.executable, twelve_state, "--output", output, "--table", output / "twelve_state_capture.tex"],
         cwd=ROOT,
+        env=env,
         check=True,
     )
 

@@ -4,7 +4,7 @@
 
 At 298.15 K ambient, the prescribed 15 W/(m²·K) scenario raises dry CO₂ removal from 45.61% to 56.05% against 55.8% measured. It rejects 144.4 W, lowers the liquid peak from 348.2 to 339.3 K, and lowers the maximum liquid-equilibrium to gas CO₂ fugacity ratio from 0.9999 to 0.860. At 300.15 K ambient the same coefficient gives 55.67%. The 6.25 pp six-tap RMSE and +8.62 pp residual at 1.36 m from the gas inlet show that the outlet agreement leaves a substantial interior discrepancy. The sensitivity establishes the thermal mechanism within the retained model. R2 wall duty and axial temperatures remain unmeasured.
 
-![R2 wall scenarios, liquid temperature, fugacity ratio and CO₂ taps](thermal_pinch.png)
+[Archived figure](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/mdea_shahid_r2/issue127-pre-cleanup/analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/thermal_pinch.png)
 
 ### Wall-loss ladder
 
@@ -83,13 +83,14 @@ The run uses the frozen Engine wheel at commit `38fba6d496b64f932c3235359f86fc4f
 ```bash
 bash scripts/setup_environment.sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-run=analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch
-uv run --frozen python "$run/run_thermal.py" --attempts "$run/replay/attempts"
-uv run --frozen python "$run/summarize.py" --attempts "$run/replay/attempts" --output "$run/replay"
+run=analyses/mdea_shahid_r2/scripts/issue102_part_a_thermal_pinch
+replay=.pse-runs/mdea_shahid_r2/issue102_part_a_thermal_pinch/replay
+uv run --frozen python "$run/run_thermal.py" --attempts "$replay/attempts"
+uv run --frozen python "$run/summarize.py" --attempts "$replay/attempts" --output "$replay"
 uv run --frozen python scripts/check_epcsaft_integration.py --mode final
 uv run --frozen pytest -q tests/test_epcsaft_contract.py "$run/test_wall_balance.py"
 ```
 
-[Scenarios](scenarios.csv) contain the complete matrix, including matched inlet/ambient temperatures and asymmetric gas-inlet probes. [Taps](taps.csv) retain both composition bases and each residual. [Attempts](attempts/) retain the inputs, states, nodal diagnostics, signed cell duties, and a per-case log. [Checks](checks.json) retain the same-mesh replay and cooled mesh comparisons. [verification.log](verification.log) and [focused_checks.log](focused_checks.log) record the Engine and test outputs. The campaign used up to four single-threaded processes with a 120 s solve limit per case. Engine state evaluations in the finite-difference Jacobian dominate the work. Neighboring scenarios seed each other and each 69-node run starts from its 35-node solution.
+[Scenarios](scenarios.csv) contain the complete matrix, including matched inlet/ambient temperatures and asymmetric gas-inlet probes. [Taps](taps.csv) retain both composition bases and each residual. [Attempts](attempts/) retain the inputs, states, nodal diagnostics, signed cell duties, and a per-case log. [Checks](checks.json) retain the same-mesh replay and cooled mesh comparisons. [verification.log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/mdea_shahid_r2/issue127-pre-cleanup/analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/verification.log) and [focused_checks.log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/mdea_shahid_r2/issue127-pre-cleanup/analyses/mdea_shahid_r2/results/runs/issue102_part_a_thermal_pinch/focused_checks.log) record the Engine and test outputs. The campaign used up to four single-threaded processes with a 120 s solve limit per case. Engine state evaluations in the finite-difference Jacobian dominate the work. Neighboring scenarios seed each other and each 69-node run starts from its 35-node solution.
 
 HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/

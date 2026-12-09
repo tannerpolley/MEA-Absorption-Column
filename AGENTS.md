@@ -30,7 +30,7 @@ the task needs before selecting the evidence-justified route.
 - pse:write — turn accepted evidence into manuscript or report prose
 - pse:prose — inspect scientific writing without editing it
 - pse:zotero, pse:data, pse:digitize — sources, datasets, figure values, and PDF transcription
-- pse:plot, pse:tikz, pse:flowsheet, pse:latex, pse:quarto, pse:beamer — figures, flowsheets, diagrams, and documents. For PowerPoint .pptx/.potx decks, read the PSE reference `references/visualize/slide-decks.md` first, then use pptx.
+- pse:plot, pse:tikz, pse:flowsheet, pse:latex, pse:quarto, pse:beamer — figures, flowsheets, diagrams, and documents. For PowerPoint .pptx/.potx decks, read the PSE reference `references/visualize/slide-decks.md`.
 - pse:audit — inspect software ceremony, duplicated values, misplaced records, or untraced numerical limits read-only
 
 For a writing retrospective, invoke the skill for the work under review (`pse:write`, `pse:prose`, or `pse:review`) and read the installed `references/workflow/retrospective.md`. For other retrospectives, invoke `pse:audit` and use the same reference.
@@ -46,7 +46,7 @@ Revise its inputs through Setup rather than maintaining a separate copy here.
 
 - A new checkout or worktree needs only `bash scripts/setup_environment.sh` (fetches and hash-checks the pinned Engine wheel, then `uv sync --frozen --group test`; about 8 s first time). Run everything through `uv run --frozen`.
 - Run `bash scripts/check.sh`. Setup installs the local pre-push hook. See the [scientific records](docs/scientific/README.md) for display parity and visual closeout. Manuscript builds run in [Publications](https://github.com/tannerpolley/Publications/tree/main/papers/mea-absorption) (private).
-- Tests write scratch under `.tmp_local/` and column runs default to `.tmp_column_runs/`; both are git-ignored. A new study result goes in a new `analyses/<study>/results/runs/<label>/` directory.
+- Tests write scratch under `.tmp_local/` and column runs default to `.tmp_column_runs/`; both are git-ignored. Write new study runs under ignored `.pse-runs/<study>/<run>/`. Declare retained study evidence in [the checked authority inventory](analyses/authority.json).
 - Do not accept slow or broken solver runs as normal: give each case a wall limit (`execution.wall_limit_s`) and a log, stop stale runs you started, and report the root cause with a faster bounded alternative.
 - Record durable rules in this file. Do not keep local journals or agent memory for this repository.
 

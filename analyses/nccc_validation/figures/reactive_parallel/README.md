@@ -14,8 +14,8 @@ PNG companions are available for preview. The CSV files in `output/` retain ever
 plotted profile, observation, capture, result directory, parameter identity,
 wheel identity, and numerical check. `output/provenance.json` hashes the inputs.
 
-Run `scripts/render.py --render-only` with the installed analysis environment to refresh these
-figures from retained tables without rerunning the column. The renderer prefers the completed
+Run `uv run --frozen python analyses/nccc_validation/scripts/reactive_parallel/render.py --render-only` from the repository root to refresh these
+figures from retained tables into ignored scratch without rerunning the column. The renderer prefers the completed
 unchanged-source confirmation runs, uses the controlled Case 3C calculation,
 and retains the successful native-initialized 7C calculation. Historical runs
 and their source-change warnings remain untouched. Do not archive a figure
@@ -104,7 +104,7 @@ Use the scoped hardware/settings statement and exact wheel identities in
 `../../results/runs/runtime_diagnostics_20260904/notebook.qmd` for R1.11.
 The seven-case campaign is not being rerun just to replace its runtime example.
 The fast Engine retains one explicitly accepted, separately documented
-temperature-boundary test regression; do not describe the whole Engine suite
+temperature-boundary test failure; do not describe the whole Engine suite
 as passing or this implementation as universally optimal.
 
 ## Explicit manuscript-agent instructions: replace outdated runtime reporting

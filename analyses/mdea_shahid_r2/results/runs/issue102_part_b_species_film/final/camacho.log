@@ -1,9 +1,0 @@
-solving camacho 35 24 seed_extent 10.40149032052078
-
-******************************************************************************
-This program contains Ipopt, a library for large-scale nonlinear optimization.
- Ipopt is released as open source code under the Eclipse Public License (EPL).
-         For more information visit https://github.com/coin-or/Ipopt
-******************************************************************************
-
-{'status': 'Solve_Succeeded', 'iterations': 3, 'scaled_residual_inf': 8.797746451499956e-08, 'dry_removal': np.float64(54.456357561059264), 'energy_span_W': np.float64(5.093170329928398e-11), 'film_max': {'scaled_omitted_balance_inf': 5.254820958369606e-10, 'scaled_charge': 1.1998115781121786e-14, 'scaled_current_inf': 1.637680851179286e-14, 'scaled_element_flux_defect_inf': 4.213433579537562e-11}, 'failure': None}

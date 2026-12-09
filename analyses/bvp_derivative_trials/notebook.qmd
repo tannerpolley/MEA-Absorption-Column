@@ -267,7 +267,7 @@ percentage points**, versus **+0.05774165** for the reciprocal map. At
 `tol=0.5`, raw and reciprocal differ by only $7.38\times10^{-8}$ percentage
 points. The reciprocal map is closer to the common tight result.
 
-![Case 1C capture approaches the same value as the requested residual tolerance tightens. Points are evaluated attempts; the dotted line is the raw result at tolerance 0.001, not an acceptance limit.](results/runs/issue81_transform_domain/1C_capture_tolerance.png)
+[Archived figure and notebook](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_derivative_trials/issue127-pre-cleanup/analyses/bvp_derivative_trials/notebook.qmd)
 
 This supports coordinate-dependent numerical error at the original loose
 stopping tolerance, rather than a reciprocal-map defect on 1C. Mesh refinement
@@ -278,14 +278,14 @@ numerical solution verification on one ideal-Henry case, not physical
 validation or a general convergence guarantee. The new evidence returns
 condition 4 to independent acceptance review; it does not replace that decision.
 Exact inputs, solver identities, settings, logs and results are retained in
-[the tolerance diagnosis](results/runs/issue81_transform_domain/1C_tolerance_diagnosis.txt)
-and [the result table](results/runs/issue81_transform_domain/1C_tolerance_results.csv).
+[the tolerance diagnosis](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_derivative_trials/issue127-pre-cleanup/analyses/bvp_derivative_trials/results/runs/issue81_transform_domain/1C_tolerance_diagnosis.txt)
+and [the result table](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_derivative_trials/issue127-pre-cleanup/analyses/bvp_derivative_trials/results/runs/issue81_transform_domain/1C_tolerance_results.csv).
 
 Both unchanged 3C previous-failure checks pass. The complete suite returns **289 passed,
 1 warning in 29.68 s**, and the final Engine integration check passes.
 All 1226 pre-existing tracked result files remain byte-unchanged. Exact formulas,
 join and derivative checks, caller consequences, solver logs, and before/after
 1C scaled profiles are retained under
-[results/runs/issue81_transform_domain/](results/runs/issue81_transform_domain/evidence.txt).
+[results/runs/issue81_transform_domain/](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/bvp_derivative_trials/issue127-pre-cleanup/analyses/bvp_derivative_trials/results/runs/issue81_transform_domain/evidence.txt).
 The correction supports using the shared positive-flow coordinates for these
 numerical cases; it establishes no new physical accuracy or broad convergence domain.

@@ -193,7 +193,7 @@ def test_enrtl_reordered_feed_and_reversed_reactions(tmp_path):
 
 def test_recover_certify_enforces_enrtl_wheel_identity(monkeypatch, tmp_path):
     import copy, json
-    monkeypatch.syspath_prepend(str(Path('analyses/enrtl_comparison/results/runs/issue115_species_film').resolve()))
+    monkeypatch.syspath_prepend(str(Path('analyses/enrtl_comparison/scripts/issue115_species_film').resolve()))
     from recover import certify
 
     source = Path('analyses/enrtl_comparison/results/runs/issue115_species_film/previous_attempts/2C_zhang_33_seed_1796259919890485340/attempt.json')

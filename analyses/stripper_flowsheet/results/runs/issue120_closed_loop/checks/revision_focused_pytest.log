@@ -1,9 +1,0 @@
-============================= test session starts ==============================
-platform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0
-rootdir: /home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.orca/worktrees/MEA-Absorption-Column/issue120-closed-loop
-configfile: pyproject.toml
-collected 8 items
-
-tests/test_stripper_flowsheet.py ........                                [100%]
-
-======================= 8 passed, 862 warnings in 18.36s =======================

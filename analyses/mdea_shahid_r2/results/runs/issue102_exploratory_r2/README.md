@@ -2,7 +2,7 @@
 
 The absorber calculation predicts **45.6% CO₂ removal** on the paper's mole-fraction basis, **10.2 percentage points below** Shahid et al.'s 55.8%. The endpoint is 20.9 mol% CO₂ against 17.0 mol% measured. The calculated CO₂ exceeds every downstream reading, with 8.1 percentage points RMSE over the six comparison taps and a largest error of 11.1 points at 0.68 m. The inlet reading sets the feed. [Shahid et al. (2021), Table 3 and Eq. 1](https://doi.org/10.1016/j.jngse.2021.103829)
 
-![Calculated and measured R2 gas CO₂ profiles](profile.png)
+[Archived figure](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/mdea_shahid_r2/issue127-pre-cleanup/analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2/profile.png)
 
 | Depth from gas outlet (m) | Table 3 CO₂ (mol%) | Predicted dry CO₂ (mol%) | Prediction minus Table 3 (pp) |
 |---:|---:|---:|---:|
@@ -41,27 +41,28 @@ HSL, a collection of Fortran codes for large-scale scientific computation. https
 
 - [basis.md](basis.md) records source identities, approximations and the adopted physical basis. [shahid_table3.csv](shahid_table3.csv) owns the transcribed values.
 - [profile.csv](profile.csv), [sensitivity.csv](sensitivity.csv) and [comparison.json](comparison.json) retain the comparison, sweep, refinement, and equilibrium diagnostic.
-- [run_r2.py](run_r2.py) solves one case. [compare.py](compare.py) produces the result tables and graphic from the retained profiles and can repeat the fixed-composition property check.
+- [run_r2.py](../../../scripts/issue102_exploratory_r2/run_r2.py) solves one case. [compare.py](../../../scripts/issue102_exploratory_r2/compare.py) produces the result tables and graphic from the retained profiles and can repeat the fixed-composition property check.
 - [attempts/](attempts/) contains profile states, residuals, diagnostics and execution logs. The preflights retain two declaration errors fixed at input materialization and the initial Engine integration check that detected a direct import. The short broad pytest attempt stopped in the fourth MEA replay when the outer 180 s limit expired. The record retains three accepted solves and the fourth stopping point. No R2 profile solve timed out.
 
 From the repository root, run through the frozen environment. The exact solver labels below refer to newly generated files and leave the retained attempts untouched.
 
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-run=analyses/mdea_shahid_r2/results/runs/issue102_exploratory_r2
+run=analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2
+output=.pse-runs/mdea_shahid_r2/issue102_exploratory_r2
 
 timeout 185s uv run --frozen python -u "$run/run_r2.py" baseline \
-  --label replay_mesh1 --wall-limit-s 175 > "$run/attempts/replay_mesh1.log" 2>&1
+  --label replay_mesh1 --wall-limit-s 175 > "$output/attempts/replay_mesh1.log" 2>&1
 timeout 185s uv run --frozen python -u "$run/run_r2.py" baseline \
-  --label replay_mesh2 --refinement 2 --seed "$run/attempts/replay_mesh1.json" \
-  --wall-limit-s 175 > "$run/attempts/replay_mesh2.log" 2>&1
+  --label replay_mesh2 --refinement 2 --seed "$output/attempts/replay_mesh1.json" \
+  --wall-limit-s 175 > "$output/attempts/replay_mesh2.log" 2>&1
 timeout 185s uv run --frozen python -u "$run/run_r2.py" baseline \
-  --label replay_mesh4 --refinement 4 --seed "$run/attempts/replay_mesh2.json" \
-  --wall-limit-s 175 > "$run/attempts/replay_mesh4.log" 2>&1
+  --label replay_mesh4 --refinement 4 --seed "$output/attempts/replay_mesh2.json" \
+  --wall-limit-s 175 > "$output/attempts/replay_mesh4.log" 2>&1
 for name in cold_inlets warm_inlets low_loading high_loading slow_kinetics fast_kinetics less_area more_area; do
   timeout 185s uv run --frozen python -u "$run/run_r2.py" "$name" \
-    --label "replay_${name}" --refinement 2 --seed "$run/attempts/replay_mesh2.json" \
-    --wall-limit-s 175 > "$run/attempts/replay_${name}.log" 2>&1
+    --label "replay_${name}" --refinement 2 --seed "$output/attempts/replay_mesh2.json" \
+    --wall-limit-s 175 > "$output/attempts/replay_${name}.log" 2>&1
 done
 MPLBACKEND=Agg timeout 25s uv run --frozen python "$run/compare.py" --thermal-probe --replay
 ```

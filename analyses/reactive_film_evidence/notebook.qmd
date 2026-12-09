@@ -60,11 +60,11 @@ deviation at each bulk Hatta number, all at $z=0$ m.
 The 2% C7 limit applies to the comparison with the resolved film on the
 ePC-SAFT manifold. These are numerical comparisons on frozen states.
 Physical validation, independent review and investigator promotion remain open.
-[C5](results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/C5.jsonl),
+[C5](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/C5.jsonl),
 [C6 and C7](results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/C6_C7.jsonl),
-[ideal chemistry](results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/gaspar.jsonl),
-[inputs and Engine identity](results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/inputs.jsonl),
-[run log](results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/run.log).
+[ideal chemistry](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/gaspar.jsonl),
+[inputs and Engine identity](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/inputs.jsonl),
+[run log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp1_2026-11-23_rf2_corrected/run.log).
 
 ## Finite-rate film in the twelve-state column
 
@@ -127,9 +127,9 @@ The node checks verify the numerical implementation. The 3C capture
 values are predictions and retain the reaction, transport and Henry-basis
 source limitations above. Physical validation and independent review of
 the column implementation remain open.
-[Limits and Jacobians](results/runs/finite_rate_film_cp2_2026-11-23/limits.log),
-[3C outcomes and C8](results/runs/finite_rate_film_cp2_2026-11-23/summary.json),
-[worker run log](results/runs/finite_rate_film_cp2_2026-11-23/cases.log).
+[Limits and Jacobians](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp2_2026-11-23/limits.log),
+[3C outcomes and C8](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp2_2026-11-23/summary.json),
+[worker run log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp2_2026-11-23/cases.log).
 
 The first full suite stopped at the MEA declared-input reproduction test
 because the issue 85 transport declaration pins `Thermophysical_Properties.py`
@@ -138,16 +138,16 @@ by SHA-256. The restored file is byte-identical to `main` and its existing
 reproduced C1–C4, the node Jacobian comparisons, the full state profiles,
 capture, iteration counts, and node diagnostics exactly on both Henry
 bases. The 21-node results above are from the original refinement runs.
-[Initial suite failure](results/runs/finite_rate_film_cp2_2026-11-23/full_suite.log),
-[hash check](results/runs/finite_rate_film_cp2_2026-11-23_henry_pin/hash.log),
-[reproduction differences](results/runs/finite_rate_film_cp2_2026-11-23_henry_pin/reproduction.json).
+[Initial suite failure](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp2_2026-11-23/full_suite.log),
+[hash check](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp2_2026-11-23_henry_pin/hash.log),
+[reproduction differences](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp2_2026-11-23_henry_pin/reproduction.json).
 
 The full suite passed all 336 tests, including the issue 85 reproduction
 and ordering check. The legacy transport domain-guard test emitted one
 runtime warning. The final immutable Engine integration check passed
 with Engine 1.0.0 at `f4566b3d`.
-[Full suite](results/runs/finite_rate_film_cp2_2026-11-23_henry_pin/full_suite.log),
-[Engine integration](results/runs/finite_rate_film_cp2_2026-11-23_henry_pin/integration.log).
+[Full suite](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp2_2026-11-23_henry_pin/full_suite.log),
+[Engine integration](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp2_2026-11-23_henry_pin/integration.log).
 
 ## Seven one-bed cases and wetted-wall comparison
 
@@ -166,17 +166,17 @@ capture mesh study also uses 33, 65, and 129 nodes.
 
 The [#91 case rules](../nccc_validation/inputs/joint_fit_f2/case_rules.md)
 reproduce the 3C inputs within $10^{-12}$ absolute before generating 1C, 2C and
-4C–7C. The [regeneration check](results/runs/finite_rate_film_cp3_2026-11-23/case_3c_gate.json)
+4C–7C. The [regeneration check](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/case_3c_gate.json)
 has a maximum absolute deviation of $2.84\times10^{-14}$. The seven #91 manifold
 attempts are reused by reference. The new closures use the checked case brackets,
 including [0, 1.5] for 1C and [0, 1] elsewhere, and start from their own interface
 seed. The initial runs used a 600 s wall limit and a 20-iteration cap.
 The 1C reruns used a 900 s wall limit and raised the cap to 60, following
-the [#91 iteration-cap rule](../nccc_validation/results/runs/joint_fit_f2_20261123/f2/inputs/run_policy.json).
+the [#91 iteration-cap rule](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/nccc_validation/issue127-pre-cleanup/analyses/nccc_validation/results/runs/joint_fit_f2_20261123/f2/inputs/run_policy.json).
 They used the original requests and seeds with those two limits changed.
 The runs use `nice -n 10` and at most two concurrent workers. The rerun
-records include [CPU and memory samples](results/runs/finite_rate_film_cp4_2026-11-23/machine_samples.log).
-The [6C manifold](../nccc_validation/results/runs/joint_fit_f2_20261123/bridge/6C/17/cosine/summary.json)
+records include [CPU and memory samples](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp4_2026-11-23/machine_samples.log).
+The [6C manifold](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/nccc_validation/issue127-pre-cleanup/analyses/nccc_validation/results/runs/joint_fit_f2_20261123/bridge/6C/17/cosine/summary.json)
 qualified the inputs on an existing closure before the first finite-rate solve.
 The original enhancement attempts passed numerical acceptance and recorded a
 physical rejection because the runner supplied only a subset of the checks.
@@ -186,7 +186,7 @@ energy, interface, boundary, state-bound, and CO₂ capture-direction checks,
 as well as charge balance at the sampled equilibrium states. The maximum
 scaled certificate residual was $2.60\times10^{-8}$ on 7C against $10^{-7}$.
 The original attempt records retain their original acceptance fields.
-[Saved-profile certificates](results/runs/finite_rate_film_cp3_2026-11-23/review_ee34295/enhancement_profile_certificates.json).
+[Saved-profile certificates](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/review_ee34295/enhancement_profile_certificates.json).
 
 Capture means and standard deviations come from Morgan et al. (2020), Table A1.
 The standard deviation is reported in percentage points. Liquid temperature
@@ -204,14 +204,14 @@ Both original 1C finite-rate runs initialized successfully, then reached IPOPT's
 20-iteration limit. The final scaled residuals were 0.912 for N₂O and
 0.0107 for ePC-SAFT, above the case limit of $10^{-7}$. The rerun results
 below compare the retained IPOPT traces through iteration 20.
-[N₂O attempt](results/runs/finite_rate_film_cp3_2026-11-23/1C/n2o/try1/attempt.json)
-and [ePC-SAFT attempt](results/runs/finite_rate_film_cp3_2026-11-23/1C/epcsaft/try1/attempt.json).
+[N₂O attempt](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/1C/n2o/try1/attempt.json)
+and [ePC-SAFT attempt](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/1C/epcsaft/try1/attempt.json).
 
 {{< include results/runs/finite_rate_film_cp4_2026-11-23/_column.qmd >}}
 
-![CO₂ capture parity by closure on the 17-node grid. Each marker pairs a measured mean with a certified prediction. Horizontal bars show one measurement standard deviation, and the dashed line marks parity.](results/runs/finite_rate_film_cp4_2026-11-23/figures/capture_parity.png)
+[Archived figure and notebook](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/notebook.qmd)
 
-![3C gas-film, kinetic, and manifold CO₂ transfer resistances for the two finite-rate profiles on the 17-node grid. Markers show the native axial samples, joined by segments as a visual aid. Both panels use the same logarithmic resistance scale.](results/runs/finite_rate_film_cp4_2026-11-23/figures/3c_film_resistances.png)
+[Archived figure and notebook](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/notebook.qmd)
 
 On 3C, the gas-film resistance is smaller than the kinetic resistance at
 every saved node. The ePC-SAFT Henry profile has a smaller kinetic term
@@ -269,8 +269,8 @@ order persists; it is not a measured value or a bound on model error. The
 4C and 5C orders fall outside that range, so their extrapolations are
 unresolved. The 4C sequence also changes direction between the first two
 refinements. C7 resolved-film checks cover the 17-node states only, not
-these refined states. [Requests, profiles, certificates and summary](results/runs/finite_rate_film_cp6_2026-11-24/summary.json);
-[retained 7C 33- and 65-node runs](results/runs/finite_rate_film_cp5_2026-11-24/).
+these refined states. [Requests, profiles, certificates and summary](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp6_2026-11-24/summary.json);
+[retained 7C 33- and 65-node runs](https://github.com/tannerpolley/MEA-Absorption-Column/tree/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp5_2026-11-24).
 
 ### Equilibrium-manifold axial mesh refinement
 
@@ -280,7 +280,7 @@ refined runs returned `Solve_Succeeded` and passed the runner's native-grid
 physical checks. The 1C 33-node result uses the bridge profile with retained
 input paths resolved against the roots recorded in that attempt. The
 preflight refusals and interrupted starts are retained alongside the completed
-runs. [Run paths, wall times, and diagnostics](results/runs/finite_rate_film_cp7_2026-11-24/summary.json).
+runs. [Run paths, wall times, and diagnostics](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/summary.json).
 
 Capture and its conditional limit are percent. Standard deviations,
 signed mesh changes (finer minus coarser), and signed errors (prediction minus
@@ -328,7 +328,7 @@ The initial ladder stopped at the 65-node failure, so the only retained
 129-node attempt used 60 iterations. The cause remains unresolved.
 The 65- and 129-node 1C candidates and the capped 2C 33-node candidate
 remain in the run records, outside the converged capture comparisons.
-[Ladder log](results/runs/finite_rate_film_cp7_2026-11-24/ladder.log) and [60-iteration retry log](results/runs/finite_rate_film_cp7_2026-11-24/retry_it60.log).
+[Ladder log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/ladder.log) and [60-iteration retry log](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/retry_it60.log).
 
 The enhancement runner's subset certificate records the scaled infinity
 norms of the native-grid material and energy conservation residuals,
@@ -343,37 +343,37 @@ The earlier 17-node replay is documented above.
 
 | Case | Nodes | Cap | Outcome | Material | Energy | Interface | Boundary | Bounds | CO₂ direction |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1C | 17 | 20 | [Converged](results/runs/finite_rate_film_cp3_2026-11-23/1C/enhancement/try1/attempt.json) | 3.30e-16 | 9.23e-13 | 4.18e-10 | 0.00e+00 | 0 | Pass |
-| 1C | 33 | 20 | [Preflight refusal](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n33/attempt.json) | — | — | — | — | — | — |
-| 1C | 33 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n33_fresh/attempt.json) | 3.62e-16 | 5.47e-14 | 1.03e-08 | 0.00e+00 | 0 | Pass |
-| 1C | 65 | 20 | [Iteration limit](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n65_fresh/attempt.json) | 3.78e-03 | 2.18e-05 | 4.13e-03 | 4.57e-09 | 0 | Pass |
-| 1C | 65 | 60 | [Iteration limit](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n65_fresh_it60/attempt.json) | 3.78e-03 | 1.04e-06 | 1.90e-04 | 9.05e-13 | 0 | Pass |
-| 1C | 129 | 60 | [Iteration limit](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n129_fresh_it60/attempt.json) | 3.93e-03 | 3.02e-08 | 5.65e-06 | 3.71e-12 | 0 | Pass |
-| 2C | 17 | 20 | [Converged](results/runs/finite_rate_film_cp3_2026-11-23/2C/enhancement/try1/attempt.json) | 3.28e-16 | 8.29e-13 | 2.35e-11 | 0.00e+00 | 0 | Pass |
-| 2C | 33 | 20 | [Iteration limit](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_2C_n33_fresh/attempt.json) | 7.02e-03 | 1.00e-03 | 1.12e-01 | 2.24e-01 | 0 | Pass |
-| 2C | 33 | 60 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_2C_n33_fresh_it60/attempt.json) | 2.13e-11 | 3.56e-12 | 1.49e-09 | 9.10e-12 | 0 | Pass |
-| 2C | 65 | 60 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_2C_n65_fresh_it60/attempt.json) | 3.54e-16 | 9.07e-13 | 2.24e-11 | 0.00e+00 | 0 | Pass |
-| 2C | 129 | 60 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_2C_n129_fresh_it60/attempt.json) | 3.35e-11 | 1.68e-12 | 4.64e-12 | 3.62e-11 | 0 | Pass |
-| 3C | 17 | 20 | [Converged](results/runs/finite_rate_film_cp3_2026-11-23/3C/enhancement/try1/attempt.json) | 1.85e-16 | 2.06e-12 | 1.75e-08 | 0.00e+00 | 0 | Pass |
-| 3C | 33 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_3C_n33_fresh/attempt.json) | 3.69e-16 | 8.68e-13 | 8.02e-08 | 0.00e+00 | 0 | Pass |
-| 3C | 65 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_3C_n65_fresh/attempt.json) | 3.65e-16 | 7.00e-13 | 8.05e-08 | 0.00e+00 | 0 | Pass |
-| 3C | 129 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_3C_n129_fresh/attempt.json) | 3.69e-16 | 8.68e-14 | 1.02e-11 | 0.00e+00 | 0 | Pass |
-| 4C | 17 | 20 | [Converged](results/runs/finite_rate_film_cp3_2026-11-23/4C/enhancement/try1/attempt.json) | 3.34e-16 | 9.46e-13 | 8.45e-09 | 0.00e+00 | 0 | Pass |
-| 4C | 33 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_4C_n33_fresh/attempt.json) | 2.25e-16 | 9.32e-13 | 1.59e-08 | 0.00e+00 | 0 | Pass |
-| 4C | 65 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_4C_n65_fresh/attempt.json) | 4.51e-16 | 6.36e-14 | 7.41e-11 | 0.00e+00 | 0 | Pass |
-| 4C | 129 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_4C_n129_fresh/attempt.json) | 4.46e-16 | 6.36e-14 | 3.03e-12 | 0.00e+00 | 0 | Pass |
-| 5C | 17 | 20 | [Converged](results/runs/finite_rate_film_cp3_2026-11-23/5C/enhancement/try1/attempt.json) | 2.53e-16 | 7.49e-14 | 1.57e-12 | 0.00e+00 | 0 | Pass |
-| 5C | 33 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_5C_n33_fresh/attempt.json) | 2.66e-16 | 7.08e-14 | 1.88e-10 | 0.00e+00 | 0 | Pass |
-| 5C | 65 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_5C_n65_fresh/attempt.json) | 5.05e-16 | 8.91e-13 | 9.02e-12 | 0.00e+00 | 0 | Pass |
-| 5C | 129 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_5C_n129_fresh/attempt.json) | 5.05e-16 | 9.57e-14 | 4.44e-10 | 0.00e+00 | 0 | Pass |
-| 6C | 17 | 20 | [Converged](results/runs/finite_rate_film_cp3_2026-11-23/6C/enhancement/try1/attempt.json) | 2.84e-16 | 4.09e-13 | 5.08e-09 | 5.68e-16 | 0 | Pass |
-| 6C | 33 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_6C_n33_fresh/attempt.json) | 5.67e-16 | 5.19e-14 | 2.93e-13 | 5.68e-16 | 0 | Pass |
-| 6C | 65 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_6C_n65_fresh/attempt.json) | 4.25e-16 | 4.61e-14 | 6.93e-13 | 5.68e-16 | 0 | Pass |
-| 6C | 129 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_6C_n129_fresh/attempt.json) | 4.25e-16 | 7.49e-14 | 7.91e-12 | 5.68e-16 | 0 | Pass |
-| 7C | 17 | 20 | [Converged](results/runs/finite_rate_film_cp3_2026-11-23/7C/enhancement/try1/attempt.json) | 1.96e-16 | 1.40e-12 | 2.60e-08 | 0.00e+00 | 0 | Pass |
-| 7C | 33 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_7C_n33_fresh/attempt.json) | 2.57e-16 | 6.51e-14 | 1.79e-12 | 0.00e+00 | 0 | Pass |
-| 7C | 65 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_7C_n65_fresh/attempt.json) | 3.92e-16 | 3.13e-12 | 2.00e-09 | 0.00e+00 | 0 | Pass |
-| 7C | 129 | 20 | [Converged](results/runs/finite_rate_film_cp7_2026-11-24/enhancement_7C_n129_fresh/attempt.json) | 3.92e-16 | 8.14e-14 | 3.10e-13 | 0.00e+00 | 0 | Pass |
+| 1C | 17 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/1C/enhancement/try1/attempt.json) | 3.30e-16 | 9.23e-13 | 4.18e-10 | 0.00e+00 | 0 | Pass |
+| 1C | 33 | 20 | [Preflight refusal](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n33/attempt.json) | — | — | — | — | — | — |
+| 1C | 33 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n33_fresh/attempt.json) | 3.62e-16 | 5.47e-14 | 1.03e-08 | 0.00e+00 | 0 | Pass |
+| 1C | 65 | 20 | [Iteration limit](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n65_fresh/attempt.json) | 3.78e-03 | 2.18e-05 | 4.13e-03 | 4.57e-09 | 0 | Pass |
+| 1C | 65 | 60 | [Iteration limit](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n65_fresh_it60/attempt.json) | 3.78e-03 | 1.04e-06 | 1.90e-04 | 9.05e-13 | 0 | Pass |
+| 1C | 129 | 60 | [Iteration limit](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_1C_n129_fresh_it60/attempt.json) | 3.93e-03 | 3.02e-08 | 5.65e-06 | 3.71e-12 | 0 | Pass |
+| 2C | 17 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/2C/enhancement/try1/attempt.json) | 3.28e-16 | 8.29e-13 | 2.35e-11 | 0.00e+00 | 0 | Pass |
+| 2C | 33 | 20 | [Iteration limit](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_2C_n33_fresh/attempt.json) | 7.02e-03 | 1.00e-03 | 1.12e-01 | 2.24e-01 | 0 | Pass |
+| 2C | 33 | 60 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_2C_n33_fresh_it60/attempt.json) | 2.13e-11 | 3.56e-12 | 1.49e-09 | 9.10e-12 | 0 | Pass |
+| 2C | 65 | 60 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_2C_n65_fresh_it60/attempt.json) | 3.54e-16 | 9.07e-13 | 2.24e-11 | 0.00e+00 | 0 | Pass |
+| 2C | 129 | 60 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_2C_n129_fresh_it60/attempt.json) | 3.35e-11 | 1.68e-12 | 4.64e-12 | 3.62e-11 | 0 | Pass |
+| 3C | 17 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/3C/enhancement/try1/attempt.json) | 1.85e-16 | 2.06e-12 | 1.75e-08 | 0.00e+00 | 0 | Pass |
+| 3C | 33 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_3C_n33_fresh/attempt.json) | 3.69e-16 | 8.68e-13 | 8.02e-08 | 0.00e+00 | 0 | Pass |
+| 3C | 65 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_3C_n65_fresh/attempt.json) | 3.65e-16 | 7.00e-13 | 8.05e-08 | 0.00e+00 | 0 | Pass |
+| 3C | 129 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_3C_n129_fresh/attempt.json) | 3.69e-16 | 8.68e-14 | 1.02e-11 | 0.00e+00 | 0 | Pass |
+| 4C | 17 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/4C/enhancement/try1/attempt.json) | 3.34e-16 | 9.46e-13 | 8.45e-09 | 0.00e+00 | 0 | Pass |
+| 4C | 33 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_4C_n33_fresh/attempt.json) | 2.25e-16 | 9.32e-13 | 1.59e-08 | 0.00e+00 | 0 | Pass |
+| 4C | 65 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_4C_n65_fresh/attempt.json) | 4.51e-16 | 6.36e-14 | 7.41e-11 | 0.00e+00 | 0 | Pass |
+| 4C | 129 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_4C_n129_fresh/attempt.json) | 4.46e-16 | 6.36e-14 | 3.03e-12 | 0.00e+00 | 0 | Pass |
+| 5C | 17 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/5C/enhancement/try1/attempt.json) | 2.53e-16 | 7.49e-14 | 1.57e-12 | 0.00e+00 | 0 | Pass |
+| 5C | 33 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_5C_n33_fresh/attempt.json) | 2.66e-16 | 7.08e-14 | 1.88e-10 | 0.00e+00 | 0 | Pass |
+| 5C | 65 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_5C_n65_fresh/attempt.json) | 5.05e-16 | 8.91e-13 | 9.02e-12 | 0.00e+00 | 0 | Pass |
+| 5C | 129 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_5C_n129_fresh/attempt.json) | 5.05e-16 | 9.57e-14 | 4.44e-10 | 0.00e+00 | 0 | Pass |
+| 6C | 17 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/6C/enhancement/try1/attempt.json) | 2.84e-16 | 4.09e-13 | 5.08e-09 | 5.68e-16 | 0 | Pass |
+| 6C | 33 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_6C_n33_fresh/attempt.json) | 5.67e-16 | 5.19e-14 | 2.93e-13 | 5.68e-16 | 0 | Pass |
+| 6C | 65 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_6C_n65_fresh/attempt.json) | 4.25e-16 | 4.61e-14 | 6.93e-13 | 5.68e-16 | 0 | Pass |
+| 6C | 129 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_6C_n129_fresh/attempt.json) | 4.25e-16 | 7.49e-14 | 7.91e-12 | 5.68e-16 | 0 | Pass |
+| 7C | 17 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp3_2026-11-23/7C/enhancement/try1/attempt.json) | 1.96e-16 | 1.40e-12 | 2.60e-08 | 0.00e+00 | 0 | Pass |
+| 7C | 33 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_7C_n33_fresh/attempt.json) | 2.57e-16 | 6.51e-14 | 1.79e-12 | 0.00e+00 | 0 | Pass |
+| 7C | 65 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_7C_n65_fresh/attempt.json) | 3.92e-16 | 3.13e-12 | 2.00e-09 | 0.00e+00 | 0 | Pass |
+| 7C | 129 | 20 | [Converged](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/enhancement_7C_n129_fresh/attempt.json) | 3.92e-16 | 8.14e-14 | 3.10e-13 | 0.00e+00 | 0 | Pass |
 
 ### Capture comparison on common axial meshes
 
@@ -397,7 +397,7 @@ film and mesh.
 | 1C–7C | Enhancement factor | 4.78 | 5.26 | — | — |
 | 1C–7C | Finite rate, ePC-SAFT Henry | 3.57 | — | — | — |
 
-![Mean absolute capture error by axial mesh for 2C–7C, against the capture means in Morgan et al. (2020), Table A1. Each point is a discrete mesh result.](results/runs/finite_rate_film_cp7_2026-11-24/capture_mae_by_axial_nodes.png)
+[Archived figure and notebook](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/notebook.qmd)
 
 Refinement raises capture MAE for each of the three films with refined
 results. At 129 nodes, finite rate with N₂O Henry, the equilibrium manifold,
@@ -409,7 +409,7 @@ predictions and does not quantify uncertainty in the films or inputs.
 These are measurement comparisons and numerical solution checks.
 Physical validation and investigator promotion remain open, and these
 refinement results await independent review.
-[Machine-readable comparison and run records](results/runs/finite_rate_film_cp7_2026-11-24/summary.json).
+[Machine-readable comparison and run records](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp7_2026-11-24/summary.json).
 
 ### Wetted-wall measurement comparison
 
@@ -479,7 +479,7 @@ state at 4.667 m differs from the accepted checkpoint 4 profile. On that
 separate frozen state, the
 ePC-SAFT Henry check gave a signed flux error of −0.000956% at Hatta
 number 869.34. That value does not score the accepted-profile state.
-[Reference records](results/runs/finite_rate_film_cp5_2026-11-24/C7.jsonl).
+[Reference records](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/finite_rate_film_cp5_2026-11-24/C7.jsonl).
 
 The Luo kinetics are used outside their source domain. For example, the
 1C ePC-SAFT profile reaches 344.9 K, above Luo's 343 K ceiling. The R5
@@ -551,7 +551,7 @@ $$
 
 Concentrations are mol m$^{-3}$, diffusivities m$^2$ s$^{-1}$, $k_L$ m s$^{-1}$,
 $k_G$ mol m$^{-2}$ s$^{-1}$ Pa$^{-1}$, and fugacities Pa. The retained source trace
-is [issue 17's source inventory](../nccc_validation/scripts/analyze_issue17_enhancement_comparison.py),
+is [issue 17's source inventory](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/nccc_validation/issue127-pre-cleanup/analyses/nccc_validation/scripts/analyze_issue17_enhancement_comparison.py),
 which separates the current explicit approximation from the complete
 [Gaspar and Fosbøl 2015 model](https://doi.org/10.1016/j.ces.2015.08.023).
 Luo kinetics are the conventional coefficient choice, not coefficients refitted
@@ -568,7 +568,9 @@ The native enhancement expression takes its three diffusivities from
 The MEA correlation is the Snijder form; its retained source reconstruction covers
 297.9–333 K and 43–5016 mol m$^{-3}$. The complete transport source distinctions
 and missing ionic quantities remain in
-[issue 42's inventory](../nccc_validation/results/final/tables/issue42_transport_inputs.csv).
+the [bundle-3 inventory](../nccc_validation/results/runs/issue78_bundle3/transport/transport_inputs.csv).
+The [issue 42 reconstruction](../nccc_validation/results/reference/issue42_transport_inputs.csv)
+preserves the historical source inventory.
 The liquid CO2 and ion expressions in the current implementation are retained
 correlations; this stage does not establish their complete primary-source
 qualification for loaded nine-species transport. No parameters are fitted here.
@@ -592,7 +594,7 @@ and harmonic cross coefficients are estimates. The water/other-ion values
 and full mobility matrix are not measured loaded-solvent transport inputs.
 
 The finite-rate source record remains
-[issue 41's rate table](../nccc_validation/results/final/tables/issue41_source_rate_evidence.csv):
+[issue 41's rate table](../nccc_validation/results/reference/issue41_source_rate_evidence.csv):
 Putta2016 F1/F2 source equations, printed coefficient-unit rejection and unresolved
 provider standard-state conversion, plus missing Gondal2015 F3 coefficient.
 Its source domain is 293.15–343.15 K, loading 0–0.4 and discrete 1 M/5 M MEA
@@ -620,7 +622,7 @@ any physics change require an explicit decision before implementation.
 
 ### Limit checks and declared tolerances
 
-The bounded [Engine sentinel output](results/runs/engine100/engine_limit_checks.json)
+The bounded [Engine sentinel output](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/engine100/engine_limit_checks.json)
 uses the declared 3C inlet liquid state and gas fugacity perturbations of 0 and
 ±10% relative to its equilibrium CO2 fugacity. These are single-film probes,
 not changed column inlet conditions.
@@ -662,9 +664,9 @@ costs are single-run elapsed measurements, not repeated performance benchmarks.
 | Enhancement reference | 92.314091 | +0.00304852 to +0.00891307 | 1.31e-9 | 7 | 17.456 | Numerically accepted; certification reports incomplete capture checks |
 | Equilibrium manifold | 90.024290 | +0.00360504 to +0.00975727 | 7.29e-9 | 6 | 43.134 | Numerically accepted; implemented physical criteria pass |
 
-![Signed CO2 flux at the eleven native nodes. Points are discrete predictions; no between-node curve or uncertainty band is inferred.](results/runs/engine100/flux_comparison.png)
+[Archived figure and notebook](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/notebook.qmd)
 
-The [profile table](results/runs/engine100/profiles.csv) retains each signed flux,
+The [profile table](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/reactive_film_evidence/issue127-pre-cleanup/analyses/reactive_film_evidence/results/runs/engine100/profiles.csv) retains each signed flux,
 bulk fugacity drive, temperature and bulk charge. Both signs agree with the
 bulk drive at every node. Capture is determined by the conserved inlet/outlet
 flows, not by comparing flux extrema. The scaled material drift is 3.69e-16

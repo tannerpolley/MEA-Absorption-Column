@@ -1,10 +1,11 @@
 """Issue 83 comparison repeated with the Chapter 3 MEA set (fit A, Amine-Thermodynamics a812493cc): Amundsen density rows and the
-11-node twelve-state 3C column with solved-state vs correlation hydraulic density. Writes results/runs/fit_a/. Stages as compare.py."""
+11-node twelve-state 3C column with solved-state vs correlation hydraulic density. Writes .pse-runs/liquid_density/fit_a/. Stages as compare.py."""
 import argparse
 import json
+import os
 import compare
 
-compare.OUT = compare.ROOT / 'analyses/liquid_density/results/runs/fit_a'
+compare.OUT = compare.ROOT / '.pse-runs/liquid_density/fit_a'
 compare.DATASETS = [('current', 'MEA_A_196faf11')]
 compare.QUADRATURE = 9  # the fit-A transport declares 9
 FIT_COMMIT = 'a812493cc'
@@ -16,7 +17,7 @@ def column(source):
     """compare.column; the correlation run needs a transport copy declaring that hydraulic density."""
     if source == 'correlation':
         transport = json.loads((compare.ROOT / INPUTS / 'transport_3c.json').read_text())
-        transport.update(hydraulic_density='correlation', thermodynamic_input=f'../../../../../{INPUTS}/thermodynamics.json')
+        transport.update(hydraulic_density='correlation', thermodynamic_input=os.path.relpath(compare.ROOT / INPUTS / "thermodynamics.json", compare.OUT))
         (compare.OUT / 'transport_3c_correlation.json').write_text(json.dumps(transport, indent=2) + '\n')
         compare.DEPENDENCIES['transport_input'] = str((compare.OUT / 'transport_3c_correlation.json').relative_to(compare.ROOT))
     compare.column(source)

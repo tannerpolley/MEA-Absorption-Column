@@ -1,3 +1,0 @@
-{"numerical_acceptance": "accepted", "physical_acceptance": "rejected", "execution": {"status": "completed", "started_at_utc": "2026-11-30T20:22:13Z", "runtime_s": 276.11633789699954}, "failure": {"kind": "outer_solve_failure", "phase": "solve_or_certification", "message": "Subset checks cannot establish physical certification", "native_cause": null}}
-Command exited with non-zero status 1
-elapsed_s=277.24 user_s=269.15 system_s=6.37 peak_rss_kib=764792 exit=1

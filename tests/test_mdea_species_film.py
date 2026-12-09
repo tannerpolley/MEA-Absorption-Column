@@ -165,10 +165,10 @@ def test_four_reaction_limit(phase):
     assert abs(fluxes[-1] - eq) < 0.002 * abs(eq) < abs(fluxes[0] - eq)
 
 
-def test_common_shahid_hydraulics_and_gas_transfer():
+def test_common_shahid_hydraulics_and_gas_transfer(monkeypatch):
     import casadi as ca
 
-    sys.path.insert(0, str(R2))
+    monkeypatch.syspath_prepend(str(ROOT / 'analyses/mdea_shahid_r2/scripts/issue102_exploratory_r2'))
     import run_r2 as ref
 
     seed = json.loads(
@@ -257,7 +257,7 @@ def test_bx_area_only_isolates_wetted_area_and_campaign_rejects_failed_replay(mo
     assert h_only[2] == pytest.approx(h_tsai[2], rel=1e-13)
     assert h_only[1] == pytest.approx(h_bx[1], rel=1e-13)
 
-    monkeypatch.syspath_prepend(str(Path("analyses/mdea_shahid_r2/results/runs/issue102_part_b_species_film").resolve()))
+    monkeypatch.syspath_prepend(str(Path("analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film").resolve()))
     import campaign
 
     stale = tmp_path / "pinto.json"
