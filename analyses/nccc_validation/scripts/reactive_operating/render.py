@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 RUNTIME = Path(__file__).resolve().parents[4]
-RUNS = RUNTIME/'.pse-runs/nccc_validation/reactive_operating'
+RETAINED = RUNTIME/'analyses/nccc_validation/figures/reactive_operating/output'
 SCENARIOS = ('baseline','LG_low','LG_high','loading_low','loading_high','temperature_low','temperature_high')
 
 
@@ -25,15 +25,28 @@ def select_run(name, runs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--runs', type=Path, default=RUNS)
+    parser.add_argument('--runs', type=Path, default=None,
+                        help='Curate raw solver runs from this directory instead of replaying the retained summary')
     parser.add_argument('--output', type=Path, default=RUNTIME/'.pse-runs/nccc_validation/reactive_operating_display')
     args = parser.parse_args()
+    output=args.output.resolve()
+    output.mkdir(parents=True,exist_ok=True)
+    if args.runs is None:
+        retained_summary = RETAINED/'summary.csv'
+        if not retained_summary.exists():
+            raise RuntimeError(f'Missing retained operating summary: {retained_summary}')
+        if output != RETAINED.resolve():
+            for name in ('summary.csv', 'temperature_profiles.csv'):
+                src = RETAINED/name
+                if src.exists():
+                    (output/name).write_bytes(src.read_bytes())
+        render_figures(output)
+        print(pd.read_csv(output/'summary.csv').to_string(index=False))
+        return
     runs = args.runs.resolve()
     base = runs/'baseline_current'
     if not (base/'result.json').exists():
         raise RuntimeError('Wait for the current-source baseline before calculating operating responses')
-    output=args.output
-    output.mkdir(parents=True,exist_ok=True)
     source=RUNTIME/'src/mea_absorption_column/data/NCCC_2017_model_inputs_mass.csv'
     chemistry_path=RUNTIME/'src/mea_absorption_column/data/epcsaft_datasets/MEA_reactive_epcsaft_bundle/reaction-system.json'
     chemistry=json.loads(chemistry_path.read_text())

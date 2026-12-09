@@ -14,8 +14,8 @@ PNG companions are available for preview. The CSV files in `output/` retain ever
 plotted profile, observation, capture, result directory, parameter identity,
 wheel identity, and numerical check. `output/provenance.json` hashes the inputs.
 
-Run `scripts/render.py --render-only` with the installed analysis environment to refresh these
-figures from retained tables without rerunning the column. The renderer prefers the completed
+Run `uv run --frozen python analyses/nccc_validation/scripts/reactive_parallel/render.py --render-only` from the repository root to refresh these
+figures from retained tables into ignored scratch without rerunning the column. The renderer prefers the completed
 unchanged-source confirmation runs, uses the controlled Case 3C calculation,
 and retains the successful native-initialized 7C calculation. Historical runs
 and their source-change warnings remain untouched. Do not archive a figure

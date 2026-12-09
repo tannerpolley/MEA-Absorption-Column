@@ -17,7 +17,13 @@ The 3C reduced seeds come from [the transport-basis runs](../transport_basis/sum
 
 The six other 33-node jobs first solve the reduced trapezoidal balance starting from the retained 65-node profile. These are seed calculations at a grid absent from the #109 comparison. The tabulated enhancement, manifold, and reduced results all reuse #109.
 
-From the repository root, prepare requests in a fresh result directory with `uv run --frozen python analyses/species_film/scripts/column_nccc.py prepare <directory>`. Then run the desired requests with the same script using `run <request.json> ...`, finishing each new reduced seed before its dependent species calculations. The script sets single-thread numerical libraries, accepts up to four requests in parallel, and keeps a log beside each request. Each request gives its own wall limit. For the retained study, `summarize_nccc.py` regenerates the CSV and JSON files and `plot_nccc.py` consumes the CSVs to draw the comparison. The [summary JSON](summary.json) lists attempts, residuals, balances, timings, and the selected comparisons.
+From the repository root, redraw the publication comparison figure from the retained CSVs into ignored scratch (`.pse-runs/species_film/seven_case_display/`) without rerunning the solver:
+
+```bash
+uv run --frozen python analyses/species_film/scripts/plot_nccc.py
+```
+
+Preparing fresh requests (`uv run --frozen python analyses/species_film/scripts/column_nccc.py prepare <directory>`), running requests (`run <request.json> ...`), and regenerating the CSV/JSON summaries from raw attempt logs (`summarize_nccc.py`) require an archive checkout of tags `archive/species_film/issue127-pre-cleanup` and `archive/nccc_validation/issue127-pre-cleanup`, where the full raw attempt trees, 1C 65-node request inputs, and `reduced_n33.log` logs are preserved. The [summary JSON](summary.json) lists attempts, residuals, balances, timings, and the selected comparisons.
 
 The calculations use Engine commit `10b6a052768833e38cb6ee24ebe2098fa1dd5834`, wheel SHA-256 `dafe828427487b125a254012128ce63d0ad29452304bea52ee5d9c451f1e9875`, dataset `MEA_A_196faf11`, and MA57. HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/
 
@@ -35,4 +41,4 @@ The 33→65 capture changes are within 0.01 pp for 1C–5C. In 6C and 7C the cha
 
 The 20 species-resolved solves and six new reduced seeds passed the numerical and physical checks. The maximum scaled column residual is 7.53 × 10⁻⁸ against 10⁻⁷. The maximum of the scaled omitted film balance, charge, current, and water-inclusive elemental flux defects is 4.23 × 10⁻⁸ against 10⁻⁶. The campaign used 1.56 CPU-hours. The retained-profile and transport checks passed 15 tests and the pinned Engine integration check passed.
 
-To replay the additional axial checks, use `column_nccc.py refine <case-directory> ...` after preparing the regular requests. Run the new 129-node requests with the same `run` command. Species attempts are stored as losslessly compressed JSON. The reduced seed files are plain JSON for the column initializer.
+To replay the additional axial checks from the archive checkout (`archive/species_film/issue127-pre-cleanup`), use `column_nccc.py refine <case-directory> ...` after preparing the regular requests, then run the new 129-node requests with `column_nccc.py run`. Species attempts are stored as losslessly compressed JSON. The reduced seed files are plain JSON for the column initializer.

@@ -12,6 +12,18 @@ import numpy as np
 import pandas as pd
 
 
+def _resolve_retained_input(recorded, root):
+    path = Path(recorded)
+    if path.exists():
+        return path
+    marker = 'analyses/'
+    if marker in recorded:
+        candidate = root / (marker + recorded.split(marker, 1)[1])
+        if candidate.exists():
+            return candidate
+    return path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model-root', type=Path, required=True)
@@ -94,14 +106,16 @@ def main():
             inputs.extend([run/'initialization.json', run/'failure_trace.json'])
             initialization = json.loads((run/'initialization.json').read_text())
             if initialization['initial_profile']:
-                assert hashlib.sha256(Path(initialization['initial_profile']).read_bytes()).hexdigest() == initialization['sha256']
-                initial = pd.read_csv(initialization['initial_profile']).to_numpy().T
+                initial_profile = _resolve_retained_input(initialization['initial_profile'], root)
+                assert hashlib.sha256(initial_profile.read_bytes()).hexdigest() == initialization['sha256']
+                initial = pd.read_csv(initial_profile).to_numpy().T
                 assert initial.shape[0] == 7 and initial.shape[1] >= 2 and np.isfinite(initial).all()
-                source = json.loads(Path(initialization['initial_profile']).with_name('result.json').read_text())
+                source = json.loads(initial_profile.with_name('result.json').read_text())
                 assert source['success'] and source['case_id'] == '3C'
                 assert source['thermal_state_mode'] == identity['settings']['thermal_state_mode']
             if initialization.get('anchor_start'):
-                assert hashlib.sha256(Path(initialization['anchor_start']).read_bytes()).hexdigest() == initialization['anchor_start_sha256']
+                anchor_start = _resolve_retained_input(initialization['anchor_start'], root)
+                assert hashlib.sha256(anchor_start.read_bytes()).hexdigest() == initialization['anchor_start_sha256']
                 assert initialization['seeded_native_solves']
             assert not json.loads((run/'failure_trace.json').read_text())['failures']
         row.update(quantity='baseline' if name == 'baseline' else identity['quantity'],
