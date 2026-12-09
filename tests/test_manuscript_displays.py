@@ -97,35 +97,63 @@ def test_check_manifest_rejects_tampered_digest(tmp_path, monkeypatch, capsys):
 
 
 def test_check_manifest_rejects_ancestor_with_different_artifact(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(displays, "ROOT", tmp_path)
+    outer = tmp_path / "outer"
+    research = tmp_path / "research"
+    outer.mkdir()
+    research.mkdir()
+    monkeypatch.setattr(displays, "ROOT", research)
+    env = displays.git_environment()
 
-    def git(*args):
+    def git(repo, *args):
         return subprocess.run(
-            ["git", *args], cwd=tmp_path, check=True, capture_output=True, text=True
+            ["git", *args], cwd=repo, env=env, check=True, capture_output=True, text=True
         ).stdout.strip()
 
-    git("init")
-    git("config", "user.name", "Manifest Test")
-    git("config", "user.email", "manifest@example.invalid")
+    for repo in (outer, research):
+        git(repo, "init")
+        git(repo, "config", "user.name", "Manifest Test")
+        git(repo, "config", "user.email", "manifest@example.invalid")
+    (outer / "README").write_text("Outer repository\n", encoding="utf-8")
+    git(outer, "add", "README")
+    git(outer, "commit", "-m", "Track outer README")
+    outer_head = git(outer, "rev-parse", "HEAD")
+    outer_status = git(outer, "status", "--porcelain")
+
+    git_dir = outer / ".git"
+    alternates = tmp_path / "alternate-objects"
+    alternates.mkdir()
+    for name, value in {
+        "GIT_DIR": git_dir,
+        "GIT_WORK_TREE": outer,
+        "GIT_INDEX_FILE": git_dir / "index",
+        "GIT_COMMON_DIR": git_dir,
+        "GIT_OBJECT_DIRECTORY": git_dir / "objects",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES": alternates,
+    }.items():
+        monkeypatch.setenv(name, str(value))
+
     for path in displays.EXPORT_ARTIFACTS.values():
-        artifact = tmp_path / path
+        artifact = research / path
         artifact.parent.mkdir(parents=True, exist_ok=True)
         artifact.write_bytes(b"older result\n")
-    git("add", "analyses")
-    git("commit", "-m", "Retain initial results")
-    ancestor = git("rev-parse", "HEAD")
+    git(research, "add", "analyses")
+    git(research, "commit", "-m", "Retain initial results")
+    ancestor = git(research, "rev-parse", "HEAD")
 
     path = displays.EXPORT_ARTIFACTS["seven_case_capture"]
-    (tmp_path / path).write_bytes(b"updated result\n")
-    git("add", str(path))
-    git("commit", "-m", "Update capture result")
+    (research / path).write_bytes(b"updated result\n")
+    git(research, "add", str(path))
+    git(research, "commit", "-m", "Update capture result")
     assert displays.main(["--export-manifest"]) == 0
     assert displays.main(["--check-manifest"]) == 0
 
-    manifest_path = tmp_path / displays.EXPORT_MANIFEST
+    manifest_path = research / displays.EXPORT_MANIFEST
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["commit"] == git(research, "rev-parse", "HEAD")
     manifest["commit"] = ancestor
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
 
     assert displays.main(["--check-manifest"]) == 1
     assert f"{path} SHA-256 mismatch against {ancestor}" in capsys.readouterr().err
+    assert git(outer, "rev-parse", "HEAD") == outer_head
+    assert git(outer, "status", "--porcelain") == outer_status

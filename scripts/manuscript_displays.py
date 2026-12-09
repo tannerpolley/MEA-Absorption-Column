@@ -34,8 +34,16 @@ EXPORT_ARTIFACTS = {
 }
 
 
+def git_environment() -> dict[str, str]:
+    # Git hooks can export repository settings that override cwd in child Git commands.
+    local_vars = subprocess.run(
+        ["git", "rev-parse", "--local-env-vars"], check=True, capture_output=True, text=True
+    ).stdout.splitlines()
+    return {name: value for name, value in os.environ.items() if name not in local_vars}
+
+
 def git(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
+    return subprocess.run(["git", *args], cwd=ROOT, env=git_environment(), capture_output=True)
 
 
 def artifact_digest(commit: str, path: Path) -> str:
