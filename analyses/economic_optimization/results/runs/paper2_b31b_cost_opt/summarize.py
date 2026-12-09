@@ -51,11 +51,14 @@ def _referenced_result(baseline, reference):
         index = int(reference["generation"]) - 1
         if 0 <= index < len(generations):
             run = generations[index]
+            if reference.get("finished_at") and run.get("finished_at") != reference.get("finished_at"):
+                return None
             branch = reference.get("selected_branch")
             return next(
                 (r for r in reversed(run.get("attempts", [])) if r.get("accepted") and r["flash_branch"] == branch),
                 None,
             )
+        return None
     return candidate(baseline)
 
 

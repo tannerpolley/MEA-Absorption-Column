@@ -333,6 +333,9 @@ def test_default_case_matrix_and_all_distinct_stage3_branches(campaign, tmp_path
     with (tmp_path / "sensitivity_summary.csv").open() as handle:
         steam_row = next(csv.DictReader(handle))
     assert float(steam_row["delta_c_cap_usd_per_t"]) == -1.0
+    # Unresolvable generation reference must leave delta unavailable instead of falling back to another generation.
+    missing_gen = dict(steam_rec, comparison_reference=dict(steam_rec["comparison_reference"], generation=99))
+    assert "delta_c_cap_usd_per_t" not in tables.difference(missing_gen, worse_stage3)
 
 
 def test_transfer_regret_uses_frozen_attempts_and_checks_all_hardware(campaign, tmp_path):

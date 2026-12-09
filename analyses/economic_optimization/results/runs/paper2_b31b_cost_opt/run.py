@@ -268,8 +268,11 @@ def plan_case(model, case, paths, *, diagnostic_retry=False, explicit_seed=False
         start = _with_seed(problem, seed, seed_id) if seed_id else Start(problem)
         return replace(start, admission=admission)
     if case == "film_33x33":
-        mesh_record = read_case(model, "mesh_33x33", paths) or {}
-        seed, seed_id = _required(model, "mesh_33x33", paths)
+        mesh_record = read_case(model, "mesh_33x33", paths)
+        seed = candidate(mesh_record or {})
+        if seed is None:
+            raise ValueError(f"Requires an accepted {model}_mesh_33x33 result")
+        seed_id = mesh_record["case_id"]
         problem = EconomicProblem("stage4_fixed_design_film", design=design(seed), hx_area_m2=seed["hx_area_m2"],
                                   nodes=(33, 33), absorber_film="finite_rate_film", stripper_film="equilibrium_manifold")
         return replace(_with_seed(problem, seed, seed_id, seed_id), admission=admission,
