@@ -121,7 +121,19 @@ for slice in preflight_diagnostic preflight stage1_2 stage3 stage3_multistart \
 done
 
 uv run --frozen python "$study/summarize.py" --output-dir "$replay"
-uv run --frozen python "$study/plot.py" --output-dir "$replay"
+```
+
+To replay the published figures, render from the retained tables, accepted states and diagnosis in a scratch directory. The plot script reads inputs and writes figures alongside its own file.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
+study=analyses/economic_optimization/results/runs/paper2_b31b_cost_opt
+mkdir -p .tmp_local
+display=$(mktemp -d .tmp_local/paper2_b31b_figures.XXXXXX)
+cp "$study/plot.py" "$study"/*.csv "$display/"
+ln -s "$(realpath "$study/attempts")" "$display/attempts"
+ln -s "$(realpath "$study/diagnosis")" "$display/diagnosis"
+uv run --frozen python "$display/plot.py"
 ```
 
 HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/
