@@ -89,7 +89,8 @@ NumExpr are capped at one thread. The launcher uses a 300 s end-to-end
 deadline and supplies the same 300 s wall limit to IPOPT. The process timer
 includes startup, assembly, initialization, solve, certification and writing.
 The IPOPT subtotal is the main solver call on each workload. Native dispatch
-totals count solved-state and pressure action API calls. Equilibrium solves
+totals count calls to `solved_state_actions`, `solved_state_first_actions`,
+`pressure_actions`, and `pressure_first_actions`. Equilibrium solves
 are reported separately. Timing includes the shared instrumentation on both
 revisions. Load averages are retained at each launch.
 
