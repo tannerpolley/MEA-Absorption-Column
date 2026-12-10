@@ -131,6 +131,22 @@ def historic(model, name):
                 attempt_id=f'historical/{record["case_id"]}/{index}')
 
 
+def select_and_record(output, model, selected, name, results):
+    """Select the winning branch, persisting any paired incipient certificate separately from raw worker files."""
+    candidates = [dict(item) for item in results]
+    winner = select_flash_candidate(candidates)
+    selected[name] = None if winner is None else winner["attempt_id"]
+    if winner is not None and winner.get("flash_boundary_one_sided_kkt"):
+        selected.setdefault("paired_certificates", {})[winner["attempt_id"]] = {
+            "accepted": bool(winner["accepted"]),
+            "flash_boundary_one_sided_kkt": True,
+            "flash_boundary_attempt_ids": dict(winner["flash_boundary_attempt_ids"]),
+            "failure_signature": list(winner.get("failure_signature", [])),
+        }
+    paper.atomic_json(output / model / "selected.json", selected)
+    return winner
+
+
 def campaign(output, model, phase):
     def run(name, spec, seed=None, branches=FLASH_BRANCHES):
         return [attempt(output, model, name, replace(spec, flash_branch=branch), seed_for(seed))
@@ -142,15 +158,15 @@ def campaign(output, model, phase):
         if selected_id is None:
             return
         best = paper.read_json(output / selected_id / "attempt.json")
+        paired = selected.get("paired_certificates", {}).get(selected_id)
+        if paired:
+            best = {**best, **paired}
         spec = EconomicProblem(
             "stage3_full_7dof", design=paper.design(best),
             boundary=CaptureIslandBoundary(include_compression_drying=True), compression_model="pressure_coupled",
         )
         def retain(name, results):
-            winner = select_flash_candidate(results)
-            selected[name] = winner["attempt_id"] if winner else None
-            paper.atomic_json(output / model / "selected.json", selected)
-            return winner
+            return select_and_record(output, model, selected, name, results)
 
         retain("coupled_33", run("coupled_33", replace(spec, nodes=(33, 33)), best, [best["flash_branch"]]))
         prior = best
@@ -179,10 +195,7 @@ def campaign(output, model, phase):
     paper.atomic_json(output / model / "identity.json", identity)
     selected = {}
     def choose(name, results):
-        best = select_flash_candidate(results)
-        selected[name] = None if best is None else best["attempt_id"]
-        paper.atomic_json(output / model / "selected.json", selected)
-        return best
+        return select_and_record(output, model, selected, name, results)
 
     if model in paper.MODELS:
         capture = historic(model, "stage3")

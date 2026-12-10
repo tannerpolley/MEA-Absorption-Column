@@ -179,19 +179,87 @@ def test_pressure_envelope_and_infeasible_trial_derivatives(case):
     np.testing.assert_allclose(jac @ direction, finite_difference.ravel(), rtol=1e-5, atol=1e-7)
 
 
-def test_campaign_does_not_collect_stale_or_nonzero_exit_results():
-    modules = set(sys.modules)
-    with pytest.MonkeyPatch.context() as paths:
-        paths.syspath_prepend(str(ROOT))
-        try:
-            driver = import_module("analyses.economic_optimization.scripts.issue133_co2_compression.run")
-            stamp = driver.source_stamp()
-            request = dict(source=stamp, execution_id="current")
-            result = dict(**stamp, execution_id="current", accepted=True)
-            assert driver.collect(request, result, 0, "failure") is result
-            assert not driver.collect(request, result, 1, "failed exit")["accepted"]
-            assert not driver.collect(request, {**result, "execution_id": "earlier"}, 0, "stale")["accepted"]
-        finally:
-            for name in set(sys.modules) - modules:
-                if name == "analyses" or name.startswith("analyses."):
-                    del sys.modules[name]
+def test_campaign_collector_and_paired_incipience_persistence_in_fresh_interpreter(tmp_path):
+    import subprocess
+    import textwrap
+
+    script = textwrap.dedent(f"""
+        import csv, json, sys
+        from dataclasses import asdict
+        from pathlib import Path
+
+        root = Path({str(ROOT)!r})
+        scripts = root / "analyses/economic_optimization/scripts/issue133_co2_compression"
+        sys.path.insert(0, str(scripts))
+        import run, summarize
+        from mea_absorption_column.Flowsheet.economic_opt import EconomicProblem
+
+        # 1. Collector rejects nonzero exit and stale execution_id.
+        stamp = run.source_stamp()
+        request = dict(source=stamp, execution_id="current")
+        result = dict(**stamp, execution_id="current", accepted=True)
+        assert run.collect(request, result, 0, "failure") is result
+        assert not run.collect(request, result, 1, "failed exit")["accepted"]
+        assert not run.collect(request, {{**result, "execution_id": "earlier"}}, 0, "stale")["accepted"]
+
+        # 2. Paired incipient certificate is persisted without mutating raw worker attempt.json,
+        # and summarize.retain reads the persisted disposition into summary.csv and attempt_summary.csv.
+        camp = Path({str(tmp_path / "camp")!r})
+        out = Path({str(tmp_path / "out")!r})
+        spec = asdict(EconomicProblem("stage3_full_7dof"))
+        model_root = camp / "P0"
+        run.paper.atomic_json(model_root / "identity.json", stamp)
+        run.paper.atomic_json(camp / "property_audit.json", {{"synthetic": True}})
+        raw_attempts = []
+        for idx, branch in enumerate(("flashing", "subcooled"), 1):
+            aid = f"P0/incumbent/{{idx}}_{{branch}}"
+            folder = camp / aid
+            exec_id = f"exec-{{idx}}"
+            run.paper.atomic_json(folder / "request.json", {{"execution_id": exec_id, "source": stamp}})
+            att = {{
+                **stamp,
+                "execution_id": exec_id,
+                "attempt_id": aid,
+                "flash_branch": branch,
+                "status": "Solve_Succeeded",
+                "accepted": False,
+                "kkt_accepted": True,
+                "plant_accepted": True,
+                "flash_incipience": True,
+                "flash_phase_stable": branch == "subcooled",
+                "objective": 58.0 / 50.0,
+                "c_cap_usd_per_t": 47.0,
+                "c_total_usd_per_t": 58.0,
+                "blocks": {{"mea": [12.0]}},
+                "specification": spec,
+                "failure_signature": ["flash_incipience_requires_one_sided_check"],
+            }}
+            run.paper.atomic_json(folder / "attempt.json", att)
+            raw_attempts.append(att)
+
+        selected = {{}}
+        winner = run.select_and_record(camp, "P0", selected, "coupled", raw_attempts)
+        assert winner is not None and winner["accepted"] is True
+        assert selected["coupled"] == "P0/incumbent/2_subcooled"
+        cert = selected["paired_certificates"]["P0/incumbent/2_subcooled"]
+        assert cert["accepted"] is True
+        assert cert["flash_boundary_attempt_ids"] == {{
+            "flashing": "P0/incumbent/1_flashing",
+            "subcooled": "P0/incumbent/2_subcooled",
+        }}
+        # Raw worker file stays untouched.
+        assert run.paper.read_json(camp / "P0/incumbent/2_subcooled/attempt.json")["accepted"] is False
+
+        summarize.retain(camp, out)
+        sel_rows = list(csv.DictReader((out / "summary.csv").open()))
+        att_rows = {{r["attempt_id"]: r for r in csv.DictReader((out / "attempt_summary.csv").open())}}
+        assert sel_rows[0]["accepted"] == "True"
+        assert sel_rows[0]["failure_signature"] == ""
+        assert "flashing=P0/incumbent/1_flashing" in sel_rows[0]["flash_boundary_attempt_ids"]
+        assert "subcooled=P0/incumbent/2_subcooled" in sel_rows[0]["flash_boundary_attempt_ids"]
+        assert att_rows["P0/incumbent/2_subcooled"]["accepted"] == "True"
+        assert att_rows["P0/incumbent/2_subcooled"]["failure_signature"] == ""
+        assert att_rows["P0/incumbent/1_flashing"]["accepted"] == "False"
+    """)
+    subprocess.run([sys.executable, "-c", script], check=True)
+

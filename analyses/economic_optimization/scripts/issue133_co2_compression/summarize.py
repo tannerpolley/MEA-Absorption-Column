@@ -27,10 +27,15 @@ def flatten(model, case, attempt):
     captured_t_h = annual_capture / (HOURS_PER_YEAR * capacity) if isinstance(annual_capture, (int, float)) else 0.
     shaft = n_trains * train.get("shaft_work_w", 0.)
     active = (*attempt.get("active_bounds", []), *attempt.get("active_constraints", []))
+    witnesses = attempt.get("flash_boundary_attempt_ids")
     return dict(
         model=DISPLAY[model], case=case, attempt_id=attempt["attempt_id"],
         accepted=attempt["accepted"], status=attempt["status"], branch=attempt["flash_branch"],
         failure_signature="; ".join(attempt.get("failure_signature", [])),
+        flash_boundary_attempt_ids=(
+            f'flashing={witnesses["flashing"]}; subcooled={witnesses["subcooled"]}'
+            if isinstance(witnesses, dict) else None
+        ),
         linear_solver=attempt.get("linear_solver", attempt.get("ipopt_options", {}).get("linear_solver")),
         engine_linear_solver=attempt.get("engine_linear_solver"),
         nodes=attempt["specification"]["nodes"][0], seed_attempt_id=attempt.get("seed_attempt_id"),
@@ -84,21 +89,29 @@ def write_table(path, rows):
         writer.writerows(rows)
 
 
+def apply_paired_disposition(attempt, paired_certificates):
+    cert = paired_certificates.get(attempt.get("attempt_id"))
+    return {**attempt, **cert} if cert else attempt
+
+
 def retain(campaign, output):
     output.mkdir(parents=True, exist_ok=True)
     selected_rows, attempt_rows = [], []
     all_identities = {}
     for model in run.MODELS:
         model_root = campaign / model
+        if not (model_root / "selected.json").exists():
+            continue
         selected = PAPER.read_json(model_root / "selected.json")
+        paired = selected.get("paired_certificates", {})
         identity = PAPER.read_json(model_root / "identity.json")
         all_identities[model] = identity
         for label, attempt_id in selected.items():
-            if attempt_id is None:
+            if label == "paired_certificates" or attempt_id is None:
                 continue
             path = (model_root / f"{label}.json" if attempt_id.startswith("historical/")
                     else campaign / attempt_id / "attempt.json")
-            row = flatten(model, label, PAPER.read_json(path))
+            row = flatten(model, label, apply_paired_disposition(PAPER.read_json(path), paired))
             if label in ("fixed_proxy", "historical_proxy"):
                 row["c_total_usd_per_t"], row["c_cap_usd_per_t"] = row["c_cap_usd_per_t"], None
             selected_rows.append(row)
@@ -109,7 +122,7 @@ def retain(campaign, output):
                 assert result["execution_id"] == request["execution_id"], path
                 for key in ("git_commit", "driver_sha256", "worker_sha256"):
                     assert result[key] == request["source"][key] == identity[key], path
-            attempt_rows.append(flatten(model, path.parents[1].name, result))
+            attempt_rows.append(flatten(model, path.parents[1].name, apply_paired_disposition(result, paired)))
 
     write_table(output / "summary.csv", selected_rows)
     write_table(output / "attempt_summary.csv", attempt_rows)
