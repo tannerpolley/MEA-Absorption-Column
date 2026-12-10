@@ -83,9 +83,7 @@ def test_cost_objective_and_fixed_area_exact_jacobian(coordinates):
     for j, increment in enumerate(np.diag(step)):
         high = np.asarray(function(np.array(coordinates) + increment)[0])[:, 0]
         low = np.asarray(function(np.array(coordinates) - increment)[0])[:, 0]
-        # At zero duty the total objective difference can be below double precision.
-        subset = slice(2, None) if j == 1 and coordinates[1] == 0. else slice(None)
-        np.testing.assert_allclose((high - low)[subset] / (2 * step[j]), jac[subset, j], rtol=2e-4, atol=3e-6)
+        np.testing.assert_allclose((high - low) / (2 * step[j]), jac[:, j], rtol=2e-4, atol=3e-6)
 
 
 def test_strict_floor_including_softplus_join():

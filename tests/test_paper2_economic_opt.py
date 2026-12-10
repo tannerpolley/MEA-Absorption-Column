@@ -349,6 +349,11 @@ def write_attempt(run, output, record):
     run.atomic_json(output / "attempts" / f"{record['case_id']}.json", record)
 
 
+def test_default_options_preserve_admission_of_retained_preflights(campaign):
+    run, _ = campaign
+    assert run._admitted_preflights((run.RETAINED / "attempts",)).keys() == run.MODELS.keys()
+
+
 def test_campaign_requires_both_exact_preflights_even_with_an_explicit_seed(campaign, tmp_path):
     run, _ = campaign
     attempts = tmp_path / "attempts"

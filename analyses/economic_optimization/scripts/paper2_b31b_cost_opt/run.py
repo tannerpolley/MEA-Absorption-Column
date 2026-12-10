@@ -131,6 +131,11 @@ def with_film_defaults(specification):
     return {"quadrature_points": 5, "mea_diffusivity_anchors": False, "compression_model": "fixed_proxy",
             "rss": False, "lvc": False, "rss_fixed_fraction": None, "lvc_fixed_pressure_pa": None,
             "lvc_compressor_cost_multiplier": 1.,
+            **{name: getattr(EconomicProblem, name) for name in (
+                "intercooler_stages", "cooler_seed_depression_k",
+                "dynamic_hx_u", "hx_geometry", "degradation_model", "kettle_residence_min",
+                "oxidative_mea_kg_t", "degradation_rate_multiplier",
+            )},
             **specification}
 
 
