@@ -335,7 +335,7 @@ def test_manifold_reuses_bulk_state_and_preserves_loading_tangent(liquid, monkey
         np.testing.assert_allclose(after, before, atol=1e-12, rtol=0.)
 
 
-def test_callback_throughput_summary_rejects_nonzero_process_exit(tmp_path):
+def test_callback_throughput_summary_rejects_nonzero_process_exit(tmp_path, monkeypatch):
     import gzip
     import json
     import sys
@@ -343,11 +343,11 @@ def test_callback_throughput_summary_rejects_nonzero_process_exit(tmp_path):
     from pathlib import Path
 
     scripts = Path(__file__).resolve().parents[1] / "analyses" / "solver_cost" / "scripts"
-    sys.path.insert(0, str(scripts))
-    try:
-        import summarize_callback_throughput as sct
-    finally:
-        sys.path.pop(0)
+    monkeypatch.syspath_prepend(str(scripts))
+    for name in ("summarize", "benchmark", "worker", "quick_wins",
+                 "callback_throughput", "summarize_callback_throughput"):
+        monkeypatch.delitem(sys.modules, name, raising=False)
+    import summarize_callback_throughput as sct
 
     def write_json(path, payload):
         path.parent.mkdir(parents=True, exist_ok=True)
