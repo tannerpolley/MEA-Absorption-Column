@@ -199,7 +199,7 @@ def test_lmtd_exact_limit_and_symmetry(symbol):
 @pytest.mark.parametrize("include_osbl", [False, True], ids=["capture_island", "with_wash_and_compression"])
 def test_cost_gradient_matches_centered_fd(include_osbl):
     names = [field.name for field in fields(CostObservables)
-             if field.name not in ("pretreatment", "compression", "intercoolers")]
+             if isinstance(getattr(_OBSERVABLES, field.name), (int, float))]
     values = [getattr(_OBSERVABLES, name) for name in names]
     pretreatment = None
     if include_osbl:

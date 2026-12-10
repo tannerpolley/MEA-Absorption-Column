@@ -1,0 +1,55 @@
+Issue #135 | B31B flowsheet synthesis verification
+
+Source commit ea3f8d5c7ce2eeb58482c335dbd7019a287bd392
+Driver SHA-256 73921f2d49590843438e47e1eb213365944ca94d5274d3787fab1270f740308b
+Worker SHA-256 650f4318126280b406ddfb63190a0d5f3c2803503b6a160e8f6623e3649d5906
+All requests and collected worker attempts share the same implementation identity.
+Verified byte-for-byte archive contents for 601 files.
+Archive size 4,631,708 bytes.
+Linear solver MA57.
+
+Analysis authority validation passed for both tracked and staged evidence.
+Repository source and link checks passed. All 8 local report links resolve.
+
+Pinned final Engine check passed.
+contract mode: final
+epcsaft version: 0.2.2
+epcsaft wheel SHA-256: 969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f
+Engine commit: 76feff4e9d94fd2d3ee0687185883fdb06f05989
+
+Repository checks passed with 614 tests and the 15 study checks listed below.
+Passed research_options/scripts/check_capabilities.py
+Passed bvp_solution_methods/scripts/check_adapters.py
+Passed bvp_solution_methods/scripts/check_native_adapter.py
+Passed nccc_validation/scripts/check_issue78_bundle3.py
+Passed nccc_validation/scripts/check_epcsaft_properties.py
+Passed reactive_film_evidence/scripts/check_closure_limits.py
+Passed species_film/scripts/check_film.py
+Passed reactive_film_evidence/scripts/check_finite_rate_film.py
+Passed species_film/scripts/check_equilibrium.py
+Passed engine_wheel_adoption/scripts/check_conservation.py
+Passed research_options/scripts/check_seven_state_balances.py
+Passed transport_sensitivity/scripts/response/check_derivatives.py
+Passed nccc_validation/scripts/reactive_parallel/render.py
+Passed nccc_validation/scripts/twelve_state/render.py
+Passed species_film/scripts/issue114_pas_intercooled/plot.py
+
+Focused RSS/LVC and replay tests passed (24 tests).
+Exact historical replay digests passed for 218 default and 215 compression-disabled values.
+Maximum IDAES replay error (170 comparisons): 1.56210307158e-13
+
+12 of 12 core and 6 of 6 matched intercooling cases passed at 33 nodes.
+Maximum paired cost-delta change across meshes 0.000319848982 USD/t (limit 0.10).
+Maximum available certified independent-start spread 1.13737144e-08 USD/t (target 0.05).
+Maximum absolute scaled_primal_inf 4.52890092e-08
+Maximum absolute scaled_kkt_inf 1.01832354e-07
+Maximum absolute plant_energy_w 9.38773155e-06
+Maximum absolute plant_material_relative 4.11168903e-15
+Maximum absolute plant_charge_relative 2.98832465e-14
+
+Attempt accounting
+118 attempts, including every rejected or uncollected attempt.
+P0/rss_lvc_cost_2_33_interrupted/flashing | Controller exit 143 (SIGTERM) before result collection. No worker result was returned.
+PAS_prime/rss_lvc_ic1_33/subcooled | KKT; plant_certificate
+
+HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/

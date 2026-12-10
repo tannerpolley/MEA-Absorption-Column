@@ -12,10 +12,12 @@ from ..config.column import _column_grid
 from ..column import _conserved_grid
 from ..economics.accounts import CaptureIslandBoundary, EconomicBasis
 from ..economics.mea_costing import (
-    CompressionObservables, CostObservables, IntercoolerObservables, PretreatmentObservables, capture_island_cost,
+    CompressionObservables, CostObservables, IntercoolerObservables, LeanVaporObservables,
+    PretreatmentObservables, capture_island_cost,
 )
 from .closed_loop import B31B_TRAIN_COUNT, ClosedLoop, b31b_reference_inputs
 from .compression import CompressionTrain
+from .lean_vapor import LeanVaporCompression, MIN_PRESSURE_DROP_PA, PRESSURE_BOUNDS_PA
 from .stripper import Equations, TOLERANCE
 from .units import (
     COMMERCIAL_PRESSURE_SCALE, COMMERCIAL_TEMPERATURE_MIN, INTERCOOLER_DRAW_MIN, INTERCOOLER_RETURN_MIN,
@@ -44,6 +46,7 @@ _FREE = {
 }
 _TRANSFER = ("stage3_transfer_regret", "stage4_fixed_design_film")
 KKT_TOLERANCE = 1e-6
+RSS_BOUNDS = (0., .35)
 
 
 @dataclass(frozen=True)
@@ -74,6 +77,11 @@ class EconomicProblem:
     compression_model: str = "fixed_proxy"
     intercooler_stages: int = 0
     cooler_seed_depression_k: float | None = None
+    rss: bool = False
+    lvc: bool = False
+    rss_fixed_fraction: float | None = None
+    lvc_fixed_pressure_pa: float | None = None
+    lvc_compressor_cost_multiplier: float = 1.
 
     def __post_init__(self):
         if (isinstance(self.quadrature_points, bool) or not isinstance(self.quadrature_points, Integral)
@@ -83,6 +91,18 @@ class EconomicProblem:
             raise ValueError("mea_diffusivity_anchors must be Boolean")
         if self.mode not in _FREE or self.flash_branch not in FLASH_BRANCHES:
             raise ValueError("Unknown Paper 2 mode or flash branch")
+        if not isinstance(self.rss, bool) or not isinstance(self.lvc, bool):
+            raise ValueError("RSS and LVC switches must be Boolean")
+        if self.rss_fixed_fraction is not None and not (
+            self.rss and RSS_BOUNDS[0] <= self.rss_fixed_fraction <= RSS_BOUNDS[1]
+        ):
+            raise ValueError("Fixed RSS needs an active split within its bounds")
+        if self.lvc_fixed_pressure_pa is not None and not (
+            self.lvc and PRESSURE_BOUNDS_PA[0] <= self.lvc_fixed_pressure_pa <= PRESSURE_BOUNDS_PA[1]
+        ):
+            raise ValueError("Fixed lean flash pressure requires an active LVC within its bounds")
+        if not np.isfinite(self.lvc_compressor_cost_multiplier) or self.lvc_compressor_cost_multiplier <= 0.:
+            raise ValueError("LVC compressor installed-cost multiplier must be finite positive")
         if (isinstance(self.intercooler_stages, bool) or not isinstance(self.intercooler_stages, Integral)
                 or self.intercooler_stages not in (0, 1, 2)):
             raise ValueError("Select zero, one or two absorber intercoolers")
@@ -126,7 +146,9 @@ class EconomicProblem:
     @property
     def dof(self):
         return (len(_FREE[self.mode]) - (self.mode in _TRANSFER)
-                + (2 * self.intercooler_stages if self.cooler_seed_depression_k is None else 0))
+                + (2 * self.intercooler_stages if self.cooler_seed_depression_k is None else 0)
+                + (self.rss and self.rss_fixed_fraction is None)
+                + (self.lvc and self.lvc_fixed_pressure_pa is None))
 
     @property
     def objective_scale(self):
@@ -196,6 +218,12 @@ def _cost_inputs(o, problem):
             "shaft_work_w", "intercooler_reject_w", "aftercooler_reject_w",
             "teg_water_removed_kg_s", "teg_regeneration_w", "teg_reject_w",
         )))
+    lvc = None
+    if problem.lvc:
+        lvc = LeanVaporObservables(*(o[key] for key in (
+            "lvc_lean_hot_temperature_k", "lvc_shaft_work_w", "lvc_boost_work_w",
+            "lvc_liquid_volume_m3_s", "lvc_drum_volume_m3",
+        )), compressor_cost_multiplier=problem.lvc_compressor_cost_multiplier)
     return CostObservables(
         dry_co2_mol_s=o["dry_co2_mol_s"], flue_gas_m3_s=o["flue_gas_suction_volume_m3_s"],
         rich_solvent_m3_s=o["rich_volume_m3_s"], lean_solvent_m3_s=o["lean_volume_m3_s"],
@@ -212,6 +240,8 @@ def _cost_inputs(o, problem):
         intercoolers=tuple(IntercoolerObservables(*(o[f"ic_{stage}_{key}"] for key in (
             "inlet_k", "return_k", "duty_w", "draw_m3_s",
         ))) for stage in range(1, problem.intercooler_stages + 1)),
+        lean_vapor=lvc,
+        rich_split_fraction=o.get("rss_fraction"),
     )
 
 
@@ -245,6 +275,15 @@ class EconomicNLP:
                 and "absorber_mesh" not in seed):
             raise ValueError("An intercooled recycle seed requires explicit absorber mesh metadata")
         warm = warm_blocks(seed, problem.nodes, stages)
+        if warm is not None and not problem.lvc:
+            warm = {name: value for name, value in warm.items() if not name.startswith("lvc_")}
+        if warm is not None and "flash_liquid" in warm:
+            source_fraction = float(warm.get("rss_fraction", [0.])[0])
+            start_fraction = 0.
+            if problem.rss:
+                start_fraction = source_fraction if problem.rss_fixed_fraction is None else problem.rss_fixed_fraction
+            if start_fraction != source_fraction:
+                warm["flash_liquid"] *= (1. - start_fraction) / (1. - source_fraction)
         cooler_starts = ()
         if stages:
             indices = np.arange(stages, 0, -1) * problem.nodes[0]
@@ -282,6 +321,7 @@ class EconomicNLP:
         )
         self.compression = (CompressionTrain(self.loop.stripper.vapor, self.loop.stripper.condensate, self.loop.water)
                             if problem.compression_model == "pressure_coupled" else None)
+        self.lvc = LeanVaporCompression(self.loop.liquid, self.loop.stripper.vapor) if problem.lvc else None
         self.system = system = Equations(common_commercial_scales=True)
         free = _FREE[problem.mode]
         decisions = [
@@ -291,6 +331,22 @@ class EconomicNLP:
             )
         ]
         alpha, pressure, approach, ha, da, hs, ds = decisions
+        rss = None
+        if problem.rss and problem.rss_fixed_fraction != 0.:
+            rss = (system.variable("rss_fraction", self.loop.seed.get("rss_fraction", [0.]), 1., *RSS_BOUNDS)
+                   if problem.rss_fixed_fraction is None else problem.rss_fixed_fraction)
+        lvc_pressure, lvc_seed = None, None
+        if self.lvc is not None:
+            start_pressure = problem.lvc_fixed_pressure_pa
+            if start_pressure is None:
+                start_pressure = self.loop.seed.get("lvc_flash_pressure", [problem.design[1] - MIN_PRESSURE_DROP_PA])[0]
+            lvc_seed = self.loop.seed
+            if "lvc_work" not in lvc_seed:
+                lvc_seed = self.lvc.seed(problem.design[1], start_pressure, lvc_seed)
+            lvc_pressure = system.variable("lvc_flash_pressure", [start_pressure], COMMERCIAL_PRESSURE_SCALE,
+                                           *PRESSURE_BOUNDS_PA)
+            if problem.lvc_fixed_pressure_pa is not None:
+                system.add(lvc_pressure - start_pressure, COMMERCIAL_PRESSURE_SCALE, name="lvc_fixed_flash_pressure_pa")
         cooler_controls = None
         if cooler_starts:
             draw, returned = zip(*cooler_starts, strict=True)
@@ -305,6 +361,7 @@ class EconomicNLP:
             stripper_geometry=(hs, ds), reboiler_temperature_max=problem.t_reb_max_k,
             compression=self.compression,
             cooler_controls=cooler_controls, cooler_seed_depression=problem.cooler_seed_depression_k,
+            rss=rss, lvc=self.lvc, lvc_pressure=lvc_pressure, lvc_seed=lvc_seed,
         )
         inputs = _cost_inputs(o, problem)
         self.ledger = capture_island_cost(
@@ -345,6 +402,8 @@ class EconomicNLP:
                 result["c_total_usd_per_t"] = obs["c_total_usd_per_t"]
             result["ledger"] = {key.removeprefix("ledger/"): obs.pop(key) for key in ledger}
         blocks = result["blocks"]
+        if self.problem.rss_fixed_fraction:
+            blocks["rss_fraction"] = np.array([self.problem.rss_fixed_fraction])
         stages = self.problem.intercooler_stages
         cooler_controls = None
         if stages:
@@ -354,9 +413,12 @@ class EconomicNLP:
                   for name, initial in zip(DESIGN_NAMES, self.problem.design, strict=True)]
         _, pressure, _, ha, da, hs, ds = values
         try:
+            rss = None
+            if self.problem.rss and self.problem.rss_fixed_fraction != 0.:
+                rss = float(blocks["rss_fraction"][0]) if self.problem.rss_fixed_fraction is None else self.problem.rss_fixed_fraction
             result.update(self.loop.certificate(
                 blocks, pressure=pressure, absorber_geometry=(ha, da), stripper_geometry=(hs, ds),
-                compression=self.compression, cooler_controls=cooler_controls,
+                compression=self.compression, cooler_controls=cooler_controls, rss=rss, lvc=self.lvc,
             ))
             result["flash_branch"] = self.problem.flash_branch
         except (ValueError, RuntimeError) as error:
@@ -514,8 +576,12 @@ def select_flash_candidate(attempts):
                for name, values in flashing["blocks"].items()):
             subcooled.update(accepted=True, failure_signature=[], flash_boundary_one_sided_kkt=True)
             if "attempt_id" in flashing and "attempt_id" in subcooled:
-                subcooled["flash_boundary_attempt_ids"] = {
+                pair = {
                     "flashing": flashing["attempt_id"], "subcooled": subcooled["attempt_id"],
                 }
+                subcooled["flash_boundary_attempt_ids"] = pair
+                pairs = subcooled.setdefault("flash_boundary_pairs", [])
+                if pair not in pairs:
+                    pairs.append(pair)
     accepted = [result for result in attempts if result["accepted"]]
     return min(accepted, key=lambda result: result["objective"]) if accepted else None

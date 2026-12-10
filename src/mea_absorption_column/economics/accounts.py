@@ -1,6 +1,7 @@
 """B&V FEED accounts and NETL QGESS costing bases for MEA capture."""
 
 from dataclasses import dataclass
+from math import pi
 from types import MappingProxyType
 
 CEPCI_2018 = 603.1
@@ -21,6 +22,12 @@ TAX_INSURANCE_FRACTION = 0.02
 HOURS_PER_YEAR = 8760.0
 M3_PER_US_GAL = 0.003785411784
 RAW_WATER_USD_PER_US_GAL = 0.00190
+
+# Installed-cost screening anchors, converted to 2018 USD on the stated source bases.
+LVC_INSTALLED_ACCOUNTS = MappingProxyType({
+    "lvc_drum": (.57e6 * 1.1422 * CEPCI_2018 / 596.2, pi * 2.44**2 * 7.50 / 4, .60),
+    "lvc_compressor": (.60e6 * 4 * 1.3261 * CEPCI_2018 / 550.8, 2.e6, .60),
+})
 
 
 @dataclass(frozen=True)

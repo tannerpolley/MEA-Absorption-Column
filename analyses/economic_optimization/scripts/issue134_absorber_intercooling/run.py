@@ -25,22 +25,39 @@ MODELS = mixed.MODELS
 DRIVER = Path(__file__).resolve()
 
 
-def source_stamp():
+def source_stamp(driver=None):
     return dict(
         git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=paper.ROOT, text=True).strip(),
         worker_sha256=sha256(getsource(worker).encode()).hexdigest(),
-        driver_sha256=paper._sha(DRIVER),
+        driver_sha256=paper._sha(DRIVER if driver is None else driver),
     )
 
 
-def worker(request_path, result_path):
+def worker(request_path, result_path, *, driver=None):
     request = paper.read_json(request_path)
-    stamp = dict(**source_stamp(), execution_id=request["execution_id"])
+    stamp = dict(**source_stamp(driver), execution_id=request["execution_id"])
     library = os.getenv("EPCSAFT_HSL_LIBRARY")
     linear_solver = "ma57" if library else "mumps"
     mesh = None
+    advisory = {"count": 0, "first": None, "last": None}
     try:
-        warnings.filterwarnings("ignore", category=ensure_epcsaft_importable().DomainWarning)
+        domain_warning = ensure_epcsaft_importable().DomainWarning
+        if driver is None:
+            warnings.filterwarnings("ignore", category=domain_warning)
+        else:
+            showwarning = warnings.showwarning
+
+            def record_warning(message, category, filename, lineno, file=None, line=None):
+                if issubclass(category, domain_warning):
+                    advisory["count"] += 1
+                    advisory["last"] = str(message)
+                    if advisory["first"] is None:
+                        advisory["first"] = advisory["last"]
+                else:
+                    showwarning(message, category, filename, lineno, file, line)
+
+            warnings.showwarning = record_warning
+            warnings.simplefilter("always", category=domain_warning)
         spec = request["specification"]
         problem = EconomicProblem(**{**spec, "design": tuple(spec["design"]), "nodes": tuple(spec["nodes"]),
                                     "basis": EconomicBasis(**spec["basis"]),
@@ -66,6 +83,8 @@ def worker(request_path, result_path):
         traceback.print_exc()
         result = dict(status=type(error).__name__, accepted=False, failure_signature=[str(error)])
     result.update(stamp, linear_solver=linear_solver, absorber_mesh=mesh)
+    if driver is not None:
+        result["engine_advisory_range"] = advisory
     print(result["status"], result["failure_signature"], "linear solver", linear_solver, flush=True)
     paper.atomic_json(result_path, result)
 
@@ -75,29 +94,37 @@ def seed_for(result):
     return dict(result=payload, specification=result["specification"], attempt_id=result["attempt_id"])
 
 
-def attempt(output, model, name, problem, seed):
+def attempt(output, model, name, problem, seed, *, driver=None):
     attempt_id = f"{model}/{name}/{problem.flash_branch}"
     directory = output / attempt_id
     directory.mkdir(parents=True, exist_ok=False)
     request_path, result_path, log_path = (directory / f for f in ("request.json", "result.json", "worker.log"))
     budget = 900. if problem.nodes[0] == 33 else 600.
-    request = dict(model=model, specification=asdict(problem), seed=seed_for(seed), source=source_stamp(),
+    request = dict(model=model, specification=asdict(problem), seed=seed_for(seed), source=source_stamp(driver),
                    execution_id=uuid4().hex, execution=dict(wall_limit_s=budget, ipopt_wall_limit_s=.90 * budget))
     paper.atomic_json(request_path, request)
     started = monotonic()
     returncode = None
     with log_path.open("w", encoding="utf-8") as log:
         try:
-            process = subprocess.run([sys.executable, str(DRIVER), "--worker", str(request_path), str(result_path)],
+            process = subprocess.run([sys.executable, str(DRIVER if driver is None else driver),
+                                      "--worker", str(request_path), str(result_path)],
                                      stdout=log, stderr=subprocess.STDOUT, timeout=budget)
             returncode = process.returncode
             failure = f"Worker exit {returncode}; result missing or execution/source stamp differs"
         except subprocess.TimeoutExpired:
             failure = f"Worker exceeded {budget:g} s wall limit"
     elapsed = monotonic() - started
-    result = previous.collect(request, paper.read_json(result_path) if result_path.exists() else None, returncode, failure)
+    candidate = None
+    if result_path.exists():
+        try:
+            candidate = paper.read_json(result_path)
+        except ValueError as error:
+            failure += f"; invalid result JSON: {error}"
+    result = previous.collect(request, candidate, returncode, failure)
     result.update(attempt_id=attempt_id, flash_branch=problem.flash_branch, specification=asdict(problem),
-                  branch_elapsed_s=elapsed, execution=request["execution"], seed_attempt_id=seed["attempt_id"])
+                  branch_elapsed_s=elapsed, execution=request["execution"], seed_attempt_id=seed["attempt_id"],
+                  returncode=returncode)
     paper.atomic_json(directory / "attempt.json", result)
     print(attempt_id, result["status"], f"{elapsed:.1f} s", result.get("c_cap_usd_per_t"),
           result["failure_signature"], flush=True)

@@ -445,9 +445,9 @@ class Stripper:
         grid = _column_grid(height_m, nodes, 1.)
         if warm is not None:
             self.seed = warm
-            top, boil = warm["top"], warm["boil"]
+            top, boil = warm["top"], warm["boil"] + warm.get("lvc_vapor_flow", 0.)
             inlet = np.r_[top[0], m, top[1], boil, warm["mixer_temperature"],
-                          warm["reboiler_temperature"], pressure]
+                          warm.get("lvc_mixed_temperature", warm["reboiler_temperature"]), pressure]
             if commercial:
                 inlet[-3:-1] = np.clip(inlet[-3:-1], self.temperature_min, TEMPERATURE_MAX)
             self.column = PackedColumn(self.liquid, self.vapor, inlet, grid, area_m2, packing,
@@ -492,7 +492,7 @@ class Stripper:
 
     def add(self, system, rich, rich_temperature, loading, mea, *, duty=None, temperature=None,
             open_loop=False, pressure=None, height_m=None, area_m2=None, observables=None, flash=None,
-            reboiler_temperature_max=TEMPERATURE_MAX):
+            reboiler_temperature_max=TEMPERATURE_MAX, lean_vapor=None):
         seed = self.seed
         pressure = self.pressure if pressure is None else pressure
         def flow(name):
@@ -513,14 +513,20 @@ class Stripper:
             tr = system.variable("reboiler_temperature", seed["reboiler_temperature"], temperature_scale,
                                  self.temperature_min, reboiler_temperature_max)
             qr = system.variable("reboiler_duty", seed["reboiler_duty"], self.energy_scale, lower=1e-6)
-        inlet = ca.vertcat(liquid_flow(top, mea), boil, mixer_t, tr, pressure)
+        bottom_vapor, bottom_temperature = boil, tr
+        if lean_vapor is not None:
+            flashed_lean, bottom_vapor, bottom_temperature = lean_vapor(lean, boil, tr)
+        else:
+            flashed_lean = None if open_loop else lean
+        inlet = ca.vertcat(liquid_flow(top, mea), bottom_vapor, mixer_t, bottom_temperature, pressure)
         nodes = self.column.add(system, "stripper", inlet, seed["stripper"], height_m=height_m, area_m2=area_m2)
         if observables is not None:
             observables.update(self.column.observables(nodes, inlet, area_m2=area_m2))
         bottom, outlet = nodes[:, 0], nodes[:, -1]
         rich_pressure, extra_vapor, extra_enthalpy = pressure, None, 0.
+        bypass, bypass_enthalpy = None, 0.
         if flash is not None:
-            rich, rich_temperature, extra_vapor, extra_enthalpy = flash(outlet[6])
+            rich, rich_temperature, extra_vapor, extra_enthalpy, bypass, bypass_enthalpy = flash(outlet[6])
             rich_pressure = outlet[6]
             mixed_temperature = system.variable(
                 "overhead_mixed_temperature", seed.get("overhead_mixed_temperature", [seed["stripper"][5, -1]]),
@@ -535,7 +541,7 @@ class Stripper:
         pressure_scale = COMMERCIAL_PRESSURE_SCALE if self.commercial else self.pressure
         for residual, scale in zip(mixer_rows(
             self.liquid, self.condensate, outlet[6], rich, rich_temperature, top, mixer_t, mea, reflux,
-            rich_pressure=rich_pressure,
+            rich_pressure=rich_pressure, bypass=bypass, bypass_enthalpy=bypass_enthalpy,
         ), (liquid_scales, self.energy_scale), strict=True):
             system.add(residual, scale)
         for residual, scale in zip(condenser_rows(
@@ -555,8 +561,9 @@ class Stripper:
         elif temperature is not None:
             system.add(tr - temperature, 100.)
         else:
-            system.add(lean[0] - loading * mea, FLASH_FLOW_SCALES[0] if self.commercial else seed["lean"][0])
-        return lean, tr, qr, qc, product, outlet[6]
+            system.add(flashed_lean[0] - loading * mea,
+                       FLASH_FLOW_SCALES[0] if self.commercial else seed["lean"][0])
+        return flashed_lean, tr, qr, qc, product, outlet[6]
 
     def solve(self, wall_limit_s=180., *, duty=None, temperature=None, hsl_library=None, checkpoint=None):
         if duty is not None and temperature is not None:
@@ -576,9 +583,10 @@ class Stripper:
             result.update(battery_accepted=False, certificate_error=str(error))
         return result
 
-    def certificate(self, blocks, rich, rich_temperature, *, pressure=None, rich_pressure=None):
+    def certificate(self, blocks, rich, rich_temperature, *, pressure=None, rich_pressure=None,
+                    bypass=None, bypass_enthalpy=0., vapor_return=None, return_enthalpy=0.):
         p = self.pressure if pressure is None else pressure
-        m = float(rich[1])
+        m = float(rich[1] + (0. if bypass is None else bypass[1]))
         profile = blocks["stripper"]
         tr, qr, qc = [blocks[name][0] for name in ("reboiler_temperature", "reboiler_duty", "condenser_duty")]
         lean, product = blocks["lean"], blocks["product"]
@@ -587,8 +595,15 @@ class Stripper:
                                    p if rich_pressure is None else rich_pressure, ca.DM(rich))[-1])
         enthalpy_out = (float(phase_at(self.liquid, tr, p, ca.DM(lean_full))[-1])
                         + float(phase_at(self.vapor, CONDENSER_TEMPERATURE, profile[6, -1], ca.DM(product))[-1]))
+        total_feed = rich.copy()
+        if bypass is not None:
+            total_feed += bypass
+            enthalpy_in += bypass_enthalpy
+        if vapor_return is not None:
+            total_feed[[0, 2]] += vapor_return
+            enthalpy_in += return_enthalpy
         energy = float(enthalpy_in + qr + qc - enthalpy_out)
-        material = float(max(abs((rich[[0, 2]] - lean - product) / rich[[0, 2]])))
+        material = float(max(abs((total_feed - lean_full - np.r_[product[0], 0., product[1]]) / total_feed)))
         charge = max(self.column.charge_defect(profile, m), charge_defect(self.liquid, tr, p, lean_full))
         _, native = self.liquid.solve((tr, p, *lean_full))
         margin = TEMPERATURE_CEILING - max(np.max(profile[4:6]), tr, blocks["mixer_temperature"][0], rich_temperature)
