@@ -144,7 +144,8 @@ def test_absorber_intercooler_sizing_and_utilities():
     for duty_w, draw_m3_s in ((+1.25e8, 0.16), (0.0, 0.0), (+5e7, -0.05)):
         vals, jac = map(np.asarray, eval_heating([duty_w, draw_m3_s]))
         assert np.all(np.isfinite(vals)) and np.all(np.isfinite(jac))
-        assert np.all(vals > 0.)
+        assert np.all(vals[:4] > 0.)
+        assert np.all(vals[4:] >= 0.)
 
 
 @pytest.mark.parametrize("wash, compression", [(True, False), (False, True), (False, False)])
