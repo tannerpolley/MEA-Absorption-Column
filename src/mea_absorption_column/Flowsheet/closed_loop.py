@@ -13,6 +13,7 @@ from .stripper import CO2_KG_MOL, PACKING, STRIPPER_AREA, Equations, PackedColum
 from .units import (
     BLOWER_SUCTION_K, BLOWER_SUCTION_PA, COMMERCIAL_ENERGY_SCALE, COMMERCIAL_PRESSURE_SCALE,
     COMMERCIAL_TEMPERATURE_MIN, FLASH_FLOW_SCALES, RICH_BUBBLE_MARGIN, VAPOR_FRACTION_MIN,
+    INTERCOOLER_DRAW_MIN, INTERCOOLER_RETURN_MIN,
     CONDENSER_TEMPERATURE, TEMPERATURE_CEILING, TEMPERATURE_MAX, TEMPERATURE_MIN, bubble_seed,
     blower_balance, exchanger_enthalpies, flash_rows, liquid_flow, makeup_trim_rows, phase_at, rich_hx_pressure,
     rich_pump_work, vapor_composition, vapor_fugacity_gap,
@@ -81,7 +82,7 @@ class ClosedLoop:
                  hx_mode="hot_approach", stripper_isobaric=None, commercial=None, flash_branch="two_phase",
                  flood_max=.80, enforce_re_l_min=False, enforce_stripper_re_l_min=False,
                  enforce_absorber_re_l_max=False, quadrature_points=5, mea_diffusivity_anchors=False,
-                 reseed_interfaces=(), hsl_library=None, checkpoint=None):
+                 reseed_interfaces=(), hsl_library=None, checkpoint=None, absorber_intercoolers=()):
         dataset = Path(dataset)
         self.commercial = inputs.get("commercial", False) if commercial is None else commercial
         if flash_branch not in ("liquid", "two_phase"):
@@ -117,10 +118,12 @@ class ClosedLoop:
         inlet = self.absorber_inlet(mea, seed_loading)
         diffusion = declared_diffusion(inputs["species_diffusivity_model"])
         grid, coolers = _conserved_grid(inputs["height_m"],
-            {"nodes": absorber_nodes, "end_clustering": 1.}, {"metadata": inputs})
+            {"nodes": absorber_nodes, "end_clustering": 1.}, {"metadata": inputs},
+            cooler_controls=absorber_intercoolers)
         self.absorber = PackedColumn(self.liquid, self.vapor, np.asarray(inlet).ravel(),
                                      grid, inputs["area_m2"], inputs["packing"], diffusion,
                                      film=absorber_film, coolers=coolers, commercial=self.commercial,
+                                     enthalpy_cooling=bool(absorber_intercoolers),
                                      quadrature_points=quadrature_points, mea_diffusivity_anchors=mea_diffusivity_anchors,
                                      top_pressure=self.pa if self.commercial else None)
         self.energy_scale = COMMERCIAL_ENERGY_SCALE if self.commercial else inputs.get("energy_scale_w", 1e5)
@@ -178,7 +181,8 @@ class ClosedLoop:
         return ca.vertcat(loading * mea, mea, self.ratio * mea, ca.DM(self.gas), self.tl,
                           self.tv if gas_temperature is None else gas_temperature, self.pa)
 
-    def add_absorber(self, system, loading, *, height_m=None, area_m2=None, observables=None):
+    def add_absorber(self, system, loading, *, height_m=None, area_m2=None, observables=None,
+                     cooler_controls=None, cooler_seed_depression=None):
         m0 = self.seed["mea"][0]
         mea_scale = 3e3 if self.commercial else m0
         m = system.variable("mea", self.seed["mea"], mea_scale, mea_scale * 1e-6)
@@ -188,7 +192,8 @@ class ClosedLoop:
                 self.seed.get("blower_outlet_temperature", [self.tv + 5.]), 100., self.temperature_min, TEMPERATURE_MAX)
         inlet = self.absorber_inlet(m, loading, gas_temperature)
         a = self.absorber.add(system, "absorber", inlet, self.seed["absorber"],
-                              height_m=height_m, area_m2=area_m2)
+                              height_m=height_m, area_m2=area_m2, cooler_controls=cooler_controls,
+                              cooler_seed_depression=cooler_seed_depression, observables=observables)
         if self.commercial:
             row, shaft, volume, discharge = blower_balance(self.vapor, ca.DM(self.gas), a[6, 0], gas_temperature)
             system.add(row, self.energy_scale)
@@ -268,7 +273,7 @@ class ClosedLoop:
 
     def build(self, system, loading, *, pressure=None, approach=None, absorber_geometry=None,
               stripper_geometry=None, trim_inlet_temperature=False, reboiler_temperature_max=TEMPERATURE_MAX,
-              compression=None):
+              compression=None, cooler_controls=None, cooler_seed_depression=None):
         """Assemble the recycle and return symbolic, per-train observables in SI units.
 
         Each optional geometry is (height_m, diameter_m). Pressure and approach
@@ -284,7 +289,8 @@ class ClosedLoop:
         hs, area_s = (None, None) if stripper_geometry is None else (
             stripper_geometry[0], np.pi * stripper_geometry[1] ** 2 / 4)
         blower = {}
-        a, m = self.add_absorber(system, loading, height_m=ha, area_m2=area_a, observables=blower)
+        a, m = self.add_absorber(system, loading, height_m=ha, area_m2=area_a, observables=blower,
+                                 cooler_controls=cooler_controls, cooler_seed_depression=cooler_seed_depression)
         temperature_scale = 100. if self.commercial else 300.
         t_rich, t_lean = (system.variable(name, self.seed[name], temperature_scale, self.temperature_min, TEMPERATURE_MAX)
                           for name in ("rich_hot", "lean_cold"))
@@ -298,6 +304,9 @@ class ClosedLoop:
         rich = liquid_flow(rich_pair, m)
         absorber_inlet = self.absorber_inlet(m, loading, blower.get("absorber_inlet_vapor_temperature_k"))
         absorber_obs = self.absorber.observables(a, absorber_inlet, area_m2=area_a)
+        if cooler_controls is not None:
+            for stage, (k, (draw, _)) in enumerate(zip(self.absorber.coolers, cooler_controls, strict=True), 1):
+                blower[f"ic_{stage}_draw_m3_s"] = draw * absorber_obs["volume_l_m3_s"][k+1]
         flash, letdown = None, {}
         stripper_height = self.stripper.column.grid[-1] if hs is None else hs
         if self.commercial:
@@ -440,7 +449,7 @@ class ClosedLoop:
         return result
 
     def certificate(self, blocks, *, pressure=None, absorber_geometry=None, stripper_geometry=None,
-                    compression=None):
+                    compression=None, cooler_controls=None):
         pressure = self.pressure if pressure is None else pressure
         a = blocks["absorber"]
         m, t_rich, t_lean, makeup, trim, qr, qc, tr = [
@@ -454,10 +463,21 @@ class ClosedLoop:
         rich_pressure = blocks["rich_hx_pressure"][0] if self.commercial else pressure
         battery = self.stripper.certificate(blocks, rich, t_rich, pressure=pressure, rich_pressure=rich_pressure)
         pump = float(rich_pump_work(self.liquid, bottom[4], bottom[6], rich_pressure, ca.DM(rich)))
-        cooling = sum(float(
+        jumps = [float(
             phase_at(self.liquid, a[4, k], a[6, k], ca.DM([a[0, k], m, a[1, k]]))[-1]
             - phase_at(self.liquid, a[4, k + 1], a[6, k + 1], ca.DM([a[0, k + 1], m, a[1, k + 1]]))[-1]
-        ) for k in self.absorber.coolers)
+        ) for k in self.absorber.coolers]
+        cooling = sum(jumps)
+        cooler_records = []
+        if cooler_controls is not None:
+            for k, (draw, returned), jump in zip(self.absorber.coolers, cooler_controls, jumps, strict=True):
+                inlet_k, p = a[4, k+1], a[6, k+1]
+                flow = ca.DM([a[0, k+1], m, a[1, k+1]])
+                duty = float(draw * (phase_at(self.liquid, returned, p, flow)[-1]
+                                     - phase_at(self.liquid, inlet_k, p, flow)[-1]))
+                cooler_records.append(dict(inlet_k=float(inlet_k), return_k=float(returned), draw_fraction=float(draw),
+                                           duty_w=duty, enthalpy_jump_w=jump, jump_defect_w=jump - duty))
+            cooling = sum(record["duty_w"] for record in cooler_records)
         gas_h = float(phase_at(self.vapor, self.tv, self.pa, ca.DM(self.gas))[-1])
         clean_h = float(phase_at(self.vapor, top[5], top[6], ca.DM(clean))[-1])
         product_h = float(phase_at(self.stripper.vapor, CONDENSER_TEMPERATURE,
@@ -509,6 +529,15 @@ class ClosedLoop:
             result.update(commercial)
             result["plant_charge_defect"] = max(result["plant_charge_defect"], commercial["flash_charge_defect"])
             result["plant_accepted"] &= commercial["commercial_accepted"]
+        if cooler_records:
+            result["absorber_intercoolers"] = cooler_records
+            result["plant_accepted"] &= all(
+                r["duty_w"] <= min(1., 1e-4 * qr)
+                and abs(r["jump_defect_w"]) <= min(1., 1e-4 * qr)
+                and INTERCOOLER_RETURN_MIN <= r["return_k"] <= r["inlet_k"] + 10 * TOLERANCE
+                and INTERCOOLER_DRAW_MIN <= r["draw_fraction"] <= 1.
+                for r in cooler_records
+            )
         return result
 
     def commercial_certificate(self, blocks, rich, rich_pressure, pressure, bubble_margin,

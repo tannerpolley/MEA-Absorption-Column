@@ -16,6 +16,7 @@ from mea_absorption_column.economics import (
     CostObservables,
     EconomicBasis,
     IdaesReplayInputs,
+    IntercoolerObservables,
     PretreatmentObservables,
     account_bec_tpc,
     capture_island_cost,
@@ -79,7 +80,7 @@ def test_idaes_b31b_replay(reference):
         assert inputs.sizes[account] == pytest.approx(result["process"]["aux_load_ccs_kw"], rel=1e-4)
 
 
-def test_complete_replay_preserves_precompression_implementation(reference):
+def test_complete_replay_preserves_historical_implementation(reference):
     def encode(value):
         if isinstance(value, dict):
             entries = {key: encode(item) for key, item in value.items()}
@@ -97,6 +98,33 @@ def test_complete_replay_preserves_precompression_implementation(reference):
         assert count == leaves
         payload = json.dumps(exact, sort_keys=True, separators=(",", ":")).encode()
         assert sha256(payload).hexdigest() == digest
+
+
+def test_absorber_intercooler_sizing_and_utilities():
+    ic = IntercoolerObservables(313.15, 302.15, -500_000., .01)
+    base_sizes, base_power, base_cw = equipment_sizing(_OBSERVABLES, *_GEOMETRY)
+    sizes, power, cw = equipment_sizing(replace(_OBSERVABLES, intercoolers=(ic,)), *_GEOMETRY)
+    assert len(set(sizes) - set(base_sizes)) == 2
+    assert set(power) - set(base_power) == {"intercooler_pump_1"}
+    assert sizes["4.3.1"] == pytest.approx(500_000 / (850 * 13))
+    assert sizes["5.3.1"] == pytest.approx(1.1 * .01 * 60 / .003785411784)
+    assert power["intercooler_pump_1"] == pytest.approx(4 * .01 * 55_000 / .75 / .95)
+    assert cw - base_cw == 4 * 500_000
+    reference = capture_island_cost(replace(_OBSERVABLES, intercoolers=(ic,)), *_GEOMETRY)
+    for key, changed, ratio in (("4.3.1", replace(ic, duty_w=2*ic.duty_w), 2.),
+                                ("5.3.1", replace(ic, draw_m3_s=2*ic.draw_m3_s), 2**.6)):
+        doubled = capture_island_cost(replace(_OBSERVABLES, intercoolers=(changed,)), *_GEOMETRY)
+        assert doubled["bec_usd"][key] == pytest.approx(ratio * reference["bec_usd"][key])
+
+    controls = ca.MX.sym("controls", 2)
+    trial = replace(ic, return_k=controls[0], draw_m3_s=controls[1] * .16)
+    costs = capture_island_cost(replace(_OBSERVABLES, intercoolers=(trial,)), *_GEOMETRY)
+    outputs = ca.vertcat(costs["c_cap_usd_per_t"], costs["sizes"]["4.3.1"], costs["sizes"]["5.3.1"])
+    evaluate = ca.Function("ic_sizing", [controls], [outputs, ca.jacobian(outputs, controls)])
+    for draw in (1e-5, 1.):
+        values, derivatives = evaluate([302.15, draw])
+        assert np.all(np.asarray(values) > 0.)
+        assert np.isfinite(np.asarray(derivatives)).all()
 
 
 @pytest.mark.parametrize("wash, compression", [(True, False), (False, True), (False, False)])

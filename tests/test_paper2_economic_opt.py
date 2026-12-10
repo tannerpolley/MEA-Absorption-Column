@@ -4,7 +4,10 @@ import csv
 from dataclasses import asdict, replace
 from importlib import import_module
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 
 import casadi as ca
 import numpy as np
@@ -13,7 +16,7 @@ import pytest
 from mea_absorption_column.Flowsheet import DESIGN_NAMES, EconomicNLP, EconomicProblem
 from mea_absorption_column.Flowsheet.closed_loop import ClosedLoop
 from mea_absorption_column.Flowsheet.economic_opt import (
-    B31B_PREFLIGHT_DESIGN, DESIGN_BOUNDS, _temperature_ceiling_sensitivities,
+    B31B_PREFLIGHT_DESIGN, DESIGN_BOUNDS, _absorber_mesh, _temperature_ceiling_sensitivities, warm_blocks,
 )
 from mea_absorption_column.Flowsheet.stripper import TOLERANCE
 from mea_absorption_column.Flowsheet.units import TEMPERATURE_MAX
@@ -40,6 +43,94 @@ def counts(nlp):
     inequality = sum(np.count_nonzero(low != high) for low, high in system.row_bounds)
     variables = sum(block[1].numel() for block in system.blocks)
     return variables, equality, inequality, variables - equality
+
+
+@pytest.mark.parametrize("stages", [1, 2])
+def test_intercooled_mesh_preserves_each_interface_side(stages):
+    old = _absorber_mesh(3, stages)
+    profile = np.tile(np.arange(old.size, dtype=float), (12, 1))
+    stripper = np.ones((12, 3))
+    mesh = dict(beds=stages + 1, normalized_elevations=old)
+    packet = dict(blocks=dict(absorber=profile, stripper=stripper), absorber_mesh=mesh)
+    refined = warm_blocks(packet, (5, 3), stages)["absorber"]
+    for k in np.flatnonzero(np.diff(old) == 0.):
+        interface = (k + 1) // 3 * 5
+        np.testing.assert_array_equal(refined[:, interface - 1:interface + 1], profile[:, k:k + 2])
+    legacy = dict(blocks=dict(absorber=profile[:, :3], stripper=stripper))
+    split = warm_blocks(legacy, (5, 3), stages)["absorber"]
+    for interface in range(5, split.shape[1], 5):
+        np.testing.assert_array_equal(split[:, interface - 1], split[:, interface])
+    with pytest.raises(ValueError, match="topology disagrees"):
+        warm_blocks(dict(packet, blocks=dict(absorber=profile[:, :-1], stripper=stripper)), (5, 3), stages)
+
+
+def test_zero_duty_interface_preserves_adiabatic_cell_rows():
+    from mea_absorption_column.BVP.Methods.Casadi_Collocation import trapezoidal_defects
+
+    state = ca.DM(np.arange(21, dtype=float).reshape(7, 3))
+    source = ca.DM(np.arange(7, dtype=float))
+    scale = np.arange(1, 8, dtype=float)
+    evaluated = [(state[:, i], source) for i in range(3)]
+    _, adiabatic = trapezoidal_defects(evaluated, state, [0., .5, 1.], scale, 100., {})
+    repeated = [evaluated[i] for i in (0, 1, 1, 2)]
+    _, split = trapezoidal_defects(repeated, state[:, [0, 1, 1, 2]], [0., .5, .5, 1.], scale,
+                                   100., {1: (.5, 320.)}, cooler_duties={1: 0.})
+    np.testing.assert_array_equal(np.asarray(split).reshape(3, 7)[[0, 2]].ravel(), np.asarray(adiabatic).ravel())
+    np.testing.assert_array_equal(np.asarray(split)[7:14], np.zeros((7, 1)))
+
+
+def test_intercooled_fixed_recycle_first_law(preflight):
+    transport, problem, _, seed = preflight
+    spec = replace(problem, mode="fixed_design", intercooler_stages=1, f_flood_max=1., cooler_seed_depression_k=1.)
+    nlp = EconomicNLP(PAS_PRIME, transport, spec, seed=seed, wall_limit_s=120.,
+                      hsl_library=os.getenv("EPCSAFT_HSL_LIBRARY"))
+    result = nlp.solve()
+    assert result["plant_accepted"] and result["kkt_accepted"], result["failure_signature"]
+    ic, = result["absorber_intercoolers"]
+    assert ic["draw_fraction"] == .5
+    assert ic["inlet_k"] - ic["return_k"] == pytest.approx(1., abs=1e-7)
+    duty = result["observables"]["ic_1_duty_w"]
+    assert duty < -1e5
+    assert duty == pytest.approx(ic["enthalpy_jump_w"], abs=.01)
+    assert abs(result["plant_energy_residual_w"]) < 1.
+    assert abs(result["plant_energy_residual_w"] - duty) > 1.
+    assert abs(result["plant_energy_residual_w"] - 2 * duty) > 1.
+    assert result["plant_relative_material_error"] <= TOLERANCE
+    assert result["plant_charge_defect"] <= TOLERANCE
+    profile = result["blocks"]["absorber"]
+    np.testing.assert_allclose(profile[[0, 1, 2, 3, 5, 6], 16], profile[[0, 1, 2, 3, 5, 6], 17], rtol=1e-10)
+    assert profile[4, 17] - 1. < profile[4, 16] < profile[4, 17]
+    assert len(result["hydraulic_audit"]["absorber"]["flooding_fraction"]) == 34 + 32
+    for stages in (1, 2):
+        free = replace(spec, mode="stage3_full_7dof", intercooler_stages=stages, f_flood_max=.8,
+                       cooler_seed_depression_k=None)
+        assembled = EconomicNLP(PAS_PRIME, transport, free, seed=seed)
+        assert counts(assembled)[-1] == 7 + 2 * stages
+        for name in ("absorber_flooding_fraction", "stripper_flooding_fraction"):
+            upper = assembled.system.row_bounds[assembled.system.row_names.index(name)][1]
+            np.testing.assert_array_equal(upper, np.full_like(upper, .8))
+
+
+def test_intercooler_worker_stamps_failures_and_guards_collection(tmp_path):
+    subprocess.run([sys.executable, "-c", """
+from dataclasses import asdict
+from pathlib import Path
+import sys
+
+from analyses.economic_optimization.scripts.issue134_absorber_intercooling import run
+
+scratch = Path(sys.argv[1])
+spec = asdict(run.EconomicProblem('stage3_full_7dof', intercooler_stages=1))
+request = dict(source=run.source_stamp(), execution_id='wrong-mode', specification=dict(spec, mode='invalid'))
+request_path, result_path = scratch / 'request.json', scratch / 'result.json'
+run.paper.atomic_json(request_path, request)
+run.worker(request_path, result_path)
+result = run.paper.read_json(result_path)
+assert result['status'] == 'ValueError'
+assert run.previous.collect(request, result, 0, 'failure') == result
+assert run.previous.collect(request, result, 1, 'failure')['status'] == 'Uncollected_Worker_Result'
+assert run.previous.collect(request, dict(result, execution_id='stale'), 0, 'failure')['status'] == 'Uncollected_Worker_Result'
+""", str(tmp_path)], cwd=ROOT, check=True, capture_output=True, text=True)
 
 
 def test_assembled_modes_and_bounds(preflight):

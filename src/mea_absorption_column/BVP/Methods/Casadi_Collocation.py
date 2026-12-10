@@ -6,7 +6,7 @@ import numpy as np
 
 
 def trapezoidal_defects(evaluated, physical, grid, scale, temperature_scale,
-                        coolers, source_multiplier=None, *, length_factor=1.):
+                        coolers, source_multiplier=None, *, length_factor=1., cooler_duties=None):
     """Scale physical cell widths by H/H_ref while keeping row scales fixed."""
     widths = np.diff(grid)
     defects = ca.horzcat(*[
@@ -18,8 +18,11 @@ def trapezoidal_defects(evaluated, physical, grid, scale, temperature_scale,
     denominator = scale[:, None] * widths[None, :]
     for k, (fraction, temperature) in coolers.items():
         denominator[:, k] = scale * (grid[-1] - grid[0])
-        denominator[4, k] = temperature_scale
-        defects[4, k] = physical[4, k] - ((1 - fraction) * physical[4, k+1] + fraction * temperature)
+        if cooler_duties is None:
+            denominator[4, k] = temperature_scale
+            defects[4, k] = physical[4, k] - ((1 - fraction) * physical[4, k+1] + fraction * temperature)
+        else:
+            defects[4, k] = evaluated[k][0][4] - evaluated[k+1][0][4] - cooler_duties[k]
     return defects, ca.vec(defects / denominator)
 
 
@@ -82,8 +85,8 @@ def solve_conservative_collocation(
     widths = np.diff(grid)
     if grid[-1] <= grid[0] or np.any(widths < 0) or set(np.flatnonzero(widths == 0)) != coolers.keys():
         raise ValueError("Collocation grid must be strictly increasing except at declared cooler interfaces")
-    if coolers and (scheme != "trapezoidal" or design is not None or source_multiplier is not None):
-        raise ValueError("Coolers require trapezoidal collocation without design or source homotopy")
+    if coolers and (scheme != "trapezoidal" or source_multiplier is not None):
+        raise ValueError("Coolers require trapezoidal collocation without source homotopy")
     coordinates = grid if node_coordinates is None else np.asarray(node_coordinates, dtype=float)
     if coordinates.shape != grid.shape or not np.isfinite(coordinates).all():
         raise ValueError("Expected one finite coordinate per node")

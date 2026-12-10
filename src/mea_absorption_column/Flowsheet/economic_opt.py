@@ -9,12 +9,18 @@ import casadi as ca
 import numpy as np
 
 from ..config.column import _column_grid
+from ..column import _conserved_grid
 from ..economics.accounts import CaptureIslandBoundary, EconomicBasis
-from ..economics.mea_costing import CompressionObservables, CostObservables, PretreatmentObservables, capture_island_cost
+from ..economics.mea_costing import (
+    CompressionObservables, CostObservables, IntercoolerObservables, PretreatmentObservables, capture_island_cost,
+)
 from .closed_loop import B31B_TRAIN_COUNT, ClosedLoop, b31b_reference_inputs
 from .compression import CompressionTrain
 from .stripper import Equations, TOLERANCE
-from .units import COMMERCIAL_PRESSURE_SCALE, COMMERCIAL_TEMPERATURE_MIN, TEMPERATURE_MAX
+from .units import (
+    COMMERCIAL_PRESSURE_SCALE, COMMERCIAL_TEMPERATURE_MIN, INTERCOOLER_DRAW_MIN, INTERCOOLER_RETURN_MIN,
+    TEMPERATURE_MAX,
+)
 
 DESIGN_NAMES = ("alpha_lean", "p_reb_pa", "dt_hx_k", "h_a_m", "d_a_m", "h_s_m", "d_s_m")
 B31B_REV1_INITIAL_DESIGN = (.22, 150e3, 10., 20., 12.25, 12., 4.)
@@ -66,6 +72,8 @@ class EconomicProblem:
     quadrature_points: int = 5
     mea_diffusivity_anchors: bool = False
     compression_model: str = "fixed_proxy"
+    intercooler_stages: int = 0
+    cooler_seed_depression_k: float | None = None
 
     def __post_init__(self):
         if (isinstance(self.quadrature_points, bool) or not isinstance(self.quadrature_points, Integral)
@@ -75,6 +83,15 @@ class EconomicProblem:
             raise ValueError("mea_diffusivity_anchors must be Boolean")
         if self.mode not in _FREE or self.flash_branch not in FLASH_BRANCHES:
             raise ValueError("Unknown Paper 2 mode or flash branch")
+        if (isinstance(self.intercooler_stages, bool) or not isinstance(self.intercooler_stages, Integral)
+                or self.intercooler_stages not in (0, 1, 2)):
+            raise ValueError("Select zero, one or two absorber intercoolers")
+        if self.cooler_seed_depression_k is not None:
+            if not (self.intercooler_stages and self.mode == "fixed_design" and self.f_flood_max == 1.
+                    and self.cooler_seed_depression_k in (0., 1.)):
+                raise ValueError("Intercooler continuation requires fixed design, 0 or 1 K depression and seed flood cap")
+        elif self.intercooler_stages and self.mode != "stage3_full_7dof":
+            raise ValueError("Free intercoolers require Stage 3 design optimization")
         if self.compression_model not in ("fixed_proxy", "pressure_coupled"):
             raise ValueError("Unknown compression model")
         if self.compression_model == "pressure_coupled" and not self.boundary.include_compression_drying:
@@ -108,14 +125,21 @@ class EconomicProblem:
 
     @property
     def dof(self):
-        return len(_FREE[self.mode]) - (self.mode in _TRANSFER)
+        return (len(_FREE[self.mode]) - (self.mode in _TRANSFER)
+                + (2 * self.intercooler_stages if self.cooler_seed_depression_k is None else 0))
 
     @property
     def objective_scale(self):
         return 4. if self.mode == "stage1_thermal" else 50.
 
 
-def warm_blocks(attempt, nodes):
+def _absorber_mesh(nodes, stages):
+    # Only stage count matters for the fixed, equal-height split.
+    return _conserved_grid(1., {"nodes": nodes, "end_clustering": 1.}, {},
+                           cooler_controls=[(.5, INTERCOOLER_RETURN_MIN)] * stages)[0]
+
+
+def warm_blocks(attempt, nodes, intercooler_stages=0):
     """Read a result's physical blocks and interpolate profiles onto the requested mesh."""
     if attempt is None:
         return None
@@ -129,7 +153,33 @@ def warm_blocks(attempt, nodes):
         profile = blocks.get(name)
         if profile is None or profile.ndim != 2 or profile.shape[0] != 12 or profile.shape[1] < 3:
             raise ValueError(f"The seed requires a twelve-state {name} profile with at least three nodes")
-        if profile.shape[1] != count:
+        if name == "absorber" and (intercooler_stages or "absorber_mesh" in attempt):
+            mesh = attempt.get("absorber_mesh")
+            old_beds = 1 if mesh is None else mesh["beds"]
+            if not isinstance(old_beds, Integral) or old_beds not in (1, 2, 3):
+                raise ValueError("Declare one, two or three absorber beds in the seed")
+            old_count, remainder = divmod(profile.shape[1], old_beds)
+            if remainder or old_count < 3:
+                raise ValueError("Absorber seed topology disagrees with the profile width")
+            old = _absorber_mesh(old_count, old_beds - 1)
+            if mesh is not None and not np.array_equal(mesh["normalized_elevations"], old):
+                raise ValueError("Absorber seed elevations disagree with the declared topology")
+            new_beds = intercooler_stages + 1
+            if old_beds not in (1, new_beds):
+                raise ValueError("Seed each intercooled topology from its own beds or an adiabatic profile")
+            if (old_beds, old_count) != (new_beds, count):
+                new = _absorber_mesh(count, intercooler_stages)
+                def interpolate(target, source, states):
+                    return np.stack([np.interp(target, source, row) for row in states])
+
+                if old_beds == 1:
+                    blocks[name] = interpolate(new, old, profile)
+                else:
+                    blocks[name] = np.hstack([
+                        interpolate(target, source, states) for target, source, states in zip(
+                            np.split(new, new_beds), np.split(old, old_beds), np.hsplit(profile, old_beds), strict=True)
+                    ])
+        elif profile.shape[1] != count:
             old, new = (_column_grid(1., n, 1.) for n in (profile.shape[1], count))
             blocks[name] = np.stack([np.interp(new, old, row) for row in profile])
     return blocks
@@ -159,6 +209,9 @@ def _cost_inputs(o, problem):
         overhead_vapor_k=o["overhead_vapor_temperature_k"], condenser_k=o["condenser_temperature_k"],
         trim_inlet_k=o["trim_inlet_k"], lean_inlet_k=o["lean_inlet_temperature_k"],
         rich_hx_pa=o["rich_hx_pa"], pretreatment=pre, compression=comp,
+        intercoolers=tuple(IntercoolerObservables(*(o[f"ic_{stage}_{key}"] for key in (
+            "inlet_k", "return_k", "duty_w", "draw_m3_s",
+        ))) for stage in range(1, problem.intercooler_stages + 1)),
     )
 
 
@@ -185,7 +238,21 @@ class EconomicNLP:
         inputs = b31b_reference_inputs(transport_inputs, loading=alpha)
         inputs.update(height_m=ha, area_m2=np.pi * da**2 / 4,
                       stripper_height_m=hs, stripper_area_m2=np.pi * ds**2 / 4)
-        warm = warm_blocks(seed, problem.nodes)
+        stages = problem.intercooler_stages
+        if stages and seed is None:
+            raise ValueError("Intercooled optimization requires a recycle seed")
+        if (seed is not None and seed_specification and seed_specification.get("intercooler_stages", 0)
+                and "absorber_mesh" not in seed):
+            raise ValueError("An intercooled recycle seed requires explicit absorber mesh metadata")
+        warm = warm_blocks(seed, problem.nodes, stages)
+        cooler_starts = ()
+        if stages:
+            indices = np.arange(stages, 0, -1) * problem.nodes[0]
+            draw = warm.get("ic_draw_fraction", np.full(stages, .5))
+            depression = problem.cooler_seed_depression_k
+            returned = (warm["absorber"][4, indices] - depression if depression is not None else
+                        warm.get("ic_return_k", warm["absorber"][4, indices] - 1.))
+            cooler_starts = tuple(zip(draw, np.clip(returned, INTERCOOLER_RETURN_MIN, TEMPERATURE_MAX), strict=True))
         reseed = []
         if warm is not None and seed_specification is not None:
             for bed in ("absorber", "stripper"):
@@ -211,6 +278,7 @@ class EconomicNLP:
             enforce_absorber_re_l_max=True, enforce_stripper_re_l_min=True,
             quadrature_points=problem.quadrature_points, mea_diffusivity_anchors=problem.mea_diffusivity_anchors,
             reseed_interfaces=reseed, hsl_library=hsl_library, checkpoint=checkpoint,
+            absorber_intercoolers=cooler_starts,
         )
         self.compression = (CompressionTrain(self.loop.stripper.vapor, self.loop.stripper.condensate, self.loop.water)
                             if problem.compression_model == "pressure_coupled" else None)
@@ -223,10 +291,20 @@ class EconomicNLP:
             )
         ]
         alpha, pressure, approach, ha, da, hs, ds = decisions
+        cooler_controls = None
+        if cooler_starts:
+            draw, returned = zip(*cooler_starts, strict=True)
+            if depression is None:
+                draw = system.variable("ic_draw_fraction", draw, 1., INTERCOOLER_DRAW_MIN, 1.)
+            else:
+                draw = [.5] * stages
+            returned = system.variable("ic_return_k", returned, 100., INTERCOOLER_RETURN_MIN, TEMPERATURE_MAX)
+            cooler_controls = [(draw[i], returned[i]) for i in range(stages)]
         self.observables = o = self.loop.build(
             system, alpha, pressure=pressure, approach=approach, absorber_geometry=(ha, da),
             stripper_geometry=(hs, ds), reboiler_temperature_max=problem.t_reb_max_k,
             compression=self.compression,
+            cooler_controls=cooler_controls, cooler_seed_depression=problem.cooler_seed_depression_k,
         )
         inputs = _cost_inputs(o, problem)
         self.ledger = capture_island_cost(
@@ -267,18 +345,25 @@ class EconomicNLP:
                 result["c_total_usd_per_t"] = obs["c_total_usd_per_t"]
             result["ledger"] = {key.removeprefix("ledger/"): obs.pop(key) for key in ledger}
         blocks = result["blocks"]
+        stages = self.problem.intercooler_stages
+        cooler_controls = None
+        if stages:
+            cooler_controls = tuple(zip(blocks.get("ic_draw_fraction", [.5] * stages), blocks["ic_return_k"], strict=True))
+            result["absorber_mesh"] = dict(beds=stages + 1, normalized_elevations=_absorber_mesh(self.problem.nodes[0], stages))
         values = [float(blocks[name][0]) if name in blocks else initial
                   for name, initial in zip(DESIGN_NAMES, self.problem.design, strict=True)]
         _, pressure, _, ha, da, hs, ds = values
         try:
             result.update(self.loop.certificate(
                 blocks, pressure=pressure, absorber_geometry=(ha, da), stripper_geometry=(hs, ds),
-                compression=self.compression,
+                compression=self.compression, cooler_controls=cooler_controls,
             ))
             result["flash_branch"] = self.problem.flash_branch
         except (ValueError, RuntimeError) as error:
             result.update(plant_accepted=False, certificate_error=str(error))
         self._acceptance(result)
+        if self.problem.cooler_seed_depression_k is not None:
+            result["seed_only"] = True
         if self.problem.mode == "preflight_diagnostic":
             result["accepted_without_flood_limit"] = result["accepted"]
             result["flood_violation"] = {
@@ -372,8 +457,8 @@ class EconomicNLP:
             reasons.append("flash_incipience_requires_one_sided_check")
         result.update(flash_phase_stable=bool(phase_stable), flash_incipience=bool(incipient))
         result["re_l_branch"] = {
-            bed: _hydraulic_summary(audit, nodes)
-            for (bed, nodes) in zip(("absorber", "stripper"), self.problem.nodes, strict=True)
+            bed: _hydraulic_summary(audit, column.grid.size)
+            for bed, column in (("absorber", self.loop.absorber), ("stripper", self.loop.stripper.column))
             if (audit := result.get("hydraulic_audit", {}).get(bed)) is not None
         }
         result.update(accepted=not reasons, failure_signature=reasons)
