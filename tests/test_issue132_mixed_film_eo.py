@@ -219,3 +219,43 @@ def test_summary_coarse_includes_reference_init_recovery(monkeypatch):
     assert chosen["attempt_id"] == "recovery/1/1"
     assert chosen["c_cap_usd_per_t"] == 47.0
 
+
+def test_worker_stamps_execution_and_driver_hashes_on_success_and_error(campaign, monkeypatch, tmp_path):
+    spec = campaign.paper._json_value(asdict(EconomicProblem("preflight", **campaign.MIXED)))
+    expected_driver = campaign.paper._sha(Path(campaign.__file__))
+
+    class FakeNLP:
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def solve(self):
+            return {"status": "Solve_Succeeded", "accepted": True, "failure_signature": []}
+
+    req_ok, res_ok = tmp_path / "ok.request.json", tmp_path / "ok.result.json"
+    campaign.paper.atomic_json(req_ok, {"model": "P0", "specification": spec, "seed": None,
+                                        "ipopt_wall_limit_s": 10.0, "execution_id": "exec-ok"})
+    monkeypatch.setattr(campaign, "EconomicNLP", FakeNLP)
+    campaign.worker(req_ok, res_ok)
+    ok_payload = campaign.paper.read_json(res_ok)
+    assert ok_payload["status"] == "Solve_Succeeded"
+    assert ok_payload["execution_id"] == "exec-ok"
+    assert ok_payload["driver_sha256"] == expected_driver
+    assert ok_payload["worker_sha256"]
+
+    class FailingNLP:
+        def __init__(self, *_args, **_kwargs):
+            raise RuntimeError("injected solver failure")
+
+    req_err, res_err = tmp_path / "err.request.json", tmp_path / "err.result.json"
+    campaign.paper.atomic_json(req_err, {"model": "P0", "specification": spec, "seed": None,
+                                         "ipopt_wall_limit_s": 10.0, "execution_id": "exec-err"})
+    monkeypatch.setattr(campaign, "EconomicNLP", FailingNLP)
+    campaign.worker(req_err, res_err)
+    err_payload = campaign.paper.read_json(res_err)
+    assert err_payload["status"] == "RuntimeError"
+    assert err_payload["accepted"] is False
+    assert err_payload["execution_id"] == "exec-err"
+    assert err_payload["driver_sha256"] == expected_driver
+    assert err_payload["worker_sha256"]
+
+

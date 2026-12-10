@@ -425,18 +425,27 @@ def build_case_provenance(cases):
         attempts_info = []
         for attempt in record["attempts"]:
             w_sha = attempt.get("worker_sha256")
-            d_sha = attempt.get("driver_sha256")
-            if d_sha is None and w_sha == COMMITTED_E1F10739_WORKER_SHA:
-                d_sha = COMMITTED_E1F10739_DRIVER_SHA
+            recorded_d_sha = attempt.get("driver_sha256")
+            if recorded_d_sha is not None:
+                inferred_d_sha = recorded_d_sha
+                attribution = "recorded_by_worker"
+            elif w_sha == COMMITTED_E1F10739_WORKER_SHA:
+                inferred_d_sha = COMMITTED_E1F10739_DRIVER_SHA
+                attribution = "inferred_from_worker_sha256"
+            else:
+                inferred_d_sha = controller_sources.get(driver_key)
+                attribution = "inferred_from_controller_record"
             attempts_info.append({
                 "attempt_id": attempt["attempt_id"],
                 "worker_sha256": w_sha,
-                "executed_driver_sha256": d_sha or controller_sources.get(driver_key),
-                "executed_driver_revision": (
+                "recorded_driver_sha256": recorded_d_sha,
+                "inferred_driver_sha256": inferred_d_sha,
+                "inferred_driver_revision": (
                     COMMITTED_CAMPAIGN_COMMIT
-                    if (d_sha or controller_sources.get(driver_key)) == COMMITTED_E1F10739_DRIVER_SHA
+                    if inferred_d_sha == COMMITTED_E1F10739_DRIVER_SHA
                     else "uncommitted_worktree_iteration"
                 ),
+                "driver_attribution": attribution,
             })
         source_revisions = {
             path: (COMMITTED_CAMPAIGN_COMMIT if sha == COMMITTED_E1F10739_FILES.get(path)
@@ -483,11 +492,13 @@ def main():
             f"commit {COMMITTED_CAMPAIGN_COMMIT}. For PAS_prime_SO_mixed_mesh_33x33, "
             "PAS_prime_SO_reference_stage3, and PAS_prime_SO_reference_mesh_33x33, the controller "
             "process started from an earlier in-memory driver hash while its worker subprocesses "
-            f"executed committed worker_sha256 {COMMITTED_E1F10739_WORKER_SHA} from {COMMITTED_CAMPAIGN_COMMIT}; "
-            "attempt_execution binds each attempt to its actual executed worker and driver. "
-            "Earlier worktree-local driver iterations (c91da627, 6934c295, 87856e9f) and pre-fix "
-            "stripper.py (1a8f1e2a on the three rejected cap100 probes) were not separately committed "
-            "in Git and are marked uncommitted_worktree_iteration."
+            f"recorded committed worker_sha256 {COMMITTED_E1F10739_WORKER_SHA} from {COMMITTED_CAMPAIGN_COMMIT}; "
+            "archived attempts did not record a full driver file hash, so attempt_execution records "
+            "recorded_driver_sha256=null and marks full-file driver attribution explicitly as "
+            "inferred_from_worker_sha256 or inferred_from_controller_record. Earlier worktree-local "
+            "driver iterations (c91da627, 6934c295, 87856e9f) and pre-fix stripper.py (1a8f1e2a on "
+            "the three rejected cap100 probes) were not separately committed in Git and are marked "
+            "uncommitted_worktree_iteration."
         ),
         case_provenance=build_case_provenance(cases),
     )

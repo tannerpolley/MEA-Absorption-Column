@@ -162,14 +162,14 @@ def worker(request_path, result_path):
         if initialization is not None:
             result["initialization"]["reference_absorber"] = initialization
         result["worker_sha256"] = sha256(getsource(worker).encode()).hexdigest()
-        result["driver_sha256"] = paper.sha256(Path(__file__))
+        result["driver_sha256"] = paper._sha(Path(__file__))
         result["execution_id"] = request.get("execution_id")
     except (ValueError, RuntimeError) as error:
         traceback.print_exc()
         result = dict(
             status=type(error).__name__, accepted=False, failure_signature=[str(error)],
             worker_sha256=sha256(getsource(worker).encode()).hexdigest(),
-            driver_sha256=paper.sha256(Path(__file__)),
+            driver_sha256=paper._sha(Path(__file__)),
             execution_id=request.get("execution_id"),
         )
     paper.atomic_json(result_path, result)
