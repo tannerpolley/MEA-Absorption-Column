@@ -190,12 +190,14 @@ class Equations:
 class PackedColumn:
     def __init__(self, liquid, vapor, nominal, grid, area, packing, diffusion, *,
                  isobaric=False, film="enhancement_reference", quadrature_points=5, coolers=None,
+                 enthalpy_cooling=False,
                  commercial=False, top_pressure=None, smooth_high_re_pressure_drop=False,
                  mea_diffusivity_anchors=False):
         self.liquid, self.vapor = liquid, vapor
         self.nominal, self.grid, self.void, self.area = np.asarray(nominal), np.asarray(grid), packing[1], area
         self.vapor_size = len(vapor.feed_ids)
         self.coolers = coolers or {}
+        self.enthalpy_cooling = enthalpy_cooling
         self.film = film
         self.commercial, self.top_pressure = commercial, top_pressure
         self.temperature_min = COMMERCIAL_TEMPERATURE_MIN if commercial else TEMPERATURE_MIN
@@ -231,8 +233,10 @@ class PackedColumn:
         tl_top, tv_bottom, pressure = inlet[-3:]
         fraction = self.grid / self.grid[-1]
         initial = np.vstack([
-            np.linspace(liquid_bottom_co2, co2, len(fraction)),
-            np.linspace(liquid_bottom_water, water, len(fraction)),
+            (liquid_bottom_co2 + fraction * (co2 - liquid_bottom_co2) if self.coolers
+             else np.linspace(liquid_bottom_co2, co2, len(fraction))),
+            (liquid_bottom_water + fraction * (water - liquid_bottom_water) if self.coolers
+             else np.linspace(liquid_bottom_water, water, len(fraction))),
             gas_co2 + fraction * (vapor_top_co2 - gas_co2),
             steam + fraction * (water - liquid_bottom_water),
             liquid_bottom_temperature + fraction * (tl_top - liquid_bottom_temperature),
@@ -241,6 +245,18 @@ class PackedColumn:
             np.zeros((4, len(fraction))),
         ])
         initial[4:6] = np.clip(initial[4:6], self.temperature_min, TEMPERATURE_MAX)
+        for k, (draw, returned) in self.coolers.items():
+            incoming = initial[4, k+1]
+            mixed = (1 - draw) * incoming + draw * returned
+            if self.enthalpy_cooling and 0 < draw < 1 and returned != incoming:
+                flow = ca.DM([initial[0, k+1], inlet[1], initial[1, k+1]])
+
+                def enthalpy(t):
+                    return float(phase_at(self.liquid, t, pressure, flow)[-1])
+
+                target = (1 - draw) * enthalpy(incoming) + draw * enthalpy(returned)
+                mixed = brentq(lambda t: enthalpy(t) - target, *sorted((returned, incoming)))
+            initial[4, k] = mixed
         for point in initial.T:
             point[7] -= float(self.balance(point[:8], point[8:11], inlet)[2])
         self.refresh_interface(initial, inlet)
@@ -310,7 +326,8 @@ class PackedColumn:
         point[9] = float(d[3][1]) * (vf[1] - lf[1])
         point[10] = float(d[4]) * (point[5] - point[4]) + point[8:10] @ np.asarray(d[6][:2]).ravel()
 
-    def add(self, system, name, inlet, initial, *, height_m=None, area_m2=None):
+    def add(self, system, name, inlet, initial, *, height_m=None, area_m2=None,
+            cooler_controls=None, cooler_seed_depression=None, observables=None):
         if self.commercial:
             initial = initial.copy()
             initial[4:6] = np.clip(initial[4:6], self.temperature_min, TEMPERATURE_MAX)
@@ -351,8 +368,28 @@ class PackedColumn:
                          ca.MX(height_m).attachAssert(height_m > 0., "Column height must be positive") / self.grid[-1])
         evaluated = [node(float(z) * length_factor, nodes[:, k], inlet) for k, z in enumerate(self.grid)]
         scale = np.r_[flows, np.asarray(caloric_scales) * span, pressure] / self.grid[-1]
+        duties = None
+        if self.enthalpy_cooling:
+            duties = {}
+            controls = self.coolers.values() if cooler_controls is None else cooler_controls
+            for stage, (k, (draw, returned)) in enumerate(zip(self.coolers, controls, strict=True), 1):
+                upper = nodes[:, k+1]
+                flow = liquid_flow(upper[:2], inlet[1])
+                duties[k] = draw * (phase_at(self.liquid, returned, upper[6], flow)[-1] - evaluated[k+1][0][4])
+                if cooler_controls is not None:
+                    approach = upper[4] - returned
+                    row = f"ic_stage_{stage}_temperature_drop_k"
+                    if cooler_seed_depression is None:
+                        system.add(approach, 10., lbg=0., ubg=np.inf, name=row)
+                    else:
+                        system.add(approach - cooler_seed_depression, 10., name=row)
+                    observables.update({
+                        f"ic_{stage}_draw_fraction": draw, f"ic_{stage}_return_k": returned,
+                        f"ic_{stage}_inlet_k": upper[4], f"ic_{stage}_duty_w": duties[k],
+                        f"ic_{stage}_height_m": self.grid[k] * length_factor,
+                    })
         _, defects = trapezoidal_defects(evaluated, nodes, self.grid, scale, span, self.coolers,
-                                         length_factor=length_factor)
+                                         length_factor=length_factor, cooler_duties=duties)
         system.add(defects, 1.)
         system.add(ca.horzcat(*(node[2] for node in evaluated)),
                    np.r_[self.void, fluxes[0] * thickness, fluxes, heat])
@@ -376,7 +413,8 @@ class PackedColumn:
         inlet, node, _ = self._geometry(ca.DM(inlet), area_m2)
         balance = node._thermodynamic_callbacks[0]
         hydraulic = balance.hydraulic_observables
-        points = np.c_[profile, .5 * (profile[:, 1:] + profile[:, :-1])]
+        cells = np.flatnonzero(np.diff(self.grid) > 0.)
+        points = np.c_[profile, .5 * (profile[:, cells + 1] + profile[:, cells])]
         values = np.column_stack([np.array([float(v) for v in hydraulic(p[:8], inlet)]) for p in points.T])
         gradients = [float(balance(p[:8], p[8:11], inlet)[-1][-1]) for p in points.T]
         return dict(zip(hydraulic.name_out(), values, strict=True), pressure_gradient_pa_m=np.asarray(gradients))

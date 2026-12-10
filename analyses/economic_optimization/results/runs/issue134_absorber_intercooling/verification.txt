@@ -1,0 +1,46 @@
+Issue #134 verification on ePC-SAFT v0.2.2
+Campaign implementation commit 968277f49ea11d840ea8e8d91635227d75134843
+
+Repository suite passed 605 tests and 15 study checks with bash scripts/check.sh.
+Focused costing and economic NLP tests passed all 30 cases.
+Pinned Engine integration passed in final mode on wheel SHA-256 969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f.
+Repository source check passed for 279 Python files, 18 linked documents and 6 study manifests.
+Analysis authority validation passed against origin/main.
+
+Adiabatic exact parity against origin/main on the identical retained Baseline Stage 3 seed.
+446 variables, 439 equality rows, 106 inequality rows and 156 named ledger leaves.
+Exactly equal ledger keys and values, objective and row values, constraint limits and all seven design-variable Jacobian columns.
+Default IDAES replay preserved all 218 leaves. Compression-disabled replay preserved all 215 leaves.
+The 170-value frozen IDAES fixture had maximum scaled error 1.56210307158e-13 against 1e-4.
+
+A duplicated-node zero-duty interface gave exact positive-width row parity with the single-bed mesh.
+Fixed-cooler standalone trapezoidal design returned 310/310/320/320 K and zero scaled primal defect. Central collocation and source-homotopy guards rejected the same inputs.
+One- and two-cooler mesh refinement preserved both one-sided temperatures and used the full packed-node and positive-width midpoint counts.
+Fixed-design active cooling passed mass, charge and the plant first law. Omitting or reversing cooler duty exceeded the 1 W gate.
+The assembled native enthalpy graph and objective gave finite derivatives at both draw bounds and at 302.15 K and 393.149 K return temperatures.
+Native Baseline bound probe gave 0.04493 gal/min pump sizing at the 1e-5 draw floor and a negative duty of 140.25 W at the floor and 302.15 K.
+Sizing tests verified equal-terminal LMTD, four-train power and cooling, 10% design margin, and BEC ratios of 2 and 2^0.6.
+Worker probes verified direct source and execution stamps on invalid input as well as stale-execution and nonzero-exit rejection. The campaign import ran in a fresh Python process.
+All three independent native equilibrium probes at 302.15 K reported ma57.
+
+HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/
+Archive: 286 byte-verified files, 2841100 bytes. SHA-256 b874f19b51076e17799d023742c3dd22148a643158c5f36bb429184dc6303acc.
+Provenance: 12205 bytes, 181 lines.
+Source stamps: driver and worker hashes reconstructed byte-for-byte from one committed Git tree.
+Campaign: 54 attempts, 18 selected stationary points.
+Selected maximum absolute scaled_primal_inf: 4.29381562135e-08.
+Selected maximum absolute scaled_kkt_inf: 1.8378076864e-07.
+Selected maximum absolute plant_energy_w: 1.77621841431e-05.
+Selected maximum absolute plant_material_relative: 3.75187257714e-15.
+Selected maximum absolute plant_charge_relative: 2.98617865462e-14.
+Selected maximum independently audited flood fraction: 0.799999999746.
+Maximum independently recomputed cooler jump defect: 8.89487624534e-06 W.
+zero seed flood range: 0.787023529 to 0.800063345 absorber; 0.799939695 to 0.800391300 stripper.
+zero seed signed cooler duty range: 0 to 0 W.
+one seed flood range: 0.786815414 to 0.799943731 absorber; 0.799322821 to 0.800082328 stripper.
+one seed signed cooler duty range: -495793.508 to -457314.214 W.
+Maximum paired cost refinement change: 0.00871409203752 USD/t (target 0.10 USD/t).
+Attempt dispositions: {('True', 'Solve_Succeeded', ''): 31, ('False', 'Solve_Succeeded', 'flash_incipience_requires_one_sided_check'): 18, ('False', 'Maximum_WallTime_Exceeded', 'KKT; plant_certificate'): 2, ('False', 'Maximum_WallTime_Exceeded', 'KKT; plant_certificate; flash_phase_stability'): 2, ('False', 'Infeasible_Problem_Detected', 'KKT; plant_certificate; flash_incipience_requires_one_sided_check'): 1}
+
+All worker records used MA57. Source identity and execution ID were checked on collection.
+The four wall-budget endpoints had dominant scaled stripper CO2 film closure defects of 0.344, 11.18, 8.18 and 7.11. Phase-matched starts recovered all three affected meshes. The PAS′-SO same-mesh frozen zero-duty diagnostic missed one flash water row by 3.43e-7 against the 1e-7 limit. Its film rows were below 1.15e-10 and its first-law defect was 15.3 µW. The subsequent free solve from that warm state met the original gates. The recovered subcooled points reached incipience and had no coincident flashing witness.

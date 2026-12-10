@@ -477,8 +477,12 @@ def _cooler_identity(inputs):
             metadata.get("intercooler_return_temperatures_k", []))
 
 
-def _conserved_grid(height, settings, inputs):
-    beds, fractions, temperatures = _cooler_identity(inputs)
+def _conserved_grid(height, settings, inputs, *, cooler_controls=()):
+    if cooler_controls:
+        fractions, temperatures = zip(*cooler_controls, strict=True)
+        beds = len(cooler_controls) + 1
+    else:
+        beds, fractions, temperatures = _cooler_identity(inputs)
     nodes = settings["nodes"]
     if not fractions:
         return _column_grid(height, nodes, settings.get("end_clustering")), {}

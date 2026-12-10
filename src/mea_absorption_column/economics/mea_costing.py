@@ -70,6 +70,16 @@ class PretreatmentObservables:
 
 
 @dataclass(frozen=True)
+class IntercoolerObservables:
+    """Per-train absorber side-loop temperatures, signed duty and operating draw."""
+
+    inlet_k: Scalar
+    return_k: Scalar
+    duty_w: Scalar
+    draw_m3_s: Scalar
+
+
+@dataclass(frozen=True)
 class CostObservables:
     """Per-train EO scalars. Positive reboiler/cross-HX and negative cooling duties.
 
@@ -104,12 +114,19 @@ class CostObservables:
     pretreatment: PretreatmentObservables | None = None
     rich_hx_pa: Scalar | None = None
     compression: CompressionObservables | None = None
+    intercoolers: tuple[IntercoolerObservables, ...] = ()
 
 
 def _guard_approach(d: Scalar) -> Scalar:
     """Extend a terminal difference below 1 K with matching first and second derivatives."""
     t = ca.fmin(d - 1, 0)
     return ca.if_else(d >= 1, d, 1 / (1 - t + t**2))
+
+
+def _guard_positive(x: Scalar, scale: float) -> Scalar:
+    """C²-smooth strictly positive extension below `scale`, exact identity for `x >= scale`."""
+    t = ca.fmin((x - scale) / scale, 0)
+    return ca.if_else(x >= scale, x, scale / (1 - t + t**2))
 
 
 def smooth_lmtd(a: Scalar, b: Scalar) -> Scalar:
@@ -204,6 +221,14 @@ def equipment_sizing(
         "61.1": n * lean_gpm,
     }
     cw_load = -n * (o.condenser_duty_w + o.trim_duty_w)
+    for stage, ic in enumerate(o.intercoolers, 1):
+        cooling_w = _guard_positive(-ic.duty_w, 1e-3)
+        draw_m3_s = _guard_positive(ic.draw_m3_s, 1e-9)
+        sizes[f"4.3.{stage}"] = cooling_w / (850 * smooth_lmtd(ic.inlet_k - _CW_HOT_K, ic.return_k - _CW_COLD_K))
+        sizes[f"5.3.{stage}"] = 1.1 * draw_m3_s * _GPM_PER_M3_S
+        # Same-elevation side loop: 25 kPa exchanger plus 30 kPa line allowance.
+        power[f"intercooler_pump_{stage}"] = n * draw_m3_s * 55_000 / efficiency
+        cw_load += n * cooling_w
     if boundary.include_wash_and_pretreatment:
         pre = o.pretreatment
         if pre is None:
