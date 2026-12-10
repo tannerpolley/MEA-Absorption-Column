@@ -750,6 +750,30 @@
         "runs_paper2_b31b_cost_opt_sensitivity_tornado_and_ceiling_pdf": {
           "path": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/sensitivity_tornado_and_ceiling.pdf",
           "reader": "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/{summarize,plot}.py (replay economic result definitions)"
+        },
+        "issue132_mixed_film_eo_report": {
+          "path": "analyses/economic_optimization/results/runs/issue132_mixed_film_eo/README.md",
+          "reader": "analyses/economic_optimization/scripts/issue132_mixed_film_eo/summarize.py"
+        },
+        "issue132_mixed_film_eo_summary": {
+          "path": "analyses/economic_optimization/results/runs/issue132_mixed_film_eo/summary.csv",
+          "reader": "analyses/economic_optimization/scripts/issue132_mixed_film_eo/summarize.py"
+        },
+        "issue132_mixed_film_eo_attempt_summary": {
+          "path": "analyses/economic_optimization/results/runs/issue132_mixed_film_eo/attempt_summary.csv",
+          "reader": "analyses/economic_optimization/scripts/issue132_mixed_film_eo/summarize.py"
+        },
+        "issue132_mixed_film_eo_provenance": {
+          "path": "analyses/economic_optimization/results/runs/issue132_mixed_film_eo/provenance.json",
+          "reader": "analyses/economic_optimization/scripts/issue132_mixed_film_eo/summarize.py"
+        },
+        "issue132_mixed_film_eo_verification": {
+          "path": "analyses/economic_optimization/results/runs/issue132_mixed_film_eo/verification.txt",
+          "reader": "analyses/economic_optimization/scripts/issue132_mixed_film_eo/summarize.py"
+        },
+        "issue132_mixed_film_eo_attempt_archive": {
+          "path": "analyses/economic_optimization/results/runs/issue132_mixed_film_eo/attempts.tar.xz",
+          "reader": "analyses/economic_optimization/scripts/issue132_mixed_film_eo/summarize.py"
         }
       },
       "current": {

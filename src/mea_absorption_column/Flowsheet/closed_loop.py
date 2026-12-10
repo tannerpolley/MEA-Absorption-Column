@@ -80,7 +80,8 @@ class ClosedLoop:
                  stripper_film="enhancement_reference", loading=.25, wall_limit_s=300., warm=None,
                  hx_mode="hot_approach", stripper_isobaric=None, commercial=None, flash_branch="two_phase",
                  flood_max=.80, enforce_re_l_min=False, enforce_stripper_re_l_min=False,
-                 enforce_absorber_re_l_max=False):
+                 enforce_absorber_re_l_max=False, quadrature_points=5, mea_diffusivity_anchors=False,
+                 reseed_interfaces=(), hsl_library=None, checkpoint=None):
         dataset = Path(dataset)
         self.commercial = inputs.get("commercial", False) if commercial is None else commercial
         if flash_branch not in ("liquid", "two_phase"):
@@ -120,6 +121,7 @@ class ClosedLoop:
         self.absorber = PackedColumn(self.liquid, self.vapor, np.asarray(inlet).ravel(),
                                      grid, inputs["area_m2"], inputs["packing"], diffusion,
                                      film=absorber_film, coolers=coolers, commercial=self.commercial,
+                                     quadrature_points=quadrature_points, mea_diffusivity_anchors=mea_diffusivity_anchors,
                                      top_pressure=self.pa if self.commercial else None)
         self.energy_scale = COMMERCIAL_ENERGY_SCALE if self.commercial else inputs.get("energy_scale_w", 1e5)
         from ..Thermodynamics.reactive_bundle import engine_stripper_vapor
@@ -129,13 +131,16 @@ class ClosedLoop:
             self.seed = dict(absorber=af, mea=[mea])
             system = Equations()
             self.add_absorber(system, seed_loading)
-            absorber = system.solve(wall_limit_s)
+            absorber = system.solve(wall_limit_s, hsl_library=hsl_library, checkpoint=checkpoint)
             self.initialization = {"absorber": absorber}
             self.seed = absorber["blocks"]
         else:
             self.initialization = {}
             self.seed = warm
         m = self.seed["mea"][0]
+        if "absorber" in reseed_interfaces:
+            gas_temperature = warm.get("blower_outlet_temperature", [self.tv + 5.])[0]
+            self.absorber.refresh_interface(warm["absorber"], self.absorber_inlet(m, loading, gas_temperature))
         bottom = self.seed["absorber"][:, 0]
         rich = np.r_[bottom[0], m, bottom[1]]
         vapor = engine_stripper_vapor(dataset)
@@ -150,9 +155,11 @@ class ClosedLoop:
                                  height_m=inputs.get("stripper_height_m", 12.),
                                  area_m2=inputs.get("stripper_area_m2", STRIPPER_AREA),
                                  isobaric=isobaric, commercial=self.commercial,
-                                 smooth_high_re_pressure_drop=self.commercial and self.enforce_stripper_re_l_min)
+                                 smooth_high_re_pressure_drop=self.commercial and self.enforce_stripper_re_l_min,
+                                 quadrature_points=quadrature_points, mea_diffusivity_anchors=mea_diffusivity_anchors,
+                                 reseed_interface="stripper" in reseed_interfaces)
         if warm is None:
-            stripper = self.stripper.solve(wall_limit_s)
+            stripper = self.stripper.solve(wall_limit_s, hsl_library=hsl_library, checkpoint=checkpoint)
             self.initialization["stripper"] = stripper
             self.seed.update(stripper["blocks"])
             lean = np.r_[self.seed["lean"][0], m, self.seed["lean"][1]]

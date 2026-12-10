@@ -1,6 +1,8 @@
 """Paper 2 B31B economic problems on the native commercial recycle."""
 
 from dataclasses import dataclass
+from itertools import product
+from numbers import Integral
 from time import perf_counter
 
 import casadi as ca
@@ -58,7 +60,15 @@ class EconomicProblem:
     pretreatment_cooling_w: float | None = None
     dcc_pump_power_w: float | None = None
 
+    quadrature_points: int = 5
+    mea_diffusivity_anchors: bool = False
+
     def __post_init__(self):
+        if (isinstance(self.quadrature_points, bool) or not isinstance(self.quadrature_points, Integral)
+                or self.quadrature_points < 2):
+            raise ValueError("quadrature_points must be an integer >= 2")
+        if not isinstance(self.mea_diffusivity_anchors, bool):
+            raise ValueError("mea_diffusivity_anchors must be Boolean")
         if self.mode not in _FREE or self.flash_branch not in FLASH_BRANCHES:
             raise ValueError("Unknown Paper 2 mode or flash branch")
         if len(self.design) != len(DESIGN_NAMES) or not all(
@@ -102,7 +112,7 @@ def warm_blocks(attempt, nodes):
     if attempt is None:
         return None
     try:
-        blocks = {name: np.asarray(values, dtype=float) for name, values in attempt["blocks"].items()}
+        blocks = {name: np.array(values, dtype=float, copy=True) for name, values in attempt["blocks"].items()}
     except (AttributeError, KeyError, TypeError, ValueError) as error:
         raise ValueError("The seed must contain numerical flowsheet blocks") from error
     if any(not np.isfinite(values).all() for values in blocks.values()):
@@ -149,16 +159,33 @@ def _ledger_items(ledger, path=()):
 class EconomicNLP:
     """One smooth phase branch of a commercial feasibility or optimization problem."""
 
-    def __init__(self, dataset, transport_inputs, problem, *, seed=None, wall_limit_s=300.):
+    def __init__(self, dataset, transport_inputs, problem, *, seed=None, seed_specification=None,
+                 wall_limit_s=300., hsl_library=None, checkpoint=None):
         if not np.isfinite(wall_limit_s) or wall_limit_s <= 0.:
             raise ValueError("The NLP requires a finite positive wall limit")
         self.problem = problem
         self.wall_limit_s = wall_limit_s
+        self.hsl_library = hsl_library
+        self.checkpoint = checkpoint
         alpha, pressure, approach, ha, da, hs, ds = problem.design
         inputs = b31b_reference_inputs(transport_inputs, loading=alpha)
         inputs.update(height_m=ha, area_m2=np.pi * da**2 / 4,
                       stripper_height_m=hs, stripper_area_m2=np.pi * ds**2 / 4)
         warm = warm_blocks(seed, problem.nodes)
+        reseed = []
+        if warm is not None and seed_specification is not None:
+            for bed in ("absorber", "stripper"):
+                target = getattr(problem, f"{bed}_film")
+                if target != "enhancement_reference" and (
+                    target != seed_specification[f"{bed}_film"]
+                    or tuple(seed_specification["nodes"]) != problem.nodes
+                    or seed_specification.get("quadrature_points", 5) != problem.quadrature_points
+                    or seed_specification.get("mea_diffusivity_anchors", False) != problem.mea_diffusivity_anchors
+                ):
+                    reseed.append(bed)
+            if problem.flash_branch == "subcooled" and seed.get("flash_branch") != "subcooled":
+                warm["flash_beta"] = np.zeros(1)
+                warm["flash_gap"] = np.maximum(warm.get("flash_gap", [0.]), 0.)
         # The retained equilibrium-manifold closure is exposed as reactive_film.
         stripper_film = "reactive_film" if problem.stripper_film == "equilibrium_manifold" else problem.stripper_film
         self.loop = ClosedLoop(
@@ -168,6 +195,8 @@ class EconomicNLP:
             flood_max=None if problem.mode == "preflight_diagnostic" else problem.f_flood_max,
             absorber_film=problem.absorber_film, stripper_film=stripper_film,
             enforce_absorber_re_l_max=True, enforce_stripper_re_l_min=True,
+            quadrature_points=problem.quadrature_points, mea_diffusivity_anchors=problem.mea_diffusivity_anchors,
+            reseed_interfaces=reseed, hsl_library=hsl_library, checkpoint=checkpoint,
         )
         self.system = system = Equations(common_commercial_scales=True)
         free = _FREE[problem.mode]
@@ -200,7 +229,7 @@ class EconomicNLP:
         ledger = {f"ledger/{key}": value for key, value in _ledger_items(self.ledger)}
         result = self.system.solve(
             self.wall_limit_s, self.objective, expected_dof=self.problem.dof, audit_kkt=True,
-            observables={**self.observables, **ledger},
+            observables={**self.observables, **ledger}, hsl_library=self.hsl_library, checkpoint=self.checkpoint,
         )
         result.update(initialization=self.loop.initialization, flash_branch=self.problem.flash_branch,
                       objective_scale=self.problem.objective_scale)
@@ -354,22 +383,24 @@ def _hydraulic_summary(audit, nodes):
 
 def select_flash_candidate(attempts):
     """Select a certified branch, requiring both one-sided KKT checks at incipience."""
-    by_branch = {result["flash_branch"]: result for result in attempts if result.get("flash_incipience")}
-    if by_branch.keys() == FLASH_BRANCHES.keys():
-        flashing, subcooled = (by_branch[branch] for branch in FLASH_BRANCHES)
-        boundary_rules = {"flash_incipience_requires_one_sided_check", "flash_phase_stability"}
-        one_sided = all(result["kkt_accepted"] and result["plant_accepted"]
-                        and set(result["failure_signature"]) <= boundary_rules for result in by_branch.values())
-        if one_sided:
-            # Compare the entire physical state. Each branch's signed KKT
-            # constraints certify its own side only at this shared point.
-            units = dict(zip(DESIGN_NAMES, DESIGN_SCALES, strict=True))
-            limit = KKT_TOLERANCE
-            same_state = all(
-                np.allclose(values, subcooled["blocks"][name], rtol=limit, atol=limit * units.get(name, 1.))
-                for name, values in flashing["blocks"].items()
-            )
-            if same_state and subcooled["flash_phase_stable"]:
-                subcooled.update(accepted=True, failure_signature=[], flash_boundary_one_sided_kkt=True)
+    boundary_rules = {"flash_incipience_requires_one_sided_check", "flash_phase_stability"}
+    eligible = [
+        [result for result in attempts if result["flash_branch"] == branch
+         and result.get("flash_incipience") and result["kkt_accepted"] and result["plant_accepted"]
+         and set(result["failure_signature"]) <= boundary_rules]
+        for branch in FLASH_BRANCHES
+    ]
+    units = dict(zip(DESIGN_NAMES, DESIGN_SCALES, strict=True))
+    limit = KKT_TOLERANCE
+    for flashing, subcooled in product(*eligible):
+        if not subcooled["flash_phase_stable"] or flashing["blocks"].keys() != subcooled["blocks"].keys():
+            continue
+        if all(np.allclose(values, subcooled["blocks"][name], rtol=limit, atol=limit * units.get(name, 1.))
+               for name, values in flashing["blocks"].items()):
+            subcooled.update(accepted=True, failure_signature=[], flash_boundary_one_sided_kkt=True)
+            if "attempt_id" in flashing and "attempt_id" in subcooled:
+                subcooled["flash_boundary_attempt_ids"] = {
+                    "flashing": flashing["attempt_id"], "subcooled": subcooled["attempt_id"],
+                }
     accepted = [result for result in attempts if result["accepted"]]
     return min(accepted, key=lambda result: result["objective"]) if accepted else None

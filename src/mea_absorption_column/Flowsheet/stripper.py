@@ -64,7 +64,7 @@ class Equations:
         return slice(start, start + residual.numel())
 
     def solve(self, wall_limit_s, objective=0., warm=None, *, observables=None, expected_dof=None,
-              audit_kkt=False):
+              audit_kkt=False, hsl_library=None, checkpoint=None):
         """Solve the scaled NLP and return its multipliers in scaled row/variable order."""
         x = ca.vertcat(*(block[1] for block in self.blocks))
         g = ca.vertcat(*self.rows)
@@ -112,6 +112,8 @@ class Equations:
             "ipopt.nlp_scaling_method": "none", "ipopt.bound_relax_factor": 0.,
             "ipopt.hessian_approximation": "limited-memory", **warm_options,
         }
+        if hsl_library:
+            options.update({"ipopt.linear_solver": "ma57", "ipopt.hsllib": str(hsl_library)})
         solver = ca.nlpsol("mea_flowsheet", "ipopt", {"x": x, "f": objective, "g": g}, options)
         start = perf_counter()
         candidate = solver(x0=guess, lbx=low, ubx=high, lbg=lbg, ubg=ubg, **warm_arguments)
@@ -143,6 +145,9 @@ class Equations:
                     numerical_accepted=bool(status == "Solve_Succeeded" and norm is not None
                                             and norm <= TOLERANCE and violation <= TOLERANCE),
                     initial_reduced_gradient=initial_reduced_gradient, residual_failure=residual_failure, blocks=blocks)
+        result["linear_solver"] = options.get("ipopt.linear_solver", "mumps")
+        if checkpoint is not None:
+            checkpoint(result)
         if audit_kkt:
             result["ipopt_options"] = {name.removeprefix("ipopt."): value for name, value in options.items()
                                        if name.startswith("ipopt.")}
@@ -185,7 +190,8 @@ class Equations:
 class PackedColumn:
     def __init__(self, liquid, vapor, nominal, grid, area, packing, diffusion, *,
                  isobaric=False, film="enhancement_reference", quadrature_points=5, coolers=None,
-                 commercial=False, top_pressure=None, smooth_high_re_pressure_drop=False):
+                 commercial=False, top_pressure=None, smooth_high_re_pressure_drop=False,
+                 mea_diffusivity_anchors=False):
         self.liquid, self.vapor = liquid, vapor
         self.nominal, self.grid, self.void, self.area = np.asarray(nominal), np.asarray(grid), packing[1], area
         self.vapor_size = len(vapor.feed_ids)
@@ -195,6 +201,7 @@ class PackedColumn:
         self.temperature_min = COMMERCIAL_TEMPERATURE_MIN if commercial else TEMPERATURE_MIN
         self._inputs = dict(
             species_diffusivities=diffusion, quadrature_points=quadrature_points,
+            mea_diffusivity_anchors=mea_diffusivity_anchors,
             co2_model=film, henry_basis="epcsaft_free_co2", isobaric=isobaric,
             smooth_high_re_pressure_drop=smooth_high_re_pressure_drop,
             liquid_feed_mol_s=nominal[:3], vapor_feed_mol_s=nominal[3:-3],
@@ -235,31 +242,73 @@ class PackedColumn:
         ])
         initial[4:6] = np.clip(initial[4:6], self.temperature_min, TEMPERATURE_MAX)
         for point in initial.T:
-            _, _, holdup, l, v, _ = self.balance(point[:8], point[8:11], inlet)
-            point[7] -= float(holdup)
-            vf, lf = [np.array([float(values[phase.output_index[f"fugacity:{phase.roles[r]}"]])
-                                for r in ("co2", "water")])
-                      for phase, values in ((self.vapor, v), (self.liquid, l))]
-
-            def evaluate(loading):
-                point[11] = loading
-                d = self.diagnostics(point, inlet)
-                drive = vf[0] - float(d[7])
-                flux = float(d[1] / d[2])
-                if self.film == "finite_rate_film":
-                    rate = drive / float(d[10] + d[11])
-                    return flux - float(d[13]) * rate, rate, d
-                return flux - float(d[3][0]) * drive, flux, d
-
-            def defect(value):
-                return evaluate(value)[0]
-
-            lower, upper = _signed_interface_bracket(defect)
-            loading = brentq(defect, lower, upper) if lower != upper else lower
-            _, point[8], d = evaluate(loading)
-            point[9] = float(d[3][1]) * (vf[1] - lf[1])
-            point[10] = float(d[4]) * (point[5] - point[4]) + point[8:10] @ np.asarray(d[6][:2]).ravel()
+            point[7] -= float(self.balance(point[:8], point[8:11], inlet)[2])
+        self.refresh_interface(initial, inlet)
         return initial
+
+    def refresh_interface(self, profile, inlet):
+        """Solve the four interfacial rows while holding the bulk profile fixed."""
+        for i, point in enumerate(profile.T):
+            try:
+                self._seed_interface_node(point, inlet)
+            except (ValueError, RuntimeError) as error:
+                raise ValueError(f"{self.film} node {i}: {error}") from error
+
+    def _seed_interface_node(self, point, inlet):
+        point[8:12] = 0.
+        _, _, _, l, v, _ = self.balance(point[:8], point[8:11], inlet)
+        vf, lf = [np.array([float(values[phase.output_index[f"fugacity:{phase.roles[r]}"]])
+                            for r in ("co2", "water")])
+                  for phase, values in ((self.vapor, v), (self.liquid, l))]
+
+        def evaluate(loading):
+            point[11] = loading
+            d = self.diagnostics(point, inlet)
+            drive = vf[0] - float(d[7])
+            flux = float(d[1] / d[2])
+            if self.film == "finite_rate_film":
+                rate = drive / float(d[10] + d[11])
+                return flux - float(d[13]) * rate, rate, d
+            return flux - float(d[3][0]) * drive, flux, d
+
+        probes = {}
+
+        def defect(value):
+            if value not in probes:
+                probes[value] = evaluate(value)[0]
+            return probes[value]
+
+        lower, upper = _signed_interface_bracket(defect)
+        loading = 0.
+        if lower != upper:
+            outer = lower or upper
+            endpoint = outer
+            reachable, refused = 0., None
+            refusal = None
+            while True:
+                try:
+                    value = defect(endpoint)
+                except RuntimeError as error:
+                    if "Finite-rate film G - D m must be positive" not in str(error):
+                        raise
+                    refused, refusal = endpoint, str(error).splitlines()[-1]
+                else:
+                    if np.sign(value) != np.sign(probes[0.]):
+                        loading = brentq(defect, *sorted((0., endpoint)))
+                        break
+                    reachable = endpoint
+                # The formal endpoint can lie beyond the finite-rate domain.
+                # Find a sign change on its admissible side without changing the model.
+                if refused is not None and abs(refused - reachable) > 1e-12:
+                    endpoint = (refused + reachable) / 2
+                else:
+                    raise ValueError(
+                        f"interface bracket [{lower}, {upper}], signed defects {probes}, "
+                        f"property refusal at {refused}: {refusal}"
+                    )
+        _, point[8], d = evaluate(loading)
+        point[9] = float(d[3][1]) * (vf[1] - lf[1])
+        point[10] = float(d[4]) * (point[5] - point[4]) + point[8:10] @ np.asarray(d[6][:2]).ravel()
 
     def add(self, system, name, inlet, initial, *, height_m=None, area_m2=None):
         if self.commercial:
@@ -345,7 +394,8 @@ class Stripper:
     def __init__(self, dataset, pressure, rich, rich_temperature, loading, diffusion, *,
                  nodes=17, film="enhancement_reference", isobaric=True, liquid=None, warm=None,
                  height_m=12., area_m2=STRIPPER_AREA, packing=PACKING, commercial=False,
-                 smooth_high_re_pressure_drop=False):
+                 smooth_high_re_pressure_drop=False, quadrature_points=5,
+                 mea_diffusivity_anchors=False, reseed_interface=False):
         dataset = Path(dataset)
         self.pressure, self.rich, self.rich_temperature = pressure, np.asarray(rich), rich_temperature
         self.loading = loading
@@ -364,7 +414,11 @@ class Stripper:
                 inlet[-3:-1] = np.clip(inlet[-3:-1], self.temperature_min, TEMPERATURE_MAX)
             self.column = PackedColumn(self.liquid, self.vapor, inlet, grid, area_m2, packing,
                                        diffusion, isobaric=isobaric, film=film, commercial=commercial,
-                                       smooth_high_re_pressure_drop=smooth_high_re_pressure_drop)
+                                       smooth_high_re_pressure_drop=smooth_high_re_pressure_drop,
+                                       quadrature_points=quadrature_points,
+                                       mea_diffusivity_anchors=mea_diffusivity_anchors)
+            if reseed_interface:
+                self.column.refresh_interface(warm["stripper"], inlet)
             self.energy_scale = (COMMERCIAL_ENERGY_SCALE if commercial else
                                  max(abs(warm["reboiler_duty"][0]), abs(warm["condenser_duty"][0]), 1e4))
             return
@@ -383,7 +437,9 @@ class Stripper:
         inlet = np.r_[top[0], m, top[1], boil, mix_temperature, temperature, pressure]
         self.column = PackedColumn(self.liquid, self.vapor, inlet, grid,
                                    area_m2, packing, diffusion, isobaric=isobaric, film=film, commercial=commercial,
-                                   smooth_high_re_pressure_drop=smooth_high_re_pressure_drop)
+                                   smooth_high_re_pressure_drop=smooth_high_re_pressure_drop,
+                                   quadrature_points=quadrature_points,
+                                   mea_diffusivity_anchors=mea_diffusivity_anchors)
         profile = self.column.seed(inlet, loading * m + boil[0], w + boil[1] - product[1],
                                    product[0] + reflux[0], temperature)
         lean = np.array([loading * m, w - product[1]])
@@ -464,16 +520,16 @@ class Stripper:
             system.add(lean[0] - loading * mea, FLASH_FLOW_SCALES[0] if self.commercial else seed["lean"][0])
         return lean, tr, qr, qc, product, outlet[6]
 
-    def solve(self, wall_limit_s=180., *, duty=None, temperature=None):
+    def solve(self, wall_limit_s=180., *, duty=None, temperature=None, hsl_library=None, checkpoint=None):
         if duty is not None and temperature is not None:
             raise ValueError("Specify either the reboiler duty or the temperature")
         c, m, w = self.rich
         seed = Equations()
         self.add(seed, ca.DM([c, w]), self.rich_temperature, self.loading, m, open_loop=True)
-        opened = seed.solve(wall_limit_s)
+        opened = seed.solve(wall_limit_s, hsl_library=hsl_library, checkpoint=checkpoint)
         system = Equations()
         self.add(system, ca.DM([c, w]), self.rich_temperature, self.loading, m, duty=duty, temperature=temperature)
-        result = system.solve(wall_limit_s, warm=opened["blocks"])
+        result = system.solve(wall_limit_s, warm=opened["blocks"], hsl_library=hsl_library, checkpoint=checkpoint)
         result["open_loop_status"] = opened["status"]
         result["open_loop"] = opened
         try:

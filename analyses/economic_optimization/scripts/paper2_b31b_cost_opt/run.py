@@ -127,8 +127,14 @@ def hardware(result):
     return {**{name: result["design"][name] for name in HARDWARE_NAMES[:-1]}, "hx_area_m2": result["hx_area_m2"]}
 
 
+def with_film_defaults(specification):
+    return {"quadrature_points": 5, "mea_diffusivity_anchors": False, **specification}
+
+
 def cost_basis(specification):
-    keys = ("nodes", "basis", "boundary", "t_reb_max_k", "f_flood_max", "absorber_film", "stripper_film")
+    specification = with_film_defaults(specification)
+    keys = ("nodes", "basis", "boundary", "t_reb_max_k", "f_flood_max", "absorber_film", "stripper_film",
+            "quadrature_points", "mea_diffusivity_anchors")
     return _json_value({key: specification[key] for key in keys})
 
 
@@ -224,7 +230,7 @@ def _admitted_preflights(paths):
         if record.get("state") != "complete" or result is None:
             raise ValueError(f"Requires an accepted {model}_preflight result")
         recorded = {key: value for key, value in record.get("specification", {}).items() if key != "flash_branch"}
-        if recorded != spec or result.get("design") != admitted_design:
+        if with_film_defaults(recorded) != spec or result.get("design") != admitted_design:
             raise ValueError(f"{model}_preflight differs from the common fixed B31B admission design or basis")
         regimes = result.get("reynolds_regime_accepted")
         branches = result.get("re_l_branch")
