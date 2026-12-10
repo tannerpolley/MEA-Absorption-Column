@@ -259,3 +259,34 @@ def test_worker_stamps_execution_and_driver_hashes_on_success_and_error(campaign
     assert err_payload["worker_sha256"]
 
 
+def test_provenance_resolves_recorded_commit_and_unknown_hashes(campaign, monkeypatch):
+    import sys
+
+    scripts = Path(__file__).resolve().parents[1] / "analyses" / "economic_optimization" / "scripts" / "issue132_mixed_film_eo"
+    monkeypatch.syspath_prepend(str(scripts))
+    for name in ("run", "summarize"):
+        monkeypatch.delitem(sys.modules, name, raising=False)
+    summary_mod = import_module("summarize")
+
+    head = subprocess.check_output(
+        ["git", "-C", str(campaign.ROOT), "rev-parse", "HEAD"], text=True,
+    ).strip()
+    driver_key = "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py"
+    head_driver_sha = campaign.paper._sha(Path(campaign.__file__))
+    cases = {
+        ("P0", "fresh_case"): {
+            "provenance": {"git_head": head, "source_sha256": {driver_key: head_driver_sha}, "worker_sha256": "w"},
+            "attempts": [
+                {"attempt_id": "fresh/1/1", "worker_sha256": "w", "driver_sha256": head_driver_sha},
+                {"attempt_id": "fresh/1/2", "worker_sha256": "w", "driver_sha256": "0" * 64},
+            ],
+        },
+    }
+    prov = summary_mod.build_case_provenance(cases)["P0_fresh_case"]
+    assert prov["source_revisions"][driver_key] == head
+    assert prov["attempt_execution"][0]["inferred_driver_revision"] == head
+    assert prov["attempt_execution"][0]["driver_attribution"] == "recorded_by_worker"
+    assert prov["attempt_execution"][1]["inferred_driver_revision"] == "unknown"
+
+
+

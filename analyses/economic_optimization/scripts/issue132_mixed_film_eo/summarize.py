@@ -416,12 +416,53 @@ COMMITTED_E1F10739_FILES = {
 }
 
 
+UNCOMMITTED_WORKTREE_SHAS = {
+    "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": {
+        "c91da62787627f3d89c90d182570f58a11b424501b50f2d731e4b5405d7d67cc",
+        "6934c295ade9ed20f19fe992ea00ac1445492b6eb7587c552dd1caf7df852c89",
+        "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+    },
+    "src/mea_absorption_column/Flowsheet/stripper.py": {
+        "1a8f1e2a21d78f7566dbdd8f5db429f4fd10a5d8fec6217876f23576063637db",
+    },
+}
+
+
+def _git_blob_sha256(commit, relpath, cache):
+    key = (commit, relpath)
+    if key not in cache:
+        import hashlib
+        import subprocess
+
+        proc = subprocess.run(
+            ["git", "-C", str(paper.ROOT), "show", f"{commit}:{relpath}"],
+            capture_output=True, check=False,
+        )
+        cache[key] = hashlib.sha256(proc.stdout).hexdigest() if proc.returncode == 0 else None
+    return cache[key]
+
+
+def resolve_source_revision(relpath, sha, recorded_commit=None, cache=None):
+    if not sha:
+        return "unknown"
+    cache = {} if cache is None else cache
+    if recorded_commit and _git_blob_sha256(recorded_commit, relpath, cache) == sha:
+        return recorded_commit
+    if sha == COMMITTED_E1F10739_FILES.get(relpath):
+        return COMMITTED_CAMPAIGN_COMMIT
+    if sha in UNCOMMITTED_WORKTREE_SHAS.get(relpath, ()):
+        return "uncommitted_worktree_iteration"
+    return "unknown"
+
+
 def build_case_provenance(cases):
     driver_key = "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py"
+    blob_cache = {}
     result = {}
     for (model, case), record in cases.items():
         controller_sources = dict(record["provenance"]["source_sha256"])
         controller_worker = record["provenance"].get("worker_sha256")
+        recorded_commit = record["provenance"].get("git_head") or record["provenance"].get("commit")
         attempts_info = []
         for attempt in record["attempts"]:
             w_sha = attempt.get("worker_sha256")
@@ -440,16 +481,13 @@ def build_case_provenance(cases):
                 "worker_sha256": w_sha,
                 "recorded_driver_sha256": recorded_d_sha,
                 "inferred_driver_sha256": inferred_d_sha,
-                "inferred_driver_revision": (
-                    COMMITTED_CAMPAIGN_COMMIT
-                    if inferred_d_sha == COMMITTED_E1F10739_DRIVER_SHA
-                    else "uncommitted_worktree_iteration"
+                "inferred_driver_revision": resolve_source_revision(
+                    driver_key, inferred_d_sha, recorded_commit=recorded_commit, cache=blob_cache,
                 ),
                 "driver_attribution": attribution,
             })
         source_revisions = {
-            path: (COMMITTED_CAMPAIGN_COMMIT if sha == COMMITTED_E1F10739_FILES.get(path)
-                   else "uncommitted_worktree_iteration")
+            path: resolve_source_revision(path, sha, recorded_commit=recorded_commit, cache=blob_cache)
             for path, sha in controller_sources.items()
         }
         result[f"{model}_{case}"] = {
