@@ -198,14 +198,25 @@ def test_recheck_recovers_without_overwriting_and_rejects_stale_result(campaign,
     assert failed["status"] == "Branch_Worker_Failed"
 
 
-def test_summary_coarse_includes_reference_init_recovery(monkeypatch):
+def _load_issue132_summarize():
     import sys
 
-    scripts = Path(__file__).resolve().parents[1] / "analyses" / "economic_optimization" / "scripts" / "issue132_mixed_film_eo"
-    monkeypatch.syspath_prepend(str(scripts))
-    for name in ("run", "summarize"):
-        monkeypatch.delitem(sys.modules, name, raising=False)
-    summary_mod = import_module("summarize")
+    scripts = str(Path(__file__).resolve().parents[1] / "analyses" / "economic_optimization" / "scripts" / "issue132_mixed_film_eo")
+    saved = {name: sys.modules.pop(name, None) for name in ("run", "summarize")}
+    sys.path.insert(0, scripts)
+    try:
+        return import_module("summarize")
+    finally:
+        sys.path.remove(scripts)
+        for name, mod in saved.items():
+            if mod is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = mod
+
+
+def test_summary_coarse_includes_reference_init_recovery():
+    summary_mod = _load_issue132_summarize()
 
     def make_case(cost, attempt_id):
         attempt = dict(attempt_id=attempt_id, accepted=True, objective=cost / 50., c_cap_usd_per_t=cost)
@@ -259,14 +270,8 @@ def test_worker_stamps_execution_and_driver_hashes_on_success_and_error(campaign
     assert err_payload["worker_sha256"]
 
 
-def test_provenance_resolves_recorded_commit_and_unknown_hashes(campaign, monkeypatch):
-    import sys
-
-    scripts = Path(__file__).resolve().parents[1] / "analyses" / "economic_optimization" / "scripts" / "issue132_mixed_film_eo"
-    monkeypatch.syspath_prepend(str(scripts))
-    for name in ("run", "summarize"):
-        monkeypatch.delitem(sys.modules, name, raising=False)
-    summary_mod = import_module("summarize")
+def test_provenance_resolves_recorded_commit_and_unknown_hashes(campaign):
+    summary_mod = _load_issue132_summarize()
 
     head = subprocess.check_output(
         ["git", "-C", str(campaign.ROOT), "rev-parse", "HEAD"], text=True,
