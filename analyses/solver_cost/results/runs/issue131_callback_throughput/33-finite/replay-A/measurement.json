@@ -1,0 +1,150 @@
+{
+  "mode": "replay",
+  "workload": "33-finite",
+  "basis": {
+    "engine": {
+      "wheel": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.tmp_local/issue131/baseline/build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+      "expected_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "actual_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+      "expected_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+      "commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+      "python": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.tmp_local/issue131/baseline/.venv/bin/python3",
+      "required": true,
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "status": "verified"
+    },
+    "seed": "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts/P0_preflight.json",
+    "seed_sha256": "3d654c816b4e73ebd9b7a31bfb27996dbae364ac0a0175151b4d5477460abd01",
+    "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+    "problem": {
+      "mode": "preflight",
+      "design": [
+        0.22,
+        150000.0,
+        10.0,
+        20.0,
+        14.0,
+        12.0,
+        6.5
+      ],
+      "hx_area_m2": null,
+      "nodes": [
+        33,
+        33
+      ],
+      "absorber_film": "finite_rate_film",
+      "stripper_film": "enhancement_reference",
+      "flash_branch": "flashing",
+      "t_reb_max_k": 393.149,
+      "f_flood_max": 0.8,
+      "basis": {
+        "n_trains": 4,
+        "capacity_factor": 0.85,
+        "fcf": 0.0707,
+        "tasc_toc_factor": 1.093,
+        "steam_usd_gj": 6.0,
+        "electricity_usd_mwh": 60.0,
+        "mea_kg_t_co2": 1.5,
+        "mea_usd_kg": 2.09,
+        "raw_water_usd_m3": 0.501926899480482,
+        "cooling_water_usd_m3": null,
+        "labor_usd_h": 38.5,
+        "labor_burden": 0.3,
+        "operators_per_shift": 6.3
+      },
+      "boundary": {
+        "include_wash_and_pretreatment": false,
+        "include_compression_drying": false,
+        "idaes_replay_mode": false
+      },
+      "pretreatment_cooling_w": null,
+      "dcc_pump_power_w": null
+    },
+    "dataset_sha256": {
+      "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+      "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+      "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+    },
+    "source": {
+      "commit": "bec1ca88f7af87866e7a500a88a73a6af1ddc12f",
+      "source_tree_sha256": "fe5e6bb6081038893a7677ac233745594fa6de275d8f13aa78b36e7dd099e77a"
+    }
+  },
+  "wall_s": 9.187318570999196,
+  "calls": {
+    "bulk_state_order_0": 1723,
+    "equilibrium_solves": 312,
+    "bulk_scalar": 5692,
+    "bulk_enthalpy_order_0": 1494,
+    "bulk_state_order_1": 660,
+    "bulk_enthalpy_first_width_3": 265,
+    "bulk_state_first_width_5": 340,
+    "bulk_enthalpy_first_width_5": 240,
+    "bulk_enthalpy_first_width_6": 67,
+    "bulk_state_first_width_6": 66,
+    "bulk_state_order_2": 825,
+    "bulk_enthalpy_order_2": 990,
+    "bulk_enthalpy_first_width_4": 72,
+    "bulk_state_first_width_4": 71,
+    "bulk_state_first_width_3": 1
+  },
+  "call_wall_s": {
+    "equilibrium_solves": 3.100688472026377,
+    "bulk_scalar": 3.2977462830749573,
+    "bulk_state_order_0": 3.7471584880695445,
+    "bulk_enthalpy_order_0": 1.0052276240385254,
+    "bulk_state_order_1": 0.3244841139530763,
+    "bulk_enthalpy_first_width_3": 0.12446337701840093,
+    "bulk_state_first_width_5": 0.3174988040118478,
+    "bulk_enthalpy_first_width_5": 0.5103676469698257,
+    "bulk_enthalpy_first_width_6": 0.053560583997750655,
+    "bulk_state_first_width_6": 0.018548549989645835,
+    "bulk_state_order_2": 0.786920889011526,
+    "bulk_enthalpy_order_2": 1.0608763359887234,
+    "bulk_enthalpy_first_width_4": 0.04196542300269357,
+    "bulk_state_first_width_4": 0.015008784001111053,
+    "bulk_state_first_width_3": 0.00011631899906205945
+  },
+  "engine_linear_solvers": [
+    "ma57"
+  ],
+  "solver": [
+    {
+      "iterate": "8ff960823e42c5d5d19a826a13ec28e084a007d91ead660925346fd5159daaaf",
+      "sha256": {
+        "residual": "1207f66b45ba304cf31f43325cf63c2a2d22c5e4b702b62d6724470bd639ae48",
+        "residual_jac": "1207f66b45ba304cf31f43325cf63c2a2d22c5e4b702b62d6724470bd639ae48",
+        "jacobian": "38e52b98c8ca8a31a01cd437f7701e7d71e8bb903fdede2f2b0dc9d1f8bb0eb8",
+        "jacobian_row": "0c7e22c33c675f1f7e485deef8b00d921bff2e092a36a949c8d0bfbf6d7f2958",
+        "jacobian_col": "0a8c447d9325c48d3ba79f9b12793b570f3245a874d6aea81a7a525ad64c412e",
+        "jacobian_shape": "c753c36d43f106057f027c8307580ae4dcbf9d4b9541b2b5f65b9e094563af8a",
+        "observables": "a06fb1dc3625b679261a069fd0cf40db10c053d9be051f1d31bd810fbbdd246e"
+      },
+      "wall_s": 8.372165428001608,
+      "residual_dispatch": {
+        "bulk_state_order_0": 483,
+        "equilibrium_solves": 311,
+        "bulk_scalar": 1033,
+        "bulk_enthalpy_order_0": 385,
+        "bulk_state_order_1": 165,
+        "bulk_enthalpy_first_width_3": 66
+      },
+      "jac_g_dispatch": {
+        "bulk_state_order_0": 1239,
+        "bulk_scalar": 4657,
+        "bulk_enthalpy_order_0": 1108,
+        "bulk_state_order_1": 495,
+        "bulk_enthalpy_first_width_3": 199,
+        "bulk_state_first_width_5": 340,
+        "bulk_enthalpy_first_width_5": 240,
+        "bulk_enthalpy_first_width_6": 67,
+        "bulk_state_first_width_6": 66,
+        "bulk_state_order_2": 825,
+        "bulk_enthalpy_order_2": 990,
+        "bulk_enthalpy_first_width_4": 72,
+        "bulk_state_first_width_4": 71,
+        "bulk_state_first_width_3": 1
+      }
+    }
+  ]
+}

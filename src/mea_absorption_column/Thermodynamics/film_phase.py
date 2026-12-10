@@ -143,18 +143,25 @@ class FilmPhase:
         return np.r_[np.array([item.action for item in action.results]) + dx / x + direction.pressure / pressure
                      - direction.temperature / temperature, action.density_action[0]]
 
-    def _neutral_addition_action(self, u, i, j=None):
+    def _neutral_addition_action(self, u, j=None):
         temperature, pressure, *x = u
         # Add species i while keeping every other species amount fixed.
-        dx = -np.asarray(x)
-        dx[i] += 1.
-        directions = [epcsaft.PressureActionDirection(composition=dx)]
-        if j is not None:
-            directions.append(self._direction(j))
-        action = self.model.pressure_actions(
-            temperature, pressure, x=x, phase="liquid", anchor=self._states(u),
-            observables=[epcsaft.PropertyObservable.LogFugacityCoefficient], directions=directions,
-        )
+        additions = np.eye(len(x))[self.neutrals] - x
+        directions = [epcsaft.PressureActionDirection(composition=dx) for dx in additions]
+        anchor = self._states(u)
+        if j is None:
+            actions = self._pressure_first_actions(temperature, pressure, x, anchor, directions)
+        else:
+            chart = self._direction(j)
+            actions = (
+                self.model.pressure_actions(temperature, pressure, x=x, phase="liquid", anchor=anchor,
+                    observables=[epcsaft.PropertyObservable.LogFugacityCoefficient], directions=[direction, chart])
+                for direction in directions
+            )
+        return np.array([self._neutral_addition_values(action, i, j)
+                         for i, action in zip(self.neutrals, actions, strict=True)]).T
+
+    def _neutral_addition_values(self, action, i, j):
         item = action.results[i]
         if item.action is None:
             raise ActionUnavailable(self.name, "log fugacity coefficient", (i, j), item.status.name, str(item.status))
@@ -198,26 +205,41 @@ class NeutralThermodynamicFactors:
     def __init__(self, phase):
         self.phase = phase
         self.feed_ids = phase.feed_ids
+        self._base = lru_cache(maxsize=4096)(self._evaluate_base)
 
-    def actions(self, inputs, observables, directions=()):
+    def _evaluate_base(self, u):
         phase = self.phase
-        u = tuple(np.asarray(inputs).ravel())
         rho = phase._states(u).molar_density
-        idx = phase.neutrals
-        x = np.asarray(u[2:])[idx]
-        dphi, drho = np.array([phase._neutral_addition_actions(u, i) for i in idx]).T
+        x = np.asarray(u[2:])[phase.neutrals]
+        dphi, drho = phase._neutral_addition_actions(u)
         ideal = 1. / x - 1.
         dlog_f, dlog_c = ideal + dphi, ideal + drho / rho
-        factor = dlog_f / dlog_c
+        return rho, x, drho, dlog_c, dlog_f / dlog_c
+
+    def actions(self, inputs, observables, directions=()):
         if not directions:
-            return factor
+            return self._base(tuple(np.asarray(inputs).ravel()))[-1]
         (j,) = directions
-        if j in (phase.water + 2, phase.meah + 2):
-            return np.zeros(2)
+        return self.first_actions(inputs, observables, (j,))[:, 0]
+
+    def first_actions(self, inputs, observables, indices):
+        phase = self.phase
+        u = tuple(np.asarray(inputs).ravel())
+        base = self._base(u)
+        chart = phase.first_actions(u, (), indices)
+        columns = np.zeros((len(phase.neutrals), len(indices)), order="F")
+        for column, j in enumerate(indices):
+            if j not in (phase.water + 2, phase.meah + 2):
+                columns[:, column] = self._parameter_derivative(u, j, chart[:, column], base)
+        return columns
+
+    def _parameter_derivative(self, u, j, w, base):
+        phase = self.phase
+        rho, x, drho, dlog_c, factor = base
+        idx = phase.neutrals
         direction = phase._direction(j)
         dx = np.asarray(direction.composition)[idx]
-        w = phase.actions(u, (), directions)
-        mixed_phi, mixed_rho = np.array([phase._neutral_addition_actions(u, i, j) for i in idx]).T
+        mixed_phi, mixed_rho = phase._neutral_addition_actions(u, j)
         # The addition direction e_i - x also varies as composition moves.
         dphi_direction = w[idx] - dx / x if j >= 2 else 0.
         drho_direction = w[-1] if j >= 2 else 0.

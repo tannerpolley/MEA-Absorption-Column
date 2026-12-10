@@ -8,6 +8,7 @@ import sys
 import numpy as np
 import pytest
 
+from mea_absorption_column.Thermodynamics.casadi_reactive import build_loading_path_function
 from mea_absorption_column.Thermodynamics.film_phase import FilmPhase
 from mea_absorption_column.Thermodynamics.reactive_bundle import engine_liquid
 from mea_absorption_column.Transport.shahid_transport import MdeaFilmTransport, ShahidTransport
@@ -47,6 +48,21 @@ def inputs(phase, t, loading):
     bulk = phase.bulk(t, 4e6, feed)
     x = bulk.concentrations / bulk.concentrations.sum()
     return feed, bulk, np.r_[t, 4e6, x]
+
+
+def test_mdea_standalone_loading_path_preserves_enthalpy(phase):
+    liquid = phase.liquid
+    feed, _, _ = inputs(phase, 325., .40)
+    bulk = np.array([325., 4e6, *feed])
+    loading = .15
+    surface = bulk.copy()
+    surface[liquid.co2_input] *= np.exp(loading)
+    full = build_loading_path_function(liquid)
+    values, _ = full(bulk, loading)
+    assert values.numel() == liquid.output_index["total-enthalpy"] + 1
+    native = liquid.actions(surface, (liquid.enthalpy,))[0]
+    expected = native * float(np.sum(values[:liquid.amount_count]))
+    assert float(values[-1]) / 1e6 == pytest.approx(expected / 1e6, abs=1e-12, rel=0.)
 
 
 @pytest.mark.parametrize("t", [303.15, 325.0, 348.0])

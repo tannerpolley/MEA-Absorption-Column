@@ -5,9 +5,12 @@ import casadi as ca
 import numpy as np
 import pytest
 
-from mea_absorption_column.Thermodynamics.casadi_reactive import ActionCallback, ActionUnavailable
+from mea_absorption_column.Thermodynamics.casadi_reactive import (
+    ActionCallback, ActionUnavailable, build_loading_path_function,
+)
 from mea_absorption_column.Thermodynamics.film_phase import FilmPhase
 from mea_absorption_column.Thermodynamics.reactive_bundle import FIT_A, bulk_vapor_phase, engine_liquid
+from mea_absorption_column.Transport.Reactive_Film import equilibrium_manifold_conductance_integral
 
 
 @pytest.fixture(scope="module")
@@ -185,3 +188,148 @@ def test_film_ionic_insertion_reports_native_refusal(liquid, film_points, monkey
     with pytest.raises(ActionUnavailable, match=rf"log fugacity coefficient.*directions \({hydroxide},\).*IonicInsertion") as refusal:
         phase.first_actions(point, (), (phase.water + 2, hydroxide, 1))
     assert refusal.value.status == "IonicInsertion"
+
+
+def test_neutral_factor_value_and_jacobian_dispatch(liquid, film_points, monkeypatch):
+    phase = FilmPhase(liquid)
+    callback = phase.thermodynamic_factors
+    point = film_points[:, 0]
+    u = ca.MX.sym("neutral_factor_inputs", point.size)
+    jac = ca.Function("neutral_factor_jac", [u], [ca.jacobian(callback(u), u)])
+    scalar, batch = phase.model.pressure_actions, phase.model.pressure_first_actions
+    scalar_calls, batch_calls = [], []
+
+    def counted_scalar(_model, *args, directions, **kwargs):
+        scalar_calls.append(len(directions))
+        return scalar(*args, directions=directions, **kwargs)
+
+    def counted_batch(_model, *args, directions, **kwargs):
+        batch_calls.append(len(directions))
+        return batch(*args, directions=directions, **kwargs)
+
+    model_type = type(phase.model)
+    monkeypatch.setattr(model_type, "pressure_actions", counted_scalar)
+    monkeypatch.setattr(model_type, "pressure_first_actions", counted_batch)
+    value, derivative = callback(point), jac(point)
+    assert batch_calls == [2, 9]
+    assert scalar_calls == [2] * 18
+    assert phase._states.cache_info().misses == 1
+
+    water, cation = phase.water + 2, phase.meah + 2
+    order = (8, water, 1, 0, 8, cation)
+    reordered = callback.phase.first_actions(point, (), order)
+    np.testing.assert_array_equal(reordered, np.asarray(derivative)[:, order])
+    np.testing.assert_array_equal(reordered[:, [1, 5]], 0.)
+    assert batch_calls == [2, 9, 4]
+
+    monkeypatch.delattr(model_type, "pressure_first_actions")
+    fallback = FilmPhase(liquid).thermodynamic_factors
+    fallback_jac = ca.Function("neutral_factor_fallback_jac", [u], [ca.jacobian(fallback(u), u)])
+    scalar_calls.clear()
+    np.testing.assert_array_equal(value, fallback(point))
+    np.testing.assert_array_equal(derivative, fallback_jac(point))
+    assert scalar_calls == [1] * 11 + [2] * 18
+
+
+def test_neutral_factor_refuses_consumed_addition(liquid, film_points, monkeypatch):
+    phase = FilmPhase(liquid)
+    point = film_points[:, 0]
+    native = phase.model.pressure_first_actions
+    consumer = phase.neutrals[0]
+
+    def refuse(_model, *args, **kwargs):
+        first, second = native(*args, **kwargs)
+        entries = list(first.results)
+        entries[consumer] = SimpleNamespace(action=None, status=SimpleNamespace(name="InjectedRefusal"))
+        return [SimpleNamespace(results=entries), second]
+
+    monkeypatch.setattr(type(phase.model), "pressure_first_actions", refuse)
+    with pytest.raises(ActionUnavailable, match=rf"log fugacity coefficient.*directions \({consumer}, None\).*InjectedRefusal") as refusal:
+        phase.thermodynamic_factors.evaluate(point)
+    assert refusal.value.status == "InjectedRefusal"
+
+
+def test_state_only_loading_path_omits_enthalpy_from_value_and_jacobian(liquid, monkeypatch):
+    point = [318.15, 109500., 2.5, 10., 79.]
+    full = build_loading_path_function(liquid)
+    state_only = build_loading_path_function(liquid, state_only=True)
+    counts = []
+    scalar, batch = liquid.actions, liquid.first_actions
+
+    def counted_scalar(inputs, observables, directions=()):
+        if liquid.enthalpy in observables:
+            counts.append(len(directions))
+        return scalar(inputs, observables, directions)
+
+    def counted_batch(inputs, observables, indices):
+        if liquid.enthalpy in observables:
+            counts.append(len(indices))
+        return batch(inputs, observables, indices)
+
+    monkeypatch.setattr(liquid, "actions", counted_scalar)
+    monkeypatch.setattr(liquid, "first_actions", counted_batch)
+    u, loading = ca.MX.sym("bulk_inputs", 5), ca.MX.sym("loading")
+    for loading_value in (0., .2):
+        values, tangent = full(point, loading_value)
+        assert counts == [0]
+        counts.clear()
+        observed, observed_tangent = state_only(point, loading_value)
+        x, t = state_only(u, loading)
+        jac = ca.Function("isothermal_path_jac", [u, loading], [ca.jacobian(ca.vertcat(x, t), u)])
+        assert np.isfinite(np.asarray(jac(point, loading_value))).all()
+        assert counts == []
+        np.testing.assert_array_equal(observed, values[:-1])
+        np.testing.assert_array_equal(observed_tangent, tangent)
+
+
+def test_manifold_reuses_bulk_state_and_preserves_loading_tangent(liquid, monkeypatch):
+    point = [318.15, 109500., 2.5, 10., 79.]
+    path = build_loading_path_function(liquid, state_only=True)
+    u, loading = ca.MX.sym("bulk_inputs", 5), ca.MX.sym("loading")
+    count = 5
+    constraints = (np.ones(liquid.amount_count) * 1e-9, liquid.components["co2"],
+                   liquid.film_constraints, liquid.output_index["molar-density"], count)
+    dispatch = []
+    state, slope = liquid._state, path._thermodynamic_callbacks[-1]
+
+    def counted_eval(callback, label):
+        native = callback.evaluate
+
+        def call(inputs, extra=()):
+            dispatch.append((label, len(extra)))
+            return native(inputs, extra)
+
+        monkeypatch.setattr(callback, "evaluate", call)
+
+    native_first = liquid.first_actions
+
+    def counted_first(inputs, observables, indices):
+        assert observables == state.observables
+        dispatch.append(("state", 1))
+        return native_first(inputs, observables, indices)
+
+    counted_eval(state, "state")
+    counted_eval(slope, "slope")
+    monkeypatch.setattr(liquid, "first_actions", counted_first)
+    results = []
+    bulk_state = liquid.state_values(u)
+    for reuse in (False, True):
+        integral, conductances, _, _ = equilibrium_manifold_conductance_integral(
+            path, u, loading, *constraints, bulk_state=bulk_state if reuse else None)
+        result = ca.vertcat(integral, *conductances, bulk_state[0])
+        value = ca.Function("integrated_conductance", [u, loading], [result], {"cse": True})
+        jac = ca.Function("integrated_conductance_jac", [u, loading],
+                          [ca.jacobian(result, ca.vertcat(u, loading))], {"cse": True})
+        dispatch.clear()
+        output = value(point, .2)
+        expected = count if reuse else count + 1
+        assert dispatch.count(("state", 0)) == expected
+        assert dispatch.count(("slope", 0)) == count
+        dispatch.clear()
+        derivative = jac(point, .2)
+        assert dispatch.count(("state", 1)) == expected
+        assert dispatch.count(("slope", 1)) == count * len(point)
+        assert float(derivative[1, -1]) == 0.
+        results.append((output, derivative))
+    for before, after in zip(*results, strict=True):
+        np.testing.assert_allclose(after, before, atol=1e-12, rtol=0.)

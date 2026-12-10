@@ -260,7 +260,9 @@ def build_coupled_column_functions(
     balance, bulk_boundary = build_column_balance_functions(
         liquid, vapor, inlet=inlet, liquid_viscosity_multiplier=liquid_viscosity_multiplier, **column_inputs,
     )
-    loading_path = build_loading_path_function(liquid) if not resolved_film and co2_model != "enhancement_reference" else None
+    liquid_state = getattr(liquid, "state_values", liquid)
+    loading_path = (build_loading_path_function(liquid, state_only=True)
+                    if not resolved_film and co2_model != "enhancement_reference" else None)
     roles = liquid.roles
     lf, vf = liquid.feed_index, vapor.feed_index
     lp = [lf[s] for s in (roles["co2"], *roles["amines"], roles["water"])]
@@ -338,7 +340,7 @@ def build_coupled_column_functions(
         ti, hl, k, partial_l, owner = higbie_interface(
             liquid, liquid_inputs, hydraulics[0], mass, lp, dl, kl, state,
             liquid_heat_resistance, conductivity_law or loaded_mea_conductivity)
-        water_fugacity = liquid(ca.vertcat(ti, state[6], liquid_flow))[li[f"fugacity:{roles['water']}"]]
+        water_fugacity = liquid_state(ca.vertcat(ti, state[6], liquid_flow))[li[f"fugacity:{roles['water']}"]]
         latent = state[8:10] * (partial_h[:2] - partial_l)
         thermal_fields = dict(interface_temperature_k=ti, liquid_h_w_m2_k=hl, conductivity_w_m_k=k,
                               gas_sensible_w_m2=heat*(state[5]-ti), co2_latent_w_m2=latent[0],
@@ -368,10 +370,11 @@ def build_coupled_column_functions(
                 for name, charge in zip(liquid.component_ids, liquid.charges, strict=True)))
         integral, conductances, at_loading, tangent = equilibrium_manifold_conductance_integral(
             loading_path, liquid_inputs, state[11], species_d,
-            liquid.components["co2"], liquid.film_constraints, li["molar-density"], quadrature_points)
+            liquid.components["co2"], liquid.film_constraints, li["molar-density"], quadrature_points, bulk_state=l)
     else:
-        at_loading = liquid(ca.vertcat(*[liquid_inputs[j] * ca.exp(state[11]) if j == liquid.co2_input else liquid_inputs[j]
-                                        for j in range(liquid_inputs.numel())]))
+        at_loading = liquid_state(ca.vertcat(
+            *[liquid_inputs[j] * ca.exp(state[11]) if j == liquid.co2_input else liquid_inputs[j]
+              for j in range(liquid_inputs.numel())]))
         bulk_concentrations = l[li["molar-density"]] * l[:n] / ca.sum1(l[:n])
         interface_co2_concentration = at_loading[li["molar-density"]] * at_loading[liquid.component_ids.index(roles["co2"]) ] / ca.sum1(at_loading[:n])
         enhancement = enhancement_reference_expression(state[4], bulk_concentrations, kl, ca.vertcat(dl, dl_mea, dl_ion))
@@ -397,7 +400,7 @@ def build_coupled_column_functions(
         loading_thickness = thickness * remainder
         if liquid_heat_resistance:
             surface_feed = liquid.flow(state[0] * ca.exp(state[11]), state[1], fl)
-            interface_fugacity = liquid(ca.vertcat(ti, state[6], surface_feed))[co2_fugacity]
+            interface_fugacity = liquid_state(ca.vertcat(ti, state[6], surface_feed))[co2_fugacity]
         interface_fugacity += kinetic_resistance * state[8]
     interface = interface_balance_residuals(state[8:11], liquid_conductance_integral=integral,
         film_thickness_m=loading_thickness, vapor_fugacities_pa=v[[vi[f"fugacity:{roles[r]}"] for r in ("co2", "water")]],
@@ -460,6 +463,7 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
     seed = np.zeros((state.numel(), len(options["grid"])))
     seed[:11] = options["reduced"][:11]
     meshes = []
+    liquid_state = getattr(liquid, "state_values", liquid)
     for i, u in enumerate(seed.T):
         ratios, ha, inputs, surface_f, _ = reference(u)
         faces = film_faces(cells, float(ha))
@@ -479,7 +483,7 @@ def _species_film_node(options, liquid, state, z, liquid_inputs, feed, bulk, kg,
             else:
                 _, solution = liquid.solve(tuple(path))
                 x_path.append(np.asarray(solution.phase_mole_fractions(0)))
-        interface_f = float(liquid(path)[liquid.output_index["fugacity:carbon-dioxide"]])
+        interface_f = float(liquid_state(path)[liquid.output_index["fugacity:carbon-dioxide"]])
         x = np.array([np.interp(1 - points, knots, row) for row in np.array(x_path).T])
         guesses = np.log(x[phase.solutes] / x[phase.water])
         guesses[phase.solutes.index(getattr(phase, "co2", 0))] += np.log(float(surface_f) / interface_f) * np.exp(-float(ha) * points)
