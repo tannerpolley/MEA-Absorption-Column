@@ -1,8 +1,10 @@
 """Retain and check the matched solve and fixed-iterate evidence for issue #131."""
 import argparse
 import gzip
+import io
 from pathlib import Path
 import shutil
+import tarfile
 
 import numpy as np
 from scipy.sparse import csc_matrix
@@ -14,20 +16,49 @@ from callback_throughput import DUTIES, SWEEP, TIMED, finite_array, sha
 THRESHOLD = 1e-12
 
 
+def process_ok(path):
+    process = path / "process.json"
+    return process.exists() and read(process).get("status") == 0
+
+
 def retain_attempt(source, target):
     target.mkdir(parents=True, exist_ok=True)
-    for name in ("measurement.json", "process.json", "result.json.gz", "iterate.npz"):
-        if (path := source / name).exists():
+    for name in ("measurement.json", "process.json"):
+        if (path := source / name).exists() and path.resolve() != (target / name).resolve():
             shutil.copyfile(path, target / name)
-    if (path := source / "run.log").stat().st_size:
+    if (path := source / "run.log").exists() and path.stat().st_size:
         with path.open("rb") as inp, gzip.open(target / "run.log.gz", "wb") as out:
             shutil.copyfileobj(inp, out)
+    elif (path := source / "run.log.gz").exists() and path.resolve() != (target / "run.log.gz").resolve():
+        shutil.copyfile(path, target / "run.log.gz")
+    for name in ("result.json.gz", "iterate.npz"):
+        if (stale := target / name).exists() and source.resolve() != target.resolve():
+            stale.unlink()
+
+
+def archive_payloads(folder, target):
+    entries = []
+    for attempt in sorted(p for p in folder.iterdir() if p.is_dir()):
+        for name in ("result.json.gz", "iterate.npz"):
+            if (path := attempt / name).exists():
+                entries.append((attempt.name, name, path))
+    if not entries:
+        return
+    archive = target / "payloads.tar.xz"
+    with tarfile.open(archive, mode="w:xz") as tf:
+        for attempt_name, name, path in entries:
+            raw = gzip.decompress(path.read_bytes()) if name.endswith(".gz") else path.read_bytes()
+            member = name[:-3] if name.endswith(".gz") else name
+            info = tarfile.TarInfo(f"{attempt_name}/{member}")
+            info.size = len(raw)
+            info.mtime = 0
+            tf.addfile(info, io.BytesIO(raw))
 
 
 def compare_replay(folder, target):
     dirs = [folder / f"replay-{side}" for side in ("A", "B")]
-    if not all((d / "measurement.json").exists() for d in dirs):
-        return {"accepted": False, "failure": "Missing a completed fixed-iterate replay"}
+    if not all((d / "measurement.json").exists() and process_ok(d) for d in dirs):
+        return {"accepted": False, "failure": "Missing a completed fixed-iterate replay with process status 0"}
     records = [{r["iterate"]: r for r in read(d / "measurement.json")["solver"]} for d in dirs]
     if records[0].keys() != records[1].keys() or not records[0]:
         return {"accepted": False, "failure": "Replay iterate identities differ", "iterates": [list(r) for r in records]}
@@ -97,8 +128,9 @@ def summarize(source, retained):
         folder, target = source / workload, retained / workload
         if not folder.exists():
             continue
-        for attempt in sorted(folder.iterdir()):
+        for attempt in sorted(p for p in folder.iterdir() if p.is_dir()):
             retain_attempt(attempt, target / attempt.name)
+        archive_payloads(folder, target)
         result = {"replay": compare_replay(folder, target)}
         summary[workload] = result
         if workload not in TIMED:
@@ -107,7 +139,7 @@ def summarize(source, retained):
         deltas, measured_iterates = [], set()
         for before in sorted(folder.glob("[0-9][0-9]-A")):
             paths = [before, before.with_name(before.name[:-1] + "B")]
-            if not all((p / "measurement.json").exists() and (p / "process.json").exists() for p in paths):
+            if not all((p / "measurement.json").exists() and process_ok(p) for p in paths):
                 continue
             records = [read(p / "measurement.json") for p in paths]
             if not all(r.get("accepted") and r["status"] == "Solve_Succeeded" for r in records):

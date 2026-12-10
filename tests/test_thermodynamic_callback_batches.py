@@ -333,3 +333,59 @@ def test_manifold_reuses_bulk_state_and_preserves_loading_tangent(liquid, monkey
         results.append((output, derivative))
     for before, after in zip(*results, strict=True):
         np.testing.assert_allclose(after, before, atol=1e-12, rtol=0.)
+
+
+def test_callback_throughput_summary_rejects_nonzero_process_exit(tmp_path):
+    import gzip
+    import json
+    import sys
+    import tarfile
+    from pathlib import Path
+
+    scripts = Path(__file__).resolve().parents[1] / "analyses" / "solver_cost" / "scripts"
+    sys.path.insert(0, str(scripts))
+    try:
+        import summarize_callback_throughput as sct
+    finally:
+        sys.path.pop(0)
+
+    def write_json(path, payload):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload), encoding="utf-8")
+
+    src, dst = tmp_path / "src", tmp_path / "dst"
+    workload = src / "17-enhancement"
+    iterate = np.array([1.0, 2.0])
+    sol_hash = sct.sha(sct.finite_array(iterate).tobytes())
+    for side in ("A", "B"):
+        for name, proc_status in (("01-" + side, 0 if side == "A" else 124), ("replay-" + side, 0)):
+            folder = workload / name
+            folder.mkdir(parents=True, exist_ok=True)
+            write_json(folder / "process.json", {"status": proc_status, "end_to_end_s": 10.0, "load_average": [1.0, 1.0, 1.0]})
+            (folder / "run.log").write_text("ok\n", encoding="utf-8")
+            if name.startswith("replay-"):
+                write_json(folder / "measurement.json", {
+                    "solver": [{"iterate": sol_hash, "sha256": {"residual": "abc"}, "wall_s": 1.0,
+                                "residual_dispatch": {}, "jac_g_dispatch": {}}],
+                })
+            else:
+                np.savez_compressed(folder / "iterate.npz", initial=iterate, solution=iterate)
+                (folder / "result.json.gz").write_bytes(gzip.compress(json.dumps({
+                    "design": {"H_a": 8.0}, "blocks": {"absorber": [[1.0]], "stripper": [[1.0]]}
+                }).encode()))
+                write_json(folder / "measurement.json", {
+                    "accepted": True, "status": "Solve_Succeeded", "scaled_residual_inf": 1e-12,
+                    "capture_fraction": 0.9, "duties": {d: 1.0 for d in sct.DUTIES},
+                    "calls": {"equilibrium_solves": 1}, "call_wall_s": {"equilibrium_solves": 1.0},
+                    "solver": [{"name": "mea_flowsheet", "wall_s": 5.0}],
+                })
+    summary = sct.summarize(src, dst)
+    assert summary["17-enhancement"]["complete_pairs"] == 0
+    assert (dst / "17-enhancement" / "01-B" / "process.json").exists()
+    with tarfile.open(dst / "17-enhancement" / "payloads.tar.xz", "r:xz") as tf:
+        assert "01-B/iterate.npz" in tf.getnames()
+    # Non-zero replay exit must fail replay acceptance even with valid measurement.json.
+    write_json(workload / "replay-B" / "process.json", {"status": 124, "end_to_end_s": 300.0, "load_average": [1.0, 1.0, 1.0]})
+    summary_bad_replay = sct.summarize(src, tmp_path / "dst2")
+    assert summary_bad_replay["17-enhancement"]["replay"]["accepted"] is False
+

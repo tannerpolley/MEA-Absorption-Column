@@ -40,7 +40,7 @@
       "initialization": {
         "policy": "case_declared_native_inputs",
         "values": {
-          "retained_profile": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.tmp_local/issue131/qualified/3C/replay-B/retained_seed.json"
+          "retained_profile": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.tmp_local/issue131_refresh_src/3C/replay-B/retained_seed.json"
         }
       },
       "acceptance": {
@@ -50,7 +50,7 @@
         "capture_error_max_pct": null
       },
       "execution": {
-        "output_dir": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.tmp_local/issue131/qualified/3C/replay-B/column",
+        "output_dir": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.tmp_local/issue131_refresh_src/3C/replay-B/column",
         "wall_limit_s": 300.0,
         "threads": 1,
         "process_isolation": true,
@@ -90,7 +90,7 @@
         "python": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.venv/bin/python3",
         "required": true
       },
-      "resolved_config_sha256": "cd21157356451e8540ef3788f76b636a52460d743a9fcc62f7415d8ed9369f9d"
+      "resolved_config_sha256": "c7ed8dc6a6899076dd2aa09443cdefdd43365c71e5117df06e88051a8068c3ef"
     },
     "engine": {
       "wheel": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
@@ -119,11 +119,11 @@
       "python_exec_prefix": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.venv"
     },
     "source": {
-      "commit": "bec1ca88f7af87866e7a500a88a73a6af1ddc12f",
+      "commit": "0644a49575e243c909229ffd420ae8167e82aebb",
       "source_tree_sha256": "4e594114ed647b2e80f149d09283107fd429874f21fa5b4ee095597ff81d3724"
     }
   },
-  "wall_s": 31.713977785999305,
+  "wall_s": 29.333008810001047,
   "calls": {
     "bulk_state_order_0": 693,
     "equilibrium_solves": 197,
@@ -140,19 +140,19 @@
     "bulk_enthalpy_order_2": 1188
   },
   "call_wall_s": {
-    "equilibrium_solves": 1.5560679740010528,
-    "bulk_scalar": 1.898219082126161,
-    "bulk_state_order_0": 0.9692794799229887,
-    "bulk_enthalpy_order_0": 0.6114503460448759,
-    "pressure_first_actions_2": 0.055136841991043184,
-    "bulk_enthalpy_first_width_3": 0.135810385007062,
-    "bulk_state_first_width_5": 0.054327224988810485,
-    "bulk_enthalpy_first_width_5": 0.14486348499849555,
-    "bulk_enthalpy_first_width_6": 0.10331263800981105,
-    "bulk_state_first_width_6": 0.01789809803449316,
-    "pressure_first_actions_9": 17.158289199021965,
-    "pressure_actions_2": 1.6822017359772872,
-    "bulk_enthalpy_order_2": 1.4049028520676075
+    "equilibrium_solves": 1.3994793249948998,
+    "bulk_scalar": 1.6402668880873534,
+    "bulk_state_order_0": 0.8788368450113921,
+    "bulk_enthalpy_order_0": 0.5474092179902073,
+    "pressure_first_actions_2": 0.04870878198562423,
+    "bulk_enthalpy_first_width_3": 0.1310392689483706,
+    "bulk_state_first_width_5": 0.05198672499318491,
+    "bulk_enthalpy_first_width_5": 0.1477743860159535,
+    "bulk_enthalpy_first_width_6": 0.09930736900059856,
+    "bulk_state_first_width_6": 0.01768570699641714,
+    "pressure_first_actions_9": 16.1485404767991,
+    "pressure_actions_2": 1.5540704199411266,
+    "bulk_enthalpy_order_2": 1.1823811361027765
   },
   "engine_linear_solvers": [
     "ma57"
@@ -169,7 +169,7 @@
         "jacobian_shape": "014d7dcd715466f35ea44e06b8fa2ae0f87ff769c3f5c797576674f2188fa556",
         "observables": "0ce051fbd4fe0daa0c013704c48c7c52c403509fd8a615045d266f2e3291dd8c"
       },
-      "wall_s": 12.119455659001687,
+      "wall_s": 10.472616532002576,
       "residual_dispatch": {
         "bulk_state_order_0": 66,
         "bulk_scalar": 165,
@@ -201,7 +201,7 @@
         "jacobian_shape": "014d7dcd715466f35ea44e06b8fa2ae0f87ff769c3f5c797576674f2188fa556",
         "observables": "11083f1a8066f03bdabfb2d7e7bfb172fb94efa6ac1088e7928ed4bda624e971"
       },
-      "wall_s": 13.566499844000646,
+      "wall_s": 13.405874117997882,
       "residual_dispatch": {
         "bulk_state_order_0": 66,
         "equilibrium_solves": 65,

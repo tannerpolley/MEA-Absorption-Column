@@ -3,12 +3,12 @@
   "workload": "17-mixed",
   "basis": {
     "engine": {
-      "wheel": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.tmp_local/issue131/baseline/build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+      "wheel": "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
       "expected_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
       "actual_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
       "expected_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
       "commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
-      "python": "/home/tnnrpolley21/Workspaces/.worktrees/MEA-Absorption-Column/t3-de6f66e2-5f572c9948875e65/.tmp_local/issue131/baseline/.venv/bin/python3",
+      "python": "/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/.venv/bin/python3",
       "required": true,
       "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
       "status": "verified"
@@ -70,7 +70,7 @@
       "source_tree_sha256": "fe5e6bb6081038893a7677ac233745594fa6de275d8f13aa78b36e7dd099e77a"
     }
   },
-  "wall_s": 6.318452987001365,
+  "wall_s": 7.055047518002539,
   "calls": {
     "bulk_state_order_0": 1196,
     "equilibrium_solves": 219,
@@ -89,21 +89,21 @@
     "bulk_state_first_width_3": 1
   },
   "call_wall_s": {
-    "equilibrium_solves": 2.079275954994955,
-    "bulk_scalar": 2.3360665018444706,
-    "bulk_state_order_0": 2.547857059063972,
-    "bulk_enthalpy_order_0": 0.6884213899720635,
-    "bulk_state_order_1": 0.29644551091769245,
-    "bulk_enthalpy_first_width_3": 0.05789692798862234,
-    "bulk_state_first_width_5": 0.2091227990022162,
-    "bulk_enthalpy_first_width_5": 0.38974232797772856,
-    "bulk_enthalpy_first_width_6": 0.023569492015667493,
-    "bulk_state_first_width_6": 0.01010704701548093,
-    "bulk_state_order_2": 0.735781936076819,
-    "bulk_enthalpy_order_2": 0.4622235589376942,
-    "bulk_enthalpy_first_width_4": 0.0211932159945718,
-    "bulk_state_first_width_4": 0.007558795008662855,
-    "bulk_state_first_width_3": 0.00011277899830020033
+    "equilibrium_solves": 2.466233483010001,
+    "bulk_scalar": 2.224017257845844,
+    "bulk_state_order_0": 2.9509104280296015,
+    "bulk_enthalpy_order_0": 0.7300484180013882,
+    "bulk_state_order_1": 0.2903575899763382,
+    "bulk_enthalpy_first_width_3": 0.0571195449847437,
+    "bulk_state_first_width_5": 0.19705023099959362,
+    "bulk_enthalpy_first_width_5": 0.34786578900093446,
+    "bulk_enthalpy_first_width_6": 0.021691797017410863,
+    "bulk_state_first_width_6": 0.009453475995542249,
+    "bulk_state_order_2": 0.6636556459634448,
+    "bulk_enthalpy_order_2": 0.4089833380567143,
+    "bulk_enthalpy_first_width_4": 0.01914747801492922,
+    "bulk_state_first_width_4": 0.008734222992643481,
+    "bulk_state_first_width_3": 0.00016668999887770042
   },
   "engine_linear_solvers": [
     "ma57"
@@ -120,7 +120,7 @@
         "jacobian_shape": "ffae79f2c0e8a0649c0fe39d21e8e7a68b2fe154eacf60e53c53c3751622d25a",
         "observables": "454d40926483b89d93a0874659e2b91deb2c9567a3e847727485f6941c54f5d5"
       },
-      "wall_s": 5.691718724996463,
+      "wall_s": 5.94017096600146,
       "residual_dispatch": {
         "bulk_state_order_0": 327,
         "equilibrium_solves": 218,
@@ -130,9 +130,9 @@
         "bulk_enthalpy_first_width_3": 34
       },
       "jac_g_dispatch": {
-        "bulk_state_order_0": 868,
-        "bulk_scalar": 3573,
-        "bulk_enthalpy_order_0": 835,
+        "bulk_state_order_0": 866,
+        "bulk_scalar": 3569,
+        "bulk_enthalpy_order_0": 833,
         "bulk_state_order_1": 510,
         "bulk_enthalpy_first_width_3": 103,
         "bulk_state_first_width_5": 248,

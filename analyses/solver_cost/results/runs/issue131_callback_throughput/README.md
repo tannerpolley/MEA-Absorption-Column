@@ -111,9 +111,12 @@ in both checkouts. From the candidate checkout run the campaign with
 Then run
 `uv run --frozen python analyses/solver_cost/scripts/summarize_callback_throughput.py SCRATCH_RUN RETAINED_RUN`.
 The case driver records the input and seed hashes, loaded wheel, dispatch
-widths, times, primal iterates and certification. The summary reports paired
-raw differences in capture, duties, design and profiles, with solver
-residuals and fixed-iterate absolute differences.
+widths, times, primal iterates and certification. The summary requires a
+zero process exit status before admitting any timed attempt or replay,
+archives per-attempt `iterate.npz` and `result.json` payloads losslessly
+in each workload's `payloads.tar.xz`, and reports paired raw differences
+in capture, duties, design and profiles, with solver residuals and
+fixed-iterate absolute differences.
 
 The first setup probe refused the original historical 3C seed's Engine
 identity. The historical declaration names Engine `10b6a05` while this

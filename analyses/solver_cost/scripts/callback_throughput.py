@@ -213,6 +213,7 @@ def run_case(workload, directory, replay=None):
                         residual = g(point)
                         after_g = count.copy()
                         residual_jac, derivative = jac(point, ca.DM.zeros(0))
+                        after_jac = count.copy()
                         wall = perf_counter() - tick
                         observed = observable(point)
                         arrays = {"residual": finite_array(residual), "residual_jac": finite_array(residual_jac),
@@ -225,7 +226,7 @@ def run_case(workload, directory, replay=None):
                         np.savez_compressed(directory / f"{label}.npz", **arrays)
                         records.append({"iterate": label, "sha256": {k: sha(v.tobytes()) for k, v in arrays.items()},
                                         "wall_s": wall, "residual_dispatch": dict(after_g - before),
-                                        "jac_g_dispatch": dict(count - after_g)})
+                                        "jac_g_dispatch": dict(after_jac - after_g)})
                     raise ReplayComplete
 
                 return evaluate
