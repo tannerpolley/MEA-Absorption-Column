@@ -132,17 +132,18 @@ def historic(model, name):
 
 
 def select_and_record(output, model, selected, name, results):
-    """Select the winning branch, persisting any paired incipient certificate separately from raw worker files."""
+    """Select the winning branch, persisting all paired incipient certificates separately from raw worker files."""
     candidates = [dict(item) for item in results]
     winner = select_flash_candidate(candidates)
     selected[name] = None if winner is None else winner["attempt_id"]
-    if winner is not None and winner.get("flash_boundary_one_sided_kkt"):
-        selected.setdefault("paired_certificates", {})[winner["attempt_id"]] = {
-            "accepted": bool(winner["accepted"]),
-            "flash_boundary_one_sided_kkt": True,
-            "flash_boundary_attempt_ids": dict(winner["flash_boundary_attempt_ids"]),
-            "failure_signature": list(winner.get("failure_signature", [])),
-        }
+    for item in candidates:
+        if item.get("flash_boundary_one_sided_kkt"):
+            selected.setdefault("paired_certificates", {})[item["attempt_id"]] = {
+                "accepted": bool(item["accepted"]),
+                "flash_boundary_one_sided_kkt": True,
+                "flash_boundary_attempt_ids": dict(item["flash_boundary_attempt_ids"]),
+                "failure_signature": list(item.get("failure_signature", [])),
+            }
     paper.atomic_json(output / model / "selected.json", selected)
     return winner
 

@@ -211,7 +211,12 @@ def test_campaign_collector_and_paired_incipience_persistence_in_fresh_interpret
         run.paper.atomic_json(model_root / "identity.json", stamp)
         run.paper.atomic_json(camp / "property_audit.json", {{"synthetic": True}})
         raw_attempts = []
-        for idx, branch in enumerate(("flashing", "subcooled"), 1):
+        for idx, (branch, cost, mea_val) in enumerate((
+            ("flashing", 58.0, 12.0),
+            ("subcooled", 58.0, 12.0),
+            ("flashing", 60.0, 14.0),
+            ("subcooled", 60.0, 14.0),
+        ), 1):
             aid = f"P0/incumbent/{{idx}}_{{branch}}"
             folder = camp / aid
             exec_id = f"exec-{{idx}}"
@@ -227,10 +232,10 @@ def test_campaign_collector_and_paired_incipience_persistence_in_fresh_interpret
                 "plant_accepted": True,
                 "flash_incipience": True,
                 "flash_phase_stable": branch == "subcooled",
-                "objective": 58.0 / 50.0,
-                "c_cap_usd_per_t": 47.0,
-                "c_total_usd_per_t": 58.0,
-                "blocks": {{"mea": [12.0]}},
+                "objective": cost / 50.0,
+                "c_cap_usd_per_t": cost - 11.0,
+                "c_total_usd_per_t": cost,
+                "blocks": {{"mea": [mea_val]}},
                 "specification": spec,
                 "failure_signature": ["flash_incipience_requires_one_sided_check"],
             }}
@@ -241,25 +246,35 @@ def test_campaign_collector_and_paired_incipience_persistence_in_fresh_interpret
         winner = run.select_and_record(camp, "P0", selected, "coupled", raw_attempts)
         assert winner is not None and winner["accepted"] is True
         assert selected["coupled"] == "P0/incumbent/2_subcooled"
-        cert = selected["paired_certificates"]["P0/incumbent/2_subcooled"]
-        assert cert["accepted"] is True
-        assert cert["flash_boundary_attempt_ids"] == {{
+        certs = selected["paired_certificates"]
+        assert set(certs) == {{"P0/incumbent/2_subcooled", "P0/incumbent/4_subcooled"}}
+        assert certs["P0/incumbent/2_subcooled"]["flash_boundary_attempt_ids"] == {{
             "flashing": "P0/incumbent/1_flashing",
             "subcooled": "P0/incumbent/2_subcooled",
         }}
-        # Raw worker file stays untouched.
+        assert certs["P0/incumbent/4_subcooled"]["flash_boundary_attempt_ids"] == {{
+            "flashing": "P0/incumbent/3_flashing",
+            "subcooled": "P0/incumbent/4_subcooled",
+        }}
+        # Raw worker files stay untouched.
         assert run.paper.read_json(camp / "P0/incumbent/2_subcooled/attempt.json")["accepted"] is False
+        assert run.paper.read_json(camp / "P0/incumbent/4_subcooled/attempt.json")["accepted"] is False
 
         summarize.retain(camp, out)
         sel_rows = list(csv.DictReader((out / "summary.csv").open()))
         att_rows = {{r["attempt_id"]: r for r in csv.DictReader((out / "attempt_summary.csv").open())}}
         assert sel_rows[0]["accepted"] == "True"
+        assert sel_rows[0]["flash_boundary_one_sided_kkt"] == "True"
         assert sel_rows[0]["failure_signature"] == ""
         assert "flashing=P0/incumbent/1_flashing" in sel_rows[0]["flash_boundary_attempt_ids"]
         assert "subcooled=P0/incumbent/2_subcooled" in sel_rows[0]["flash_boundary_attempt_ids"]
-        assert att_rows["P0/incumbent/2_subcooled"]["accepted"] == "True"
-        assert att_rows["P0/incumbent/2_subcooled"]["failure_signature"] == ""
-        assert att_rows["P0/incumbent/1_flashing"]["accepted"] == "False"
+        for winner_id, flash_id in (("P0/incumbent/2_subcooled", "P0/incumbent/1_flashing"),
+                                    ("P0/incumbent/4_subcooled", "P0/incumbent/3_flashing")):
+            assert att_rows[winner_id]["accepted"] == "True"
+            assert att_rows[winner_id]["flash_boundary_one_sided_kkt"] == "True"
+            assert att_rows[winner_id]["failure_signature"] == ""
+            assert f"flashing={{flash_id}}" in att_rows[winner_id]["flash_boundary_attempt_ids"]
+            assert att_rows[flash_id]["accepted"] == "False"
     """)
     subprocess.run([sys.executable, "-c", script], check=True)
 

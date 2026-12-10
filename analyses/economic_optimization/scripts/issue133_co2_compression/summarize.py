@@ -32,6 +32,7 @@ def flatten(model, case, attempt):
         model=DISPLAY[model], case=case, attempt_id=attempt["attempt_id"],
         accepted=attempt["accepted"], status=attempt["status"], branch=attempt["flash_branch"],
         failure_signature="; ".join(attempt.get("failure_signature", [])),
+        flash_boundary_one_sided_kkt=attempt.get("flash_boundary_one_sided_kkt"),
         flash_boundary_attempt_ids=(
             f'flashing={witnesses["flashing"]}; subcooled={witnesses["subcooled"]}'
             if isinstance(witnesses, dict) else None
