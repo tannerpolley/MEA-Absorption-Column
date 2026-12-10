@@ -456,9 +456,11 @@ class EconomicNLP:
         if incipient:
             reasons.append("flash_incipience_requires_one_sided_check")
         result.update(flash_phase_stable=bool(phase_stable), flash_incipience=bool(incipient))
+        absorber_nodes, stripper_nodes = self.problem.nodes
+        packed_nodes = (absorber_nodes * (1 + self.problem.intercooler_stages), stripper_nodes)
         result["re_l_branch"] = {
-            bed: _hydraulic_summary(audit, column.grid.size)
-            for bed, column in (("absorber", self.loop.absorber), ("stripper", self.loop.stripper.column))
+            bed: _hydraulic_summary(audit, nodes)
+            for bed, nodes in zip(("absorber", "stripper"), packed_nodes, strict=True)
             if (audit := result.get("hydraulic_audit", {}).get(bed)) is not None
         }
         result.update(accepted=not reasons, failure_signature=reasons)
