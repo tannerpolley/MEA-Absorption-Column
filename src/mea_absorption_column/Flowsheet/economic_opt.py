@@ -11,8 +11,10 @@ import numpy as np
 from ..config.column import _column_grid
 from ..column import _conserved_grid
 from ..economics.accounts import CaptureIslandBoundary, EconomicBasis
+from ..economics.degradation import degradation_losses
+from ..economics.heat_exchangers import HXGeometry
 from ..economics.mea_costing import (
-    CompressionObservables, CostObservables, IntercoolerObservables, LeanVaporObservables,
+    CO2_KG_MOL, CompressionObservables, CostObservables, HX_ACCOUNTS, IntercoolerObservables, LeanVaporObservables,
     PretreatmentObservables, capture_island_cost,
 )
 from .closed_loop import B31B_TRAIN_COUNT, ClosedLoop, b31b_reference_inputs
@@ -82,8 +84,26 @@ class EconomicProblem:
     rss_fixed_fraction: float | None = None
     lvc_fixed_pressure_pa: float | None = None
     lvc_compressor_cost_multiplier: float = 1.
+    dynamic_hx_u: bool = False
+    hx_geometry: HXGeometry | None = None
+    degradation_model: str = "constant"
+    kettle_residence_min: float = 5.
+    oxidative_mea_kg_t: float = .5
+    degradation_rate_multiplier: float = 1.
 
     def __post_init__(self):
+        if isinstance(self.hx_geometry, dict):
+            object.__setattr__(self, "hx_geometry", HXGeometry(**self.hx_geometry))
+        if not isinstance(self.dynamic_hx_u, bool) or (
+            self.dynamic_hx_u and not isinstance(self.hx_geometry, HXGeometry)
+        ):
+            raise ValueError("Dynamic heat transfer requires declared exchanger geometry")
+        if self.degradation_model not in ("constant", "temperature_dependent"):
+            raise ValueError("Unknown MEA degradation model")
+        if not all(np.isfinite(v) and v > 0 for v in (
+            self.kettle_residence_min, self.oxidative_mea_kg_t, self.degradation_rate_multiplier,
+        )):
+            raise ValueError("MEA degradation scenario inputs must be finite and positive")
         if (isinstance(self.quadrature_points, bool) or not isinstance(self.quadrature_points, Integral)
                 or self.quadrature_points < 2):
             raise ValueError("quadrature_points must be an integer >= 2")
@@ -224,6 +244,14 @@ def _cost_inputs(o, problem):
             "lvc_lean_hot_temperature_k", "lvc_shaft_work_w", "lvc_boost_work_w",
             "lvc_liquid_volume_m3_s", "lvc_drum_volume_m3",
         )), compressor_cost_multiplier=problem.lvc_compressor_cost_multiplier)
+    degradation = None
+    if problem.degradation_model == "temperature_dependent":
+        degradation = degradation_losses(
+            o["reboiler_temperature_k"], o["kettle_co2_loading"], o["lean_mea_kg_s"],
+            o["dry_co2_mol_s"] * CO2_KG_MOL,
+            residence_min=problem.kettle_residence_min, oxidative_kg_t=problem.oxidative_mea_kg_t,
+            multiplier=problem.degradation_rate_multiplier,
+        )
     return CostObservables(
         dry_co2_mol_s=o["dry_co2_mol_s"], flue_gas_m3_s=o["flue_gas_suction_volume_m3_s"],
         rich_solvent_m3_s=o["rich_volume_m3_s"], lean_solvent_m3_s=o["lean_volume_m3_s"],
@@ -242,6 +270,9 @@ def _cost_inputs(o, problem):
         ))) for stage in range(1, problem.intercooler_stages + 1)),
         lean_vapor=lvc,
         rich_split_fraction=o.get("rss_fraction"),
+        hx_geometry=problem.hx_geometry if problem.dynamic_hx_u else None,
+        hx_streams=o.get("hx_streams"),
+        mea_degradation=degradation,
     )
 
 
@@ -362,8 +393,10 @@ class EconomicNLP:
             compression=self.compression,
             cooler_controls=cooler_controls, cooler_seed_depression=problem.cooler_seed_depression_k,
             rss=rss, lvc=self.lvc, lvc_pressure=lvc_pressure, lvc_seed=lvc_seed,
+            dynamic_hx_u=problem.dynamic_hx_u, kettle_degradation=problem.degradation_model == "temperature_dependent",
         )
         inputs = _cost_inputs(o, problem)
+        o.pop("hx_streams", None)
         self.ledger = capture_island_cost(
             inputs, ha, da, hs, ds, basis=problem.basis, boundary=problem.boundary,
         )
@@ -504,6 +537,13 @@ class EconomicNLP:
             reasons.append("plant_certificate")
         if not np.isfinite(result.get("c_cap_usd_per_t", np.nan)):
             reasons.append("cost")
+        if self.problem.dynamic_hx_u:
+            ledger = result.get("ledger", {})
+            for name, account in HX_ACCOUNTS.items():
+                area = ledger.get(f"sizes/{account}", np.nan)
+                u = ledger.get(f"heat_exchangers/{name}/u_w_m2_k", np.nan)
+                if not all(np.isfinite(value) and value > 0 for value in (area, u)):
+                    reasons.append(f"{name}_sizing")
         vapor = np.asarray(obs.get("flash_vapor_flow_mol_s", [np.nan, np.nan]))
         beta, gap = obs.get("flash_beta", np.nan), obs.get("flash_gap", np.nan)
         if self.problem.flash_branch == "flashing":

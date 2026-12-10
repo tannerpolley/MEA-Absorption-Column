@@ -23,6 +23,7 @@ from .accounts import (
     CaptureIslandBoundary,
     EconomicBasis,
 )
+from .heat_exchangers import CW_COLD_K as _CW_COLD_K, CW_HOT_K as _CW_HOT_K, HXGeometry, HXStreams, dynamic_sizing
 
 Scalar = float | ca.DM | ca.SX | ca.MX
 
@@ -34,19 +35,20 @@ _LEAN_FLOW_ACCOUNTS = ("18.3", "51.1", "52.1", "53.1", "54.1", "58.1", "59.1")
 _GPM_PER_M3_S = 60.0 / M3_PER_US_GAL
 _ACFM_PER_M3_S = 60.0 / 0.3048**3
 _W_PER_HP = 745.70
-_CW_COLD_K, _CW_HOT_K = 289.15, 300.15
 _CW_DT = _CW_HOT_K - _CW_COLD_K
 _CW_W_PER_M3_S = 996.38 * 4181.47 * _CW_DT
 _CW_MAKEUP_FRACTION = 0.008 * _CW_DT / 5.5 * (1 + 1 / 3) + 0.00001
 _CW_FAN_AND_PUMP_W_PER_GPM = (4_580_000 + 2_370_000) / 223629.5473
 _CW_TREATMENT_USD_PER_DAY_PER_GPM = 10.2 * 550 / 4773
-_CO2_KG_MOL = 0.04401
+CO2_KG_MOL = 0.04401
 _DESIGN_BASIS = EconomicBasis()
 _DESIGN_BOUNDARY = CaptureIslandBoundary()
 # Common 185 kPa saturated reference, 223619.8061 kg/h captured CO₂, four trains (#133).
 COMPRESSION_TEG_REFERENCE_KG_H = 277.94089192154877
 COMPRESSION_COOLER_REFERENCE_W = 12502204.440060973
 COMPRESSION_MOTOR_EFFICIENCY = .95
+HX_ACCOUNTS = {"cross_hx": "9.3", "reboiler": "13.3", "condenser": "12.3", "trim_cooler": "16.3"}
+FIXED_HX_U = {"cross_hx": 1000., "reboiler": 1050., "condenser": 375., "trim_cooler": 850.}
 
 
 @dataclass(frozen=True)
@@ -130,6 +132,9 @@ class CostObservables:
     intercoolers: tuple[IntercoolerObservables, ...] = ()
     lean_vapor: LeanVaporObservables | None = None
     rich_split_fraction: Scalar | None = None
+    hx_geometry: HXGeometry | None = None
+    hx_streams: HXStreams | None = None
+    mea_degradation: dict[str, Scalar] | None = None
 
 
 def _guard_approach(d: Scalar) -> Scalar:
@@ -181,11 +186,19 @@ def equipment_sizing(
     basis: EconomicBasis = _DESIGN_BASIS, boundary: CaptureIslandBoundary = _DESIGN_BOUNDARY,
 ) -> tuple[dict[str, Scalar], dict[str, Scalar], Scalar]:
     """Return account sizes, plant-wide auxiliary powers (W), and total CW load (W)."""
+    sizes, power, cw_load, _ = _equipment_sizing(o, H_a, D_a, H_s, D_s, basis, boundary)
+    return sizes, power, cw_load
+
+
+def _equipment_sizing(o, H_a, D_a, H_s, D_s, basis, boundary):
     if boundary.idaes_replay_mode:
         raise ValueError("Pass frozen IDAES sizing inputs to idaes_replay_totals.")
     n = basis.n_trains
-    capture_kg_h = o.dry_co2_mol_s * _CO2_KG_MOL * 3600
+    capture_kg_h = o.dry_co2_mol_s * CO2_KG_MOL * 3600
     plant_mea_kg_h = n * capture_kg_h / 1000 * basis.mea_kg_t_co2
+    if o.mea_degradation is not None:
+        loss = o.mea_degradation
+        plant_mea_kg_h = _guard_positive(n * 3600 * (loss["thermal_kg_s_train"] + loss["oxidative_kg_s_train"]), 1e-6)
     fg_acfm = o.flue_gas_m3_s * _ACFM_PER_M3_S
     rich_gpm = o.rich_solvent_m3_s * _GPM_PER_M3_S
     lean_gpm = o.lean_solvent_m3_s * _GPM_PER_M3_S
@@ -197,7 +210,7 @@ def equipment_sizing(
     reboiler_area = (
         q_desuperheat / smooth_lmtd(581.15 - o.reboiler_k, steam_approach)
         + (o.reboiler_duty_w - q_desuperheat) / _guard_approach(steam_approach)
-    ) / 1050
+    ) / FIXED_HX_U["reboiler"]
 
     efficiency = 0.75 * 0.95
     lean_hot_k = o.reboiler_k if o.lean_vapor is None else o.lean_vapor.lean_hot_k
@@ -223,14 +236,14 @@ def equipment_sizing(
         "1.3": power["blower"] / (n * _W_PER_HP),
         "2.3": 1.325 * abs_volume, "3.3": abs_volume,
         "8.3": 1.1 * rich_gpm, "15.3": 1.1 * lean_gpm,
-        "9.3": hx_duty / (1000 * smooth_lmtd(
+        "9.3": hx_duty / (FIXED_HX_U["cross_hx"] * smooth_lmtd(
             lean_hot_k - o.rich_hot_k, o.lean_cold_k - o.rich_absorber_k)),
         "10.3": 1.325 * strip_volume, "11.3": strip_volume,
-        "12.3": -o.condenser_duty_w / (375 * smooth_lmtd(
+        "12.3": -o.condenser_duty_w / (FIXED_HX_U["condenser"] * smooth_lmtd(
             o.overhead_vapor_k - _CW_HOT_K, o.condenser_k - _CW_COLD_K)),
         "13.3": reboiler_area,
         "14.3": capture_kg_h, "50.3": capture_kg_h, "65.1": capture_kg_h,
-        "16.3": -o.trim_duty_w / (850 * smooth_lmtd(
+        "16.3": -o.trim_duty_w / (FIXED_HX_U["trim_cooler"] * smooth_lmtd(
             o.trim_inlet_k - _CW_HOT_K, o.lean_inlet_k - _CW_COLD_K)),
         # IDAES sizes each train's reclaimer on the plant-wide purchase rate.
         "17.3": plant_mea_kg_h, "56.1": o.reboiler_duty_w / 1e6,
@@ -239,6 +252,11 @@ def equipment_sizing(
         "34.1": n * fg_acfm, "60.1": n * fg_acfm, "62.1": n * fg_acfm,
         "61.1": n * lean_gpm,
     }
+    exchanger_details = None
+    if o.hx_geometry is not None:
+        exchanger_details = dynamic_sizing(o, o.hx_geometry, smooth_lmtd)
+        sizes.update({HX_ACCOUNTS[name]: rated["area_m2"] for name, rated in exchanger_details.items()})
+        sizes["56.1"] = _guard_positive(sizes["56.1"], 1e-9)
     cw_load = -n * (o.condenser_duty_w + o.trim_duty_w)
     if o.lean_vapor is not None:
         lvc = o.lean_vapor
@@ -273,7 +291,7 @@ def equipment_sizing(
         ratio = n * capture_kg_h / COMPRESSION_ADDERS["5.5"][1]
         power["compression"] = _W_PER_HP * COMPRESSION_ADDERS["5.4"][1] * ratio
         cw_load += 4 * 16_058_955 * ratio
-    return sizes, power, cw_load
+    return sizes, power, cw_load, exchanger_details
 
 
 def _equipment_ledger(sizes, n_trains, lean_vapor=None):
@@ -320,10 +338,10 @@ def capture_island_cost(
     use the catalog's per-train or shared basis; annual costs and totals
     include all trains.
     """
-    sizes, power, cw_load = equipment_sizing(observables, H_a, D_a, H_s, D_s, basis=basis, boundary=boundary)
+    sizes, power, cw_load, exchangers = _equipment_sizing(observables, H_a, D_a, H_s, D_s, basis, boundary)
     n = basis.n_trains
     hours = HOURS_PER_YEAR * basis.capacity_factor
-    capture_kg_h = n * observables.dry_co2_mol_s * _CO2_KG_MOL * 3600
+    capture_kg_h = n * observables.dry_co2_mol_s * CO2_KG_MOL * 3600
     annual_capture_t = capture_kg_h / 1000 * hours
     fill = 5 * 3600 * n * observables.lean_mea_kg_s * basis.mea_usd_kg
     ledger = _equipment_ledger(sizes, n, observables.lean_vapor)
@@ -355,6 +373,10 @@ def capture_island_cost(
         cw_chem = 0
         cw_hourly = cw_m3_s * 3600 * basis.cooling_water_usd_m3
     mea_hourly = basis.mea_usd_kg * basis.mea_kg_t_co2 * capture_kg_h / 1000
+    degradation = observables.mea_degradation
+    if degradation is not None:
+        mea_hourly = (basis.mea_usd_kg * n * 3600
+                      * (degradation["thermal_kg_s_train"] + degradation["oxidative_kg_s_train"]))
     variable_hourly = {
         "steam": 3.6 * basis.steam_usd_gj * n * observables.reboiler_duty_w / 1e6,
         "electricity": basis.electricity_usd_mwh * sum(power.values()) / 1e6,
@@ -381,6 +403,12 @@ def capture_island_cost(
         "raw_water_m3_s": raw_water_m3_s,
         "annual_capture_t": annual_capture_t, "annual_cost_usd": annual, "cost_per_t": cost_per_t,
         "c_cap_usd_per_t": sum(annual.values()) / annual_capture_t,
+        **({"heat_exchangers": exchangers} if exchangers is not None else {}),
+        **({"mea_degradation": {
+            **degradation, "reclaimer_driver_kg_h_plant_applied_per_train": sizes["17.3"],
+            **{f"{kind}_usd_t": degradation[f"{kind}_kg_t"] * basis.mea_usd_kg
+               for kind in ("thermal", "oxidative", "total")},
+        }} if degradation is not None else {}),
     }
 
 
