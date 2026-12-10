@@ -55,12 +55,25 @@ def archive_payloads(folder, target):
             tf.addfile(info, io.BytesIO(raw))
 
 
+def retain_replay_arrays(dirs, target):
+    for d in dirs:
+        if not d.exists():
+            continue
+        for npz in sorted(d.glob("*.npz")):
+            dest = target / d.name / npz.name
+            if npz.resolve() != dest.resolve():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(npz, dest)
+
+
 def compare_replay(folder, target):
     dirs = [folder / f"replay-{side}" for side in ("A", "B")]
     if not all((d / "measurement.json").exists() and process_ok(d) for d in dirs):
+        retain_replay_arrays(dirs, target)
         return {"accepted": False, "failure": "Missing a completed fixed-iterate replay with process status 0"}
     records = [{r["iterate"]: r for r in read(d / "measurement.json")["solver"]} for d in dirs]
     if records[0].keys() != records[1].keys() or not records[0]:
+        retain_replay_arrays(dirs, target)
         return {"accepted": False, "failure": "Replay iterate identities differ", "iterates": [list(r) for r in records]}
     result = []
     for iterate, before in records[0].items():

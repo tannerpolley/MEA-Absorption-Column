@@ -384,8 +384,10 @@ def test_callback_throughput_summary_rejects_nonzero_process_exit(tmp_path):
     assert (dst / "17-enhancement" / "01-B" / "process.json").exists()
     with tarfile.open(dst / "17-enhancement" / "payloads.tar.xz", "r:xz") as tf:
         assert "01-B/iterate.npz" in tf.getnames()
-    # Non-zero replay exit must fail replay acceptance even with valid measurement.json.
+    # Non-zero replay exit must fail replay acceptance while retaining any computed replay arrays.
+    np.savez_compressed(workload / "replay-B" / f"{sol_hash}.npz", residual=np.zeros(2))
     write_json(workload / "replay-B" / "process.json", {"status": 124, "end_to_end_s": 300.0, "load_average": [1.0, 1.0, 1.0]})
     summary_bad_replay = sct.summarize(src, tmp_path / "dst2")
     assert summary_bad_replay["17-enhancement"]["replay"]["accepted"] is False
+    assert (tmp_path / "dst2" / "17-enhancement" / "replay-B" / f"{sol_hash}.npz").exists()
 
