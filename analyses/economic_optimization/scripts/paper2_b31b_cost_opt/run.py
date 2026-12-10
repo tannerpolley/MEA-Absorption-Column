@@ -129,6 +129,8 @@ def hardware(result):
 
 def with_film_defaults(specification):
     return {"quadrature_points": 5, "mea_diffusivity_anchors": False, "compression_model": "fixed_proxy",
+            "rss": False, "lvc": False, "rss_fixed_fraction": None, "lvc_fixed_pressure_pa": None,
+            "lvc_compressor_cost_multiplier": 1.,
             **specification}
 
 

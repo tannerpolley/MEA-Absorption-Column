@@ -61,11 +61,14 @@ def condenser_rows(vapor, condensate, top, product, reflux, duty, *, extra_vapor
 
 
 def mixer_rows(liquid, condensate, pressure, rich, rich_temperature, top, top_temperature, mea, reflux,
-               *, rich_pressure=None):
+               *, rich_pressure=None, bypass=None, bypass_enthalpy=0.):
     h_rich = phase_at(liquid, rich_temperature, pressure if rich_pressure is None else rich_pressure,
-                      liquid_flow(rich, mea))[-1]
+                      liquid_flow(rich, mea if bypass is None else mea - bypass[1]))[-1]
     h_reflux = phase_at(condensate, CONDENSER_TEMPERATURE, pressure, reflux)[-1]
     h_top = phase_at(liquid, top_temperature, pressure, liquid_flow(top, mea))[-1]
+    if bypass is not None:
+        rich = rich + bypass[[0, 2]]
+        h_rich = h_rich + bypass_enthalpy
     return top - rich - reflux, h_top - h_rich - h_reflux
 
 
@@ -126,7 +129,9 @@ def flash_rows(liquid, vapor, pressure, rich, rich_enthalpy, temperature, fracti
     liquid_h = phase_at(liquid, temperature, pressure, liquid_out)[-1]
     rows = (liquid_pair + vapor_flow - pair,
             vapor_fugacity_gap(liquid, vapor, temperature, pressure, liquid_out, composition) - gap,
-            liquid_h + vapor_h - rich_enthalpy, beta if branch == "liquid" else gap)
+            liquid_h + vapor_h - rich_enthalpy)
+    if branch != "active":
+        rows += (beta if branch == "liquid" else gap,)
     return rows, vapor_flow, vapor_h
 
 

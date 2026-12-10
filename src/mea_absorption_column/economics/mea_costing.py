@@ -12,6 +12,7 @@ from .accounts import (
     COMPRESSION_ADDERS,
     ESCALATION_2021_TO_2018,
     HOURS_PER_YEAR,
+    LVC_INSTALLED_ACCOUNTS,
     M3_PER_US_GAL,
     MAINTENANCE_FRACTION,
     MAINTENANCE_LABOR_SHARE,
@@ -80,6 +81,18 @@ class IntercoolerObservables:
 
 
 @dataclass(frozen=True)
+class LeanVaporObservables:
+    """Per-train LVC utilities and sizes on the active split."""
+
+    lean_hot_k: Scalar
+    shaft_work_w: Scalar
+    boost_work_w: Scalar
+    liquid_m3_s: Scalar
+    drum_m3: Scalar
+    compressor_cost_multiplier: float = 1.
+
+
+@dataclass(frozen=True)
 class CostObservables:
     """Per-train EO scalars. Positive reboiler/cross-HX and negative cooling duties.
 
@@ -115,6 +128,8 @@ class CostObservables:
     rich_hx_pa: Scalar | None = None
     compression: CompressionObservables | None = None
     intercoolers: tuple[IntercoolerObservables, ...] = ()
+    lean_vapor: LeanVaporObservables | None = None
+    rich_split_fraction: Scalar | None = None
 
 
 def _guard_approach(d: Scalar) -> Scalar:
@@ -185,6 +200,10 @@ def equipment_sizing(
     ) / 1050
 
     efficiency = 0.75 * 0.95
+    lean_hot_k = o.reboiler_k if o.lean_vapor is None else o.lean_vapor.lean_hot_k
+    hx_duty = o.cross_hx_duty_w
+    if o.lean_vapor is not None or o.rich_split_fraction is not None:
+        hx_duty = _guard_positive(hx_duty, 1e-3)
     rich_hx_pa = o.rich_hx_pa
     if rich_hx_pa is None:
         rich_hx_pa = o.reboiler_pa + o.rich_density_kg_m3 * 9.80665 * H_s + 25_000 + 30_000 + 50_000
@@ -204,8 +223,8 @@ def equipment_sizing(
         "1.3": power["blower"] / (n * _W_PER_HP),
         "2.3": 1.325 * abs_volume, "3.3": abs_volume,
         "8.3": 1.1 * rich_gpm, "15.3": 1.1 * lean_gpm,
-        "9.3": o.cross_hx_duty_w / (1000 * smooth_lmtd(
-            o.reboiler_k - o.rich_hot_k, o.lean_cold_k - o.rich_absorber_k)),
+        "9.3": hx_duty / (1000 * smooth_lmtd(
+            lean_hot_k - o.rich_hot_k, o.lean_cold_k - o.rich_absorber_k)),
         "10.3": 1.325 * strip_volume, "11.3": strip_volume,
         "12.3": -o.condenser_duty_w / (375 * smooth_lmtd(
             o.overhead_vapor_k - _CW_HOT_K, o.condenser_k - _CW_COLD_K)),
@@ -221,6 +240,13 @@ def equipment_sizing(
         "61.1": n * lean_gpm,
     }
     cw_load = -n * (o.condenser_duty_w + o.trim_duty_w)
+    if o.lean_vapor is not None:
+        lvc = o.lean_vapor
+        sizes.update(lvc_drum=_guard_positive(lvc.drum_m3, 1e-2),
+                     lvc_compressor=_guard_positive(lvc.shaft_work_w, 1.) / COMPRESSION_MOTOR_EFFICIENCY,
+                     lvc_lean_booster=1.1 * _guard_positive(lvc.liquid_m3_s, 1e-9) * _GPM_PER_M3_S)
+        power.update(lvc_compressor=n * sizes["lvc_compressor"],
+                     lvc_lean_booster=n * _guard_positive(lvc.boost_work_w, 1e-6) / COMPRESSION_MOTOR_EFFICIENCY)
     for stage, ic in enumerate(o.intercoolers, 1):
         cooling_w = _guard_positive(-ic.duty_w, 1e-3)
         draw_m3_s = _guard_positive(ic.draw_m3_s, 1e-9)
@@ -250,10 +276,16 @@ def equipment_sizing(
     return sizes, power, cw_load
 
 
-def _equipment_ledger(sizes, n_trains):
+def _equipment_ledger(sizes, n_trains, lean_vapor=None):
     bec, tpc = {}, {}
     for account, size in sizes.items():
-        bec[account], tpc[account] = account_bec_tpc(account, size)
+        if account in LVC_INSTALLED_ACCOUNTS:
+            installed, reference, exponent = LVC_INSTALLED_ACCOUNTS[account]
+            tpc[account] = installed * (size / reference)**exponent
+            if account == "lvc_compressor":
+                tpc[account] *= lean_vapor.compressor_cost_multiplier
+        else:
+            bec[account], tpc[account] = account_bec_tpc("15.3" if account == "lvc_lean_booster" else account, size)
     per_train = sum(cost for account, cost in tpc.items()
                     if account not in (*_SHARED_EQUIPMENT, *_SHARED_SERVICES))
     removal_equipment = n_trains * per_train + sum(tpc[k] for k in _SHARED_EQUIPMENT)
@@ -294,7 +326,7 @@ def capture_island_cost(
     capture_kg_h = n * observables.dry_co2_mol_s * _CO2_KG_MOL * 3600
     annual_capture_t = capture_kg_h / 1000 * hours
     fill = 5 * 3600 * n * observables.lean_mea_kg_s * basis.mea_usd_kg
-    ledger = _equipment_ledger(sizes, n)
+    ledger = _equipment_ledger(sizes, n, observables.lean_vapor)
     comp = observables.compression if boundary.include_compression_drying else None
     if comp is not None:
         drivers = {

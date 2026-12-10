@@ -93,6 +93,22 @@ class EnginePhase:
             self._q.SolvedStateObservableKind.PhaseProperty, 0, 0, PropertyObservable.TotalEntropy)
         return ActionCallback(name, self, (self.enthalpy, entropy))
 
+    def condensation_stability(self, inputs, liquid_guess):
+        """Native tangent-plane evidence for a declared liquid trial at a vapor state."""
+        from epcsaft import _core
+
+        compiled, central = self.solve(tuple(inputs))
+        trial = _core.PhaseSpec()
+        trial.name = "condensation"
+        trial.kind = _core.PhaseKind.Liquid
+        trial.support = list(range(len(self.component_ids)))
+        trial.support_declared = True
+        trial.composition_guess = list(liquid_guess)
+        options = self._q.StabilityOptions()
+        options.trials = [trial]
+        report = self._q.stability_test(compiled, central, options)
+        return dict(completed=report.completed, descent=report.descent, message=report.message)
+
     def __call__(self, inputs):
         inputs = inputs if isinstance(inputs, ca.MX) else ca.DM(inputs)
         state = self.state_values(inputs)

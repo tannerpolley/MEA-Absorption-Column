@@ -1,0 +1,209 @@
+"""RSS topology parity and LVC conservation, trial domains and retention."""
+
+from dataclasses import replace
+from itertools import product
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+import casadi as ca
+import numpy as np
+import pytest
+
+from mea_absorption_column.Flowsheet.economic_opt import DESIGN_NAMES, EconomicNLP, EconomicProblem
+from mea_absorption_column.Flowsheet.lean_vapor import (
+    MIN_TEMPERATURE_K, PRESSURE_BOUNDS_PA, drum_rows,
+)
+from mea_absorption_column.Flowsheet.units import TEMPERATURE_MAX, phase_at
+from mea_absorption_column.Flowsheet.compression import MAX_DISCHARGE_K
+from mea_absorption_column.Thermodynamics.reactive_bundle import (
+    PAS_PRIME, PAS_PRIME_SO, engine_liquid, engine_stripper_vapor,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+P0 = ROOT / "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0"
+
+
+@pytest.mark.parametrize("dataset", [P0, PAS_PRIME, PAS_PRIME_SO])
+def test_native_lvc_caloric_corner_actions(dataset):
+    liquid = engine_liquid(dataset, dataset / "ideal-gas-thermochemistry.json")
+    vapor = engine_stripper_vapor(dataset)
+    caloric = vapor.caloric_callback("corner_caloric")
+    u = ca.MX.sym("u", 5)
+    liquid_out = phase_at(liquid, u[0], u[1], u[2:])
+    vapor_out = ca.vertcat(caloric(u[:4]), phase_at(vapor, u[0], u[1], u[2:4]))
+    functions = [ca.Function("corner", [u], [f, ca.jacobian(f, u)]) for f in (liquid_out, vapor_out)]
+    for function, temperatures, pressures, flow in (
+        (functions[0], (MIN_TEMPERATURE_K, TEMPERATURE_MAX), PRESSURE_BOUNDS_PA, (310., 1300., 10200.)),
+        (functions[1], (MIN_TEMPERATURE_K, MAX_DISCHARGE_K), (*PRESSURE_BOUNDS_PA, 220e3), (0.07, 0.93, 1.)),
+    ):
+        for t, p in product(temperatures, pressures):
+            values, jacobian = map(np.asarray, function([t, p, *flow]))
+            assert np.isfinite(values).all() and np.isfinite(jacobian).all()
+            dt = .001 if t == MIN_TEMPERATURE_K else -.001
+            values_dt, _ = function([t + dt, p, *flow])
+            np.testing.assert_allclose((np.asarray(values_dt) - values).ravel() / dt, jacobian[:, 0], rtol=5e-4, atol=2e-5)
+
+
+@pytest.fixture(scope="module")
+def base():
+    model, case = "P0", "stage3"
+    archive = ROOT / "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt/attempts"
+    cases = [json.loads(path.read_text()) for path in archive.glob(f"{model}_{case}*.json")]
+    seed, specification = min(
+        ((a, r["specification"]) for r in cases for a in r["attempts"] if a["accepted"] and "design" in a),
+        key=lambda item: item[0]["c_cap_usd_per_t"],
+    )
+    transport = ROOT / "analyses/nccc_validation/results/runs/chapter3_mea_20261128/twelve_state/epcsaft_henry/case_3c_b0.9.json"
+    return json.loads(transport.read_text())["physical_inputs"], seed, specification
+
+
+def graph(nlp):
+    system = nlp.system
+    values = np.concatenate([(np.clip(initial, lo, hi) / scale).ravel(order="F")
+                             for _, _, initial, scale, lo, hi in system.blocks])
+    x = ca.vertcat(*(block[1] for block in system.blocks))
+    return x, values, ca.vertcat(*system.rows)
+
+
+@pytest.mark.parametrize("branch", ("flashing", "subcooled"))
+def test_fixed_zero_rss_and_inactive_lvc_use_exact_standard_graph(base, branch):
+    transport, seed, _ = base
+    standard = EconomicProblem("stage3_full_7dof", flash_branch=branch)
+    split = replace(standard, rss=True, rss_fixed_fraction=0., lvc=False)
+    nlp1, nlp2, free = [
+        EconomicNLP(P0, transport, spec, seed=seed) for spec in (standard, split, replace(standard, rss=True))
+    ]
+    for nlp in (nlp1, nlp2):
+        assert not any(block[0].startswith(("rss", "lvc")) for block in nlp.system.blocks)
+    outputs = lambda nlp: ca.vertcat(nlp.objective, *[ca.vec(v) for v in nlp.observables.values()])
+    first, second = [(ca.Function("recycle", [x], [g, outputs(nlp), ca.jacobian(g, x)]), guess)
+                     for nlp in (nlp1, nlp2) for x, guess, g in (graph(nlp),)]
+    for a, b in zip(first[0](first[1]), second[0](second[1]), strict=True):
+        np.testing.assert_array_equal(a, b)
+    x, guess, g = graph(free)
+    split_index = next(i for i, block in enumerate(free.system.blocks) if block[0] == "rss_fraction")
+    split_index = sum(block[1].numel() for block in free.system.blocks[:split_index])
+    f = ca.Function("split_at_zero", [x], [g, free.objective, ca.jacobian(g, x)[:, split_index]])
+    g0, f0, derivative = f(guess)
+    base_g, base_o, _ = first[0](first[1])
+    hx_row = sum(row.numel() for row in free.system.rows[:free.system.row_names.index("cross_hx_duty_w")])
+    np.testing.assert_allclose(np.delete(np.asarray(g0).ravel(), hx_row), np.asarray(base_g).ravel(), atol=1e-13, rtol=0)
+    assert float(f0) == float(base_o[0])
+    guess[split_index] += 1e-6
+    right, _, _ = f(guess)
+    np.testing.assert_allclose((np.asarray(right) - np.asarray(g0)) / 1e-6, derivative, atol=1e-7, rtol=3e-5)
+    assert np.max(np.abs(np.asarray(derivative))) > 1e-3
+
+
+@pytest.mark.parametrize("rss,lvc", [(True, False), (False, True), (True, True)])
+def test_active_synthesis_plant_certificate(base, rss, lvc):
+    transport, seed, specification = base
+    design = [seed["design"][name] for name in DESIGN_NAMES]
+    design[1] -= 5e3
+    design[5] += .05
+    design[6] += .05
+    problem = EconomicProblem("fixed_design", design=tuple(design), flash_branch=seed["flash_branch"],
+                              rss=rss, lvc=lvc, rss_fixed_fraction=.03 if rss else None,
+                              lvc_fixed_pressure_pa=design[1] - 1e3 if lvc else None)
+    nlp = EconomicNLP(P0, transport, problem, seed=seed, seed_specification=specification,
+                      hsl_library=os.getenv("EPCSAFT_HSL_LIBRARY"), wall_limit_s=120.)
+    result = nlp.solve()
+    assert result["accepted"], (result["status"], result["failure_signature"], result.get("certificate_error"),
+                                 result.get("lvc_certificate"))
+    assert abs(result["plant_energy_residual_w"]) < 1.
+    assert result["plant_relative_material_error"] <= 1e-7 and result["plant_charge_defect"] <= 1e-7
+    assert result["observables"]["hx_duty_w"] > 0.
+    if rss:
+        assert result["rss_bypass_bubble_margin_pa"] > 0.
+        assert result["rss_mixer_bubble_margin_pa"] > 0.
+    if lvc:
+        x, guess, rows = graph(nlp)
+        ledger = nlp.ledger
+        costs = ca.vertcat(ledger["c_cap_usd_per_t"], *(ledger["tpc_usd"][name]
+                            for name in ("lvc_drum", "lvc_compressor", "lvc_lean_booster")))
+        cursor = 0
+        for name, _, initial, scale, lower, upper in nlp.system.blocks:
+            if name in ("lvc_work", "lvc_drum_velocity", "lvc_drum_diameter", "lvc_drum_volume",
+                        "lvc_flash_pressure", "lvc_flash_temperature", "lvc_mixed_temperature"):
+                guess[cursor:cursor + initial.size] = lower / scale
+            if name in ("lvc_isentropic_temperature", "lvc_discharge_temperature"):
+                guess[cursor:cursor + initial.size] = upper / scale
+            cursor += initial.size
+        audit = ca.Function("extreme_lvc", [x], [costs, ca.jacobian(ca.vertcat(costs, rows), x)])
+        trial_costs, jac = map(np.asarray, audit(guess))
+        assert np.all(trial_costs > 0.) and np.isfinite(jac).all()
+        d = ca.MX.sym("sizing", 7)
+        eq = ca.vertcat(*drum_rows(*ca.vertsplit(d)))
+        drill = ca.Function("inverted_density", [d], [eq, ca.jacobian(eq, d)])
+        residual, derivative = map(np.asarray, drill([1e-3, 1e-2, 1e-2, 1., 2., .25, .01]))
+        assert residual[0, 0] > 0. and np.isfinite(derivative).all()
+
+        lvc_cost, pump_power = result["ledger"]["tpc_usd/lvc_compressor"], result["ledger"]["auxiliary_power_w/lvc_compressor"]
+        assert lvc_cost > 0.
+        assert pump_power == pytest.approx(4. * result["observables"]["lvc_shaft_work_w"] / .95)
+        price = ca.Function("lvc_equipment", [x], [costs[1:]])
+        original = np.asarray(price(guess)).ravel()
+        impacts = {}
+        cursor = 0
+        for name, _, initial, *_ in nlp.system.blocks:
+            if name in ("lvc_drum_volume", "lvc_work"):
+                doubled = guess.copy()
+                doubled[cursor] *= 2
+                impacts[name] = np.asarray(price(doubled)).ravel() / original
+            cursor += initial.size
+        np.testing.assert_allclose(impacts["lvc_drum_volume"], [2**.6, 1., 1.])
+        np.testing.assert_allclose(impacts["lvc_work"], [1., 2**.6, 1.])
+        for name, wrong in (
+            ("lvc_lean_hot_temperature", result["blocks"]["reboiler_temperature"]),
+            ("boil", result["blocks"]["boil"] + result["blocks"]["lvc_vapor_flow"]),
+            ("lvc_work", np.zeros(1)),
+        ):
+            tampered = dict(result["blocks"], **{name: wrong})
+            invalid = nlp.loop.certificate(
+                tampered, pressure=design[1], absorber_geometry=tuple(design[3:5]),
+                stripper_geometry=tuple(design[5:]), rss=problem.rss_fixed_fraction, lvc=nlp.lvc,
+            )
+            assert not invalid["plant_accepted"], name
+
+
+def test_synthesis_worker_failure_collection_and_all_paired_certificates(tmp_path):
+    subprocess.run([sys.executable, "-c", """
+from dataclasses import asdict
+from pathlib import Path
+import sys
+from analyses.economic_optimization.scripts.issue135_flowsheet_synthesis import run
+
+out = Path(sys.argv[1])
+spec = dict(asdict(run.EconomicProblem('fixed_design')), mode='invalid')
+request = dict(source=run.source_stamp(), execution_id='expected', specification=spec)
+request_path, result_path = out / 'request.json', out / 'raw_result.json'
+run.paper.atomic_json(request_path, request)
+run.worker(request_path, result_path)
+result = run.paper.read_json(result_path)
+collect = run.shared.previous.collect
+assert result['status'] == 'ValueError' and not result['accepted']
+assert collect(request, result, 0, 'failure') == result
+for candidate, code in ((result, 1), (dict(result, execution_id='stale'), 0), (None, 0),
+                        (dict(result, worker_sha256='wrong source'), 0), (result, None)):
+    assert collect(request, candidate, code, 'failure')['status'] == 'Uncollected_Worker_Result'
+
+def sample(branch, tag, coordinate):
+    return dict(flash_branch=branch, attempt_id=tag, flash_incipience=True, kkt_accepted=True, plant_accepted=True,
+                flash_phase_stable=branch == 'subcooled', blocks={'flash_temperature': [coordinate]},
+                failure_signature=['flash_incipience_requires_one_sided_check'], accepted=False,
+                objective=coordinate)
+
+attempts = [sample('flashing', 'f1', 390.), sample('flashing', 'f2', 390.00001), sample('subcooled', 's1', 390.),
+            sample('flashing', 'f3', 391.), sample('subcooled', 's2', 391.), sample('subcooled', 's3', 389.)]
+run.paper.atomic_json(out / 'raw_attempts.json', attempts)
+winner = run.shared.previous.select_and_record(out, 'P0', {}, 'test', attempts)
+assert winner['attempt_id'] == 's1'
+paired = run.paper.read_json(out / 'P0/selected.json')['paired_certificates']
+assert set(paired) == {'s1', 's2'}
+assert [p['flashing'] for p in paired['s1']['flash_boundary_pairs']] == ['f1', 'f2']
+assert [p['flashing'] for p in paired['s2']['flash_boundary_pairs']] == ['f3']
+assert attempts == run.paper.read_json(out / 'raw_attempts.json')
+""", str(tmp_path)], cwd=ROOT, check=True)

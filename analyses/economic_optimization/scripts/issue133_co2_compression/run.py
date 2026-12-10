@@ -73,7 +73,7 @@ def worker(request_path, result_path):
 
 def collect(request, candidate, returncode, failure):
     expected = {**request["source"], "execution_id": request["execution_id"]}
-    if returncode == 0 and candidate is not None and all(candidate.get(k) == v for k, v in expected.items()):
+    if returncode == 0 and isinstance(candidate, dict) and all(candidate.get(k) == v for k, v in expected.items()):
         return candidate
     return dict(status="Uncollected_Worker_Result", accepted=False, failure_signature=[failure],
                 returncode=returncode, expected_source=expected,
@@ -142,6 +142,7 @@ def select_and_record(output, model, selected, name, results):
                 "accepted": bool(item["accepted"]),
                 "flash_boundary_one_sided_kkt": True,
                 "flash_boundary_attempt_ids": dict(item["flash_boundary_attempt_ids"]),
+                "flash_boundary_pairs": item["flash_boundary_pairs"],
                 "failure_signature": list(item.get("failure_signature", [])),
             }
     paper.atomic_json(output / model / "selected.json", selected)

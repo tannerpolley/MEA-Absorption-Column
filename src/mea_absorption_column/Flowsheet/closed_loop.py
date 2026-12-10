@@ -114,7 +114,7 @@ class ClosedLoop:
         self.ratio = (self.liquid.molar_masses[1] / self.liquid.molar_masses[2] * .7 / .3
                       if water_ratio is None else water_ratio)
         mea = mea if fixed_mea is None else fixed_mea
-        seed_loading = loading if warm is None else warm["lean"][0] / warm["mea"][0]
+        seed_loading = loading if warm is None else warm.get("lvc_liquid", warm["lean"])[0] / warm["mea"][0]
         inlet = self.absorber_inlet(mea, seed_loading)
         diffusion = declared_diffusion(inputs["species_diffusivity_model"])
         grid, coolers = _conserved_grid(inputs["height_m"],
@@ -207,7 +207,8 @@ class ClosedLoop:
             system.add(m - self.fixed_mea, m0)
         return a, m
 
-    def add_rich_letdown(self, system, rich, t_rich, absorber_bottom, p_top, rich_density, stripper_height):
+    def add_rich_letdown(self, system, rich, t_rich, absorber_bottom, p_top, rich_density, stripper_height,
+                         *, rss=None, t_cold=None):
         seed = self.seed
         liquid, vapor = self.liquid, self.stripper.vapor
         p_scale = COMMERCIAL_PRESSURE_SCALE
@@ -228,15 +229,19 @@ class ClosedLoop:
         gap = system.variable("flash_gap", seed.get("flash_gap", [0.]), 1., *gap_bounds)
         liquid_pair = system.variable("flash_liquid", seed.get("flash_liquid", rough_rich),
                                       FLASH_FLOW_SCALES, np.array(FLASH_FLOW_SCALES) * 1e-6)
+        hot = rich if rss is None else (1. - rss) * rich
+        bypass = None if rss is None else rss * rich
         rich_h = phase_at(liquid, t_rich, p_r, rich)[-1]
+        bypass_h = 0. if rss is None else rss * phase_at(liquid, t_cold, p_r, rich)[-1]
         rows, vapor_flow, vapor_h = flash_rows(
-            liquid, vapor, p_top, rich, rich_h, t_f, y_f, beta, gap, liquid_pair, branch=self.flash_branch)
+            liquid, vapor, p_top, hot, rich_h if rss is None else (1. - rss) * rich_h,
+            t_f, y_f, beta, gap, liquid_pair, branch=self.flash_branch)
         for row, scale in zip(rows, (FLASH_FLOW_SCALES, 1., self.energy_scale, 1.), strict=True):
             system.add(row, scale)
         references = dict(rich_hx_pa=p_r, rich_bubble_pressure_pa=p_b, rich_hx_bubble_pressure_margin_pa=p_r - p_b,
                           flash_temperature_k=t_f, flash_beta=beta, flash_gap=gap, flash_vapor_flow_mol_s=vapor_flow,
-                          flash_liquid_flow_mol_s=liquid_flow(liquid_pair, rich[1]))
-        return (liquid_pair, t_f, vapor_flow, vapor_h), references
+                          flash_liquid_flow_mol_s=liquid_flow(liquid_pair, hot[1]))
+        return (liquid_pair, t_f, vapor_flow, vapor_h, bypass, bypass_h), references
 
     def _reynolds_bounds(self, bed):
         enforce_minimum = self.enforce_stripper_re_l_min if bed == "stripper" else self.enforce_re_l_min
@@ -273,7 +278,8 @@ class ClosedLoop:
 
     def build(self, system, loading, *, pressure=None, approach=None, absorber_geometry=None,
               stripper_geometry=None, trim_inlet_temperature=False, reboiler_temperature_max=TEMPERATURE_MAX,
-              compression=None, cooler_controls=None, cooler_seed_depression=None):
+              compression=None, cooler_controls=None, cooler_seed_depression=None, rss=None, lvc=None,
+              lvc_pressure=None, lvc_seed=None):
         """Assemble the recycle and return symbolic, per-train observables in SI units.
 
         Each optional geometry is (height_m, diameter_m). Pressure and approach
@@ -312,20 +318,37 @@ class ClosedLoop:
         if self.commercial:
             def flash(p_top):
                 streams, references = self.add_rich_letdown(
-                    system, rich, t_rich, bottom[6], p_top, absorber_obs["density_l_kg_m3"][0], stripper_height)
+                    system, rich, t_rich, bottom[6], p_top, absorber_obs["density_l_kg_m3"][0], stripper_height,
+                    rss=rss, t_cold=bottom[4])
                 letdown.update(references)
                 return streams
 
-        stripper_obs = {}
+        stripper_obs, lvc_obs = {}, {}
+        lean_vapor = None
+        if lvc is not None:
+            def lean_vapor(kettle, boil, tr):
+                liquid, vapor, mixed_t, observations = lvc.build(
+                    system, lvc_seed, pressure, lvc_pressure, m, kettle, boil, tr)
+                lvc_obs.update(observations)
+                return liquid, vapor, mixed_t
+
         lean, tr, qr, qc, prod, p_top = self.stripper.add(
             system, rich_pair, t_rich, loading, m, pressure=pressure, height_m=hs, area_m2=area_s,
-            observables=stripper_obs, flash=flash, reboiler_temperature_max=reboiler_temperature_max)
+            observables=stripper_obs, flash=flash, reboiler_temperature_max=reboiler_temperature_max,
+            lean_vapor=lean_vapor)
         lean_full = liquid_flow(lean, m)
         p_rich = letdown.get("rich_hx_pa", pressure)
+        lean_hot = lvc_obs.get("lvc_lean_hot_temperature_k", tr)
         hc, hh, lh, lc = exchanger_enthalpies(self.liquid, pressure, rich, lean_full,
-                                              bottom[4], t_rich, tr, t_lean, rich_pressure=p_rich)
-        system.add(lh - lc - hh + hc, self.energy_scale)
-        hot, cold = tr - t_rich, t_lean - bottom[4]
+                                              bottom[4], t_rich, lean_hot, t_lean, rich_pressure=p_rich)
+        hx_duty = hh - hc if rss is None else (1. - rss) * (hh - hc)
+        if rss is None:
+            system.add(lh - lc - hh + hc, self.energy_scale)
+        else:
+            system.add(lh - lc - hx_duty, self.energy_scale)
+        hot, cold = lean_hot - t_rich, t_lean - bottom[4]
+        if rss is not None or lvc is not None:
+            system.add(hx_duty, self.energy_scale, lbg=0., ubg=np.inf, name="cross_hx_duty_w")
         if self.hx_mode == "hot_approach":
             system.add(hot - approach, 100., name="hx_hot_specification")
         elif self.hx_mode == "cold_approach":
@@ -380,7 +403,7 @@ class ClosedLoop:
             result.update(compression.build(system, suction, prod, suction_seed, self.seed["product"]))
         result.update(
             q_reb_gj_per_t=qr / (captured * 1e6), reboiler_duty_w=qr, condenser_duty_w=qc,
-            trim_duty_w=trim, hx_duty_w=hh - hc, captured_co2_kg_s=captured,
+            trim_duty_w=trim, hx_duty_w=hx_duty, captured_co2_kg_s=captured,
             dry_co2_mol_s=prod[0], lean_mea_kg_s=m * self.liquid.molar_masses[1],
             absorber_height_m=self.absorber.grid[-1] if ha is None else ha,
             absorber_area_m2=self.absorber.area if area_a is None else area_a,
@@ -402,6 +425,9 @@ class ClosedLoop:
             rich_density_kg_m3=absorber_obs["density_l_kg_m3"][0],
             lean_density_kg_m3=lean_density,
         )
+        if rss is not None:
+            result["rss_fraction"] = rss
+        result.update(lvc_obs)
         return result
 
     def trim_inlet_temperature(self, pressure, flow, enthalpy, initial):
@@ -449,7 +475,7 @@ class ClosedLoop:
         return result
 
     def certificate(self, blocks, *, pressure=None, absorber_geometry=None, stripper_geometry=None,
-                    compression=None, cooler_controls=None):
+                    compression=None, cooler_controls=None, rss=None, lvc=None):
         pressure = self.pressure if pressure is None else pressure
         a = blocks["absorber"]
         m, t_rich, t_lean, makeup, trim, qr, qc, tr = [
@@ -461,7 +487,22 @@ class ClosedLoop:
         product = blocks["product"]
         lean = blocks["lean"]
         rich_pressure = blocks["rich_hx_pressure"][0] if self.commercial else pressure
-        battery = self.stripper.certificate(blocks, rich, t_rich, pressure=pressure, rich_pressure=rich_pressure)
+        heated = rich if rss is None else (1. - rss) * rich
+        bypass = None if rss is None else rss * rich
+        h_bypass = 0. if rss is None else rss * float(phase_at(self.liquid, bottom[4], rich_pressure, ca.DM(rich))[-1])
+        vapor_return, lvc_audit, return_h, lvc_work = None, None, 0., 0.
+        lean_hot = tr
+        if lvc is not None:
+            lvc_audit = lvc.certificate(blocks, pressure, m, TOLERANCE, bubble_pressure, charge_defect)
+            vapor_return = blocks["lvc_vapor_flow"]
+            return_h = lvc_audit["discharge_enthalpy_w"]
+            lvc_work = lvc_audit["shaft_work_w"] + lvc_audit["boost_work_w"]
+            lean = blocks["lvc_liquid"]
+            lean_hot = lvc_audit["lean_hx_inlet_temperature_k"]
+        battery = self.stripper.certificate(
+            blocks, heated, t_rich, pressure=pressure, rich_pressure=rich_pressure,
+            bypass=bypass, bypass_enthalpy=h_bypass, vapor_return=vapor_return, return_enthalpy=return_h,
+        )
         pump = float(rich_pump_work(self.liquid, bottom[4], bottom[6], rich_pressure, ca.DM(rich)))
         jumps = [float(
             phase_at(self.liquid, a[4, k], a[6, k], ca.DM([a[0, k], m, a[1, k]]))[-1]
@@ -485,7 +526,7 @@ class ClosedLoop:
         makeup_h = makeup * float(phase_at(self.water, CONDENSER_TEMPERATURE, top[6], 1.)[-1])
         shaft = (float(blower_balance(self.vapor, ca.DM(self.gas), bottom[6],
                                     blocks["blower_outlet_temperature"][0])[1]) if self.commercial else 0.)
-        energy = gas_h + makeup_h + qr + qc + trim + cooling + pump + shaft - clean_h - product_h
+        energy = gas_h + makeup_h + qr + qc + trim + cooling + pump + shaft + lvc_work - clean_h - product_h
         compression_audit = {}
         if compression is not None:
             from .compression import SUCTION_BOUNDS_PA
@@ -512,7 +553,7 @@ class ClosedLoop:
                     plant_charge_defect=float(charge), plant_temperature_margin_k=float(margin),
                     rich_pump_work_w=pump, intercooler_duty_w=float(cooling),
                     rich_hot_bubble_pressure_defect_pa=-bubble_margin, rich_hx_bubble_pressure_margin_pa=bubble_margin,
-                    cold_end_approach_k=float(pinch), hot_end_approach_k=float(tr-t_rich),
+                    cold_end_approach_k=float(pinch), hot_end_approach_k=float(lean_hot-t_rich),
                     loading_lean=float(lean[0] / m), loading_rich=float(rich[0] / m),
                     capture_fraction=float(1. - clean[0] / self.gas[0]),
                     plant_accepted=bool(battery["battery_accepted"] and compression_audit.get("compression_accepted", True)
@@ -525,10 +566,34 @@ class ClosedLoop:
                 mea=0., **dict(zip(("co2", "water", "nitrogen", "oxygen"), component_defects, strict=True)),
             )
             commercial = self.commercial_certificate(blocks, rich, rich_pressure, pressure, bubble_margin,
-                                                      absorber_geometry, stripper_geometry)
+                                                      absorber_geometry, stripper_geometry, rss=rss, bypass_h=h_bypass)
             result.update(commercial)
             result["plant_charge_defect"] = max(result["plant_charge_defect"], commercial["flash_charge_defect"])
             result["plant_accepted"] &= commercial["commercial_accepted"]
+        if rss is not None or lvc is not None:
+            hc, hh, lh, lc = map(float, exchanger_enthalpies(
+                self.liquid, pressure, ca.DM(rich), liquid_flow(lean, m), bottom[4], t_rich, lean_hot, t_lean,
+                rich_pressure=rich_pressure,
+            ))
+            hx_duty = (hh - hc) * (1. if rss is None else 1. - rss)
+            hx_defect = lh - lc - hx_duty
+            trim_defects = makeup_trim_rows(
+                self.liquid, self.water, self.absorber_inlet(m, lean[0] / m)[:3], self.tl, top[6], lean[1], lc,
+                makeup, trim, mixed_temperature=blocks["trim_inlet_temperature"][0],
+            )
+            energy_tolerance = min(1., 1e-4 * qr)
+            result.update(hx_energy_residual_w=hx_defect,
+                          trim_energy_residuals_w=[float(value) for value in trim_defects[1:]],
+                          trim_relative_material_error=abs(float(trim_defects[0])) / (self.ratio * m))
+            result["plant_accepted"] &= (
+                hx_duty > 0. and lean_hot - t_rich >= 3. - 100. * TOLERANCE and pinch >= 2. - 100. * TOLERANCE
+                and max(abs(hx_defect), *map(abs, result["trim_energy_residuals_w"])) <= energy_tolerance
+                and result["trim_relative_material_error"] <= TOLERANCE and qc <= 0. and trim <= 0.
+            )
+        if lvc_audit is not None:
+            result["lvc_certificate"] = lvc_audit
+            result["plant_charge_defect"] = max(result["plant_charge_defect"], lvc_audit["charge_defect"])
+            result["plant_accepted"] &= lvc_audit["accepted"]
         if cooler_records:
             result["absorber_intercoolers"] = cooler_records
             result["plant_accepted"] &= all(
@@ -541,22 +606,24 @@ class ClosedLoop:
         return result
 
     def commercial_certificate(self, blocks, rich, rich_pressure, pressure, bubble_margin,
-                               absorber_geometry, stripper_geometry):
+                               absorber_geometry, stripper_geometry, *, rss=None, bypass_h=0.):
         liquid, vapor, condensate = self.liquid, self.stripper.vapor, self.stripper.condensate
         a, s = blocks["absorber"], blocks["stripper"]
         scalar = lambda name: float(blocks[name][0])
         p_top, mea = s[6, -1], rich[1]
+        bypass = np.zeros(3) if rss is None else rss * rich
+        heated = rich if rss is None else (1. - rss) * rich
         t_hot, t_flash = scalar("rich_hot"), scalar("flash_temperature")
         beta, y_flash = scalar("flash_beta"), scalar("flash_vapor_fraction")
-        flashed_liquid = np.r_[blocks["flash_liquid"][0], mea, blocks["flash_liquid"][1]]
-        flashed_vapor = (0. if self.flash_branch == "liquid" else beta) * sum(rich[[0, 2]]) * np.array(
+        flashed_liquid = np.r_[blocks["flash_liquid"][0], heated[1], blocks["flash_liquid"][1]]
+        flashed_vapor = (0. if self.flash_branch == "liquid" else beta) * sum(heated[[0, 2]]) * np.array(
             [y_flash, 1. - y_flash])
         reflux, product = blocks["reflux"], blocks["product"]
 
         def enthalpy(phase, t, p, flow):
             return float(phase_at(phase, t, p, ca.DM(flow))[-1])
 
-        h_rich = enthalpy(liquid, t_hot, rich_pressure, rich)
+        h_rich = enthalpy(liquid, t_hot, rich_pressure, heated)
         h_f = enthalpy(liquid, t_flash, p_top, flashed_liquid)
         h_v = sum(flashed_vapor) * enthalpy(vapor, t_flash, p_top, [y_flash, 1. - y_flash])
         h_reflux = enthalpy(condensate, CONDENSER_TEMPERATURE, p_top, reflux)
@@ -564,13 +631,13 @@ class ClosedLoop:
         mixed_flow = s[2:4, -1] + flashed_vapor
         mixed_liquid = np.r_[s[0, -1], mea, s[1, -1]]
         material = {
-            "flash": max(abs((flashed_liquid + np.r_[flashed_vapor[0], 0., flashed_vapor[1]] - rich) / rich)),
-            "reflux_mixer": max(abs((s[:2, -1] - flashed_liquid[[0, 2]] - reflux) / rich[[0, 2]])),
+            "flash": max(abs((flashed_liquid + np.r_[flashed_vapor[0], 0., flashed_vapor[1]] - heated) / heated)),
+            "reflux_mixer": max(abs((mixed_liquid - flashed_liquid - bypass - np.r_[reflux[0], 0., reflux[1]]) / rich)),
             "condenser": max(abs((product + reflux - mixed_flow) / mixed_flow)),
         }
         energy = {
             "flash": h_f + h_v - h_rich,
-            "reflux_mixer": enthalpy(liquid, s[4, -1], p_top, mixed_liquid) - h_f - h_reflux,
+            "reflux_mixer": enthalpy(liquid, s[4, -1], p_top, mixed_liquid) - h_f - h_reflux - bypass_h,
             "condenser": (enthalpy(vapor, CONDENSER_TEMPERATURE, p_top, product)
                           + h_reflux - h_overhead - scalar("condenser_duty")),
             "overhead_mixer": (enthalpy(vapor, scalar("overhead_mixed_temperature"), p_top, mixed_flow) - h_overhead),
@@ -584,9 +651,21 @@ class ClosedLoop:
                     else abs(flash_bubble_pa - p_top) <= pressure_tolerance)
         hx_path_margin = min(bubble_margin, *(rich_pressure - bubble_pressure(liquid, vapor, t, rich, rich_pressure)
                               for t in np.linspace(a[4, 0], t_hot, 5)[:-1]))
-        inlet_a = self.absorber_inlet(mea, blocks["lean"][0] / mea, scalar("blower_outlet_temperature"))
-        inlet_s = np.r_[mixed_liquid, blocks["boil"], scalar("mixer_temperature"),
-                        scalar("reboiler_temperature"), pressure]
+        rss_audit = {}
+        if rss is not None and rss > 0.:
+            bypass_t = brentq(lambda t: enthalpy(liquid, t, p_top, rich) - bypass_h / rss,
+                              self.temperature_min, TEMPERATURE_MAX)
+            bypass_margin = p_top - bubble_pressure(liquid, vapor, bypass_t, rich, p_top)
+            mixed_margin = p_top - bubble_pressure(liquid, vapor, s[4, -1], mixed_liquid, p_top)
+            charge = max(charge, charge_defect(liquid, bypass_t, p_top, rich))
+            phase_ok &= min(bypass_margin, mixed_margin) > 0
+            rss_audit.update(rss_fraction=rss, rss_bypass_temperature_k=bypass_t,
+                             rss_bypass_bubble_margin_pa=bypass_margin, rss_mixer_bubble_margin_pa=mixed_margin)
+        inlet_a = self.absorber_inlet(mea, blocks.get("lvc_liquid", blocks["lean"])[0] / mea,
+                                      scalar("blower_outlet_temperature"))
+        boil = blocks["boil"] + blocks.get("lvc_vapor_flow", 0.)
+        mixed_vapor = blocks.get("lvc_mixed_temperature", blocks["reboiler_temperature"])[0]
+        inlet_s = np.r_[mixed_liquid, boil, scalar("mixer_temperature"), mixed_vapor, pressure]
         audits = {}
         for name, column, profile, inlet, geometry in (
             ("absorber", self.absorber, a, inlet_a, absorber_geometry),
@@ -600,6 +679,7 @@ class ClosedLoop:
                                        "overhead_mixed_temperature", "reboiler_temperature", "mixer_temperature",
                                        "blower_outlet_temperature"))]
         return dict(
+            **rss_audit,
             **{f"{name}_relative_material_error": float(error) for name, error in material.items()},
             **{f"{name}_energy_residual_w": float(error) for name, error in energy.items()},
             flash_charge_defect=charge, reflux_mixer_charge_defect=mixer_charge,
