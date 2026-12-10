@@ -104,7 +104,15 @@ def attempt(output, model, name, problem, seed):
     return result
 
 
-def campaign(output, model):
+def optimum(output, model, selected, name, spec, seed):
+    preferred = seed["flash_branch"]
+    other = next(branch for branch in FLASH_BRANCHES if branch != preferred)
+    results = [attempt(output, model, name, replace(spec, flash_branch=branch), seed)
+               for branch in (preferred, other)]
+    return previous.select_and_record(output, model, selected, name, results)
+
+
+def core_designs(output, model, selected):
     identity = mixed.provenance(model)
     identity.update(source_stamp())
     identity["source_sha256"].update({str(path.relative_to(paper.ROOT)): paper._sha(path) for path in (
@@ -114,18 +122,11 @@ def campaign(output, model):
         )),
     )})
     paper.atomic_json(output / model / "identity.json", identity)
-    selected = {"paired_certificates": {}}
-
-    def optimum(name, spec, seed):
-        results = [attempt(output, model, name, replace(spec, flash_branch=branch), seed)
-                   for branch in (seed["flash_branch"], *[b for b in FLASH_BRANCHES if b != seed["flash_branch"]])]
-        return previous.select_and_record(output, model, selected, name, results)
-
     donor = previous.historic(model if model in paper.MODELS else "PAS_prime", "stage3")
     adiabatic = EconomicProblem("stage3_full_7dof", design=paper.design(donor))
-    incumbent = optimum("adiabatic_17", adiabatic, donor)
+    incumbent = optimum(output, model, selected, "adiabatic_17", adiabatic, donor)
     if incumbent is None:
-        return
+        return []
     adiabatic = replace(adiabatic, design=paper.design(incumbent))
     designs = [("adiabatic", adiabatic, incumbent)]
     for stages in (1, 2):
@@ -138,12 +139,11 @@ def campaign(output, model):
         one = attempt(output, model, f"{label}_one_17", replace(relaxed, cooler_seed_depression_k=1.), zero)
         if not (one.get("kkt_accepted") and one.get("plant_accepted") and one.get("flash_phase_stable")):
             continue
-        solution = optimum(f"{label}_17", spec, one)
+        solution = optimum(output, model, selected, f"{label}_17", spec, one)
         if solution is not None:
             designs.append((label, replace(spec, design=paper.design(solution)), solution))
 
-    for label, spec, solution in designs:
-        optimum(f"{label}_33", replace(spec, nodes=(33, 33)), solution)
+    return designs
 
 
 def main():
@@ -160,8 +160,12 @@ def main():
     if subprocess.check_output(["git", "status", "--porcelain", "--", "src", "tests", "analyses/economic_optimization/scripts"],
                                cwd=paper.ROOT, text=True).strip():
         parser.error("Commit the exact campaign and solver sources before running")
-    for model in (args.model,) if args.model else MODELS:
-        campaign(args.output, model)
+    models = (args.model,) if args.model else MODELS
+    selections = {model: {"paired_certificates": {}} for model in models}
+    designs = {model: core_designs(args.output, model, selections[model]) for model in models}
+    for model, cases in designs.items():
+        for label, spec, solution in cases:
+            optimum(args.output, model, selections[model], f"{label}_33", replace(spec, nodes=(33, 33)), solution)
 
 
 if __name__ == "__main__":
