@@ -272,13 +272,16 @@ def test_provenance_resolves_recorded_commit_and_unknown_hashes(campaign, monkey
         ["git", "-C", str(campaign.ROOT), "rev-parse", "HEAD"], text=True,
     ).strip()
     driver_key = "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py"
-    head_driver_sha = campaign.paper._sha(Path(campaign.__file__))
+    real_prov = campaign.provenance("P0")
+    head_driver_sha = real_prov["source_sha256"][driver_key]
     cases = {
         ("P0", "fresh_case"): {
-            "provenance": {"git_head": head, "source_sha256": {driver_key: head_driver_sha}, "worker_sha256": "w"},
+            "provenance": real_prov,
             "attempts": [
-                {"attempt_id": "fresh/1/1", "worker_sha256": "w", "driver_sha256": head_driver_sha},
-                {"attempt_id": "fresh/1/2", "worker_sha256": "w", "driver_sha256": "0" * 64},
+                {"attempt_id": "fresh/1/1", "worker_sha256": real_prov["worker_sha256"],
+                 "driver_sha256": head_driver_sha},
+                {"attempt_id": "fresh/1/2", "worker_sha256": real_prov["worker_sha256"],
+                 "driver_sha256": "0" * 64},
             ],
         },
     }

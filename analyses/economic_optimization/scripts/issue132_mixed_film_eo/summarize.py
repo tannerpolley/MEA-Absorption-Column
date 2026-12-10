@@ -462,7 +462,7 @@ def build_case_provenance(cases):
     for (model, case), record in cases.items():
         controller_sources = dict(record["provenance"]["source_sha256"])
         controller_worker = record["provenance"].get("worker_sha256")
-        recorded_commit = record["provenance"].get("git_head") or record["provenance"].get("commit")
+        recorded_commit = record["provenance"].get("git_commit") or record["provenance"].get("git_head") or record["provenance"].get("commit")
         attempts_info = []
         for attempt in record["attempts"]:
             w_sha = attempt.get("worker_sha256")
