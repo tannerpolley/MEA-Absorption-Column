@@ -320,4 +320,50 @@ assert row['delta_reference_case'] == 'standard_33'
 assert abs(row['delta_c_cap_usd_per_t'] - 0.043995) < 1e-9
 assert row['matched_reference_case'] == 'standard_ic1_33'
 assert abs(row['matched_delta_c_cap_usd_per_t'] - 0.041120) < 1e-9
+
+# Summarizer tolerates a rejected baseline without KeyError and refuses paired certificates if either side failed collection.
+import csv
+mini = out / 'mini_campaign'
+src_stamp = run.source_stamp()
+for model in run.MODELS:
+    mdir = mini / model
+    mdir.mkdir(parents=True)
+    run.paper.atomic_json(mdir / 'identity.json', dict(**src_stamp))
+    sel = {'paired_certificates': {}}
+    def put(case, branch, *, returncode=0, exec_id='ok', accepted=True, kkt=True, plant=True, cost=48.0, incip=False):
+        adir = mdir / case / branch
+        adir.mkdir(parents=True, exist_ok=True)
+        spec_d = run.paper._json_value(asdict(run.EconomicProblem('stage3_full_7dof', nodes=(33, 33) if '33' in case else (17, 17), flash_branch=branch)))
+        run.paper.atomic_json(adir / 'request.json', dict(source=src_stamp, execution_id='ok', specification=spec_d, seed=None, execution=dict(wall_limit_s=600.)))
+        run.paper.atomic_json(adir / 'attempt.json', dict(
+            **src_stamp, execution_id=exec_id, returncode=returncode, status='Solve_Succeeded',
+            accepted=accepted, kkt_accepted=kkt, plant_accepted=plant, flash_phase_stable=(branch == 'flashing'),
+            flash_incipience=incip, attempt_id=f'{model}/{case}/{branch}', flash_branch=branch,
+            specification=spec_d, c_cap_usd_per_t=cost, linear_solver='ma57',
+        ))
+    # Reject 33-node baseline for P0 with exit 143; pair subcooled/flashing with valid pair (P0), rejected subcooled (PAS_prime), and rejected flashing (PAS_prime_SO).
+    put('standard_33', 'flashing', returncode=143 if model == 'P0' else 0)
+    sel['standard_33'] = f'{model}/standard_33/flashing'
+    put('rss_33', 'subcooled', returncode=143 if model == 'PAS_prime' else 0, accepted=False, incip=True, cost=49.0)
+    put('rss_33', 'flashing', returncode=143 if model == 'PAS_prime_SO' else 0, accepted=False, incip=True, cost=49.0)
+    sub_id, fl_id = f'{model}/rss_33/subcooled', f'{model}/rss_33/flashing'
+    sel['rss_33'] = sub_id
+    sel['paired_certificates'][sub_id] = dict(
+        accepted=True, flash_boundary_one_sided_kkt=True,
+        flash_boundary_attempt_ids={'subcooled': sub_id, 'flashing': fl_id},
+        flash_boundary_pairs=[{'subcooled': sub_id, 'flashing': fl_id}], failure_signature=[],
+    )
+    run.paper.atomic_json(mdir / 'selected.json', sel)
+mini_out = out / 'mini_out'
+summarize.retain(mini, mini_out)
+with (mini_out / 'summary.csv').open() as f:
+    srows = {(r['model'], r['case']): r for r in csv.DictReader(f)}
+assert srows[('Baseline', 'standard_33')]['status'] == 'Uncollected_Worker_Result'
+assert srows[('Baseline', 'standard_33')]['delta_c_cap_usd_per_t'] == ''
+assert srows[('Baseline', 'rss_33')]['accepted'] == 'True'
+assert srows[('Baseline', 'rss_33')]['flash_boundary_one_sided_kkt'] == 'True'
+assert srows[('Full-Range', 'rss_33')]['status'] == 'Uncollected_Worker_Result'
+assert srows[('Full-Range', 'rss_33')]['accepted'] == 'False'
+assert srows[('PAS′-SO', 'rss_33')]['accepted'] == 'False'
+assert srows[('PAS′-SO', 'rss_33')]['flash_boundary_one_sided_kkt'] == 'False'
 """, str(tmp_path)], cwd=ROOT, check=True)

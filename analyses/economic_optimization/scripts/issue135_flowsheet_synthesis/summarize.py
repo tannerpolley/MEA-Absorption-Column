@@ -99,12 +99,31 @@ def retain(campaign, output):
             assert expected["execution_id"] == request["execution_id"], path
             for key in ("git_commit", "worker_sha256", "driver_sha256"):
                 assert expected[key] == request["source"][key] == identity[key], path
-            result.update(paired.get(result["attempt_id"], {}))
             results[result["attempt_id"]] = result
-        baseline = {(nodes, 0): (f"standard_{nodes}", results[attempt_id]["c_cap_usd_per_t"])
-                    for nodes in run.MESHES if (attempt_id := selected.get(f"standard_{nodes}"))}
-        if (ic_id := selected.get("standard_ic1_33")):
-            baseline[(33, 1)] = ("standard_ic1_33", results[ic_id]["c_cap_usd_per_t"])
+        for attempt_id, cert in paired.items():
+            entry = results.get(attempt_id)
+            if not (entry and entry["status"] != "Uncollected_Worker_Result"
+                    and entry.get("kkt_accepted") and entry.get("plant_accepted")):
+                continue
+            valid_pairs = [
+                pair for pair in cert.get("flash_boundary_pairs", [])
+                if (witness := results.get(pair["flashing"]))
+                and witness["status"] != "Uncollected_Worker_Result"
+                and witness.get("kkt_accepted") and witness.get("plant_accepted")
+            ]
+            if not valid_pairs:
+                continue
+            updated = dict(cert, flash_boundary_pairs=valid_pairs)
+            if cert.get("flash_boundary_attempt_ids", {}).get("flashing") not in {p["flashing"] for p in valid_pairs}:
+                updated["flash_boundary_attempt_ids"] = {
+                    **cert.get("flash_boundary_attempt_ids", {}), "flashing": valid_pairs[0]["flashing"],
+                }
+            entry.update(updated)
+        baseline = {}
+        for nodes, coolers, key in ((17, 0, "standard_17"), (33, 0, "standard_33"), (33, 1, "standard_ic1_33")):
+            if ((attempt_id := selected.get(key)) and (ref := results.get(attempt_id))
+                    and ref.get("accepted") and ref.get("c_cap_usd_per_t") is not None):
+                baseline[(nodes, coolers)] = (key, ref["c_cap_usd_per_t"])
         core = [f"{label}_{mesh}" for mesh in run.MESHES for label in run.CORE]
         for case in dict.fromkeys([*core, *(k for k in selected if k != "paired_certificates")]):
             if (attempt_id := selected.get(case)) is None:
