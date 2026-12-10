@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from hashlib import sha256
 import io
 import json
 import platform
@@ -15,6 +16,92 @@ import resolve_issue42_film_transport as transport
 
 ROOT = release.ROOT
 RUN = release.ANALYSIS / 'results/runs/issue78_bundle3'
+CORRECTION = RUN.with_name('issue78_bundle3_correction')
+SCRATCH = ROOT / '.pse-runs/nccc_validation/issue78_bundle3'
+ARCHIVE = 'archive/nccc_validation/issue127-pre-cleanup'
+
+
+def check_retained() -> None:
+    def rows(path):
+        with path.open(newline='') as stream:
+            return list(csv.DictReader(stream))
+
+    comparison = json.loads((RUN / 'comparison.json').read_text())
+    transport_dir = RUN / 'transport'
+    transport_summary = json.loads((transport_dir / 'summary.json').read_text())
+    transport_states = rows(transport_dir / 'transport_comparison.csv')
+    transport_counts = {
+        'transport_records': len(rows(transport_dir / 'transport_inputs.csv')),
+        'declared_comparison_states': len(transport_states),
+        'evaluated_comparison_states': sum(row['attempt_status'] != 'not_attempted' for row in transport_states),
+        'scientifically_admitted_states': sum(row['decision'] == 'admitted' for row in transport_states),
+    }
+    release.require(
+        transport_counts == transport_summary['row_counts'] == comparison['transport']['after']
+        == dict(transport_records=13, declared_comparison_states=5, evaluated_comparison_states=0,
+                scientifically_admitted_states=0),
+        'Bundle-3 transport counts changed',
+    )
+    for key, filename in [('transport_comparison', 'transport_comparison.csv'), ('report', 'transport.md')]:
+        release.require(
+            sha256((transport_dir / filename).read_bytes()).hexdigest() == transport_summary['output_sha256'][key],
+            f'Bundle-3 transport receipt disagrees with {filename}',
+        )
+
+    release_dir = CORRECTION / 'release'
+    corrected = json.loads((release_dir / 'summary.json').read_text())
+    release_states = rows(release_dir / 'release_states.csv')
+    release.require(
+        {row['state_id'] for row in release_states} == {row['state_id'] for row in transport_states}
+        and len(release_states) == 5
+        and all(row['release_status'] == 'blocked' and row['admission_decision'] == 'not_admitted'
+                for row in release_states)
+        and corrected['row_counts'] == comparison['release']['after']
+        == dict(declared_states=5, blocked_states=5, admitted_states=0, release_files_created=0)
+        and corrected['release_guard']['partial_release_absent']
+        and corrected['downstream_issue30'] == 'blocked'
+        and corrected['uncertainty_propagation_attempted'] is False,
+        'Bundle-3 corrected release no longer records five blocked states and zero releases',
+    )
+    archive = comparison['parameter_archive_verification']
+    bundle = corrected['bundle']
+    release.require(
+        archive['status'] == 'verified'
+        and archive['outer_sha256'] == bundle['outer_sha256']
+        and archive['acquisition'] == bundle['acquisition']
+        and archive['member_count'] == len(bundle['manifest_members'])
+        and bundle['outer_and_member_hashes_verified']
+        and bundle['extracted_wheel_member_verified'],
+        'Bundle-3 archive verification receipt disagrees with corrected release',
+    )
+
+    admission = json.loads((release_dir / 'property_admission.json').read_text())
+    expected = {('density', 'loaded'): (68, 0), ('dynamic_viscosity', 'loaded'): (75, 0),
+                ('density', 'unloaded'): (35, 35), ('dynamic_viscosity', 'unloaded'): (35, 35)}
+    release.require(admission == comparison['property_admission']
+                    and len(admission['comparison']) == len(expected), 'Bundle-3 property receipt changed')
+    for row in admission['comparison']:
+        key = row['property'], row['loading_state']
+        release.require(
+            (row['source_rows'], row['bundle3_admitted_rows']) == expected.pop(key, None)
+            and (row['bundle3_row_uncertainty'] is None) == (row['loading_state'] == 'loaded'),
+            f'Bundle-3 row uncertainty or admission changed for {key}',
+        )
+    uncertainty = json.loads((CORRECTION / 'loaded_density_uncertainty_check.json').read_text())
+    unchanged = json.loads((CORRECTION / 'retained_bytes_check.json').read_text())
+    prior = comparison['unchanged_result_files']
+    release.require(
+        uncertainty['loaded_density_combined_relative_uncertainty_percent'] is None
+        and uncertainty['loaded_density_combined_uncertainty_kg_m3'] is None
+        and uncertainty['density_observations_and_interpolation_unchanged_against_main']
+        and unchanged['byte_unchanged']
+        and unchanged['pre_existing_result_files_checked'] == prior['count']
+        and unchanged['baseline_commit'] == prior['comparison_base_commit'],
+        'Bundle-3 uncertainty or historical byte receipt changed',
+    )
+    print('Bundle 3 retained receipts: 5 declared, 5 blocked, 0 admitted, 0 release files. '
+          'Loaded density/viscosity: 68/75 excluded. Unloaded: 35/35 admitted.')
+
 
 
 def save(path: Path, value: dict) -> None:
@@ -138,10 +225,17 @@ def replay(stage: str, run: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stage', choices=['transport', 'release'], required=True)
-    parser.add_argument('--output-dir', type=Path, default=RUN)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--check-retained', action='store_true')
+    mode.add_argument('--stage', choices=['transport', 'release'])
+    parser.add_argument('--output-dir', type=Path, default=SCRATCH)
     parser.add_argument('--execute', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.check_retained:
+        check_retained()
+        return 0
+    if not (release.ANALYSIS / 'results/final').is_dir():
+        parser.error(f'Source replay requires a checkout of {ARCHIVE}')
     if args.execute:
         replay(args.stage, args.output_dir.resolve())
     else:

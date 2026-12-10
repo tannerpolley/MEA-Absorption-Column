@@ -24,10 +24,13 @@ research proceeds in this repository.
 Use the sidebar to move between retained analyses. Each page states its question,
 conditions, retained evidence and limits. Exploratory calculations and numerical
 completion do not by themselves establish physical accuracy or manuscript
-promotion.
+promotion. The [checked inventory](authority.json) identifies current evidence,
+its exact inputs, and supporting files. The [study list and archive policy](README.md)
+explain where to find older results. The [NCCC analysis](nccc_validation/README.md)
+links the current transport and release receipts and the archived profile galleries.
 
 ## Rendering boundary
 
 Render individual Quarto notebooks and retained files with execution
-disabled. Model calculations are run separately into new result directories;
-rendering does not execute them or replace retained results.
+disabled. Run model calculations separately into ignored `.pse-runs/<study>/<run>/` directories.
+Rendering uses retained results.

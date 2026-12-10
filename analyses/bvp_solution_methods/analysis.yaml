@@ -21,7 +21,7 @@ commands:
   native_case:
     - OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run --frozen python analyses/bvp_solution_methods/scripts/run_case.py attempt --method trapezoidal --nodes 2 --output NEW_ATTEMPT_DIRECTORY
   figures:
-    - uv run python analyses/bvp_solution_methods/figures/method_comparison/scripts/render_comparison.py COMPARISON_JSON --refinement axial --output NEW_FIGURE_DIRECTORY
+    - uv run python analyses/bvp_solution_methods/scripts/method_comparison/render_comparison.py COMPARISON_JSON --refinement axial --output NEW_FIGURE_DIRECTORY
   reduce:
     - uv run --no-project --python 3.13 python analyses/bvp_solution_methods/scripts/compare.py RUN_JSON [MORE_RUN_JSON ...] --reference RUN_ID --output NEW_OUTPUT_DIRECTORY
 outputs:
@@ -41,5 +41,5 @@ outputs:
     kind: analytic_dae_verification_only
   - path: results/native_adapter_point.json
     kind: native_derivative_connection_not_consistent_root
-  - path: results/runs/
+  - path: .pse-runs/bvp_solution_methods/
     kind: future_per_attempt_records_and_reductions

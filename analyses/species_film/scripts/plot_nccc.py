@@ -1,6 +1,7 @@
 """Render the seven-case capture errors and the 7C liquid-temperature profile."""
 import argparse
 from pathlib import Path
+import sys
 
 import matplotlib
 
@@ -9,8 +10,12 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 import numpy as np
 
-from column_nccc import CASES, RUN
+from column_nccc import CASES
+from film_cases import ROOT
 from summarize_nccc import csv_rows
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from check_analysis_authority import resolve_artifact
 
 FILMS = {
     "enhancement": ("Enhancement", "#CC79A7", "x", ":"),
@@ -22,12 +27,13 @@ FILMS = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=RUN, help="Directory for the PNG and PDF")
+    parser.add_argument("--output", type=Path, default=ROOT / ".pse-runs/species_film/seven_case_display", help="Directory for the PNG and PDF")
     output = parser.parse_args().output
 
-    capture = csv_rows(RUN / "capture.csv")
-    profiles = csv_rows(RUN / "axial_profiles.csv")
-    taps = csv_rows(RUN / "temperature_taps.csv")
+    capture, profiles, taps = (
+        csv_rows(Path(resolve_artifact(ROOT, "species_film", key, tier="current")["absolute_path"]))
+        for key in ("seven_case_capture", "seven_case_axial_profiles", "seven_case_temperature_taps")
+    )
     plt.rcParams.update({
         "font.size": 10,
         "axes.spines.top": False,

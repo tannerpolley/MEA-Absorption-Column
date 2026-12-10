@@ -1,4 +1,0 @@
-/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/Thermodynamics/film_phase.py:52: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.14 below 313.15 kelvin
-  return self.model.state(temperature, P=pressure, x=x, phase="liquid", anchor=self._anchor)
-/home/tnnrpolley21/Workspaces/Engineering/MEA-Absorption-Column/src/mea_absorption_column/Thermodynamics/film_phase.py:107: DomainWarning: joint-recalibration-170-stage5-smaller-dV/mea-working-313-15-to-353-15-k: temperature=313.14 below 313.15 kelvin
-  action = self.model.pressure_actions(

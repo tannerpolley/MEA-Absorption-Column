@@ -4,7 +4,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-OUT = Path(__file__).resolve().parents[1] / 'results/runs/engine100'
+OUT = Path(__file__).resolve().parents[3] / '.pse-runs/reactive_film_evidence/engine100'
 rows = list(csv.DictReader((OUT / 'profiles.csv').open()))
 fig, ax = plt.subplots(figsize=(7, 4), layout='constrained')
 for film, marker, color in [('enhancement_reference', 's', '#0072B2'),

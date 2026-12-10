@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 ANALYSIS = ROOT / "analyses/reactive_film_evidence"
-AARD_SOURCE = ROOT / "analyses/nccc_validation/results/final/tables/issue34_rate_observation_comparisons.csv"
+AARD_SOURCE = ROOT / "analyses/nccc_validation/results/reference/issue34_rate_observation_comparisons.csv"
 ANCHORS = ANALYSIS / "inputs/diffusion_anchor_assumptions.csv"
 DUGAS = ANALYSIS / "inputs/dugas2011_table1_mea.csv"
 RAMEZANI = ANALYSIS / "inputs/ramezani2021_si_rows.csv"

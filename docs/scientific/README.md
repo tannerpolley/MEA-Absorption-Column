@@ -17,6 +17,7 @@ For source discovery, use `pse-zotero wiki-context mea-absorption-column --query
 | Reusable absorber implementation and inputs | `src/mea_absorption_column/` |
 | NCCC comparisons | `analyses/nccc_validation/` |
 | Reactive-film study | `analyses/reactive_film_evidence/` |
+| Reviewed study evidence and supporting readers | [Analysis authority](../../analyses/authority.json) |
 | Analysis notebook index | [index.qmd](../../analyses/index.qmd) |
 | MDEA research ledger | [MDEA research journal](mdea-research-journal/README.md) |
 
@@ -28,6 +29,12 @@ history. The submitted revision and reviewer records live on
 
 The [MDEA promotion record](mdea-research-journal/sections/promotion_log.tex)
 governs which results can enter the [companion manuscript](https://github.com/tannerpolley/Publications/tree/main/papers/mea-absorption/mdea-companion) (private).
+
+## Study runs
+
+Write new study outputs to ignored `.pse-runs/<study>/<run>/`. Keep failures
+and their diagnostics with the attempt. Use the [analysis README](../../analyses/README.md#store-and-promote-results)
+for evidence promotion and archived run recovery.
 
 ## Display parity
 

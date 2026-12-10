@@ -2,7 +2,7 @@
 
 The water-pressure measurements support a small positive bias at the hot Case 7C taps and a larger, less certain bias at cooler states. At 2.4–4.8 m, the fit A fugacity is about **2.4–2.9% high**, by interpolation of the Mahi et al. measurements near 30 wt% MEA. The implied **2.3–2.8% decrease** is within their 4% relative water-pressure uncertainty. A 20% decrease would require a +25% bias on this comparison basis. The observed biases give no experimental basis for a uniform decrease of that size. [Mahi et al. (2022), Table 5](https://hal.science/hal-04756658v1)
 
-![Fit A water fugacity bias against loaded measurements and estimated Case 7C correction by height](water_volatility.png)
+[Archived figure](https://github.com/tannerpolley/MEA-Absorption-Column/blob/archive/water_volatility/issue127-pre-cleanup/analyses/water_volatility/results/runs/fit_a/water_volatility.png)
 
 ## Measurements and fit A predictions
 

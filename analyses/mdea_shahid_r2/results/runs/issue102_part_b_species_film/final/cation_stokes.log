@@ -1,9 +1,0 @@
-solving cation_stokes 35 24 seed_extent 10.445195087848887
-
-******************************************************************************
-This program contains Ipopt, a library for large-scale nonlinear optimization.
- Ipopt is released as open source code under the Eclipse Public License (EPL).
-         For more information visit https://github.com/coin-or/Ipopt
-******************************************************************************
-
-{'status': 'Solve_Succeeded', 'iterations': 5, 'scaled_residual_inf': 7.299072760992387e-08, 'dry_removal': np.float64(54.06412291852148), 'energy_span_W': np.float64(4.729372449219227e-11), 'film_max': {'scaled_omitted_balance_inf': 8.261776091332429e-10, 'scaled_charge': 2.3174486225512078e-14, 'scaled_current_inf': 2.0543858631278082e-14, 'scaled_element_flux_defect_inf': 3.177976368929707e-11}, 'failure': None}

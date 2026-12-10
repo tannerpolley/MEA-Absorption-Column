@@ -20,7 +20,7 @@ conserved = np.array([state[0]-state[2], state[1]-state[3], state[4]-state[5], s
 drift = np.max(abs(conserved-conserved[:, :1]), axis=1)
 flows = attempt['resolved_inputs']['parameters']
 scale = np.array([flows[1][0], flows[1][1], max(abs(state[4, -1]), abs(state[5, 0])), flows[7]])
-reference = Path('analyses/nccc_validation/results/final/tables/raw_c_case_thermo_benchmark.csv')
+reference = Path('analyses/nccc_validation/results/reference/raw_c_case_thermo_benchmark.csv')
 rows = pd.read_csv(reference)
 row = rows[(rows.case_id == '3C') & (rows.thermo_model == 'epcsaft_ionic')].iloc[0]
 capture = attempt['observables']['capture']['value']

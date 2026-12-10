@@ -1,5 +1,9 @@
 # Boundary-value solution methods (Section 4.3)
 
+The [retained TRF source-homotopy probe](results/conserved_source_homotopy_trf_alpha03125_20260916/attempt.json)
+records its bounded attempt. The [probe script](scripts/conserved_source_homotopy_trf_alpha03125_20260916/probe.py)
+writes a new diagnostic under study scratch.
+
 The four adapters are implemented and verified on an independent analytic DAE.
 The corrected 3C full-film interface has also passed recovery and the original
 algebraic equations. The corrected public two-node trapezoidal attempt in
@@ -370,7 +374,7 @@ fresh-process runs sequentially and retain failures alongside successful costs.
 
 ```bash
 uv run python analyses/bvp_solution_methods/scripts/compare.py RUN_JSON MORE_RUN_JSON --reference REFERENCE_RUN_ID --output NEW_COMPARISON_DIRECTORY
-uv run python analyses/bvp_solution_methods/figures/method_comparison/scripts/render_comparison.py NEW_COMPARISON_DIRECTORY/comparison.json --refinement axial --output NEW_FIGURE_DIRECTORY
+uv run python analyses/bvp_solution_methods/scripts/method_comparison/render_comparison.py NEW_COMPARISON_DIRECTORY/comparison.json --refinement axial --output NEW_FIGURE_DIRECTORY
 ```
 
 The figure-owned renderer supports `axial`, `film`, `ode` and `bvp` refinement,

@@ -1,0 +1,34 @@
+name: Analysis authority
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  analysis-authority:
+    name: Analysis authority
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check analysis authority and source paths
+        env:
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          git show-ref --verify --quiet refs/remotes/origin/main || git fetch origin main:refs/remotes/origin/main
+          git cat-file -e HEAD:analyses/authority.json
+          python3 scripts/check_analysis_authority.py validate --base-ref origin/main
+          # On push, origin/main already includes the incoming files.
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            python3 scripts/check_analysis_authority.py validate --base-ref "$PUSH_BASE"
+          fi
+          python3 scripts/check_repository_sources.py

@@ -52,6 +52,14 @@ axial temperature assess different aspects of the response. Estimated mobilities
 uncertain thermal references, incomplete convergence and observation ambiguities
 remain visible. No selected manuscript case constrains the research program.
 
+## Analysis evidence
+
+[The checked inventory](../../analyses/authority.json) records each study's
+reviewed current results, defining inputs, and supporting files. Keep new
+runs in ignored `.pse-runs/<study>/<run>/` with their case statuses and
+diagnostics. [The analysis index](../../analyses/README.md#store-and-promote-results)
+describes promotion and archive recovery.
+
 ## Source/data adoption
 
 source/data adoption: zotero

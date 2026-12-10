@@ -197,7 +197,7 @@ def test_temperature_ceiling_keeps_common_and_kettle_only_multipliers_separate()
 
 @pytest.fixture
 def campaign(monkeypatch):
-    runner_dir = ROOT / "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt"
+    runner_dir = ROOT / "analyses/economic_optimization/scripts/paper2_b31b_cost_opt"
     monkeypatch.syspath_prepend(str(runner_dir))
     return import_module("run"), import_module("summarize")
 

@@ -164,7 +164,10 @@ pressure samples, while the 48-to-96 comparison uses the same pressure
 samples. Every slope and zero crossing uses a separate linear fit
 against the same six measured wet inlet pressures. The calibration
 and held-out comparisons are conditional predictions. The slab,
-conservation, and mesh checks are numerical verification.
+conservation, and mesh checks are numerical verification. The saved reduced
+Dugas requests and the original seven-case campaign requests use the Engine
+identity in their Fit-A declaration. Use that recorded wheel and compatible
+source revision for historical solver replay.
 
 The [calibration profile](results/runs/dugas_calibration/profile.json)
 and [comparison](results/runs/dugas_calibration/comparison.json) retain

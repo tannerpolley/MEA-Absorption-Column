@@ -15,7 +15,7 @@ def main(argv=None) -> int:
     settings = BenchmarkSettings(
         methods=(spec.get("method", "scipy-bvp"),),
         thermo_models=(spec.get("thermo_model", "ideal_henry"),),
-        output_dir=Path(spec.get("output_dir", "analyses/nccc_validation/results/runs/manual_case_profiles")),
+        output_dir=Path(spec.get("output_dir", ".pse-runs/nccc_validation/manual_case_profiles")),
         c_case_limit=0 if case_source != "C_cases_data" else None,
         nccc_case_limit=0 if case_source != "NCCC_Data" else None,
         srp_case_limit=0 if case_source != "SRP_method_cases" else None,
@@ -41,7 +41,7 @@ def parse_args(argv=None):
     parser.add_argument("--case-id", default="3C")
     parser.add_argument("--method", default="scipy-bvp")
     parser.add_argument("--thermo-model", default="ideal_henry")
-    parser.add_argument("--output-dir", default="analyses/nccc_validation/results/runs/manual_case_profiles")
+    parser.add_argument("--output-dir", default=".pse-runs/nccc_validation/manual_case_profiles")
     parser.add_argument("--staged-beds", choices=["auto", "true", "false"], default="auto")
     parser.add_argument("--no-profile-png", action="store_true")
     return parser.parse_args(argv)
