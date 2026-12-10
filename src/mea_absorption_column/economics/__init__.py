@@ -2,6 +2,7 @@
 
 from .accounts import ACCOUNTS, CaptureIslandBoundary, EconomicBasis
 from .mea_costing import (
+    CompressionObservables,
     CostObservables,
     IdaesReplayInputs,
     PretreatmentObservables,
@@ -15,6 +16,7 @@ from .mea_costing import (
 __all__ = [
     "ACCOUNTS",
     "CaptureIslandBoundary",
+    "CompressionObservables",
     "CostObservables",
     "EconomicBasis",
     "IdaesReplayInputs",

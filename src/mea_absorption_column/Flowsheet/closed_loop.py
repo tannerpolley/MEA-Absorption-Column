@@ -267,7 +267,8 @@ class ClosedLoop:
         return branches, reynolds_accepted, bool(hydraulic_ok)
 
     def build(self, system, loading, *, pressure=None, approach=None, absorber_geometry=None,
-              stripper_geometry=None, trim_inlet_temperature=False, reboiler_temperature_max=TEMPERATURE_MAX):
+              stripper_geometry=None, trim_inlet_temperature=False, reboiler_temperature_max=TEMPERATURE_MAX,
+              compression=None):
         """Assemble the recycle and return symbolic, per-train observables in SI units.
 
         Each optional geometry is (height_m, diameter_m). Pressure and approach
@@ -360,6 +361,14 @@ class ClosedLoop:
             result["trim_inlet_temperature_k"] = self.trim_inlet_temperature(
                 top[6], absorber_inlet[:3], h_trim_in, t_lean)
         captured = prod[0] * CO2_KG_MOL
+        if compression is not None:
+            from .compression import SUCTION_BOUNDS_PA
+
+            suction_seed = self.seed["stripper"][6, -1]
+            suction = system.variable("compressor_suction", suction_seed, COMMERCIAL_PRESSURE_SCALE,
+                                      *SUCTION_BOUNDS_PA)
+            system.add(suction - p_top, COMMERCIAL_PRESSURE_SCALE, name="compressor_suction_pressure")
+            result.update(compression.build(system, suction, prod, suction_seed, self.seed["product"]))
         result.update(
             q_reb_gj_per_t=qr / (captured * 1e6), reboiler_duty_w=qr, condenser_duty_w=qc,
             trim_duty_w=trim, hx_duty_w=hh - hc, captured_co2_kg_s=captured,
@@ -430,7 +439,8 @@ class ClosedLoop:
             result.update(plant_accepted=False, certificate_error=str(error))
         return result
 
-    def certificate(self, blocks, *, pressure=None, absorber_geometry=None, stripper_geometry=None):
+    def certificate(self, blocks, *, pressure=None, absorber_geometry=None, stripper_geometry=None,
+                    compression=None):
         pressure = self.pressure if pressure is None else pressure
         a = blocks["absorber"]
         m, t_rich, t_lean, makeup, trim, qr, qc, tr = [
@@ -456,20 +466,37 @@ class ClosedLoop:
         shaft = (float(blower_balance(self.vapor, ca.DM(self.gas), bottom[6],
                                     blocks["blower_outlet_temperature"][0])[1]) if self.commercial else 0.)
         energy = gas_h + makeup_h + qr + qc + trim + cooling + pump + shaft - clean_h - product_h
+        compression_audit = {}
+        if compression is not None:
+            from .compression import SUCTION_BOUNDS_PA
+
+            p_top = blocks["stripper"][6, -1]
+            suction = blocks["compressor_suction"][0]
+            compression_audit = compression.certificate(suction, product, blocks)
+            train = compression_audit["compression_certificate"]
+            train["suction_pressure_residual_pa"] = float(suction - p_top)
+            train["stripper_pressure_drop_pa"] = float(pressure - p_top)
+            compression_audit["compression_accepted"] &= (
+                SUCTION_BOUNDS_PA[0] < p_top < SUCTION_BOUNDS_PA[1]
+                and abs(suction - p_top) <= COMMERCIAL_PRESSURE_SCALE * TOLERANCE)
+            energy += product_h + train["net_utility_input_w"] - train["outlet_enthalpy_w"]
+            product = train["boundary_out_mol_s"]
         component_defects = (self.gas + np.r_[0., makeup, 0., 0.] - clean - np.r_[product, 0., 0.]) / self.gas
         material = float(np.max(abs(component_defects)))
         charge = max(self.absorber.charge_defect(a, m), battery["battery_charge_defect"])
         pinch = t_lean - bottom[4]
         margin = min(battery["battery_temperature_margin_k"], TEMPERATURE_CEILING - max(np.max(a[4:6]), t_lean))
         bubble_margin = rich_pressure - bubble_pressure(self.liquid, self.stripper.vapor, t_rich, rich, rich_pressure)
-        result = dict(**battery, plant_energy_residual_w=float(energy), plant_relative_material_error=material,
+        result = dict(**battery, **compression_audit,
+                    plant_energy_residual_w=float(energy), plant_relative_material_error=material,
                     plant_charge_defect=float(charge), plant_temperature_margin_k=float(margin),
                     rich_pump_work_w=pump, intercooler_duty_w=float(cooling),
                     rich_hot_bubble_pressure_defect_pa=-bubble_margin, rich_hx_bubble_pressure_margin_pa=bubble_margin,
                     cold_end_approach_k=float(pinch), hot_end_approach_k=float(tr-t_rich),
                     loading_lean=float(lean[0] / m), loading_rich=float(rich[0] / m),
                     capture_fraction=float(1. - clean[0] / self.gas[0]),
-                    plant_accepted=bool(battery["battery_accepted"] and _co2_direction_accepted(a, "absorber")
+                    plant_accepted=bool(battery["battery_accepted"] and compression_audit.get("compression_accepted", True)
+                                        and _co2_direction_accepted(a, "absorber")
                                         and margin >= 0 and abs(energy) <= min(1., 1e-4 * qr)
                                         and material <= TOLERANCE and charge <= TOLERANCE
                                         and pinch >= (2. - 10. * TOLERANCE if self.commercial else 1.)))

@@ -85,6 +85,14 @@ class EnginePhase:
         self._state = ActionCallback(name + "_state", self, self.state_observables)
         self._molar_enthalpy = ActionCallback(name + "_enthalpy", self, (self.enthalpy,))
 
+    def caloric_callback(self, name):
+        """Optional molar enthalpy [J/mol] and entropy [J/(mol K)] on the Engine datum."""
+        from epcsaft import PropertyObservable
+
+        entropy = self._q.SolvedStateObservable(
+            self._q.SolvedStateObservableKind.PhaseProperty, 0, 0, PropertyObservable.TotalEntropy)
+        return ActionCallback(name, self, (self.enthalpy, entropy))
+
     def __call__(self, inputs):
         inputs = inputs if isinstance(inputs, ca.MX) else ca.DM(inputs)
         state = self.state_values(inputs)

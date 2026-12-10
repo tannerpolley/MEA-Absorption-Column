@@ -1,6 +1,6 @@
 """Paper 2 B31B economic problems on the native commercial recycle."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import product
 from numbers import Integral
 from time import perf_counter
@@ -10,8 +10,9 @@ import numpy as np
 
 from ..config.column import _column_grid
 from ..economics.accounts import CaptureIslandBoundary, EconomicBasis
-from ..economics.mea_costing import CostObservables, PretreatmentObservables, capture_island_cost
+from ..economics.mea_costing import CompressionObservables, CostObservables, PretreatmentObservables, capture_island_cost
 from .closed_loop import B31B_TRAIN_COUNT, ClosedLoop, b31b_reference_inputs
+from .compression import CompressionTrain
 from .stripper import Equations, TOLERANCE
 from .units import COMMERCIAL_PRESSURE_SCALE, COMMERCIAL_TEMPERATURE_MIN, TEMPERATURE_MAX
 
@@ -32,6 +33,8 @@ _FREE = {
     "stage3_transfer_regret": DESIGN_NAMES[:3],
     "stage4_sensitivity": DESIGN_NAMES,
     "stage4_fixed_design_film": DESIGN_NAMES[2:3],
+    "fixed_design": (),
+    "fixed_kettle_pressure": tuple(name for name in DESIGN_NAMES if name != "p_reb_pa"),
 }
 _TRANSFER = ("stage3_transfer_regret", "stage4_fixed_design_film")
 KKT_TOLERANCE = 1e-6
@@ -62,6 +65,7 @@ class EconomicProblem:
 
     quadrature_points: int = 5
     mea_diffusivity_anchors: bool = False
+    compression_model: str = "fixed_proxy"
 
     def __post_init__(self):
         if (isinstance(self.quadrature_points, bool) or not isinstance(self.quadrature_points, Integral)
@@ -71,6 +75,10 @@ class EconomicProblem:
             raise ValueError("mea_diffusivity_anchors must be Boolean")
         if self.mode not in _FREE or self.flash_branch not in FLASH_BRANCHES:
             raise ValueError("Unknown Paper 2 mode or flash branch")
+        if self.compression_model not in ("fixed_proxy", "pressure_coupled"):
+            raise ValueError("Unknown compression model")
+        if self.compression_model == "pressure_coupled" and not self.boundary.include_compression_drying:
+            raise ValueError("Pressure-coupled compression requires the compression/drying cost boundary")
         if len(self.design) != len(DESIGN_NAMES) or not all(
             low <= value <= high for value, (low, high) in zip(self.design, DESIGN_BOUNDS, strict=True)
         ):
@@ -132,6 +140,12 @@ def _cost_inputs(o, problem):
     if problem.boundary.include_wash_and_pretreatment:
         pre = PretreatmentObservables(o["absorber_offgas_kg_s"], problem.pretreatment_cooling_w,
                                       problem.dcc_pump_power_w)
+    comp = None
+    if problem.compression_model == "pressure_coupled":
+        comp = CompressionObservables(*(o[key] for key in (
+            "shaft_work_w", "intercooler_reject_w", "aftercooler_reject_w",
+            "teg_water_removed_kg_s", "teg_regeneration_w", "teg_reject_w",
+        )))
     return CostObservables(
         dry_co2_mol_s=o["dry_co2_mol_s"], flue_gas_m3_s=o["flue_gas_suction_volume_m3_s"],
         rich_solvent_m3_s=o["rich_volume_m3_s"], lean_solvent_m3_s=o["lean_volume_m3_s"],
@@ -144,7 +158,7 @@ def _cost_inputs(o, problem):
         rich_absorber_k=o["rich_absorber_temperature_k"], lean_cold_k=o["lean_cold_temperature_k"],
         overhead_vapor_k=o["overhead_vapor_temperature_k"], condenser_k=o["condenser_temperature_k"],
         trim_inlet_k=o["trim_inlet_k"], lean_inlet_k=o["lean_inlet_temperature_k"],
-        rich_hx_pa=o["rich_hx_pa"], pretreatment=pre,
+        rich_hx_pa=o["rich_hx_pa"], pretreatment=pre, compression=comp,
     )
 
 
@@ -198,6 +212,8 @@ class EconomicNLP:
             quadrature_points=problem.quadrature_points, mea_diffusivity_anchors=problem.mea_diffusivity_anchors,
             reseed_interfaces=reseed, hsl_library=hsl_library, checkpoint=checkpoint,
         )
+        self.compression = (CompressionTrain(self.loop.stripper.vapor, self.loop.stripper.condensate, self.loop.water)
+                            if problem.compression_model == "pressure_coupled" else None)
         self.system = system = Equations(common_commercial_scales=True)
         free = _FREE[problem.mode]
         decisions = [
@@ -210,19 +226,28 @@ class EconomicNLP:
         self.observables = o = self.loop.build(
             system, alpha, pressure=pressure, approach=approach, absorber_geometry=(ha, da),
             stripper_geometry=(hs, ds), reboiler_temperature_max=problem.t_reb_max_k,
+            compression=self.compression,
         )
+        inputs = _cost_inputs(o, problem)
         self.ledger = capture_island_cost(
-            _cost_inputs(o, problem), ha, da, hs, ds, basis=problem.basis, boundary=problem.boundary,
+            inputs, ha, da, hs, ds, basis=problem.basis, boundary=problem.boundary,
         )
         hx_area = self.ledger["sizes"]["9.3"]
         if problem.hx_area_m2 is not None:
             system.add(hx_area - problem.hx_area_m2, HX_AREA_SCALE, name="fixed_cross_hx_area_m2")
         o.update(zip(DESIGN_NAMES, decisions, strict=True))
         o.update(hx_area_m2=hx_area, c_cap_usd_per_t=self.ledger["c_cap_usd_per_t"])
+        if self.compression is not None:
+            capture = capture_island_cost(
+                inputs, ha, da, hs, ds, basis=problem.basis,
+                boundary=replace(problem.boundary, include_compression_drying=False),
+            )
+            o.update(c_total_usd_per_t=o["c_cap_usd_per_t"], c_cap_usd_per_t=capture["c_cap_usd_per_t"])
+            o["c_total_delivered_usd_per_t"] = o["c_total_usd_per_t"] * o["dry_co2_mol_s"] / o["pipeline_co2_mol_s"]
         self.objective = 0.
         if problem.dof:
-            key = "q_reb_gj_per_t" if problem.mode == "stage1_thermal" else "c_cap_usd_per_t"
-            self.objective = o[key] / problem.objective_scale
+            target = o["q_reb_gj_per_t"] if problem.mode == "stage1_thermal" else self.ledger["c_cap_usd_per_t"]
+            self.objective = target / problem.objective_scale
 
     def solve(self):
         start = perf_counter()
@@ -238,6 +263,8 @@ class EconomicNLP:
             obs = result["observables"]
             result["design"] = dict(zip(DESIGN_NAMES, (obs[name] for name in DESIGN_NAMES), strict=True))
             result["c_cap_usd_per_t"], result["hx_area_m2"] = obs["c_cap_usd_per_t"], obs["hx_area_m2"]
+            if self.compression is not None:
+                result["c_total_usd_per_t"] = obs["c_total_usd_per_t"]
             result["ledger"] = {key.removeprefix("ledger/"): obs.pop(key) for key in ledger}
         blocks = result["blocks"]
         values = [float(blocks[name][0]) if name in blocks else initial
@@ -246,6 +273,7 @@ class EconomicNLP:
         try:
             result.update(self.loop.certificate(
                 blocks, pressure=pressure, absorber_geometry=(ha, da), stripper_geometry=(hs, ds),
+                compression=self.compression,
             ))
             result["flash_branch"] = self.problem.flash_branch
         except (ValueError, RuntimeError) as error:
