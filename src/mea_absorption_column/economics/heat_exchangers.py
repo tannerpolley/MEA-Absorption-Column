@@ -149,9 +149,9 @@ def bell_delaware(fluid, area, geo):
     return j * pitch * guard_pos(flux, 1e-5, 1e-5) * fluid.cp / fluid.prandtl**(2 / 3) * jc * jl * jb * jr
 
 
-def dittus_boelter(fluid, area, diameter):
-    """Single-phase film, including Shah (2022) Eq. 25 for vapor alone."""
-    re = guard_pos(fluid.mass_flux(area) * diameter / fluid.mu, 1., .2)
+def dittus_boelter(fluid, mass_flux, diameter):
+    """Single-phase film at a specified mass flux and fluid properties."""
+    re = guard_pos(mass_flux * diameter / fluid.mu, 1., .2)
     return .023 * fluid.conductivity / diameter * re**.8 * fluid.prandtl**.4
 
 
@@ -162,7 +162,7 @@ def shah(liquid, area, diameter, quality, pressure):
          - guard_pos(quality - (1 - 1e-4), 1e-12, 1e-5))
     x = ca.fmin(1 - 1e-4, ca.fmax(1e-4, x))
     pr = guard_pos(pressure / WATER_CRITICAL_PA, 1e-5, 1e-6)
-    h_lo = dittus_boelter(liquid, area, diameter)
+    h_lo = dittus_boelter(liquid, liquid.mass_flux(area), diameter)
     return h_lo * ((1 - x)**.8 + 3.8 * x**.76 * (1 - x)**.04 / pr**.38)
 
 
@@ -275,9 +275,11 @@ def dynamic_sizing(o, geo, smooth_lmtd):
         if zone.quality is None:
             h_tube = gnielinski(zone.vapor, geo.overhead_tube_m2, d)
         else:
-            gas = dittus_boelter(zone.vapor, geo.overhead_tube_m2, d)
+            total_mass = zone.vapor.mass_kg_s / zone.quality
+            # Shah (2022), Eq. 25 uses the total mass flux with vapor properties.
+            gas = dittus_boelter(zone.vapor, total_mass / geo.overhead_tube_m2, d)
             # Saturated water film at the representative condensate condition.
-            liquid = FilmFluid(zone.vapor.mass_kg_s / zone.quality, 4184., .00047, .651)
+            liquid = FilmFluid(total_mass, 4184., .00047, .651)
             film = shah(liquid, geo.overhead_tube_m2, d, zone.quality, zone.pressure_pa)
             h_tube = 1 / (1 / film + zone.sensible_fraction / gas)
         cond_zones.append((name, cond * fraction, dt, 1 / resistance(h_tube, cond_shell)))

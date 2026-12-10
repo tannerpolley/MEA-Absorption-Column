@@ -37,11 +37,12 @@ GEOMETRY = HXGeometry(
 
 
 def test_shah_vapor_film_eq_25():
-    mass, area, diameter = 20., .6, .01905
+    vapor_mass, total_mass, area, diameter = 15., 20., .6, .01905
     cp, mu, k = 1210., 1.46e-5, .022
-    film = FilmFluid(mass, cp, mu, k)
-    re, pr = mass * diameter / (area * mu), cp * mu / k
-    assert float(dittus_boelter(film, area, diameter)) == pytest.approx(.023 * k / diameter * re**.8 * pr**.4)
+    film = FilmFluid(vapor_mass, cp, mu, k)
+    re, pr = total_mass * diameter / (area * mu), cp * mu / k
+    assert float(dittus_boelter(film, total_mass / area, diameter)) == pytest.approx(
+        .023 * k / diameter * re**.8 * pr**.4)
 
 
 def test_taborek_triangular_pitch_factor_at_re_300():
