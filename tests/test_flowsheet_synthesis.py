@@ -221,14 +221,20 @@ run.paper.atomic_json(resume_dir / 'request.json', good_req)
 run.paper.atomic_json(resume_dir / 'attempt.json', good_rec)
 assert run.attempt(out / 'resume', 'P0', 'case', resume_spec, seed) == good_rec
 for bad in (
-    dict(good_rec, execution_id='stale', returncode=143),
-    dict(good_rec, returncode=143),
+    dict(good_rec, execution_id='stale', returncode=143, kkt_accepted=True, plant_accepted=True,
+         flash_phase_stable=True, objective=40.),
+    dict(good_rec, returncode=143, kkt_accepted=True, plant_accepted=True,
+         flash_phase_stable=True, objective=40.),
     dict(good_rec, worker_sha256='wrong'),
     dict(good_rec, returncode=None),
 ):
     run.paper.atomic_json(resume_dir / 'attempt.json', bad)
+    # branch_starts and read_attempt reject stale packets even before attempt() persists the rejection.
+    assert run.branch_starts(out / 'resume', 'P0', 'case') == {}
     resumed = run.attempt(out / 'resume', 'P0', 'case', resume_spec, seed)
     assert resumed['status'] == 'Uncollected_Worker_Result' and not resumed['accepted']
+    assert run.branch_starts(out / 'resume', 'P0', 'case') == {}
+    assert run.paper.read_json(resume_dir / 'attempt.json')['status'] == 'Uncollected_Worker_Result'
 
 # shallow_start returns both the 5 kPa continuation and 1 kPa independent seed when both admit.
 calls = []
@@ -248,9 +254,64 @@ finally:
 assert [label for label, _ in lvc_starts] == [None, 'independent']
 assert calls == ['lvc_shallow_17', 'lvc_depth_17']
 
-# Summarizer reports both the adiabatic reference and matched intercooling delta explicitly.
+# solve_rss_lvc_ic1 skips an uncollected subcooled seed cleanly and selects an accepted lower-cost retry.
+design_dict = {k: v for k, v in zip(run.paper.DESIGN_NAMES, resume_spec.design)}
+ic_spec = run.EconomicProblem('stage3_full_7dof', nodes=(33, 33), intercooler_stages=1)
+sol = dict(attempt_id='P0/rss_lvc_33/flashing', flash_branch='flashing', design=design_dict, blocks={},
+           specification=asdict(ic_spec))
+sub_dir = out / 'ic_test' / 'P0' / 'rss_lvc_33' / 'subcooled'
+sub_dir.mkdir(parents=True)
+sub_req = dict(source=run.source_stamp(), execution_id='sub-exec', specification=asdict(ic_spec),
+               seed=None, execution=dict(wall_limit_s=900.))
+run.paper.atomic_json(sub_dir / 'request.json', sub_req)
+run.paper.atomic_json(sub_dir / 'attempt.json',
+                      dict(status='Uncollected_Worker_Result', accepted=False, expected_source={**sub_req['source'], 'execution_id': 'sub-exec'}))
+def fake_ic_attempt(output, model, name, spec, seed):
+    if name == 'rss_lvc_ic1_33' and spec.flash_branch == 'flashing':
+        return dict(attempt_id=f'{model}/{name}/flashing', flash_branch='flashing', status='Solve_Succeeded',
+                    accepted=True, kkt_accepted=True, plant_accepted=True, flash_phase_stable=True,
+                    flash_incipience=False, objective=48.0, c_cap_usd_per_t=48.0)
+    if name == 'rss_lvc_ic1_33' and spec.flash_branch == 'subcooled':
+        return dict(attempt_id=f'{model}/{name}/subcooled', flash_branch='subcooled', status='Maximum_WallTime_Exceeded',
+                    accepted=False, kkt_accepted=False, plant_accepted=False, flash_phase_stable=False,
+                    flash_incipience=False, objective=50.0, c_cap_usd_per_t=50.0)
+    return dict(attempt_id=f'{model}/{name}/subcooled', flash_branch='subcooled', status='Solve_Succeeded',
+                accepted=True, kkt_accepted=True, plant_accepted=True, flash_phase_stable=True,
+                flash_incipience=False, objective=47.0, c_cap_usd_per_t=47.0)
+run.attempt = fake_ic_attempt
+try:
+    sel_uncollected = {'paired_certificates': {}}
+    w1 = run.solve_rss_lvc_ic1(out / 'ic_test', 'P0', sel_uncollected, ic_spec, sol)
+    assert w1['attempt_id'] == 'P0/rss_lvc_ic1_33/flashing'
+    assert sel_uncollected['rss_lvc_ic1_33'] == 'P0/rss_lvc_ic1_33/flashing'
+    # Now supply a valid 33-node subcooled seed; the accepted lower-cost branch-aligned retry must win selection.
+    run.paper.atomic_json(sub_dir / 'attempt.json',
+                          dict(**sub_req['source'], execution_id='sub-exec', returncode=0, status='Solve_Succeeded',
+                               accepted=False, flash_branch='subcooled', attempt_id='P0/rss_lvc_33/subcooled',
+                               design=design_dict, blocks={}, specification=asdict(ic_spec)))
+    sel_retry = {'paired_certificates': {}}
+    w2 = run.solve_rss_lvc_ic1(out / 'ic_test', 'P0', sel_retry, ic_spec, sol)
+    assert w2['attempt_id'] == 'P0/rss_lvc_ic1_33_branch_aligned/subcooled'
+    assert sel_retry['rss_lvc_ic1_33'] == 'P0/rss_lvc_ic1_33_branch_aligned/subcooled'
+finally:
+    run.attempt = orig_attempt
+
+# Summarizer reports both the adiabatic reference and matched intercooling delta explicitly,
+# and rejects a stale/exit-143 attempt packet as Uncollected_Worker_Result without aborting.
 sys.path.insert(0, str(run.DRIVER.parent))
 import summarize
+stale_dir = out / 'stale_sum' / 'P0' / 'stale_case' / 'flashing'
+stale_dir.mkdir(parents=True)
+stale_req = dict(source=run.source_stamp(), execution_id='sum-exec',
+                 specification=run.paper._json_value(asdict(resume_spec)),
+                 seed=None, execution=dict(wall_limit_s=600.))
+run.paper.atomic_json(stale_dir / 'request.json', stale_req)
+run.paper.atomic_json(stale_dir / 'attempt.json',
+                      dict(**stale_req['source'], execution_id='wrong', returncode=143, status='Solve_Succeeded',
+                           accepted=True, attempt_id='P0/stale_case/flashing', flash_branch='flashing'))
+gated = run.read_attempt(stale_dir, request=stale_req)
+assert gated['status'] == 'Uncollected_Worker_Result' and not gated['accepted']
+assert gated['expected_source']['execution_id'] == 'sum-exec'
 row = summarize.flatten('P0', 'rss_lvc_ic1_33',
                         dict(status='Solve_Succeeded', accepted=True, c_cap_usd_per_t=47.966183,
                              specification=dict(nodes=[33, 33], intercooler_stages=1, lvc=True)),

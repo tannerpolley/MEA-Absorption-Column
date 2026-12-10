@@ -93,8 +93,8 @@ def retain(campaign, output):
         costing[model] = {p.stem: PAPER.read_json(p) for p in sorted(root.glob("*cost.json")) + list(root.glob("*break_even.json"))}
         results = {}
         for path in sorted(root.glob("*/*/attempt.json")):
-            result = PAPER.read_json(path)
             request = PAPER.read_json(path.with_name("request.json"))
+            result = run.read_attempt(path.parent, request=request)
             expected = result.get("expected_source", result)
             assert expected["execution_id"] == request["execution_id"], path
             for key in ("git_commit", "worker_sha256", "driver_sha256"):

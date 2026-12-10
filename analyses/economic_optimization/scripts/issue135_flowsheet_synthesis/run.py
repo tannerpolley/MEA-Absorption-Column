@@ -45,6 +45,30 @@ def archive_seed(archive, model, case):
         return json.load(file)
 
 
+def read_attempt(path, *, request=None):
+    request = paper.read_json(path / "request.json") if request is None else request
+    attempt_path = path / "attempt.json"
+    record = paper.read_json(attempt_path) if attempt_path.exists() else None
+    if (isinstance(record, dict) and record.get("status") == "Uncollected_Worker_Result"
+            and not record.get("accepted")
+            and record.get("expected_source") == {**request["source"], "execution_id": request["execution_id"]}):
+        return record
+    returncode = None if record is None else record.get("returncode")
+    failure = f"Resumed worker exit {returncode}; result missing or execution/source stamp differs"
+    admitted = shared.previous.collect(request, record, returncode, failure)
+    if admitted is record:
+        return record
+    admitted.update(
+        attempt_id=(record or {}).get("attempt_id", "/".join(path.parts[-3:])),
+        flash_branch=(record or {}).get("flash_branch", request["specification"]["flash_branch"]),
+        specification=(record or {}).get("specification", request["specification"]),
+        branch_elapsed_s=None if record is None else record.get("branch_elapsed_s"),
+        execution=request["execution"],
+        seed_attempt_id=(record or {}).get("seed_attempt_id", (request.get("seed") or {}).get("attempt_id")),
+    )
+    return admitted
+
+
 def attempt(output, model, name, spec, seed):
     path = output / model / name / spec.flash_branch
     if path.exists():
@@ -53,18 +77,9 @@ def attempt(output, model, name, spec, seed):
         if (request["source"] != source_stamp() or request["specification"] != paper._json_value(asdict(spec))
                 or request["seed"] != paper._json_value(shared.seed_for(seed))):
             raise ValueError(f"Incompatible retained attempt at {path}")
-        attempt_path = path / "attempt.json"
-        record = paper.read_json(attempt_path) if attempt_path.exists() else None
-        returncode = None if record is None else record.get("returncode")
-        failure = f"Resumed worker exit {returncode}; result missing or execution/source stamp differs"
-        admitted = shared.previous.collect(request, record, returncode, failure)
-        if admitted is record:
-            return record
-        admitted.update(
-            attempt_id=f"{model}/{name}/{spec.flash_branch}", flash_branch=spec.flash_branch,
-            specification=asdict(spec), branch_elapsed_s=None if record is None else record.get("branch_elapsed_s"),
-            execution=request["execution"], seed_attempt_id=seed["attempt_id"],
-        )
+        admitted = read_attempt(path, request=request)
+        if admitted.get("status") == "Uncollected_Worker_Result":
+            paper.atomic_json(path / "attempt.json", admitted)
         return admitted
     return shared.attempt(output, model, name, spec, seed, driver=DRIVER)
 
@@ -96,7 +111,7 @@ def branch_starts(output, model, coarse_name):
     starts = {}
     for branch in FLASH_BRANCHES:
         candidates = [
-            paper.read_json(path) for path in sorted((output / model).glob(f"{coarse_name}*/{branch}/attempt.json"))
+            read_attempt(path.parent) for path in sorted((output / model).glob(f"{coarse_name}*/{branch}/attempt.json"))
         ]
         eligible = [r for r in candidates if independently_admitted(r)]
         if eligible:
@@ -166,6 +181,23 @@ def break_even_increment(result, basis, reference_cost, low, high):
     return brentq(delta, low, high) if delta(low) * delta(high) <= 0. else None
 
 
+def solve_rss_lvc_ic1(output, model, selected, ic_spec, solution):
+    ic_lvc_spec = replace(ic_spec, rss=True, lvc=True, design=design_point(solution))
+    branches = (solution["flash_branch"], *(b for b in FLASH_BRANCHES if b != solution["flash_branch"]))
+    results = [attempt(output, model, "rss_lvc_ic1_33", replace(ic_lvc_spec, flash_branch=branch), solution)
+               for branch in branches]
+    sub = next(r for r in results if r["flash_branch"] == "subcooled")
+    sub_seed_dir = output / model / "rss_lvc_33" / "subcooled"
+    if sub["status"] != "Solve_Succeeded" and (sub_seed_dir / "request.json").exists():
+        sub_seed = read_attempt(sub_seed_dir)
+        if "design" in sub_seed and "blocks" in sub_seed:
+            # Retry an unconverged cross-branch subcooled solve from the matched 33-node subcooled branch.
+            results.append(attempt(output, model, "rss_lvc_ic1_33_branch_aligned",
+                                   replace(ic_lvc_spec, flash_branch="subcooled", design=design_point(sub_seed)),
+                                   sub_seed))
+    return shared.previous.select_and_record(output, model, selected, "rss_lvc_ic1_33", results)
+
+
 def study(output, model, archive):
     selected = {"paired_certificates": {}}
     paper.atomic_json(output / model / "identity.json", identity(model))
@@ -205,16 +237,7 @@ def study(output, model, archive):
     ic_spec = replace(spec, nodes=(33, 33), intercooler_stages=1, design=design_point(ic_base))
     solve_pair(output, model, selected, "standard_ic1_33", ic_spec, (None, ic_base))
     if fine.get("rss_lvc") is not None:
-        solution = fine["rss_lvc"]
-        ic_lvc_spec = replace(ic_spec, rss=True, lvc=True, design=design_point(solution))
-        solve_pair(output, model, selected, "rss_lvc_ic1_33", ic_lvc_spec, (None, solution))
-        sub_path = output / model / "rss_lvc_ic1_33" / "subcooled" / "attempt.json"
-        sub_seed_path = output / model / "rss_lvc_33" / "subcooled" / "attempt.json"
-        if sub_path.exists() and paper.read_json(sub_path)["status"] != "Solve_Succeeded" and sub_seed_path.exists():
-            # Retry an unconverged cross-branch subcooled solve from the matched 33-node subcooled branch.
-            sub_seed = paper.read_json(sub_seed_path)
-            attempt(output, model, "rss_lvc_ic1_33_branch_aligned",
-                    replace(ic_lvc_spec, flash_branch="subcooled", design=design_point(sub_seed)), sub_seed)
+        solve_rss_lvc_ic1(output, model, selected, ic_spec, fine["rss_lvc"])
 
     if fine.get("rss") is not None and fine.get("standard") is not None:
         result, reference = fine["rss"], fine["standard"]
