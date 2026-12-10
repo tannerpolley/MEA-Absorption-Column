@@ -1,0 +1,33 @@
+Issue #136 Slice 1, four-train B31B.
+The campaign ran serially with one thread per BLAS implementation and HSL MA57.
+Implementation identity 1e2139ec83121f54ca671e8a4c8f8db3e0a8c1b6.
+Design and both revisions matched the initial issue read after the campaign.
+
+Campaign and retention
+- 120 completed attempts and 48 certified selections, including all 24 mesh-by-mode optima.
+- Both independently initialized starts produced certified candidates in all 24 optima.
+- All 48 subcooled attempts solved at incipience but lacked co-located flashing witnesses.
+- Maximum paired cost refinement was $0.0023353/t, below $0.10/t.
+- Maximum certified start spread was $4.25e-9/t, below $0.05/t.
+- Maximum scaled KKT and primal defects were 1.211e-7 and 4.100e-8.
+- Maximum material and charge defects were 9.767e-12 and 2.994e-14 across all 48 selections.
+- Maximum absolute plant energy defect was 1.721e-5 W for optimized cases and 0.002401 W across all selections.
+- Independent rechecks reproduced the cost, specific reboiler heat, effective U and 17.3 mass-rate ledgers.
+- Every archived request, worker result, checkpoint, collection packet, log and selection file matched its original bytes.
+- attempts.tar.xz is 3,763,112 bytes. provenance.json is 20,054 bytes and 405 lines.
+- The preliminary baseline packets stopped during the legacy reader correction and are preserved in the ignored run's preliminary directory.
+
+Build checks
+- Default and compression-disabled IDAES replay matched all 218 and 215 scalar leaves bit for bit.
+- The 17-node default NLP matched the 62375299 objective, constraints, bounds, observables, ledger and their first derivatives byte for byte on both branches. Both graphs had 446 variables and 545 rows.
+- Assembled objective, area constraint and area Jacobians agreed with finite differences at equal and crossed approaches, zero duty and regime joins.
+- Native liquid and wet-vapor caloric action gradients were probed on all three bundles. Maximum component relative difference from centered finite differences was 3.6e-5.
+- Independent scalar sizing checked cross HX, reboiler, condenser and trim area at one state each. Maximum area relative difference was 1.8e-12. A 10% higher solvent flow lowered cross and trim area ratios to 0.958979 and 0.971177 at fixed duties and temperatures.
+- Thermal, oxidative, makeup and reclaimer checks passed. Table 1's 120 °C nominal prediction was 2.657%, with 4.3% used at the upper rate.
+- Fresh-interpreter tests exercised execution-ID and exit-code collection and resume, stale start refusal, rejected baseline handling, and both flash witnesses.
+- scripts/check.sh passed with all 628 tests on the implementation and again with the retained evidence staged.
+- check_epcsaft_integration.py --mode final passed with pinned ePC-SAFT 0.2.2 and the evidence staged.
+- check_analysis_authority.py validate --staged --base-ref origin/main passed with 0 errors.
+- check_repository_sources.py passed with the retained evidence staged.
+
+HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/
