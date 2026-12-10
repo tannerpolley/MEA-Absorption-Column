@@ -116,7 +116,9 @@ zero process exit status before admitting any timed attempt or replay,
 archives per-attempt `iterate.npz` and `result.json` payloads losslessly
 in each workload's `payloads.tar.xz`, and reports paired raw differences
 in capture, duties, design and profiles, with solver residuals and
-fixed-iterate absolute differences.
+fixed-iterate absolute differences. For compact tracked retention, all
+nine workload folders and MDEA fixture outputs are bundled losslessly in
+[workloads.tar.xz](workloads.tar.xz).
 
 The first setup probe refused the original historical 3C seed's Engine
 identity. The historical declaration names Engine `10b6a05` while this
