@@ -1,0 +1,63 @@
+{
+  "package": {
+    "name": "epcsaft",
+    "minimum_version": "0.1.2",
+    "default_mode": "stable",
+    "allowed_sources": {
+      "stable": [
+        "local_file"
+      ],
+      "dev": [
+        "local_file"
+      ],
+      "final": [
+        "local_file"
+      ]
+    }
+  },
+  "final_identity": {
+    "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+    "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+    "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+    "reactive_inputs_sha256": {
+      "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31",
+      "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+      "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607"
+    },
+    "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf"
+  },
+  "required_public_symbols": [
+    "Parameters",
+    "Mixture",
+    "State",
+    "ThermochemistryRecord"
+  ],
+  "forbidden_import_prefixes": [
+    "epcsaft._"
+  ],
+  "allowed_direct_import_paths": [
+    "src/mea_absorption_column/Thermodynamics/thermo_models.py",
+    "src/mea_absorption_column/Thermodynamics/epcsaft_v02.py",
+    "src/mea_absorption_column/Thermodynamics/reactive_bundle.py",
+    "src/mea_absorption_column/Thermodynamics/casadi_reactive.py",
+    "src/mea_absorption_column/Thermodynamics/film_phase.py",
+    "src/mea_absorption_column/Thermodynamics/Chemical_Equilibrium.py",
+    "analyses/nccc_validation/scripts/probe_reactive_epcsaft_speciation.py",
+    "analyses/greenfield_node_qualification/scripts/qualify_nodes.py",
+    "src/mea_absorption_column/Thermodynamics/solvent_inputs.py"
+  ],
+  "private_import_exception_paths": [
+    "src/mea_absorption_column/Thermodynamics/thermo_models.py"
+  ],
+  "scan_roots": [
+    "src",
+    "scripts",
+    "tests",
+    "analyses"
+  ],
+  "smoke": {
+    "kind": "reactive_liquid_state",
+    "module": "mea_absorption_column.Thermodynamics.reactive_bundle",
+    "dataset": "src/mea_absorption_column/data/epcsaft_datasets/MEA_greenfield_exploratory"
+  }
+}

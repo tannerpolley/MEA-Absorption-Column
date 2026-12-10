@@ -784,7 +784,7 @@
           "p0_parameters": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/parameters.json",
           "pas_prime_parameters": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/parameters.json",
           "frozen_b31b_replay": "tests/fixtures/idaes_b31b_cost_replay.json",
-          "engine_contract": "integration/epcsaft_contract.json",
+          "engine_contract": "analyses/economic_optimization/inputs/paper2_b31b_cost_opt/epcsaft_contract.json",
           "p0_reactions": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/engine-reactions.json",
           "p0_caloric": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/ideal-gas-thermochemistry.json",
           "pas_prime_reactions": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/engine-reactions.json",

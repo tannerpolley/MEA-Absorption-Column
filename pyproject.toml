@@ -53,5 +53,5 @@ addopts = "-ra"
 testpaths = ["tests"]
 
 [tool.uv.sources]
-epcsaft = { path = "build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl" }
+epcsaft = { path = "build/engine-wheels/v0.2.2/epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl" }
 mea-enrtl = { path = "build/enrtl-wheels/mea-enrtl-v0.1.0/mea_enrtl-0.1.0-py3-none-any.whl" }

@@ -15,49 +15,16 @@ check_wheel_hash() {
 }
 
 if [[ ! -f "$wheel" ]]; then
-  case "$tag" in
-    v*)
-      repo=tannerpolley/epcsaft
-      tag_target="repos/$repo/commits/refs/tags/$tag"
-      tag_sha_query=.sha
-      ;;
-    main-*)
-      repo=tannerpolley/epcsaft-validation
-      tag_target="repos/$repo/git/ref/tags/$tag"
-      tag_sha_query=.object.sha
-      ;;
-    *)
-      echo "unsupported ePC-SAFT release tag: $tag" >&2
-      exit 1
-      ;;
-  esac
-  release="repos/$repo/releases/tags/$tag"
+  [[ "$tag" == v* ]] || { echo "unsupported ePC-SAFT release tag: $tag" >&2; exit 1; }
+  repo=tannerpolley/epcsaft
   mkdir -p "$dir"
   download="$(mktemp -d "$dir/.download.XXXXXX")"
   trap 'rm -f -- "$download/$name"; rmdir -- "$download"' EXIT
-  if download_error="$(gh release download "$tag" --repo "$repo" --dir "$download" --pattern "$name" 2>&1)"; then
-    digest="$(gh api "$release" --jq ".assets[] | select(.name == \"$name\") | .digest")"
-    target="$(gh api "$tag_target" --jq "$tag_sha_query")"
-    [[ "$digest" == "sha256:$sha" ]] || { echo "release digest $digest != contract $sha" >&2; exit 1; }
-    [[ "$target" == "$commit" ]] || { echo "tag target $target != contract $commit" >&2; exit 1; }
-  else
-    # Fallback is for unpublished releases. Keep other download failures visible.
-    if release_status="$(gh api "$release" --jq .tag_name 2>&1)" || [[ "$release_status" != *"(HTTP 404)"* ]]; then
-      printf '%s\n' "$download_error" "$release_status" >&2
-      exit 1
-    fi
-    IFS= read -r main_checkout < <(git worktree list --porcelain)
-    main_checkout="${main_checkout#worktree }"
-    amine_checkout="$HOME/Workspaces/Engineering/Amine-Thermodynamics"
-    for source in "$main_checkout/$wheel" "$amine_checkout/$wheel"; do
-      if [[ -f "$source" ]] && check_wheel_hash "$source"; then
-        cp -- "$source" "$download/$name"
-        echo "Using unpublished Engine wheel from $source"
-        break
-      fi
-    done
-    [[ -f "$download/$name" ]] || { echo "release $tag is unpublished and neither checkout has a matching $wheel" >&2; exit 1; }
-  fi
+  gh release download "$tag" --repo "$repo" --dir "$download" --pattern "$name"
+  digest="$(gh api "repos/$repo/releases/tags/$tag" --jq ".assets[] | select(.name == \"$name\") | .digest")"
+  target="$(gh api "repos/$repo/commits/refs/tags/$tag" --jq .sha)"
+  [[ "$digest" == "sha256:$sha" ]] || { echo "release digest $digest != contract $sha" >&2; exit 1; }
+  [[ "$target" == "$commit" ]] || { echo "tag target $target != contract $commit" >&2; exit 1; }
   check_wheel_hash "$download/$name"
   mv -- "$download/$name" "$wheel"
   rmdir -- "$download"

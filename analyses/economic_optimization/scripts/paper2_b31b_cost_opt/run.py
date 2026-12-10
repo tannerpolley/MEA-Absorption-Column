@@ -30,6 +30,7 @@ from mea_absorption_column.Thermodynamics.thermo_models import ensure_epcsaft_im
 
 ROOT = Path(__file__).resolve().parents[4]
 RETAINED = ROOT / "analyses/economic_optimization/results/runs/paper2_b31b_cost_opt"
+ENGINE_CONTRACT = ROOT / "analyses/economic_optimization/inputs/paper2_b31b_cost_opt/epcsaft_contract.json"
 RUN = ROOT / ".pse-runs/economic_optimization/paper2_b31b_cost_opt"
 TRANSPORT = ROOT / ("analyses/nccc_validation/results/runs/chapter3_mea_20261128/"
                     "twelve_state/epcsaft_henry/case_3c_b0.9.json")
@@ -327,7 +328,7 @@ def provenance(model):
     epcsaft = ensure_epcsaft_importable()
 
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    contract = read_json(ROOT / "integration/epcsaft_contract.json")
+    contract = read_json(ENGINE_CONTRACT)
     adoption = read_json(PAS_PRIME / "provenance.json")
     expected = adoption["upstream_p0_sha256" if model == "P0" else "pas_prime_sha256"]
     hashes = {name: _sha(MODELS[model] / name) for name in expected}

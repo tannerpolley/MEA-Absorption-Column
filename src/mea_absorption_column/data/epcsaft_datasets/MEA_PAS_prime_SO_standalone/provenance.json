@@ -1,0 +1,564 @@
+{
+  "schema": "mea-column-input-provenance-v1",
+  "study_id": "mea-salting-out-slopes",
+  "study": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/482",
+  "arm": "PAS-prime-SO",
+  "endpoint_fingerprint": "7337316e789ca3d5ba1c7fdbdaceda0bf5eb2e952f399afc1feb0f3727cd1bd0",
+  "engine": {
+    "version": "0.2.2",
+    "commit": "a8a8c44fad7e0aa2cd385244a88186dd06c194d1",
+    "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+    "wheel_sha256": "9be64841c8587d7e7625a1941670afa978057e04bf1eea4c2ba33aad32afea08"
+  },
+  "reactive_inputs_sha256": {
+    "parameters.json": "e1d56c3941a02a606a4288a6edbbf6e0b95c02693a8922d5c3827e4d7c455a7e",
+    "engine-reactions.json": "60dc791b48fc11102e68465a932d108f49f64c73b37d4aff7a30ab9bad39dd51",
+    "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+  },
+  "source_sha256": {
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-B-point.json.gz": "51209d174d2b823d25ce7a81e9161a2106c1e979a1c988089a280de58638cedd",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-B-fit.json": "e95533cbea6d4ceb0417cbe27b90e7346b53bacbeda4941841e6f67773485565",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-A-fit.json": "05b237437f238ba34878d6e6957665d3dd1a0e180522bd7c0e6a258e03acc46a",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-A-trials.json": "20c660eea86bd7df6bc644716f0e2eb893b50caa6b16fbcc67621d04b7f9bec3",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-B-trials.json": "6cdcbe784a225d86902ee9167c522add573b9e5b56289ce06ab52b311a9900bb",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/summary.json": "3656882a67b5c40e6b4e395ab3a1fb2bdaf1f3817f65096257ebdcdfa15c4b8e",
+    "analyses/amines/results/prototype/mea-loading-error/objective-residuals.csv": "2d91e2f746f6fcdf63b591aa5626d22a4401bcba95662523523ab94d9fee865b",
+    "analyses/amines/results/prototype/mea-loading-error/pressure-scales.csv": "8f98514a9704291b6a9aeb424349369c6a056ca90749c24f6f572659c76f71fa",
+    "data/reference/MEA/observations/liquid_speciation/Wong_2016_physical_CO2_solubility_30wt.csv": "08bde214ec9d36bb3ebe72271c4171b97fa4d8af9fb6cd8f46ea68311332b93e",
+    "data/reference/MEA/physical_solubility/CO2_physical_from_N2O.csv": "711813f70cad20fb571e63e90e1d740f7d8ea3099ef3f84ee475020851697422",
+    "data/reference/MEA/observations/ionic_activity/lee_lee_1998_mea_hcl_vapor_pressure.csv": "4b7779e1137aa880d70a9609381f89a1fc519b9ac323c8df6ef3c466918ce57e",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-pressure.csv": "7715d9b6ff892147c00e24e399a35b5ad3076212b2de6456d32ee19f04700644",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-physical.csv": "04c14ae4d6d4130c9b889f95c6a059e491d432bcb43b72711d03c900564bb280",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-salt.csv": "4e80984441cb1094e3b387edfec65e238b05fb036e20f3da26405d52198a1cc9",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-fixed-pressure-Henry.csv": "77aef987ea4971785731ff7bdb615363185d948a752b67749b6bed70d64befae",
+    "analyses/paper2/packet-and-salting-out/jou_diagnostics.csv": "e8dc82eed455acecb965c9fe5a98f807dcb573b304f42edc795be97511dda098",
+    "analyses/paper2/packet-and-salting-out/jou_diagnostics.json.gz": "a73ca945ab4b5aff05abfab1de21e05059e23019425fb91186121186b6515631",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S1-pressure-continuation.csv": "a70fa77ba0ebc1724118b663867a5757cb8c93a200f0faaad40a714bad7883a6",
+    "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-pressure-continuation.csv": "de4f985d4191de6ce46eb9466fb89674db264010313aff61b88835b119267c5e",
+    "analyses/mea_parameter_bundle/results/adoption-297/historical-spec/MEA.toml": "4ecc13a3240c7b3541439926e92fe7f20da7eca8c7ba77cb4d6b59bdb5f290f8",
+    "analyses/amines/results/mea/reported/phase/requests/measured.json.gz": "3c21e4629d53842e606866804e905f10fd02aa48842b56ed9105c330b2378bd7",
+    "analyses/amines/results/mea/reported/phase/requests/census.json.gz": "5ff5277e2754bfb5758048f0e68051d7074914fee099fb6f08eb11306645b626",
+    "analyses/mea_parameter_bundle/results/reduced-refit/split-registry.json": "161010ff9503a05bf8abc741d5f43cd2129206ba70848e2cd98c2243aa9da9db",
+    "analyses/mea_parameter_bundle/results/reduced-refit/split-trials.json": "f5583d73b7ba237510a1625041cc6d8ff6fda608f092adade31c2a331ad18fc9",
+    "analyses/amines/results/prototype/mea-stripper-gates/column-inputs/PAS-prime/engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+    "analyses/amines/results/prototype/mea-stripper-gates/column-inputs/PAS-prime/ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+  },
+  "evidence_sha256": {
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/process-PAS-prime-SO.json.gz": "9426d3885d3f6b6eddaf44726f24e0cc54cab3e6e4eebb77db71a75c18a6d37e",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/replay-PAS-prime-SO.json.gz": "7d89a3e6c3337abdcab0564d7ec9322fd87f13c8dde8220a1b84f78225e2159a",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-1.json.gz": "913a29d7788671595205619deee3153386f4788ecbd32a8eb3f87df14ef093e7",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-2.json.gz": "9daa5c479fd3f2f5eea1bc94e64c423958690c4a316ad70a5a9d3cd5f50b09b9",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-3.json.gz": "adfc5f5260246ca623e5298334d66a99cd83039c26a39961641dd07bd7aa7ff6",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-4.json.gz": "81ff1ebdc5cbdb8b217b43f72f867b48984504dd2e32da671385e0cb9052637d",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-5.json.gz": "5f3a809d54e9d7016bc3fd153026edcb6cb7b19d1453b8c73a4c29f1acad0bb1",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-6.json.gz": "48b494d39db0ed590d8e8c3e8819fb5a0e2a152a5e2d58c2cc9a0343728a91b1",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid.json.gz": "f2cef4bd0f9621a70873155ef9006ebaed857cae3646396cb0355dbbe46f5410",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-1.json.gz": "0280c543f6a17cb430ee7f3f6080e402cdf79ff9ce74286a0ed1a0a4f58f9c94",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-2.json.gz": "bca8422586bbc38501997492659ac149f341aec460645e2007c5aaec3518d90f",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-3.json.gz": "e08bdc55a865df4d78eda3fa53790452558b2ed81e23f857069187709884971d",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-4.json.gz": "081c6face93f88cfd7b4c509a1df5356e74ae9adc5a1829922c78bee4d43ddd0",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-5.json.gz": "e514a8b2b869beab131b5a0b3a2e53f98d8e26b9bc1394e56bd1fa254cffffda",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-measured.json.gz": "fe34d62db1b0adf62d6f9e6f77893872f1b5bfe22ada57f12b1fa451d8aabb99",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-census.json.gz": "3319dec27e124716b392402bca98b0d8e7942e143c20e416d17308b892bbaacd",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-extension.json.gz": "79172451989c7ec7a75d3f79dc0d76045f8bafa2db8d1cc4d5ab7bfc2b25f146",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-measured-completion.json.gz": "3df29562ce8df7d5dc1331609b7f44ee40e7d25fab24a460228c0dd59fd4b310",
+    "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/column-readback.json": "e61695faf196c2220f8420b35c5fa0a21670748f572a8aa6f2db1f0d0005c262"
+  },
+  "sources": {
+    "S2-B": {
+      "issue": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/463",
+      "endpoint_fingerprint": "7337316e789ca3d5ba1c7fdbdaceda0bf5eb2e952f399afc1feb0f3727cd1bd0",
+      "point": {
+        "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-B-point.json.gz": "51209d174d2b823d25ce7a81e9161a2106c1e979a1c988089a280de58638cedd"
+      },
+      "fit": {
+        "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-B-fit.json": "e95533cbea6d4ceb0417cbe27b90e7346b53bacbeda4941841e6f67773485565"
+      }
+    },
+    "Jou_ultra_rich": {
+      "literature": "Jou et al. (1995), Table 2 and pp. 140\u2013142, doi:10.1002/cjce.5450730116",
+      "diagnostic_csv": {
+        "analyses/paper2/packet-and-salting-out/jou_diagnostics.csv": "e8dc82eed455acecb965c9fe5a98f807dcb573b304f42edc795be97511dda098"
+      },
+      "diagnostic_details": {
+        "analyses/paper2/packet-and-salting-out/jou_diagnostics.json.gz": "a73ca945ab4b5aff05abfab1de21e05059e23019425fb91186121186b6515631"
+      }
+    }
+  },
+  "domain": {
+    "tested_bubble_temperature_K": [
+      303.15,
+      393.15
+    ],
+    "unloaded_MEA_mass_fractions": [
+      0.25,
+      0.3,
+      0.35
+    ],
+    "loading_mol_CO2_per_mol_MEA": [
+      0.05,
+      0.6
+    ],
+    "analytical_MEA_feed_mol": 1,
+    "R2_temperature_max_K": 393.15,
+    "first_R2_refused_grid_temperature_K": 403.15,
+    "R4_R5_source_characterization_max_K": 323.15,
+    "candidate_pressure_ceiling_Pa": 10000000.0,
+    "reaction_standard_pressure_Pa": 100000,
+    "liquid_species": [
+      "carbon-dioxide",
+      "monoethanolamine",
+      "water",
+      "protonated-monoethanolamine",
+      "carbamate-anion",
+      "bicarbonate-anion",
+      "carbonate-anion",
+      "hydronium-cation",
+      "hydroxide-anion"
+    ],
+    "incipient_vapor_species": [
+      "carbon-dioxide",
+      "monoethanolamine",
+      "water"
+    ],
+    "intended_use": "Comparative standalone aqueous MEA inputs for finite-rate film and B31B column tests",
+    "phase_claim": "Finite native and supplied trials at the retained requests",
+    "Jou_claim": "Ultra-rich diagnostic branches outside the column envelope, with some pressures above 10 MPa"
+  },
+  "qualification": {
+    "process": {
+      "requested": 396,
+      "counts": {
+        "passed": 360,
+        "expected R2 refusal": 36
+      },
+      "adjacent_loading_pairs": 330,
+      "adjacent_temperature_pairs": 324,
+      "max_equilibrium_residual": 8.31621470013137e-13,
+      "loading_reversals": [],
+      "temperature_reversals": [],
+      "enthalpy_reversals": [],
+      "passed": true
+    },
+    "finite_TPD": {
+      "protocol_requests": 3327,
+      "unique_physical_conditions": 3020,
+      "requests_without_physical_condition": 0,
+      "expected_R2_refusals": 72,
+      "resolved_descents": 0,
+      "undecided": 0,
+      "protocols": {
+        "grid": {
+          "requested": 2484,
+          "counts": {
+            "no descent": 2484
+          },
+          "seconds": 266.64913140800127,
+          "exact_parent_matches": null
+        },
+        "measured": {
+          "requested": 321,
+          "counts": {
+            "no descent": 321
+          },
+          "seconds": 310.4304818700002,
+          "exact_parent_matches": null
+        },
+        "census": {
+          "requested": 162,
+          "counts": {
+            "no descent": 162
+          },
+          "seconds": 151.31997115899867,
+          "exact_parent_matches": null
+        },
+        "extension": {
+          "requested": 432,
+          "counts": {
+            "no descent": 360,
+            "expected R2 refusal": 72
+          },
+          "seconds": 30.98054065299948,
+          "exact_parent_matches": null
+        },
+        "measured-completion": {
+          "requested": 321,
+          "counts": {
+            "no descent": 321
+          },
+          "seconds": 30.526773475998198,
+          "exact_parent_matches": 321
+        }
+      },
+      "affected_identities": {
+        "grid": [],
+        "measured": [],
+        "census": [],
+        "extension": [],
+        "measured-completion": []
+      },
+      "passed": true
+    },
+    "ultra_rich_Jou": [
+      {
+        "identity": "Jou1995:additional-csv-row-13-pco2",
+        "T_K": 298.15,
+        "alpha": 1.17,
+        "observed_CO2_Pa": 9973000.0,
+        "classification": {
+          "actual": "LoadingFold",
+          "retained": "LoadingFold"
+        },
+        "boundary_Pa": {
+          "retained": 6654451.451989829,
+          "actual": 6654451.451989826,
+          "delta": -2.7939677238464355e-09,
+          "relative_delta": 4.198644687701459e-16
+        },
+        "feed_bracket_CO2_mol": {
+          "actual": [
+            1.1304086996429807,
+            1.1304087026559761
+          ],
+          "retained": [
+            1.1304086996429854,
+            1.1304087026559868
+          ]
+        },
+        "near_branch_residual": {
+          "retained": 8.526512829121202e-14,
+          "actual": 1.1368683772161603e-13,
+          "delta": 2.842170943040401e-14,
+          "relative_delta": 0.3333333333333333
+        },
+        "dense_split_pressure_Pa": {
+          "retained": 6521362.422950032,
+          "actual": 6521362.422950029,
+          "delta": -2.7939677238464355e-09,
+          "relative_delta": 4.2843313139810806e-16
+        },
+        "dense_split_residual": {
+          "retained": 2.3523406853397117e-15,
+          "actual": 1.3344458018783482e-14,
+          "delta": 1.099211733344377e-14,
+          "relative_delta": 4.672842416895217
+        },
+        "parent_TPD_over_RT": {
+          "retained": -0.10985038912686207,
+          "actual": -0.10985038912686207,
+          "delta": 0.0,
+          "relative_delta": 0.0
+        },
+        "parity_at_reported_precision": true,
+        "resolved": true
+      },
+      {
+        "identity": "Jou1995:additional-csv-row-12-pco2",
+        "T_K": 298.15,
+        "alpha": 1.209,
+        "observed_CO2_Pa": 14955000.0,
+        "classification": {
+          "actual": "LoadingFold",
+          "retained": "LoadingFold"
+        },
+        "boundary_Pa": {
+          "retained": 6654451.451989829,
+          "actual": 6654451.451989826,
+          "delta": -2.7939677238464355e-09,
+          "relative_delta": 4.198644687701459e-16
+        },
+        "feed_bracket_CO2_mol": {
+          "actual": [
+            1.1304086996429807,
+            1.1304087026559761
+          ],
+          "retained": [
+            1.1304086996429854,
+            1.1304087026559868
+          ]
+        },
+        "near_branch_residual": {
+          "retained": 8.526512829121202e-14,
+          "actual": 1.1368683772161603e-13,
+          "delta": 2.842170943040401e-14,
+          "relative_delta": 0.3333333333333333
+        },
+        "dense_split_pressure_Pa": {
+          "retained": 6521362.422950032,
+          "actual": 6521362.422950029,
+          "delta": -2.7939677238464355e-09,
+          "relative_delta": 4.2843313139810806e-16
+        },
+        "dense_split_residual": {
+          "retained": 4.0673415267371134e-14,
+          "actual": 4.0673415267371204e-14,
+          "delta": 6.941975965944904e-29,
+          "relative_delta": 1.7067600348559537e-15
+        },
+        "parent_TPD_over_RT": {
+          "retained": -0.1790486873992876,
+          "actual": -0.17904868739921653,
+          "delta": 7.105427357601002e-14,
+          "relative_delta": 3.968433089797269e-13
+        },
+        "parity_at_reported_precision": true,
+        "resolved": true
+      },
+      {
+        "identity": "Jou1995:additional-csv-row-11-pco2",
+        "T_K": 298.15,
+        "alpha": 1.247,
+        "observed_CO2_Pa": 19936000.0,
+        "classification": {
+          "actual": "LoadingFold",
+          "retained": "LoadingFold"
+        },
+        "boundary_Pa": {
+          "retained": 6654451.451989829,
+          "actual": 6654451.451989826,
+          "delta": -2.7939677238464355e-09,
+          "relative_delta": 4.198644687701459e-16
+        },
+        "feed_bracket_CO2_mol": {
+          "actual": [
+            1.1304086996429807,
+            1.1304087026559761
+          ],
+          "retained": [
+            1.1304086996429854,
+            1.1304087026559868
+          ]
+        },
+        "near_branch_residual": {
+          "retained": 8.526512829121202e-14,
+          "actual": 1.1368683772161603e-13,
+          "delta": 2.842170943040401e-14,
+          "relative_delta": 0.3333333333333333
+        },
+        "dense_split_pressure_Pa": {
+          "retained": 6521362.422950032,
+          "actual": 6521362.422950029,
+          "delta": -2.7939677238464355e-09,
+          "relative_delta": 4.2843313139810806e-16
+        },
+        "dense_split_residual": {
+          "retained": 4.542133552718129e-14,
+          "actual": 7.489000099171071e-15,
+          "delta": -3.7932335428010215e-14,
+          "relative_delta": 0.8351215345773031
+        },
+        "parent_TPD_over_RT": {
+          "retained": -0.23785842416847913,
+          "actual": -0.2378584241685502,
+          "delta": -7.105427357601002e-14,
+          "relative_delta": 2.9872506649451723e-13
+        },
+        "parity_at_reported_precision": true,
+        "resolved": true
+      },
+      {
+        "identity": "Jou1995:additional-csv-row-22-pco2",
+        "T_K": 313.15,
+        "alpha": 1.097,
+        "observed_CO2_Pa": 9969000.0,
+        "classification": {
+          "actual": "VaporKindRefused",
+          "retained": "VaporKindRefused"
+        },
+        "boundary_Pa": {
+          "retained": 11557259.682287749,
+          "actual": 11557259.682291085,
+          "delta": 3.335997462272644e-06,
+          "relative_delta": 2.8864952021328004e-13
+        },
+        "feed_bracket_CO2_mol": {
+          "actual": [
+            1.0916335137645798,
+            1.0918434355368785
+          ],
+          "retained": [
+            1.0916335137645703,
+            1.0918434355368773
+          ]
+        },
+        "near_branch_residual": {
+          "retained": 1.7053025658242404e-13,
+          "actual": 1.1368683772161603e-13,
+          "delta": -5.684341886080802e-14,
+          "relative_delta": 0.3333333333333333
+        },
+        "dense_split_pressure_Pa": {
+          "retained": 11788404.875933504,
+          "actual": 11788404.875936907,
+          "delta": 3.4030526876449585e-06,
+          "relative_delta": 2.886779613917423e-13
+        },
+        "dense_split_residual": {
+          "retained": 7.458891070901436e-15,
+          "actual": 5.442273456814399e-13,
+          "delta": 5.367684546105385e-13,
+          "relative_delta": 71.96357333928299
+        },
+        "parent_TPD_over_RT": {
+          "retained": -0.009838086925157086,
+          "actual": -0.009838086925199718,
+          "delta": -4.263256414560601e-14,
+          "relative_delta": 4.333420152711783e-12
+        },
+        "parity_at_reported_precision": true,
+        "resolved": true
+      },
+      {
+        "identity": "Jou1995:additional-csv-row-21-pco2",
+        "T_K": 313.15,
+        "alpha": 1.132,
+        "observed_CO2_Pa": 14945000.0,
+        "classification": {
+          "actual": "VaporKindRefused",
+          "retained": "VaporKindRefused"
+        },
+        "boundary_Pa": {
+          "retained": 11557259.682287749,
+          "actual": 11557259.682291085,
+          "delta": 3.335997462272644e-06,
+          "relative_delta": 2.8864952021328004e-13
+        },
+        "feed_bracket_CO2_mol": {
+          "actual": [
+            1.0916335137645798,
+            1.0918434355368785
+          ],
+          "retained": [
+            1.0916335137645703,
+            1.0918434355368773
+          ]
+        },
+        "near_branch_residual": {
+          "retained": 1.7053025658242404e-13,
+          "actual": 1.1368683772161603e-13,
+          "delta": -5.684341886080802e-14,
+          "relative_delta": 0.3333333333333333
+        },
+        "dense_split_pressure_Pa": {
+          "retained": 11788404.875933504,
+          "actual": 12000000.0,
+          "delta": 211595.12406649627,
+          "relative_delta": 0.017949427958525256
+        },
+        "dense_split_residual": {
+          "retained": 2.552062478906997e-15,
+          "actual": 9.196589230050174e-13,
+          "delta": 9.171068605261105e-13,
+          "relative_delta": 359.3590941076376
+        },
+        "parent_TPD_over_RT": {
+          "retained": -0.08685074956773065,
+          "actual": -0.08449651744710707,
+          "delta": 0.0023542321206235783,
+          "relative_delta": 0.027106641362808596
+        },
+        "parity_at_reported_precision": false,
+        "resolved": true,
+        "matched_retained_pressure": {
+          "pressure_Pa": 11788404.875933504,
+          "seed_pressure_Pa": 12000000.0,
+          "residual": 5.772942466356893e-13,
+          "passed": true,
+          "parent_TPD_over_RT": {
+            "retained": -0.08685074956773065,
+            "actual": -0.08685074956778749,
+            "delta": -5.684341886080802e-14,
+            "relative_delta": 6.544954320339932e-13
+          },
+          "Gibbs_decrease_over_RT": 0.0017614730936656997,
+          "Gibbs_uncertainty_over_RT": 3.3119823253067143e-09,
+          "density_mol_m3": [
+            44656.37672026859,
+            16668.908879322964
+          ]
+        }
+      },
+      {
+        "identity": "Jou1995:additional-csv-row-20-pco2",
+        "T_K": 313.15,
+        "alpha": 1.18,
+        "observed_CO2_Pa": 19914000.0,
+        "classification": {
+          "actual": "VaporKindRefused",
+          "retained": "VaporKindRefused"
+        },
+        "boundary_Pa": {
+          "retained": 11557259.682287749,
+          "actual": 11557259.682291085,
+          "delta": 3.335997462272644e-06,
+          "relative_delta": 2.8864952021328004e-13
+        },
+        "feed_bracket_CO2_mol": {
+          "actual": [
+            1.0916335137645798,
+            1.0918434355368785
+          ],
+          "retained": [
+            1.0916335137645703,
+            1.0918434355368773
+          ]
+        },
+        "near_branch_residual": {
+          "retained": 1.7053025658242404e-13,
+          "actual": 1.1368683772161603e-13,
+          "delta": -5.684341886080802e-14,
+          "relative_delta": 0.3333333333333333
+        },
+        "dense_split_pressure_Pa": {
+          "retained": 11788404.875933504,
+          "actual": 11788404.875936907,
+          "delta": 3.4030526876449585e-06,
+          "relative_delta": 2.886779613917423e-13
+        },
+        "dense_split_residual": {
+          "retained": 2.048696048751599e-14,
+          "actual": 5.794430784960347e-13,
+          "delta": 5.589561180085187e-13,
+          "relative_delta": 27.283506421029426
+        },
+        "parent_TPD_over_RT": {
+          "retained": -0.1772871154295501,
+          "actual": -0.1772871154295359,
+          "delta": 1.4210854715202004e-14,
+          "relative_delta": 8.015728994614432e-14
+        },
+        "parity_at_reported_precision": true,
+        "resolved": true
+      }
+    ],
+    "native_replay_rows": 417,
+    "physical_replay_rows": 52
+  },
+  "verification": {
+    "consumer_commit": "bec1ca88f7af87866e7a500a88a73a6af1ddc12f",
+    "consumer_readback": {
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/column-readback.json": "e61695faf196c2220f8420b35c5fa0a21670748f572a8aa6f2db1f0d0005c262"
+    },
+    "gate_evidence_sha256": {
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/process-PAS-prime-SO.json.gz": "9426d3885d3f6b6eddaf44726f24e0cc54cab3e6e4eebb77db71a75c18a6d37e",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/replay-PAS-prime-SO.json.gz": "7d89a3e6c3337abdcab0564d7ec9322fd87f13c8dde8220a1b84f78225e2159a",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-1.json.gz": "913a29d7788671595205619deee3153386f4788ecbd32a8eb3f87df14ef093e7",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-2.json.gz": "9daa5c479fd3f2f5eea1bc94e64c423958690c4a316ad70a5a9d3cd5f50b09b9",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-3.json.gz": "adfc5f5260246ca623e5298334d66a99cd83039c26a39961641dd07bd7aa7ff6",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-4.json.gz": "81ff1ebdc5cbdb8b217b43f72f867b48984504dd2e32da671385e0cb9052637d",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-5.json.gz": "5f3a809d54e9d7016bc3fd153026edcb6cb7b19d1453b8c73a4c29f1acad0bb1",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/jou-PAS-prime-SO-6.json.gz": "48b494d39db0ed590d8e8c3e8819fb5a0e2a152a5e2d58c2cc9a0343728a91b1",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid.json.gz": "f2cef4bd0f9621a70873155ef9006ebaed857cae3646396cb0355dbbe46f5410",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-1.json.gz": "0280c543f6a17cb430ee7f3f6080e402cdf79ff9ce74286a0ed1a0a4f58f9c94",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-2.json.gz": "bca8422586bbc38501997492659ac149f341aec460645e2007c5aaec3518d90f",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-3.json.gz": "e08bdc55a865df4d78eda3fa53790452558b2ed81e23f857069187709884971d",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-4.json.gz": "081c6face93f88cfd7b4c509a1df5356e74ae9adc5a1829922c78bee4d43ddd0",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-grid-5.json.gz": "e514a8b2b869beab131b5a0b3a2e53f98d8e26b9bc1394e56bd1fa254cffffda",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-measured.json.gz": "fe34d62db1b0adf62d6f9e6f77893872f1b5bfe22ada57f12b1fa451d8aabb99",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-census.json.gz": "3319dec27e124716b392402bca98b0d8e7942e143c20e416d17308b892bbaacd",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-extension.json.gz": "79172451989c7ec7a75d3f79dc0d76045f8bafa2db8d1cc4d5ab7bfc2b25f146",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/phase-PAS-prime-SO-measured-completion.json.gz": "3df29562ce8df7d5dc1331609b7f44ee40e7d25fab24a460228c0dd59fd4b310",
+      "analyses/paper2/mea-salting-out-slopes/results/PAS-prime-SO/column-readback.json": "e61695faf196c2220f8420b35c5fa0a21670748f572a8aa6f2db1f0d0005c262"
+    }
+  }
+}

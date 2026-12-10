@@ -8,13 +8,14 @@ from pathlib import Path
 from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 from mea_absorption_column.config.column import CapabilityRefusal, ConfigurationError, ENRTL_PRESETS
 from mea_absorption_column.research import resolve_config
+from mea_absorption_column.Thermodynamics.solvent_inputs import copy_declarations_for_pinned_engine
 
 INPUTS = Path("analyses/bvp_solution_methods/input")
 INTERCOOLED = Path("analyses/bvp_solution_methods/results/runs/issue19_slice_b_intercooled")
 ENRTL = Path("analyses/enrtl_comparison/results/runs/issue115_species_film")
 
 
-def cases():
+def cases(output):
     """Yield a case label, request, and expected refusal text (if any)."""
     twelve = {"case": {"physical_input_file": str(INPUTS / "case_3c.json")}}
     seven = {"preset": "seven_state_legacy", "case": {"source": "C_cases_data", "id": "3C"}}
@@ -54,6 +55,9 @@ def cases():
 
     for label in ("3C_33_species", "3A_17", "3C-split_17_cooled_species"):
         request = json.loads((INTERCOOLED / "inputs" / f"{label}.request.json").read_text())
+        request["dependencies"] = copy_declarations_for_pinned_engine(
+            **_declaration_paths(request["dependencies"]), output=output / label,
+        )
         yield label, request, None
         yield f"{label}/upwind", request | {
             "numerics": request["numerics"] | {"method": "upwind"},
@@ -70,6 +74,9 @@ def cases():
         explicit["dependencies"] = {key: reference["dependencies"][key] for key in (
             "thermodynamics_input", "transport_input",
         )}
+        explicit["dependencies"] = copy_declarations_for_pinned_engine(
+            **_declaration_paths(explicit["dependencies"]), output=output / model,
+        )
         settings = explicit["numerics"]["solver_settings"]
         implicit = explicit | {"numerics": explicit["numerics"] | {
             "solver_settings": {key: value for key, value in settings.items() if key != "liquid_density_source"},
@@ -111,6 +118,10 @@ def cases():
     }, "case.intercooling requires twelve_state_conserved"
 
 
+def _declaration_paths(dependencies):
+    return {key: dependencies[f"{key}_input"] for key in ("thermodynamics", "transport")}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New directory for the resolution matrix")
@@ -120,7 +131,7 @@ def main(argv=None):
     with (args.output / "resolution.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(("case", "expected_refusal", "resolution", "reason", "resolved_config_sha256", "matches"))
-        for label, request, expected in cases():
+        for label, request, expected in cases(args.output):
             try:
                 fingerprint = resolve_config(request).resolved_config_sha256
                 outcome, reason, matches = "resolves", "", expected is None
