@@ -131,7 +131,8 @@ def bell_delaware(fluid, area, geo):
     """Triangular 30-degree bank, with smooth Taborek Colburn-factor regime joins."""
     flux = fluid.mass_flux(area)
     re = guard_pos(flux * geo.tube_od_m / fluid.mu, 1., .2)
-    # Taborek/SERNA–González ideal bank coefficients (Eq. 43, triangular layout).
+    # Taborek Table 3.1 (Engineering Data Book III) spans all five Re rows
+    # with a3 = 1.450 and a4 = .519 for the 30-degree layout.
     pitch = (1.33 / geo.pitch_ratio)**(1.45 / (1 + .14 * re**.519))
     j = 1.4 * re**(-.667)
     for threshold, a, b in ((10., 1.36, -.657), (100., .593, -.477), (1e3, .321, -.388)):
@@ -148,15 +149,20 @@ def bell_delaware(fluid, area, geo):
     return j * pitch * guard_pos(flux, 1e-5, 1e-5) * fluid.cp / fluid.prandtl**(2 / 3) * jc * jl * jb * jr
 
 
+def dittus_boelter(fluid, area, diameter):
+    """Single-phase film, including Shah (2022) Eq. 25 for vapor alone."""
+    re = guard_pos(fluid.mass_flux(area) * diameter / fluid.mu, 1., .2)
+    return .023 * fluid.conductivity / diameter * re**.8 * fluid.prandtl**.4
+
+
 def shah(liquid, area, diameter, quality, pressure):
     """Shah (1979) liquid-only normalization, saturated pure-fluid film."""
-    re = guard_pos(liquid.mass_flux(area) * diameter / liquid.mu, 1., .2)
     # Smooth an otherwise sharp clamp over a narrow quality interval.
     x = (1e-4 + guard_pos(quality - 1e-4, 1e-12, 1e-5)
          - guard_pos(quality - (1 - 1e-4), 1e-12, 1e-5))
     x = ca.fmin(1 - 1e-4, ca.fmax(1e-4, x))
     pr = guard_pos(pressure / WATER_CRITICAL_PA, 1e-5, 1e-6)
-    h_lo = .023 * liquid.conductivity / diameter * re**.8 * liquid.prandtl**.4
+    h_lo = dittus_boelter(liquid, area, diameter)
     return h_lo * ((1 - x)**.8 + 3.8 * x**.76 * (1 - x)**.04 / pr**.38)
 
 
@@ -170,14 +176,9 @@ def rohsenow_flux(resistance, lmtd, coefficient):
     return coefficient * film_delta**3
 
 
-def condenser_zones(overhead, outlet, pressure, product, reflux, masses, vapor_film):
-    """Two condensation increments plus sensible cooling of a wet inlet.
-
-    Approximate the water dew glide by constant water latent heat, anchored
-    at the actual outlet temperature and water partial pressure. Carry both
-    reflux components through the two zones and use native wet-gas Cp in
-    each sensible share. These weights allocate the solved EO duty.
-    """
+def condenser_zones(overhead, outlet, pressure, product, reflux, masses, vapor_film,
+                    vapor_enthalpy, condensate_enthalpy):
+    """Allocate the solved duty by native enthalpy drops on the water dew glide."""
     inlet = product + reflux
     mw_water = masses[1]
     dew_constant = 8.314462618 / (WATER_LATENT_J_KG * mw_water)
@@ -194,7 +195,9 @@ def condenser_zones(overhead, outlet, pressure, product, reflux, masses, vapor_f
     superheat = guard_pos(excess, 1e-8, .02)
     cond_in = overhead - superheat
     hot_film = vapor_film((overhead + cond_in) / 2, pressure, inlet)
-    sensible = guard_pos(hot_film.mass_kg_s * hot_film.cp * superheat, 1e-5, .1)
+    h_overhead = vapor_enthalpy(overhead, pressure, inlet)
+    h_cond_in = vapor_enthalpy(cond_in, pressure, inlet)
+    sensible = guard_pos(h_overhead - h_cond_in, 1e-5, .1)
     zones = [CondenserZone(sensible, overhead, cond_in, hot_film)]
     midpoint = dew(product + reflux / 2)
     # Preserve monotonically ordered zone temperatures at subcooled trial states.
@@ -202,13 +205,16 @@ def condenser_zones(overhead, outlet, pressure, product, reflux, masses, vapor_f
     split = .5 * (1 - blend) + blend * (midpoint - outlet) / guard_pos(dew_in - outlet, 1e-4, 1e-5)
     mid_k = outlet + split * (cond_in - outlet)
     inlet_mass = ca.dot(inlet, masses)
-    latent = guard_pos(reflux[1] * mw_water * WATER_LATENT_J_KG / 2, 1e-5, .1)
-    for fraction, hot, cold in ((.75, cond_in, mid_k), (.25, mid_k, outlet)):
+    h_mid = vapor_enthalpy(mid_k, pressure, product + reflux / 2) + .5 * condensate_enthalpy(mid_k, pressure, reflux)
+    h_out = vapor_enthalpy(outlet, pressure, product) + condensate_enthalpy(outlet, pressure, reflux)
+    for fraction, hot, cold, drop in ((.75, cond_in, mid_k, h_cond_in - h_mid),
+                                       (.25, mid_k, outlet, h_mid - h_out)):
         flow = product + fraction * reflux
         fluid = vapor_film((hot + cold) / 2, pressure, flow)
-        cooling = guard_pos(fluid.mass_kg_s * fluid.cp * (hot - cold), 1e-5, .1)
-        zones.append(CondenserZone(cooling + latent, hot, cold, fluid, fluid.mass_kg_s / inlet_mass,
-                                   water_fraction(flow) * pressure, cooling / (cooling + latent)))
+        duty = guard_pos(drop, 1e-5, .1)
+        cooling = guard_pos(vapor_enthalpy(hot, pressure, flow) - vapor_enthalpy(cold, pressure, flow), 1e-5, .1)
+        zones.append(CondenserZone(duty, hot, cold, fluid, fluid.mass_kg_s / inlet_mass,
+                                   water_fraction(flow) * pressure, cooling / duty))
     return tuple(zones)
 
 
@@ -266,10 +272,10 @@ def dynamic_sizing(o, geo, smooth_lmtd):
         fraction = zone.duty_weight_w / total_weights
         cw_cold = cw_hot - cw_span * fraction
         dt = smooth_lmtd(zone.hot_k - cw_hot, zone.cold_k - cw_cold)
-        gas = gnielinski(zone.vapor, geo.overhead_tube_m2, d)
         if zone.quality is None:
-            h_tube = gas
+            h_tube = gnielinski(zone.vapor, geo.overhead_tube_m2, d)
         else:
+            gas = dittus_boelter(zone.vapor, geo.overhead_tube_m2, d)
             # Saturated water film at the representative condensate condition.
             liquid = FilmFluid(zone.vapor.mass_kg_s / zone.quality, 4184., .00047, .651)
             film = shah(liquid, geo.overhead_tube_m2, d, zone.quality, zone.pressure_pa)

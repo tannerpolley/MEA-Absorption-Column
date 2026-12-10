@@ -14,12 +14,14 @@ from mea_absorption_column.economics.degradation import (
     TABLE_1_RATE_MULTIPLIER, degradation_losses, thermal_rate_constant,
 )
 from mea_absorption_column.economics.heat_exchangers import (
-    FilmFluid, HXGeometry, HXStreams, condenser_zones, guard_pos,
+    CW_COLD_K, CW_HOT_K, FilmFluid, HXGeometry, HXStreams, bell_delaware, condenser_zones, dittus_boelter, guard_pos,
 )
 from mea_absorption_column.economics.mea_costing import (
     HX_ACCOUNTS, capture_island_cost, equipment_sizing,
 )
 from mea_absorption_column.Flowsheet.economic_opt import DESIGN_NAMES, HX_AREA_SCALE, EconomicNLP, EconomicProblem
+from mea_absorption_column.Flowsheet.units import phase_at
+from mea_absorption_column.Thermodynamics.reactive_bundle import engine_condenser_liquid, engine_stripper_vapor
 from test_flowsheet_synthesis import P0, base, graph  # noqa: F401 (reused fixture)
 from test_mea_costing_replay import _GEOMETRY, _OBSERVABLES
 
@@ -32,6 +34,50 @@ GEOMETRY = HXGeometry(
     shell_share_of_leakage=.55, bypass_to_crossflow=.05,
     sealing_strips_per_row=.10, rows_crossed=75, rohsenow_csf=.013,
 )
+
+
+def test_shah_vapor_film_eq_25():
+    mass, area, diameter = 20., .6, .01905
+    cp, mu, k = 1210., 1.46e-5, .022
+    film = FilmFluid(mass, cp, mu, k)
+    re, pr = mass * diameter / (area * mu), cp * mu / k
+    assert float(dittus_boelter(film, area, diameter)) == pytest.approx(.023 * k / diameter * re**.8 * pr**.4)
+
+
+def test_taborek_triangular_pitch_factor_at_re_300():
+    re, cp, mu, k = 300., 3750., .0013, .483
+    flux = re * mu / GEOMETRY.tube_od_m
+    film = FilmFluid(flux * GEOMETRY.cross_shell_m2, cp, mu, k)
+    # Taborek Table 3.1 at 100 < Re < 1000. The shell corrections cancel in the ratio.
+    unit_pitch = replace(GEOMETRY, pitch_ratio=1.33)
+    nominal = float(bell_delaware(film, GEOMETRY.cross_shell_m2, unit_pitch))
+    pitched = float(bell_delaware(film, GEOMETRY.cross_shell_m2, GEOMETRY))
+    assert pitched / nominal == pytest.approx((1.33 / 1.25)**(1.45 / (1 + .14 * re**.519)), rel=1e-12)
+
+
+def test_native_condenser_zone_duties_conserve_enthalpy():
+    vapor, liquid = engine_stripper_vapor(P0), engine_condenser_liquid(P0)
+    mw = ca.DM(vapor.molar_masses)
+    overhead, outlet, pressure = 390., 313.15, 160e3
+    product, reflux = ca.DM([352.5, 14.]), ca.DM([.1, 900.])
+
+    def film(t, p, flow):
+        return FilmFluid(ca.dot(mw, flow), 1210., 1.46e-5, .022)
+
+    def gas_h(t, p, flow):
+        return phase_at(vapor, t, p, flow)[-1]
+
+    def liquid_h(t, p, flow):
+        return phase_at(liquid, t, p, flow)[-1]
+
+    sensible, hot, cold = condenser_zones(
+        overhead, outlet, pressure, product, reflux, mw, film, gas_h, liquid_h)
+    drops = [float(zone.duty_weight_w) for zone in (sensible, hot, cold)]
+    total = gas_h(overhead, pressure, product + reflux) - gas_h(outlet, pressure, product) - liquid_h(outlet, pressure, reflux)
+    assert min(drops) > 0
+    assert sum(drops) == pytest.approx(float(total), rel=1e-12)
+    mid_h = gas_h(hot.cold_k, pressure, product + .5 * reflux) + liquid_h(hot.cold_k, pressure, .5 * reflux)
+    assert drops[2] == pytest.approx(float(mid_h - gas_h(outlet, pressure, product) - liquid_h(outlet, pressure, reflux)))
 
 
 @pytest.mark.parametrize(
@@ -63,9 +109,21 @@ def test_cost_objective_and_fixed_area_exact_jacobian(coordinates):
     def gas(t, p, flow):
         return FilmFluid(ca.dot(mw, flow), 1210., 1.46e-5, .022)
 
+    def vapor_h(t, p, flow):
+        return ca.dot(mw, flow) * (1210. * (t - t_out) + 2.257e6)
+
+    def liquid_h(t, p, flow):
+        return ca.dot(mw, flow) * 4184. * (t - t_out)
+
+    zones = condenser_zones(overhead, t_out, pressure, product, reflux, mw, gas, vapor_h, liquid_h)
+    # Exercise the condensing film at equal and crossed coolant approaches too.
+    duty_weights = sum(zone.duty_weight_w for zone in zones)
+    cw_span = CW_HOT_K - CW_COLD_K
+    cw_hot = CW_HOT_K - cw_span * zones[0].duty_weight_w / duty_weights
+    cw_cold = cw_hot - cw_span * zones[1].duty_weight_w / duty_weights
+    condensing = replace(zones[1], hot_k=cw_hot + approach, cold_k=cw_cold + 10.)
     o = replace(_OBSERVABLES, hx_geometry=GEOMETRY, hx_streams=HXStreams(
-        rich, lean, lean, lean, liquid_density, boil_density, .052,
-        condenser_zones(overhead, t_out, pressure, product, reflux, mw, gas)),
+        rich, lean, lean, lean, liquid_density, boil_density, .052, (zones[0], condensing, zones[2])),
         rich_hot_k=_OBSERVABLES.reboiler_k - approach, lean_cold_k=_OBSERVABLES.rich_absorber_k + 10.,
         overhead_vapor_k=overhead, reboiler_duty_w=duty * 1e6, condenser_duty_w=-duty * 1e6,
         trim_duty_w=-duty * 1e6)
@@ -186,7 +244,8 @@ for branch in ('flashing', 'subcooled'):
     request = {'source': identity, 'execution_id': branch, 'specification': spec, 'execution': {'wall_limit_s': 600.}}
     result = {**identity, 'execution_id': branch, 'status': 'Solve_Succeeded', 'attempt_id': attempt_id,
               'flash_branch': branch, 'specification': spec, 'returncode': 0, 'kkt_accepted': True,
-              'plant_accepted': True, 'flash_phase_stable': True, 'accepted': False, 'objective': 1.,
+              'plant_accepted': True, 'flash_phase_stable': True, 'flash_incipience': True,
+              'blocks': {'d_a_m': [17.], 'stripper': [[1., 2.]]}, 'accepted': False, 'objective': 1.,
               'c_cap_usd_per_t': 50., 'failure_signature': ['flash_incipience_requires_one_sided_check']}
     assert run.shared.previous.collect(request, result, 0, 'sentinel') == result
     assert not run.shared.previous.collect(request, result, -143, 'terminated')['accepted']
@@ -204,6 +263,17 @@ run.paper.atomic_json(root / 'P0' / 'identity.json', identity)
 run.paper.atomic_json(root / 'P0' / 'selected.json', selected)
 rows = {r['case']: r for r in summarize.summarize_model(root, 'P0')[0]}
 assert rows['standard_17']['accepted'] and rows['standard_17']['delta_c_cap_usd_per_t'] == 0.
+assert rows['standard_17']['flash_boundary_one_sided_kkt']
+flashing = paths['flashing'] / 'attempt.json'
+original = run.paper.read_json(flashing)
+for amendment in ({'flash_incipience': False},
+                  {'blocks': {**original['blocks'], 'd_a_m': [19.]}},
+                  {'blocks': {**original['blocks'], 'stripper': [[1., 3.]]}}):
+    run.paper.atomic_json(flashing, {**original, **amendment})
+    assert run.read_attempt(flashing.parent)['plant_accepted']
+    rows = {r['case']: r for r in summarize.summarize_model(root, 'P0')[0]}
+    assert not rows['standard_17']['accepted'] and not rows['standard_17']['flash_boundary_one_sided_kkt']
+run.paper.atomic_json(flashing, original)
 for branch, path in paths.items():
     original = run.paper.read_json(path / 'attempt.json')
     for amendment in ({'execution_id': 'stale'}, {'returncode': 143}, {'returncode': -143}):

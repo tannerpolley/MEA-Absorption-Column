@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 from analyses.economic_optimization.scripts.issue136_dynamic_hx_degradation import run
 from mea_absorption_column.economics.mea_costing import FIXED_HX_U, HX_ACCOUNTS
+from mea_absorption_column.Flowsheet.economic_opt import select_flash_candidate
 
 PAPER = run.paper
 KKT = ("scaled_kkt_stationarity_inf", "scaled_kkt_complementarity_inf", "scaled_kkt_dual_sign_inf")
@@ -18,20 +19,19 @@ KKT = ("scaled_kkt_stationarity_inf", "scaled_kkt_complementarity_inf", "scaled_
 
 def verify_pairs(results, certificates):
     for attempt_id, certificate in certificates.items():
-        pairs = []
         for pair in certificate["flash_boundary_pairs"]:
             if pair["subcooled"] != attempt_id:
                 continue
+            witnesses = []
             for branch in ("subcooled", "flashing"):
                 witness = results.get(pair[branch])
                 if (witness is None or witness.get("flash_branch") != branch or witness.get("returncode") != 0
                         or witness.get("status") == "Uncollected_Worker_Result"
                         or not witness.get("kkt_accepted") or not witness.get("plant_accepted")):
                     break
+                witnesses.append(witness)
             else:
-                pairs.append(pair)
-        if pairs:
-            results[attempt_id].update(certificate, flash_boundary_pairs=pairs, flash_boundary_attempt_ids=pairs[0])
+                select_flash_candidate(witnesses)
 
 
 def flatten(model, case, result, reference, reference_case):

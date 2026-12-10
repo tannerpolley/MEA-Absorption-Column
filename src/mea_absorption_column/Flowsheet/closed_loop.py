@@ -484,7 +484,9 @@ class ClosedLoop:
         return HXStreams(solvent(t_rich, p_rich, rich), solvent(t_lean, pressure, lean),
                          solvent(t_trim, p_trim, trim), solvent(t_kettle, pressure, liquid),
                          rho_l, rho_v, sigma, condenser_zones(
-                             overhead, CONDENSER_TEMPERATURE, p_top, product, kettle["reflux"], vapor_mw, wet_vapor))
+                             overhead, CONDENSER_TEMPERATURE, p_top, product, kettle["reflux"], vapor_mw, wet_vapor,
+                             lambda t, p, flow: phase_at(vapor, t, p, flow)[-1],
+                             lambda t, p, flow: phase_at(self.stripper.condensate, t, p, flow)[-1]))
 
     def trim_inlet_temperature(self, pressure, flow, enthalpy, initial):
         # Invert native liquid enthalpy without increasing the primary NLP size.
