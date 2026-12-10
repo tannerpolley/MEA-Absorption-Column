@@ -109,25 +109,40 @@ def test_intercooled_fixed_recycle_first_law(preflight):
         for name in ("absorber_flooding_fraction", "stripper_flooding_fraction"):
             upper = assembled.system.row_bounds[assembled.system.row_names.index(name)][1]
             np.testing.assert_array_equal(upper, np.full_like(upper, .8))
-        if stages == 1:
-            blocks = assembled.system.blocks
-            x = ca.vertcat(*(block[1] for block in blocks))
-            x0 = np.concatenate([(block[2] / block[3]).ravel(order="F") for block in blocks])
-            draw_col, return_col = (sum(block[1].numel() for block in blocks[:i])
-                                    for i, block in enumerate(blocks)
-                                    if block[0] in ("ic_draw_fraction", "ic_return_k"))
-            outputs = ca.vertcat(assembled.observables["ic_1_duty_w"], assembled.ledger["sizes"]["5.3.1"],
-                                  assembled.objective, *assembled.system.rows)
-            derivatives = ca.jacobian(outputs, x)[:, [draw_col, return_col]]
-            evaluate = ca.Function("ic_bounds", [x], [outputs, derivatives])
-            for draw in (INTERCOOLER_DRAW_MIN, 1.):
-                for returned in (INTERCOOLER_RETURN_MIN, TEMPERATURE_MAX):
-                    x0[[draw_col, return_col]] = [draw, returned / 100.]
-                    values, jac = map(np.asarray, evaluate(x0))
-                    assert np.isfinite(values).all() and np.isfinite(jac).all()
-                    assert values[1, 0] > 0. and jac[0, 1] > 0.
-                    if returned == INTERCOOLER_RETURN_MIN:
-                        assert values[0, 0] < 0.
+        blocks = assembled.system.blocks
+        x = ca.vertcat(*(block[1] for block in blocks))
+        x0 = np.concatenate([(block[2] / block[3]).ravel(order="F") for block in blocks])
+        draw_slice, return_slice = (
+            slice(sum(block[1].numel() for block in blocks[:i]),
+                  sum(block[1].numel() for block in blocks[:i + 1]))
+            for i, block in enumerate(blocks)
+            if block[0] in ("ic_draw_fraction", "ic_return_k")
+        )
+        cols = [*range(draw_slice.start, draw_slice.stop), *range(return_slice.start, return_slice.stop)]
+        duty_exprs = [assembled.observables[f"ic_{s}_duty_w"] for s in range(1, stages + 1)]
+        area_exprs = [assembled.ledger["sizes"][f"4.3.{s}"] for s in range(1, stages + 1)]
+        pump_exprs = [assembled.ledger["sizes"][f"5.3.{s}"] for s in range(1, stages + 1)]
+        outputs = ca.vertcat(*duty_exprs, *area_exprs, *pump_exprs, assembled.ledger["cooling_water_load_w"],
+                             assembled.objective, *assembled.system.rows)
+        derivatives = ca.jacobian(outputs, x)[:, cols]
+        evaluate = ca.Function(f"ic_bounds_{stages}", [x], [outputs, derivatives])
+        for draw in (INTERCOOLER_DRAW_MIN, 1.):
+            for returned in (INTERCOOLER_RETURN_MIN, TEMPERATURE_MAX):
+                x0[draw_slice] = draw
+                x0[return_slice] = returned / 100.
+                values, jac = map(np.asarray, evaluate(x0))
+                assert np.isfinite(values).all() and np.isfinite(jac).all()
+                duties = values[:stages, 0]
+                areas = values[stages:2 * stages, 0]
+                pumps = values[2 * stages:3 * stages, 0]
+                cw_load = values[3 * stages, 0]
+                assert np.all(areas > 0.) and np.all(pumps > 0.) and cw_load > 0.
+                for s in range(stages):
+                    assert jac[s, stages + s] > 0.
+                if returned == INTERCOOLER_RETURN_MIN:
+                    assert np.all(duties < 0.)
+                else:
+                    assert np.all(duties > 0.)
 
 
 def test_intercooler_worker_stamps_failures_and_guards_collection(tmp_path):

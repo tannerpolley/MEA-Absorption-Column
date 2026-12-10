@@ -126,6 +126,26 @@ def test_absorber_intercooler_sizing_and_utilities():
         assert np.all(np.asarray(values) > 0.)
         assert np.isfinite(np.asarray(derivatives)).all()
 
+    # Infeasible heating / nonpositive-draw trials must stay strictly positive with finite derivatives
+    # and never credit negative exchanger area, equipment cost, or cooling-water demand.
+    trial_vars = ca.MX.sym("ic_trial", 2)
+    heating_ic = IntercoolerObservables(328.15, 393.149, trial_vars[0], trial_vars[1])
+    base_cost = capture_island_cost(_OBSERVABLES, *_GEOMETRY)
+    heating_cost = capture_island_cost(replace(_OBSERVABLES, intercoolers=(heating_ic,)), *_GEOMETRY)
+    check = ca.vertcat(
+        heating_cost["sizes"]["4.3.1"],
+        heating_cost["sizes"]["5.3.1"],
+        heating_cost["bec_usd"]["4.3.1"],
+        heating_cost["bec_usd"]["5.3.1"],
+        heating_cost["cooling_water_load_w"] - base_cost["cooling_water_load_w"],
+        heating_cost["c_cap_usd_per_t"] - base_cost["c_cap_usd_per_t"],
+    )
+    eval_heating = ca.Function("ic_heating_guard", [trial_vars], [check, ca.jacobian(check, trial_vars)])
+    for duty_w, draw_m3_s in ((+1.25e8, 0.16), (0.0, 0.0), (+5e7, -0.05)):
+        vals, jac = map(np.asarray, eval_heating([duty_w, draw_m3_s]))
+        assert np.all(np.isfinite(vals)) and np.all(np.isfinite(jac))
+        assert np.all(vals > 0.)
+
 
 @pytest.mark.parametrize("wash, compression", [(True, False), (False, True), (False, False)])
 def test_optional_replay_boundary(reference, wash, compression):
