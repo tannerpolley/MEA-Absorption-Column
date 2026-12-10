@@ -1,0 +1,37 @@
+Issue #132 verification
+
+uv run --frozen python scripts/check_epcsaft_integration.py --mode final
+contract mode: final
+epcsaft version: 0.2.2
+epcsaft wheel SHA-256: 969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f
+Engine commit: 76feff4e9d94fd2d3ee0687185883fdb06f05989
+
+bash scripts/check.sh (warning summaries suppressed, full test count retained)
+581 passed, 20155 warnings in 670.49s (0:11:10)
+Passed research_options/scripts/check_capabilities.py
+Passed bvp_solution_methods/scripts/check_adapters.py
+Passed bvp_solution_methods/scripts/check_native_adapter.py
+Passed nccc_validation/scripts/check_issue78_bundle3.py
+Passed nccc_validation/scripts/check_epcsaft_properties.py
+Passed reactive_film_evidence/scripts/check_closure_limits.py
+Passed species_film/scripts/check_film.py
+Passed reactive_film_evidence/scripts/check_finite_rate_film.py
+Passed species_film/scripts/check_equilibrium.py
+Passed engine_wheel_adoption/scripts/check_conservation.py
+Passed research_options/scripts/check_seven_state_balances.py
+Passed transport_sensitivity/scripts/response/check_derivatives.py
+Passed nccc_validation/scripts/reactive_parallel/render.py
+Passed nccc_validation/scripts/twelve_state/render.py
+Passed species_film/scripts/issue114_pas_intercooled/plot.py
+
+Lossless archive verified against each original case JSON. 28 case files and 68 unique branch attempts.
+Archive size 4,716,412 bytes, below 5 MiB.
+Selected attempt IDs match accepted records and the selected branch.
+All three mixed-film mesh cost changes meet the $0.10/t limit.
+Paper 2 retained files and the economic_optimization.current authority entry match origin/main.
+python3 scripts/check_analysis_authority.py validate --base-ref origin/main
+0 error(s); enrolled; tracked tree
+0 error(s); enrolled; staged tree
+
+python3 scripts/check_repository_sources.py
+Python syntax passed for 272 files. Relative links passed in 18 documents. Manifest paths passed in 6 study manifests.

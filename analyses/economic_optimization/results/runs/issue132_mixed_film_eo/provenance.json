@@ -1,0 +1,656 @@
+{
+  "archive_count": 28,
+  "case_provenance": {
+    "P0_mixed_mesh_33x33": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "P0_mixed_stage3": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "P0_mixed_stage3_start_high": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "P0_mixed_stage3_start_low": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "P0_preflight_mixed_q5_cap100": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "c91da62787627f3d89c90d182570f58a11b424501b50f2d731e4b5405d7d67cc",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "1a8f1e2a21d78f7566dbdd8f5db429f4fd10a5d8fec6217876f23576063637db"
+    },
+    "P0_preflight_mixed_q5_cap80": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "6934c295ade9ed20f19fe992ea00ac1445492b6eb7587c552dd1caf7df852c89",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "P0_preflight_mixed_q9_cap80": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "6934c295ade9ed20f19fe992ea00ac1445492b6eb7587c552dd1caf7df852c89",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "P0_preflight_reference": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "6934c295ade9ed20f19fe992ea00ac1445492b6eb7587c552dd1caf7df852c89",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_mixed_mesh_33x33": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_mixed_stage3": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_mixed_stage3_start_high": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_mixed_stage3_start_high_reference_init": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "9ecbb29c845649d5067df0ba09d1903d10cfe7c2111e531ee6b87cf9a5d5b1e2",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_mixed_stage3_start_low": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_preflight_mixed_q5_cap100": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "c91da62787627f3d89c90d182570f58a11b424501b50f2d731e4b5405d7d67cc",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "1a8f1e2a21d78f7566dbdd8f5db429f4fd10a5d8fec6217876f23576063637db"
+    },
+    "PAS_prime_SO_preflight_mixed_q5_cap80": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_preflight_mixed_q9_cap80": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_preflight_reference": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_reference_mesh_33x33": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_SO_reference_stage3": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_mixed_mesh_33x33": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_mixed_stage3": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_mixed_stage3_start_high": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_mixed_stage3_start_low": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_preflight_mixed_q5_cap100": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "c91da62787627f3d89c90d182570f58a11b424501b50f2d731e4b5405d7d67cc",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "1a8f1e2a21d78f7566dbdd8f5db429f4fd10a5d8fec6217876f23576063637db"
+    },
+    "PAS_prime_preflight_mixed_q5_cap80": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "6934c295ade9ed20f19fe992ea00ac1445492b6eb7587c552dd1caf7df852c89",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_preflight_mixed_q5_cap80_wet_seed": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_preflight_mixed_q9_cap80": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    },
+    "PAS_prime_preflight_reference": {
+      "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "6934c295ade9ed20f19fe992ea00ac1445492b6eb7587c552dd1caf7df852c89",
+      "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+      "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+      "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+      "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+    }
+  },
+  "full_range_preflight_diagnosis": {
+    "attempt_id": "PAS_prime_preflight_mixed_q5_cap80/2/1",
+    "bed_flood": {
+      "absorber": 0.7348807643214191,
+      "stripper": 0.6511737945482299
+    },
+    "plant": {
+      "co2": 0.028116115606564955,
+      "mea": 0.0,
+      "nitrogen": 0.0,
+      "oxygen": 0.0,
+      "water": 0.07893451308266212
+    },
+    "top": [
+      {
+        "group": 5,
+        "high": 0.0,
+        "low": 0.0,
+        "name": null,
+        "row": 85,
+        "value": 0.06874857994375884,
+        "violation": 0.06874857994375884
+      },
+      {
+        "group": 23,
+        "high": 0.0,
+        "low": 0.0,
+        "name": null,
+        "row": 0,
+        "value": 0.011025306410222186,
+        "violation": 0.011025306410222186
+      },
+      {
+        "group": 15,
+        "high": 0.0,
+        "low": 0.0,
+        "name": null,
+        "row": 1,
+        "value": 0.00026110602286329935,
+        "violation": 0.00026110602286329935
+      }
+    ]
+  },
+  "hsl_acknowledgment": "HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/",
+  "identities": {
+    "P0": {
+      "adoption_sha256": "e94728eec68f59194d8173813f8a8c4b91caff3acd7ac8d9ed8edb22e7ddf7b6",
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_handoff": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "engine_pin": {
+        "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "v0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f"
+      },
+      "git_commit": "20b8a0d4fd7f56b10a5e4906673312cb1db39a8d",
+      "hsl_library_sha256": "88932e19f923f7129bd502f24e7203c768d0e95bd9093c852554389dfe5c363f",
+      "qualification_engine": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "source_sha256": {
+        "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+        "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+        "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+        "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+        "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+      },
+      "threads": {
+        "MKL_NUM_THREADS": 1,
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "worker_sha256": "05f77bf9e354e887f0afe7b894b161d6ee65c839e91cb27a99aeeb2f90b2b3aa"
+    },
+    "PAS_prime": {
+      "adoption_sha256": "e94728eec68f59194d8173813f8a8c4b91caff3acd7ac8d9ed8edb22e7ddf7b6",
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_handoff": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "engine_pin": {
+        "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "v0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f"
+      },
+      "git_commit": "20b8a0d4fd7f56b10a5e4906673312cb1db39a8d",
+      "hsl_library_sha256": "88932e19f923f7129bd502f24e7203c768d0e95bd9093c852554389dfe5c363f",
+      "qualification_engine": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "source_sha256": {
+        "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+        "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+        "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+        "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+        "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+      },
+      "threads": {
+        "MKL_NUM_THREADS": 1,
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "worker_sha256": "05f77bf9e354e887f0afe7b894b161d6ee65c839e91cb27a99aeeb2f90b2b3aa"
+    },
+    "PAS_prime_SO": {
+      "adoption_sha256": "21a16fc39203cd9dd416c4bcf847c5c8cfdf863c59842ec5a36ef6fb6d30c05c",
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "60dc791b48fc11102e68465a932d108f49f64c73b37d4aff7a30ab9bad39dd51",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "e1d56c3941a02a606a4288a6edbbf6e0b95c02693a8922d5c3827e4d7c455a7e"
+      },
+      "bundle_handoff": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/482",
+      "casadi_version": "3.7.2",
+      "engine_pin": {
+        "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "v0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f"
+      },
+      "git_commit": "20b8a0d4fd7f56b10a5e4906673312cb1db39a8d",
+      "hsl_library_sha256": "88932e19f923f7129bd502f24e7203c768d0e95bd9093c852554389dfe5c363f",
+      "qualification_engine": {
+        "commit": "a8a8c44fad7e0aa2cd385244a88186dd06c194d1",
+        "version": "0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9be64841c8587d7e7625a1941670afa978057e04bf1eea4c2ba33aad32afea08"
+      },
+      "source_sha256": {
+        "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "87856e9fddf3f54007a713c7f7cce0b8cb49add4c2f8cf7e58da7fe9d1c6d65f",
+        "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+        "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+        "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+        "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf"
+      },
+      "threads": {
+        "MKL_NUM_THREADS": 1,
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "worker_sha256": "05f77bf9e354e887f0afe7b894b161d6ee65c839e91cb27a99aeeb2f90b2b3aa"
+    }
+  },
+  "interface_bracket_diagnosis": {
+    "bed": "absorber",
+    "bracket": [
+      0.0,
+      1.0
+    ],
+    "disposition": "The declared positive endpoint is outside the kinetic film domain. The signed root is bracketed inside the existing interval.",
+    "evaluations": [
+      {
+        "log_loading_jump": 0.0,
+        "signed_defect": -0.00010648636394431495
+      },
+      {
+        "log_loading_jump": 1.0,
+        "property_refusal": "Finite-rate film G - D m must be positive"
+      },
+      {
+        "log_loading_jump": 0.5,
+        "property_refusal": "Finite-rate film G - D m must be positive"
+      },
+      {
+        "log_loading_jump": 0.25,
+        "property_refusal": "Finite-rate film G - D m must be positive"
+      },
+      {
+        "log_loading_jump": 0.125,
+        "signed_defect": 0.035740781925399895
+      },
+      {
+        "log_loading_jump": 0.0625,
+        "signed_defect": 0.008945930422985951
+      },
+      {
+        "log_loading_jump": 0.03125,
+        "signed_defect": 0.0035786182153325786
+      },
+      {
+        "log_loading_jump": -1.5,
+        "signed_defect": -0.036142419234893794
+      },
+      {
+        "log_loading_jump": -0.75,
+        "signed_defect": -0.02762264174243856
+      },
+      {
+        "log_loading_jump": -0.375,
+        "signed_defect": -0.018749384770653882
+      },
+      {
+        "log_loading_jump": -0.1875,
+        "signed_defect": -0.01173167198403488
+      },
+      {
+        "log_loading_jump": -0.09375,
+        "signed_defect": -0.007005605367145805
+      }
+    ],
+    "node": 0,
+    "residual": "I/delta - (1-theta)*N, mol/(m\u00b2 s)",
+    "source_attempt_id": "P0_preflight_reference/1/1"
+  },
+  "pas_prime_so_column_envelope": {
+    "mixed_17": {
+      "absorber": {
+        "bulk_loading": [
+          0.2316321472582776,
+          0.4967417463002071
+        ],
+        "film_path_loading": [
+          0.2316321472582776,
+          0.5204823828348504
+        ],
+        "pressure_pa": [
+          105000.0,
+          106177.54857037315
+        ],
+        "temperature_k": [
+          312.1583847991162,
+          332.46699870137275
+        ]
+      },
+      "stripper": {
+        "bulk_loading": [
+          0.30826166502405505,
+          0.4357893717996193
+        ],
+        "film_path_loading": [
+          0.23560832644270052,
+          0.4486669778889348
+        ],
+        "pressure_pa": [
+          186041.6416113129,
+          186866.1731677455
+        ],
+        "temperature_k": [
+          375.92204670712215,
+          392.6163446094553
+        ]
+      }
+    },
+    "mixed_33": {
+      "absorber": {
+        "bulk_loading": [
+          0.23176881503931052,
+          0.49666245627825323
+        ],
+        "film_path_loading": [
+          0.23176881503931052,
+          0.5204599143388345
+        ],
+        "pressure_pa": [
+          105000.0,
+          106174.46326846538
+        ],
+        "temperature_k": [
+          312.15845554803974,
+          331.96671736615923
+        ]
+      },
+      "stripper": {
+        "bulk_loading": [
+          0.30845376264013735,
+          0.43587422427714073
+        ],
+        "film_path_loading": [
+          0.23574185838403008,
+          0.448635013426958
+        ],
+        "pressure_pa": [
+          186080.82773929273,
+          186901.85661595306
+        ],
+        "temperature_k": [
+          375.93267940764815,
+          392.6169424604529
+        ]
+      }
+    },
+    "reference_17": {
+      "absorber": {
+        "bulk_loading": [
+          0.2066813964360014,
+          0.501256218106872
+        ],
+        "film_path_loading": [
+          0.2066813964360014,
+          0.5272194512838394
+        ],
+        "pressure_pa": [
+          105000.0,
+          106053.78069571525
+        ],
+        "temperature_k": [
+          312.0769044412989,
+          332.2460284015175
+        ]
+      },
+      "stripper": {
+        "bulk_loading": [
+          0.2706373302304463,
+          0.4381676646729154
+        ],
+        "film_path_loading": [
+          0.21182655751362015,
+          0.4513325046628005
+        ],
+        "pressure_pa": [
+          181399.51509042442,
+          182151.61033797092
+        ],
+        "temperature_k": [
+          374.9423433992906,
+          392.504607267116
+        ]
+      }
+    },
+    "reference_33": {
+      "absorber": {
+        "bulk_loading": [
+          0.2069058853625342,
+          0.5011671709334279
+        ],
+        "film_path_loading": [
+          0.2069058853625342,
+          0.5272146146373337
+        ],
+        "pressure_pa": [
+          105000.0,
+          106057.97382582513
+        ],
+        "temperature_k": [
+          312.0791262435449,
+          331.2870411210831
+        ]
+      },
+      "stripper": {
+        "bulk_loading": [
+          0.2709676989496819,
+          0.43822019567874443
+        ],
+        "film_path_loading": [
+          0.21204796262557515,
+          0.4512861015284055
+        ],
+        "pressure_pa": [
+          181445.40421559647,
+          182193.30099449639
+        ],
+        "temperature_k": [
+          374.95581290553207,
+          392.50528627325576
+        ]
+      }
+    }
+  },
+  "quadrature": {
+    "P0": {
+      "attempt_ids": [
+        "P0_preflight_mixed_q5_cap80/2/1",
+        "P0_preflight_mixed_q9_cap80/1/1"
+      ],
+      "delta": {
+        "c_cap_usd_per_t": 0.0027183039408527065,
+        "capture_fraction": 0.0,
+        "q_reb_gj_per_t": 0.0003918977327579398
+      },
+      "flood_q5": {
+        "absorber": 0.734177153968376,
+        "stripper": 0.7239913500517834
+      },
+      "flood_q9": {
+        "absorber": 0.73417707237313,
+        "stripper": 0.7240305444037168
+      },
+      "passed": true,
+      "same_hydraulics": true
+    },
+    "PAS_prime": {
+      "attempt_ids": [
+        "PAS_prime_preflight_mixed_q5_cap80_wet_seed/1/1",
+        "PAS_prime_preflight_mixed_q9_cap80/1/1"
+      ],
+      "delta": {
+        "c_cap_usd_per_t": 0.00019450592055392235,
+        "capture_fraction": 0.0,
+        "q_reb_gj_per_t": 2.8803679079203448e-05
+      },
+      "flood_q5": {
+        "absorber": 0.7348807643219832,
+        "stripper": 0.6426820595895115
+      },
+      "flood_q9": {
+        "absorber": 0.7348804971676107,
+        "stripper": 0.6426846402827759
+      },
+      "passed": true,
+      "same_hydraulics": true
+    },
+    "PAS_prime_SO": {
+      "attempt_ids": [
+        "PAS_prime_SO_preflight_mixed_q5_cap80/2/1",
+        "PAS_prime_SO_preflight_mixed_q9_cap80/1/1"
+      ],
+      "delta": {
+        "c_cap_usd_per_t": 0.002180420902732294,
+        "capture_fraction": 0.0,
+        "q_reb_gj_per_t": 0.00031452914174590063
+      },
+      "flood_q5": {
+        "absorber": 0.7346437557718902,
+        "stripper": 0.6297063446566514
+      },
+      "flood_q9": {
+        "absorber": 0.7346436279427416,
+        "stripper": 0.6297389517722415
+      },
+      "passed": true,
+      "same_hydraulics": true
+    }
+  },
+  "quadrature_points": 5
+}
