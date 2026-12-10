@@ -155,6 +155,10 @@ def test_pressure_envelope_and_infeasible_trial_derivatives(case):
     for name, _, guess, scale, lower, upper in blocks:
         if name == "product":
             guess = np.array([352., .10])
+        if name == "compression_stage_4_split":
+            # Below the dry specification, so the raw TEG-removal expression is negative.
+            guess = guess.copy()
+            guess[2] = .9999
         if name in ("compression_shaft_work_w", "compression_teg_water_removed_kg_s",
                     "compression_aftercooler_reject_w", "compression_pipeline_co2_mol_s"):
             assert 0 < lower[0] < upper[0] < np.inf

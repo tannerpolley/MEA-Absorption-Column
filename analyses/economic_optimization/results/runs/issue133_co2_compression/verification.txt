@@ -1,0 +1,21 @@
+Issue #133 verification on ePC-SAFT v0.2.2
+Campaign source commit efaa07dfe7f8657a214d04cff9f92ebf9f21ceac
+
+Repository suite: 599 tests and 15 study checks passed with bash scripts/check.sh.
+Replay: exact canonical implementation SHA-256 for 218 default values and 215 values with compression disabled.
+Frozen IDAES fixture: 170 comparisons, maximum scaled error 1.56210307158e-13 against the 1e-4 gate.
+Caloric endpoints: all seven stages, both discharge-temperature bounds, both suction-pressure bounds and all three bundles.
+Caloric identities: maximum relative error below 1e-14 across the property-audit envelope.
+Infeasible trial: finite objective and exact CasADi Jacobian when the implied dryer removal is negative.
+Compressor plant boundary: CO2 and H2O balances include all condensate drains, dryer removal and dense delivery.
+Worker collection: stamped success and error paths; matching execution and source identities and zero exit status required.
+Independent worker error-path probe: invalid specification preserved execution ID, worker SHA-256, driver SHA-256 and git commit.
+Campaign: 42 attempts. 29 certified; 10 incipient with no matching flashing certificate; two wall-budget misses and one diagnosed duplicate stopped.
+All three fixed-proxy/capture comparisons, three coupled 33-node solves and nine continuation points passed.
+Largest coupled mesh change below 0.0064 USD/t against the 0.10 USD/t target.
+Certified flashing multistart spread below 0.000001 USD/t against the 0.05 USD/t target.
+Final pinned Engine integration: passed with --mode final.
+Analysis authority validation: passed for working and staged trees against origin/main.
+Repository source check: passed for 277 Python files, 18 linked documents, and 6 study manifests.
+Archive: 228 byte-verified files, 2114668 bytes, SHA-256 7a83c771d3536d6ef937bc5263da57f1454dae21d966e9663ded24fb4b51c8b5.
+Provenance: 41111 bytes and 1014 lines.

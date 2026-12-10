@@ -86,10 +86,17 @@ def test_complete_replay_preserves_precompression_implementation(reference):
             return sum(count for count, _ in entries.values()), {k: v for k, (_, v) in entries.items()}
         return 1, value.hex() if isinstance(value, float) else value
 
-    count, exact = encode(idaes_replay_totals(IdaesReplayInputs(**reference["inputs"])))
-    assert count == 218
-    payload = json.dumps(exact, sort_keys=True, separators=(",", ":")).encode()
-    assert sha256(payload).hexdigest() == "cf05400c03eeb1ccd8af056752baaea6e691cebeb43c81ae368483ddc3ebcbc8"
+    inputs = IdaesReplayInputs(**reference["inputs"])
+    variants = (
+        (idaes_replay_totals(inputs), 218, "cf05400c03eeb1ccd8af056752baaea6e691cebeb43c81ae368483ddc3ebcbc8"),
+        (idaes_replay_totals(inputs, boundary=CaptureIslandBoundary(True, False, idaes_replay_mode=True)),
+         215, "85a9633964d7891625f500e5843353c01e0ede6fa860bac028390cced675fe98"),
+    )
+    for result, leaves, digest in variants:
+        count, exact = encode(result)
+        assert count == leaves
+        payload = json.dumps(exact, sort_keys=True, separators=(",", ":")).encode()
+        assert sha256(payload).hexdigest() == digest
 
 
 @pytest.mark.parametrize("wash, compression", [(True, False), (False, True), (False, False)])

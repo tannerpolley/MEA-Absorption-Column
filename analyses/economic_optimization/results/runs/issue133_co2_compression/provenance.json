@@ -1,0 +1,1014 @@
+{
+  "basis": {
+    "capture_fraction": 0.9,
+    "co2_delivery_pressure_pa": 15270000.0,
+    "co2_delivery_temperature_k": 303.15,
+    "co2_delivery_water_mol_ppm": 500,
+    "fluid_advisories": {
+      "adopted_pressure_ceiling_pa": 10000000.0,
+      "working_temperature_k": [
+        313.15,
+        353.15
+      ]
+    },
+    "nodes": [
+      17,
+      33
+    ],
+    "trains": 4
+  },
+  "hsl_acknowledgment": "HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/",
+  "issue": 133,
+  "model_identity": {
+    "P0": {
+      "adoption_sha256": "e94728eec68f59194d8173813f8a8c4b91caff3acd7ac8d9ed8edb22e7ddf7b6",
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_handoff": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "driver_sha256": "e1da73f6085d7bf0f4d96f4683c280887ca7558cfe4c4474f10113a6fea7747a",
+      "engine_pin": {
+        "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "v0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f"
+      },
+      "git_commit": "efaa07dfe7f8657a214d04cff9f92ebf9f21ceac",
+      "hsl_library_sha256": "88932e19f923f7129bd502f24e7203c768d0e95bd9093c852554389dfe5c363f",
+      "qualification_engine": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "source_sha256": {
+        "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "fd9bb0e4c0ecc7e66e27efffb9b30c022e7a809b2344c75524e787eb3e600bba",
+        "analyses/economic_optimization/scripts/issue133_co2_compression/run.py": "e1da73f6085d7bf0f4d96f4683c280887ca7558cfe4c4474f10113a6fea7747a",
+        "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "8cf1bfd4247403065ac8af46fca3b18aad28d9911d263eed2a1c8a282fd1f28b",
+        "src/mea_absorption_column/Flowsheet/closed_loop.py": "55a4f2156d521ba63cc2b94e0539f4c1aca69f5109f9dec631302277d15a8409",
+        "src/mea_absorption_column/Flowsheet/compression.py": "775b1c3511d499a0782a2463ca2d3fa5b509252a229dfbeaea6d562682263bd5",
+        "src/mea_absorption_column/Flowsheet/economic_opt.py": "1f4027e48987cf2fe63af116950348b8acdef9c4f7d4c4118a386e2762d488a5",
+        "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf",
+        "src/mea_absorption_column/Flowsheet/units.py": "c658924293d7ed36b69d6865da801085013a6069f7cdb8e47a30666514d1e2b0",
+        "src/mea_absorption_column/Thermodynamics/casadi_reactive.py": "0b20059ee8d44bb5dcd98205ab30a33eee5ca6fdc143a522acba9b7ec28fef0b",
+        "src/mea_absorption_column/economics/mea_costing.py": "07d091adac3b9f738c7409c3c0f94b6a19166d7f0e06592087585fab029c9861"
+      },
+      "threads": {
+        "MKL_NUM_THREADS": 1,
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "worker_sha256": "1220ba50df53bf6fc0408c4e7626a3afacd6ad0fb428adc039740f44affacc92"
+    },
+    "PAS_prime": {
+      "adoption_sha256": "e94728eec68f59194d8173813f8a8c4b91caff3acd7ac8d9ed8edb22e7ddf7b6",
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_handoff": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "driver_sha256": "e1da73f6085d7bf0f4d96f4683c280887ca7558cfe4c4474f10113a6fea7747a",
+      "engine_pin": {
+        "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "v0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f"
+      },
+      "git_commit": "efaa07dfe7f8657a214d04cff9f92ebf9f21ceac",
+      "hsl_library_sha256": "88932e19f923f7129bd502f24e7203c768d0e95bd9093c852554389dfe5c363f",
+      "qualification_engine": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "source_sha256": {
+        "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "fd9bb0e4c0ecc7e66e27efffb9b30c022e7a809b2344c75524e787eb3e600bba",
+        "analyses/economic_optimization/scripts/issue133_co2_compression/run.py": "e1da73f6085d7bf0f4d96f4683c280887ca7558cfe4c4474f10113a6fea7747a",
+        "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "8cf1bfd4247403065ac8af46fca3b18aad28d9911d263eed2a1c8a282fd1f28b",
+        "src/mea_absorption_column/Flowsheet/closed_loop.py": "55a4f2156d521ba63cc2b94e0539f4c1aca69f5109f9dec631302277d15a8409",
+        "src/mea_absorption_column/Flowsheet/compression.py": "775b1c3511d499a0782a2463ca2d3fa5b509252a229dfbeaea6d562682263bd5",
+        "src/mea_absorption_column/Flowsheet/economic_opt.py": "1f4027e48987cf2fe63af116950348b8acdef9c4f7d4c4118a386e2762d488a5",
+        "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf",
+        "src/mea_absorption_column/Flowsheet/units.py": "c658924293d7ed36b69d6865da801085013a6069f7cdb8e47a30666514d1e2b0",
+        "src/mea_absorption_column/Thermodynamics/casadi_reactive.py": "0b20059ee8d44bb5dcd98205ab30a33eee5ca6fdc143a522acba9b7ec28fef0b",
+        "src/mea_absorption_column/economics/mea_costing.py": "07d091adac3b9f738c7409c3c0f94b6a19166d7f0e06592087585fab029c9861"
+      },
+      "threads": {
+        "MKL_NUM_THREADS": 1,
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "worker_sha256": "1220ba50df53bf6fc0408c4e7626a3afacd6ad0fb428adc039740f44affacc92"
+    },
+    "PAS_prime_SO": {
+      "adoption_sha256": "21a16fc39203cd9dd416c4bcf847c5c8cfdf863c59842ec5a36ef6fb6d30c05c",
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "60dc791b48fc11102e68465a932d108f49f64c73b37d4aff7a30ab9bad39dd51",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "e1d56c3941a02a606a4288a6edbbf6e0b95c02693a8922d5c3827e4d7c455a7e"
+      },
+      "bundle_handoff": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/482",
+      "casadi_version": "3.7.2",
+      "driver_sha256": "e1da73f6085d7bf0f4d96f4683c280887ca7558cfe4c4474f10113a6fea7747a",
+      "engine_pin": {
+        "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "v0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f"
+      },
+      "git_commit": "efaa07dfe7f8657a214d04cff9f92ebf9f21ceac",
+      "hsl_library_sha256": "88932e19f923f7129bd502f24e7203c768d0e95bd9093c852554389dfe5c363f",
+      "qualification_engine": {
+        "commit": "a8a8c44fad7e0aa2cd385244a88186dd06c194d1",
+        "version": "0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9be64841c8587d7e7625a1941670afa978057e04bf1eea4c2ba33aad32afea08"
+      },
+      "source_sha256": {
+        "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "fd9bb0e4c0ecc7e66e27efffb9b30c022e7a809b2344c75524e787eb3e600bba",
+        "analyses/economic_optimization/scripts/issue133_co2_compression/run.py": "e1da73f6085d7bf0f4d96f4683c280887ca7558cfe4c4474f10113a6fea7747a",
+        "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "8cf1bfd4247403065ac8af46fca3b18aad28d9911d263eed2a1c8a282fd1f28b",
+        "src/mea_absorption_column/Flowsheet/closed_loop.py": "55a4f2156d521ba63cc2b94e0539f4c1aca69f5109f9dec631302277d15a8409",
+        "src/mea_absorption_column/Flowsheet/compression.py": "775b1c3511d499a0782a2463ca2d3fa5b509252a229dfbeaea6d562682263bd5",
+        "src/mea_absorption_column/Flowsheet/economic_opt.py": "1f4027e48987cf2fe63af116950348b8acdef9c4f7d4c4118a386e2762d488a5",
+        "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf",
+        "src/mea_absorption_column/Flowsheet/units.py": "c658924293d7ed36b69d6865da801085013a6069f7cdb8e47a30666514d1e2b0",
+        "src/mea_absorption_column/Thermodynamics/casadi_reactive.py": "0b20059ee8d44bb5dcd98205ab30a33eee5ca6fdc143a522acba9b7ec28fef0b",
+        "src/mea_absorption_column/economics/mea_costing.py": "07d091adac3b9f738c7409c3c0f94b6a19166d7f0e06592087585fab029c9861"
+      },
+      "threads": {
+        "MKL_NUM_THREADS": 1,
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "worker_sha256": "1220ba50df53bf6fc0408c4e7626a3afacd6ad0fb428adc039740f44affacc92"
+    }
+  },
+  "paper2_reference_manifest_sha256": "5fc1878f7978075a8886f8e65124b17e38edf5808ef2a546e6c37e884c7af659",
+  "property_validation": {
+    "coolprop_version": "7.2.0",
+    "models": {
+      "P0": {
+        "anchor": {
+          "aftercooler_w": 12502204.440060973,
+          "captured_co2_kg_h": 223619.8061,
+          "feed_mol_s_per_train": [
+            352.8551056893635,
+            14.934474676808748
+          ],
+          "shaft_mw": 19.699931543186832,
+          "suction_pa": 185000.0,
+          "water_removed_kg_h": 277.9408919215487
+        },
+        "audited_cost_usd_t": 59.04125588136056,
+        "moisture_partition": [
+          {
+            "measured_x_co2": 0.009253,
+            "native_x_co2": 0.009624282944774276,
+            "p_pa": 2530000.0,
+            "t_k": 313.15
+          },
+          {
+            "measured_x_co2": 0.00774,
+            "measured_y_water": 0.0062,
+            "native_x_co2": 0.008219226258005426,
+            "native_y_water": 0.006204982409568127,
+            "p_pa": 2530000.0,
+            "t_k": 323.15
+          }
+        ],
+        "phases": {
+          "dry_ports": [
+            {
+              "completed": true,
+              "density_mol_m3": 1183.9778244289087,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0005101850113001772,
+              "p_pa": 2690000.0,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 1817.8469431836459,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.00044091998190440133,
+              "p_pa": 4798599.808608618,
+              "t_k": 367.2229169507542,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 2447.0276924195496,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0007144296472163984,
+              "p_pa": 4798599.808608618,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 3708.5246639949823,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0005805869705591242,
+              "p_pa": 8560059.525345229,
+              "t_k": 368.25178108735184,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 5450.1438872350145,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0013061178226565235,
+              "p_pa": 8560059.525345229,
+              "t_k": 328.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 7558.077923943191,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0006523214050873743,
+              "p_pa": 15270000.0,
+              "t_k": 379.3639240219768,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 19027.432087378977,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.00023313036683170107,
+              "p_pa": 15270000.0,
+              "t_k": 303.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 17539.71929566806,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0003325644711355219,
+              "p_pa": 15270000.0,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 17539.71929566806,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0003325644711355219,
+              "p_pa": 15270000.0,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            }
+          ],
+          "final_cooling_path_min_drho_dp_mol_m3_pa": {
+            "liquid": 0.00023313036683170107,
+            "vapor": 0.0003325644711355219
+          },
+          "overlap_h_s_difference": [
+            0.0,
+            0.0
+          ],
+          "wet_all_vapor": [
+            {
+              "completed": true,
+              "density_mol_m3": 143.94246345691448,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.00039759339901626687,
+              "p_pa": 368385.11371934036,
+              "split_minus_vapor_gibbs_w": -6999.950472265482,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 288.4225427409775,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.0004111885016624032,
+              "p_pa": 726024.178799596,
+              "split_minus_vapor_gibbs_w": -3329.5018959343433,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 588.3938127869787,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.0004415154369352172,
+              "p_pa": 1430869.7299946144,
+              "split_minus_vapor_gibbs_w": -1546.6693609058857,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 1252.3333372128102,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.0005202892163341196,
+              "p_pa": 2820000.0,
+              "split_minus_vapor_gibbs_w": -642.2153898477554,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            }
+          ]
+        },
+        "pressure_envelope": {
+          "max_relative_identity_errors": [
+            4.440892098500626e-16,
+            9.769962616701378e-15
+          ],
+          "points": [
+            {
+              "peak_temperature_k": 389.5295217040903,
+              "plant_shaft_mw": 23.032848985024593,
+              "pressure_pa": 105000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                26.963440874735824
+              ]
+            },
+            {
+              "peak_temperature_k": 386.30968722567894,
+              "plant_shaft_mw": 22.220710498225746,
+              "pressure_pa": 120000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                23.406060992851387
+              ]
+            },
+            {
+              "peak_temperature_k": 380.95338931410777,
+              "plant_shaft_mw": 20.9019313051585,
+              "pressure_pa": 150000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                18.536401687781165
+              ]
+            },
+            {
+              "peak_temperature_k": 379.3639240219772,
+              "plant_shaft_mw": 19.699931543186832,
+              "pressure_pa": 185000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                14.934474676808748
+              ]
+            },
+            {
+              "peak_temperature_k": 379.3639240219772,
+              "plant_shaft_mw": 18.73045939373165,
+              "pressure_pa": 220000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                12.51863986859746
+              ]
+            },
+            {
+              "peak_temperature_k": 379.3639240219772,
+              "plant_shaft_mw": 18.027538210472287,
+              "pressure_pa": 250000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                11.002855162378147
+              ]
+            }
+          ]
+        },
+        "pure_co2": [
+          {
+            "mol_s": 353.057593964817,
+            "native_cold_density_mol_m3": 2447.0276924195496,
+            "native_cooler_w": 967062.5228303075,
+            "native_work_w": 616049.5171543172,
+            "p_out_pa": 4798599.808608618,
+            "pure_reference_cold_density_mol_m3": 2424.5047767082606,
+            "pure_reference_cooler_w": 1005988.4814023501,
+            "pure_reference_hot_enthalpy_increase_j_mol": 1828.1691810446973,
+            "pure_reference_work_w": 620228.0991134032,
+            "stage": 5,
+            "t_cold_k": 313.15,
+            "t_out_k": 367.2229169507542
+          },
+          {
+            "mol_s": 353.057593964817,
+            "native_cold_density_mol_m3": 5450.1438872350145,
+            "native_cooler_w": 1023565.6992764473,
+            "native_work_w": 533845.026570806,
+            "p_out_pa": 8560059.525345229,
+            "pure_reference_cold_density_mol_m3": 5248.0488883377975,
+            "pure_reference_cooler_w": 1031356.8612232022,
+            "pure_reference_hot_enthalpy_increase_j_mol": 1708.592035321155,
+            "pure_reference_work_w": 539816.3146315017,
+            "stage": 6,
+            "t_cold_k": 328.15,
+            "t_out_k": 368.25178108735184
+          },
+          {
+            "mol_s": 353.057593964817,
+            "native_cold_density_mol_m3": 19027.432087378977,
+            "native_cooler_w": 3126139.325143367,
+            "native_work_w": 446763.7512638201,
+            "p_out_pa": 15270000.0,
+            "pure_reference_cold_density_mol_m3": 19309.640770115417,
+            "pure_reference_cooler_w": 3232669.045657189,
+            "pure_reference_hot_enthalpy_increase_j_mol": 1505.311210493208,
+            "pure_reference_work_w": 458560.11030577193,
+            "stage": 7,
+            "t_cold_k": 303.15,
+            "t_out_k": 379.3639240219768
+          }
+        ],
+        "pure_dry_substitution_cost_delta_usd_t": 0.04177153298785896,
+        "regen_cost_delta_usd_t": {
+          "10.0": 0.04079367267916467,
+          "3.0": -0.016317469071672974
+        },
+        "stripper_pressure_drop_pa": 484.79147440113593
+      },
+      "PAS_prime": {
+        "anchor": {
+          "aftercooler_w": 12502204.440060973,
+          "captured_co2_kg_h": 223619.8061,
+          "feed_mol_s_per_train": [
+            352.8551056893635,
+            14.934474676808748
+          ],
+          "shaft_mw": 19.699931543186832,
+          "suction_pa": 185000.0,
+          "water_removed_kg_h": 277.9408919215487
+        },
+        "audited_cost_usd_t": 58.330109199886046,
+        "moisture_partition": [
+          {
+            "measured_x_co2": 0.009253,
+            "native_x_co2": 0.009624282944774276,
+            "p_pa": 2530000.0,
+            "t_k": 313.15
+          },
+          {
+            "measured_x_co2": 0.00774,
+            "measured_y_water": 0.0062,
+            "native_x_co2": 0.008219226258005426,
+            "native_y_water": 0.006204982409568127,
+            "p_pa": 2530000.0,
+            "t_k": 323.15
+          }
+        ],
+        "phases": {
+          "dry_ports": [
+            {
+              "completed": true,
+              "density_mol_m3": 1183.9778244289087,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0005101850113001772,
+              "p_pa": 2690000.0,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 1817.8469431836465,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0004409199819044017,
+              "p_pa": 4798599.808608618,
+              "t_k": 367.2229169507541,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 2447.0276924195496,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0007144296472163984,
+              "p_pa": 4798599.808608618,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 3708.524663994971,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0005805869705591209,
+              "p_pa": 8560059.525345229,
+              "t_k": 368.25178108735236,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 5450.1438872350145,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0013061178226565235,
+              "p_pa": 8560059.525345229,
+              "t_k": 328.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 7558.077923943197,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0006523214050873754,
+              "p_pa": 15270000.0,
+              "t_k": 379.3639240219767,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 19027.432087378977,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.00023313036683170107,
+              "p_pa": 15270000.0,
+              "t_k": 303.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 17539.71929566806,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0003325644711355219,
+              "p_pa": 15270000.0,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 17539.71929566806,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0003325644711355219,
+              "p_pa": 15270000.0,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            }
+          ],
+          "final_cooling_path_min_drho_dp_mol_m3_pa": {
+            "liquid": 0.00023313036683170107,
+            "vapor": 0.0003325644711355219
+          },
+          "overlap_h_s_difference": [
+            0.0,
+            0.0
+          ],
+          "wet_all_vapor": [
+            {
+              "completed": true,
+              "density_mol_m3": 143.63807521156568,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.00039756586614113994,
+              "p_pa": 367618.7076312527,
+              "split_minus_vapor_gibbs_w": -7034.085817992687,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 288.0088540601083,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.0004111491319679034,
+              "p_pa": 725016.8589312034,
+              "split_minus_vapor_gibbs_w": -3343.1651725769043,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 587.9561481789734,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.00044146955329801266,
+              "p_pa": 1429876.7576913731,
+              "split_minus_vapor_gibbs_w": -1551.934589534998,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 1252.3342901694152,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.000520290128979414,
+              "p_pa": 2820000.0,
+              "split_minus_vapor_gibbs_w": -643.9269410967827,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            }
+          ]
+        },
+        "pressure_envelope": {
+          "max_relative_identity_errors": [
+            4.440892098500626e-16,
+            9.769962616701378e-15
+          ],
+          "points": [
+            {
+              "peak_temperature_k": 389.5295217040903,
+              "plant_shaft_mw": 23.032848985024593,
+              "pressure_pa": 105000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                26.963440874735824
+              ]
+            },
+            {
+              "peak_temperature_k": 386.30968722567894,
+              "plant_shaft_mw": 22.220710498225746,
+              "pressure_pa": 120000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                23.406060992851387
+              ]
+            },
+            {
+              "peak_temperature_k": 380.95338931410777,
+              "plant_shaft_mw": 20.9019313051585,
+              "pressure_pa": 150000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                18.536401687781165
+              ]
+            },
+            {
+              "peak_temperature_k": 379.3639240219772,
+              "plant_shaft_mw": 19.699931543186832,
+              "pressure_pa": 185000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                14.934474676808748
+              ]
+            },
+            {
+              "peak_temperature_k": 379.3639240219772,
+              "plant_shaft_mw": 18.73045939373165,
+              "pressure_pa": 220000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                12.51863986859746
+              ]
+            },
+            {
+              "peak_temperature_k": 379.3639240219772,
+              "plant_shaft_mw": 18.027538210472287,
+              "pressure_pa": 250000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                11.002855162378147
+              ]
+            }
+          ]
+        },
+        "pure_co2": [
+          {
+            "mol_s": 353.057534245897,
+            "native_cold_density_mol_m3": 2447.0276924195496,
+            "native_cooler_w": 967062.359253794,
+            "native_work_w": 616049.4129508885,
+            "p_out_pa": 4798599.808608618,
+            "pure_reference_cold_density_mol_m3": 2424.5047767082606,
+            "pure_reference_cooler_w": 1005988.3112415982,
+            "pure_reference_hot_enthalpy_increase_j_mol": 1828.1691810446864,
+            "pure_reference_work_w": 620227.9942031765,
+            "stage": 5,
+            "t_cold_k": 313.15,
+            "t_out_k": 367.2229169507541
+          },
+          {
+            "mol_s": 353.057534245897,
+            "native_cold_density_mol_m3": 5450.1438872350145,
+            "native_cooler_w": 1023565.5261425376,
+            "native_work_w": 533844.9362721076,
+            "p_out_pa": 8560059.525345229,
+            "pure_reference_cold_density_mol_m3": 5248.0488883377975,
+            "pure_reference_cooler_w": 1031356.6867714444,
+            "pure_reference_hot_enthalpy_increase_j_mol": 1708.592035321184,
+            "pure_reference_work_w": 539816.2233227524,
+            "stage": 6,
+            "t_cold_k": 328.15,
+            "t_out_k": 368.25178108735236
+          },
+          {
+            "mol_s": 353.057534245897,
+            "native_cold_density_mol_m3": 19027.432087378977,
+            "native_cooler_w": 3126138.796363741,
+            "native_work_w": 446763.67569470854,
+            "p_out_pa": 15270000.0,
+            "pure_reference_cold_density_mol_m3": 19309.640770115417,
+            "pure_reference_cooler_w": 3232668.498858289,
+            "pure_reference_hot_enthalpy_increase_j_mol": 1505.3112104931934,
+            "pure_reference_work_w": 458560.032741332,
+            "stage": 7,
+            "t_cold_k": 303.15,
+            "t_out_k": 379.3639240219767
+          }
+        ],
+        "pure_dry_substitution_cost_delta_usd_t": 0.04176719257009154,
+        "regen_cost_delta_usd_t": {
+          "10.0": 0.040793665779006005,
+          "3.0": -0.016317466311605244
+        },
+        "stripper_pressure_drop_pa": 430.83432305339375
+      },
+      "PAS_prime_SO": {
+        "anchor": {
+          "aftercooler_w": 12502204.440060973,
+          "captured_co2_kg_h": 223619.8061,
+          "feed_mol_s_per_train": [
+            352.8551056893635,
+            14.934474676808748
+          ],
+          "shaft_mw": 19.699931543186832,
+          "suction_pa": 185000.0,
+          "water_removed_kg_h": 277.9408919215487
+        },
+        "audited_cost_usd_t": 59.24829730012529,
+        "moisture_partition": [
+          {
+            "measured_x_co2": 0.009253,
+            "native_x_co2": 0.009624282944774276,
+            "p_pa": 2530000.0,
+            "t_k": 313.15
+          },
+          {
+            "measured_x_co2": 0.00774,
+            "measured_y_water": 0.0062,
+            "native_x_co2": 0.008219226258005426,
+            "native_y_water": 0.006204982409568127,
+            "p_pa": 2530000.0,
+            "t_k": 323.15
+          }
+        ],
+        "phases": {
+          "dry_ports": [
+            {
+              "completed": true,
+              "density_mol_m3": 1183.9778244289087,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0005101850113001772,
+              "p_pa": 2690000.0,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 1817.8469431836497,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.00044091998190440296,
+              "p_pa": 4798599.808608618,
+              "t_k": 367.22291695075364,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 2447.0276924195496,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0007144296472163984,
+              "p_pa": 4798599.808608618,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 3708.5246639949523,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0005805869705591162,
+              "p_pa": 8560059.525345229,
+              "t_k": 368.25178108735315,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 5450.1438872350145,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0013061178226565235,
+              "p_pa": 8560059.525345229,
+              "t_k": 328.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 7558.077923943172,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0006523214050873729,
+              "p_pa": 15270000.0,
+              "t_k": 379.363924021977,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 19027.432087378977,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.00023313036683170107,
+              "p_pa": 15270000.0,
+              "t_k": 303.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 17539.71929566806,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0003325644711355219,
+              "p_pa": 15270000.0,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 17539.71929566806,
+              "descent": "no_witness",
+              "drho_dp_mol_m3_pa": 0.0003325644711355219,
+              "p_pa": 15270000.0,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            }
+          ],
+          "final_cooling_path_min_drho_dp_mol_m3_pa": {
+            "liquid": 0.00023313036683170107,
+            "vapor": 0.0003325644711355219
+          },
+          "overlap_h_s_difference": [
+            0.0,
+            0.0
+          ],
+          "wet_all_vapor": [
+            {
+              "completed": true,
+              "density_mol_m3": 141.1692316829057,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.00039734270198678724,
+              "p_pa": 361400.5281477913,
+              "split_minus_vapor_gibbs_w": -7319.559291601181,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 284.643202898091,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.00041082905962950254,
+              "p_pa": 716817.9818827981,
+              "split_minus_vapor_gibbs_w": -3456.939294397831,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 584.3842144651225,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.00044109534945917993,
+              "p_pa": 1421768.8662048732,
+              "split_minus_vapor_gibbs_w": -1595.610078573227,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            },
+            {
+              "completed": true,
+              "density_mol_m3": 1252.3421225470026,
+              "descent": "resolved_descent",
+              "drho_dp_mol_m3_pa": 0.0005202976301121196,
+              "p_pa": 2820000.0,
+              "split_minus_vapor_gibbs_w": -658.0668244361877,
+              "t_k": 313.15,
+              "unresolved_trials": 0
+            }
+          ]
+        },
+        "pressure_envelope": {
+          "max_relative_identity_errors": [
+            4.440892098500626e-16,
+            9.769962616701378e-15
+          ],
+          "points": [
+            {
+              "peak_temperature_k": 389.5295217040903,
+              "plant_shaft_mw": 23.032848985024593,
+              "pressure_pa": 105000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                26.963440874735824
+              ]
+            },
+            {
+              "peak_temperature_k": 386.30968722567894,
+              "plant_shaft_mw": 22.220710498225746,
+              "pressure_pa": 120000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                23.406060992851387
+              ]
+            },
+            {
+              "peak_temperature_k": 380.95338931410777,
+              "plant_shaft_mw": 20.9019313051585,
+              "pressure_pa": 150000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                18.536401687781165
+              ]
+            },
+            {
+              "peak_temperature_k": 379.3639240219772,
+              "plant_shaft_mw": 19.699931543186832,
+              "pressure_pa": 185000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                14.934474676808748
+              ]
+            },
+            {
+              "peak_temperature_k": 379.3639240219772,
+              "plant_shaft_mw": 18.73045939373165,
+              "pressure_pa": 220000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                12.51863986859746
+              ]
+            },
+            {
+              "peak_temperature_k": 379.3639240219772,
+              "plant_shaft_mw": 18.027538210472287,
+              "pressure_pa": 250000.0,
+              "suction_mol_s": [
+                352.8551056893635,
+                11.002855162378147
+              ]
+            }
+          ]
+        },
+        "pure_co2": [
+          {
+            "mol_s": 353.0570431495019,
+            "native_cold_density_mol_m3": 2447.0276924195496,
+            "native_cooler_w": 967061.0140882432,
+            "native_work_w": 616048.5560377326,
+            "p_out_pa": 4798599.808608618,
+            "pure_reference_cold_density_mol_m3": 2424.5047767082606,
+            "pure_reference_cooler_w": 1005986.9119307629,
+            "pure_reference_hot_enthalpy_increase_j_mol": 1828.1691810446682,
+            "pure_reference_work_w": 620227.1314776926,
+            "stage": 5,
+            "t_cold_k": 313.15,
+            "t_out_k": 367.22291695075364
+          },
+          {
+            "mol_s": 353.0570431495019,
+            "native_cold_density_mol_m3": 5450.1438872350145,
+            "native_cooler_w": 1023564.1023821235,
+            "native_work_w": 533844.193703834,
+            "p_out_pa": 8560059.525345229,
+            "pure_reference_cold_density_mol_m3": 5248.0488883377975,
+            "pure_reference_cooler_w": 1031355.2521736755,
+            "pure_reference_hot_enthalpy_increase_j_mol": 1708.5920353212387,
+            "pure_reference_work_w": 539815.4724485306,
+            "stage": 6,
+            "t_cold_k": 328.15,
+            "t_out_k": 368.25178108735315
+          },
+          {
+            "mol_s": 353.0570431495019,
+            "native_cold_density_mol_m3": 19027.432087378977,
+            "native_cooler_w": 3126134.4479634166,
+            "native_work_w": 446763.05425483175,
+            "p_out_pa": 15270000.0,
+            "pure_reference_cold_density_mol_m3": 19309.640770115417,
+            "pure_reference_cooler_w": 3232664.002277159,
+            "pure_reference_hot_enthalpy_increase_j_mol": 1505.3112104932297,
+            "pure_reference_work_w": 458559.3948929442,
+            "stage": 7,
+            "t_cold_k": 303.15,
+            "t_out_k": 379.363924021977
+          }
+        ],
+        "pure_dry_substitution_cost_delta_usd_t": 0.041731788000461734,
+        "regen_cost_delta_usd_t": {
+          "10.0": 0.04079360903579499,
+          "3.0": -0.016317443614305205
+        },
+        "stripper_pressure_drop_pa": 693.9883799506351
+      }
+    },
+    "reader_sha256": "10cf95278e3b61fe7967b78254d5727574e7f35fe3bf94d404cc99c42b97c7f3"
+  },
+  "readout_sha256": "8e18a886d095b8d91f4f9a82910270261c18364bd6add389fc59ef61e3396f0f",
+  "reference_sources": {
+    "b31b": "https://www.netl.doe.gov/projects/files/NaturalGasCombinedCycleNGCCPowerPlantswithCarbonCaptureandExhaustGasRecycleEGR_101623.pdf#page=59",
+    "moisture_data": "https://doi.org/10.1016/S0016-7037(03)00273-4",
+    "pure_co2": "https://doi.org/10.1063/1.555991"
+  }
+}
