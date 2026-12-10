@@ -11,6 +11,7 @@ import subprocess
 import sys
 from time import monotonic
 import traceback
+from uuid import uuid4
 
 # Reuse the Paper 2 basis, retained readers, and atomic writers.
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
@@ -161,9 +162,16 @@ def worker(request_path, result_path):
         if initialization is not None:
             result["initialization"]["reference_absorber"] = initialization
         result["worker_sha256"] = sha256(getsource(worker).encode()).hexdigest()
+        result["driver_sha256"] = paper.sha256(Path(__file__))
+        result["execution_id"] = request.get("execution_id")
     except (ValueError, RuntimeError) as error:
         traceback.print_exc()
-        result = dict(status=type(error).__name__, accepted=False, failure_signature=[str(error)])
+        result = dict(
+            status=type(error).__name__, accepted=False, failure_signature=[str(error)],
+            worker_sha256=sha256(getsource(worker).encode()).hexdigest(),
+            driver_sha256=paper.sha256(Path(__file__)),
+            execution_id=request.get("execution_id"),
+        )
     paper.atomic_json(result_path, result)
 
 
@@ -172,10 +180,21 @@ def branch_paths(output, attempt_id):
     return tuple(base.with_suffix(s) for s in (".request.json", ".result.json", ".log"))
 
 
-def collect_attempt(output, problem, seed, attempt_id, status, failure, elapsed):
+def collect_attempt(output, problem, seed, attempt_id, status, failure, elapsed,
+                    *, worker_returncode=None, expected_execution_id=None):
     _, result_path, log_path = branch_paths(output, attempt_id)
-    valid_result = result_path.exists() and status != "Branch_Wall_Deadline"
-    result = paper.read_json(result_path) if valid_result else {
+    candidate = paper.read_json(result_path) if result_path.exists() else None
+    execution_matches = (
+        expected_execution_id is None
+        or (candidate is not None and candidate.get("execution_id") == expected_execution_id)
+    )
+    valid_result = (
+        candidate is not None
+        and status != "Branch_Wall_Deadline"
+        and worker_returncode in (None, 0)
+        and execution_matches
+    )
+    result = candidate if valid_result else {
         "status": status, "accepted": False, "failure_signature": [failure],
     }
     budget = 900. if max(problem.nodes) == 33 else 600.
@@ -188,8 +207,9 @@ def collect_attempt(output, problem, seed, attempt_id, status, failure, elapsed)
     if "initialization" not in result:
         result["checkpoints"] = [paper.read_json(path) for path in sorted(result_path.parent.glob(
             f"{result_path.stem}.checkpoint-*.json"))]
-    if result_path.exists() and not valid_result:
-        result["post_deadline_result"] = paper.read_json(result_path)
+    if candidate is not None and not valid_result:
+        key = "post_deadline_result" if status == "Branch_Wall_Deadline" else "unmatched_worker_result"
+        result[key] = candidate
     if log_path.exists():
         log_text = log_path.read_text(encoding="utf-8", errors="replace")
         if log_text:
@@ -203,24 +223,46 @@ def branch_attempt(output, record, problem, seed):
     attempt_id = f'{record["case_id"]}/{record["generation"]}/{len(record["attempts"]) + 1}'
     request_path, result_path, log_path = branch_paths(output, attempt_id)
     request_path.parent.mkdir(parents=True, exist_ok=True)
+    result_path.unlink(missing_ok=True)
     budget = 900. if max(problem.nodes) == 33 else 600.
     spec = paper._json_value(asdict(problem))
+    execution_id = uuid4().hex
     request = dict(model=record["model"], specification=spec, seed=seed, ipopt_wall_limit_s=.9 * budget,
-                   reference_absorber_start=record.get("reference_absorber_start", False))
+                   reference_absorber_start=record.get("reference_absorber_start", False),
+                   execution_id=execution_id)
     paper.atomic_json(request_path, request)
     started = monotonic()
     env = {**os.environ, **dict.fromkeys(THREADS, "1")}
+    worker_returncode = None
     with log_path.open("w", encoding="utf-8") as log:
         try:
             process = subprocess.run(
                 [sys.executable, str(Path(__file__).resolve()), "--worker", str(request_path), str(result_path)],
                 stdout=log, stderr=subprocess.STDOUT, env=env, timeout=budget,
             )
+            worker_returncode = process.returncode
             failure = f"branch worker exit status {process.returncode}"
             status = "Branch_Worker_Failed"
         except subprocess.TimeoutExpired:
             status, failure = "Branch_Wall_Deadline", f"end-to-end branch deadline {budget:g} s"
-    return collect_attempt(output, problem, seed, attempt_id, status, failure, monotonic() - started)
+    return collect_attempt(output, problem, seed, attempt_id, status, failure, monotonic() - started,
+                           worker_returncode=worker_returncode, expected_execution_id=execution_id)
+
+
+def run_or_recover_attempt(output, record, problem, seed):
+    attempt_id = f'{record["case_id"]}/{record["generation"]}/{len(record["attempts"]) + 1}'
+    request_path, result_path, log_path = branch_paths(output, attempt_id)
+    if request_path.exists():
+        # The previous controller may have stopped after the worker saved its native result.
+        saved_request = paper.read_json(request_path)
+        last_file = result_path if result_path.exists() else log_path
+        elapsed = max(0., last_file.stat().st_mtime - request_path.stat().st_mtime) if last_file.exists() else 0.
+        status, failure = "Controller_Interrupted", "controller exited before the worker returned"
+        if elapsed >= (900. if max(problem.nodes) == 33 else 600.):
+            status, failure = "Branch_Wall_Deadline", "end-to-end deadline during controller recovery"
+        return collect_attempt(output, problem, seed, attempt_id, status, failure, elapsed,
+                               expected_execution_id=saved_request.get("execution_id"))
+    return branch_attempt(output, record, problem, seed)
 
 
 def same_numerical_identity(previous, current, legacy_driver=None):
@@ -261,18 +303,7 @@ def run_case(output, model, case, starts, identity, *, first_certified=False, le
     for problem, seed in starts[len(record["attempts"]):]:
         if first_certified and select(record) is not None:
             break
-        attempt_id = f'{record["case_id"]}/{record["generation"]}/{len(record["attempts"]) + 1}'
-        request_path, result_path, log_path = branch_paths(output, attempt_id)
-        if request_path.exists():
-            # The previous controller may have stopped after the worker saved its native result.
-            last_file = result_path if result_path.exists() else log_path
-            elapsed = max(0., last_file.stat().st_mtime - request_path.stat().st_mtime) if last_file.exists() else 0.
-            status, failure = "Controller_Interrupted", "controller exited before the worker returned"
-            if elapsed >= (900. if max(problem.nodes) == 33 else 600.):
-                status, failure = "Branch_Wall_Deadline", "end-to-end deadline during controller recovery"
-            result = collect_attempt(output, problem, seed, attempt_id, status, failure, elapsed)
-        else:
-            result = branch_attempt(output, record, problem, seed)
+        result = run_or_recover_attempt(output, record, problem, seed)
         record["attempts"].append(result)
         paper.atomic_json(path, record)
     select(record)
@@ -284,7 +315,7 @@ def run_case(output, model, case, starts, identity, *, first_certified=False, le
         opposite = next(problem for problem, _ in starts if problem.flash_branch != probe["flash_branch"])
         if opposite.dof:
             opposite = replace(opposite, design=paper.design(probe))
-        record["attempts"].append(branch_attempt(output, record, opposite, seed_payload(probe)))
+        record["attempts"].append(run_or_recover_attempt(output, record, opposite, seed_payload(probe)))
         select(record)
     if case.startswith("preflight_mixed"):
         record["admission"] = admission(record)

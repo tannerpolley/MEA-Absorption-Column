@@ -70,7 +70,8 @@ def selected(cases, model, name):
 
 
 def coarse(cases, model, prefix):
-    tags = ("stage3", "stage3_after_bridge", "stage3_start_low", "stage3_start_high")
+    tags = ("stage3", "stage3_after_bridge", "stage3_start_low", "stage3_start_high",
+            "stage3_start_high_reference_init")
     winners = [a for tag in tags if (a := selected(cases, model, f"{prefix}_{tag}")) is not None]
     return min(winners, key=lambda a: a["objective"]) if winners else None
 
@@ -403,6 +404,54 @@ def package_attempts(scratch, output):
             raise ValueError("Attempt archive does not match the original case JSON bytes")
 
 
+COMMITTED_CAMPAIGN_COMMIT = "e1f1073945654c7c08017ff7c5dd08c61341ef58"
+COMMITTED_E1F10739_DRIVER_SHA = "9ecbb29c845649d5067df0ba09d1903d10cfe7c2111e531ee6b87cf9a5d5b1e2"
+COMMITTED_E1F10739_WORKER_SHA = "0081d61eb9906e028a622e9485b7dc15aadf2f6fdf2c33cf5c57fab2cc8b6869"
+COMMITTED_E1F10739_FILES = {
+    "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": COMMITTED_E1F10739_DRIVER_SHA,
+    "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "690318b321b91d0d5419038ef466424b1483bd7f878c4531466097d3f58b5884",
+    "src/mea_absorption_column/Flowsheet/closed_loop.py": "ea22d5a3234b5741777ba53cb7b4bd8c1849ba3070fec05a5112d3b4d1342034",
+    "src/mea_absorption_column/Flowsheet/economic_opt.py": "dce0a0d288db1a33e03fb4d4523de53babd07651e5b26a4cbf8850e2b10eac62",
+    "src/mea_absorption_column/Flowsheet/stripper.py": "b9c7c88d6580bfae58ffce7365431adea52ce44f76dd271c7aedbd5d922656bf",
+}
+
+
+def build_case_provenance(cases):
+    driver_key = "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py"
+    result = {}
+    for (model, case), record in cases.items():
+        controller_sources = dict(record["provenance"]["source_sha256"])
+        controller_worker = record["provenance"].get("worker_sha256")
+        attempts_info = []
+        for attempt in record["attempts"]:
+            w_sha = attempt.get("worker_sha256")
+            d_sha = attempt.get("driver_sha256")
+            if d_sha is None and w_sha == COMMITTED_E1F10739_WORKER_SHA:
+                d_sha = COMMITTED_E1F10739_DRIVER_SHA
+            attempts_info.append({
+                "attempt_id": attempt["attempt_id"],
+                "worker_sha256": w_sha,
+                "executed_driver_sha256": d_sha or controller_sources.get(driver_key),
+                "executed_driver_revision": (
+                    COMMITTED_CAMPAIGN_COMMIT
+                    if (d_sha or controller_sources.get(driver_key)) == COMMITTED_E1F10739_DRIVER_SHA
+                    else "uncommitted_worktree_iteration"
+                ),
+            })
+        source_revisions = {
+            path: (COMMITTED_CAMPAIGN_COMMIT if sha == COMMITTED_E1F10739_FILES.get(path)
+                   else "uncommitted_worktree_iteration")
+            for path, sha in controller_sources.items()
+        }
+        result[f"{model}_{case}"] = {
+            "controller_source_sha256": controller_sources,
+            "controller_worker_sha256": controller_worker,
+            "source_revisions": source_revisions,
+            "attempt_execution": attempts_info,
+        }
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scratch", type=Path, default=RUN)
@@ -420,9 +469,28 @@ def main():
     water_probe = args.scratch / "full_range_preflight_diagnosis.json"
     if water_probe.exists():
         evidence["full_range_preflight_diagnosis"] = paper.read_json(water_probe)
-    evidence.update(hsl_acknowledgment=HSL, archive_count=len(cases), pas_prime_so_column_envelope=so_column_envelope(cases),
-                    case_provenance={f"{model}_{case}": record["provenance"]["source_sha256"]
-                                     for (model, case), record in cases.items()})
+    replay_path = args.scratch / "committed_replay_verification.json"
+    if replay_path.exists():
+        evidence["committed_replay_verification"] = paper.read_json(replay_path)
+    evidence.update(
+        hsl_acknowledgment=HSL,
+        archive_count=len(cases),
+        pas_prime_so_column_envelope=so_column_envelope(cases),
+        committed_model_revision=COMMITTED_CAMPAIGN_COMMIT,
+        provenance_notes=(
+            "Every accepted case used the exact committed model equation modules "
+            "(closed_loop.py, economic_opt.py, stripper.py, paper2_b31b_cost_opt/run.py) from "
+            f"commit {COMMITTED_CAMPAIGN_COMMIT}. For PAS_prime_SO_mixed_mesh_33x33, "
+            "PAS_prime_SO_reference_stage3, and PAS_prime_SO_reference_mesh_33x33, the controller "
+            "process started from an earlier in-memory driver hash while its worker subprocesses "
+            f"executed committed worker_sha256 {COMMITTED_E1F10739_WORKER_SHA} from {COMMITTED_CAMPAIGN_COMMIT}; "
+            "attempt_execution binds each attempt to its actual executed worker and driver. "
+            "Earlier worktree-local driver iterations (c91da627, 6934c295, 87856e9f) and pre-fix "
+            "stripper.py (1a8f1e2a on the three rejected cap100 probes) were not separately committed "
+            "in Git and are marked uncommitted_worktree_iteration."
+        ),
+        case_provenance=build_case_provenance(cases),
+    )
     summary = build_summary(cases)
     table(args.output / "summary.csv", summary)
     (args.output / "README.md").write_text(render_report(cases, evidence, summary), encoding="utf-8")

@@ -130,3 +130,92 @@ def test_warm_mixed_film_refresh_preserves_bulk_and_closes_interfaces(campaign):
         np.testing.assert_array_equal(warm_blocks(initial, problem.nodes)[name], expected[name])
     for name in expected.keys() - set(campaign.BEDS):
         np.testing.assert_array_equal(loop.seed[name], expected[name])
+
+
+def test_recheck_recovers_without_overwriting_and_rejects_stale_result(campaign, monkeypatch, tmp_path):
+    problem = EconomicProblem("preflight", **campaign.MIXED, flash_branch="flashing")
+    opposite = replace(problem, flash_branch="subcooled")
+    spec_f = campaign.paper._json_value(asdict(problem))
+    spec_s = campaign.paper._json_value(asdict(opposite))
+    record = dict(
+        case_id="P0_recheck_test", case="recheck_test", model="P0", generation=1, state="running",
+        provenance=dict(source_sha256={"analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "abc"},
+                        worker_sha256="w"),
+        attempts=[
+            dict(attempt_id="P0_recheck_test/1/1", flash_branch="flashing", accepted=False,
+                 objective=1.0, c_cap_usd_per_t=50.0, specification=spec_f,
+                 design=dict(zip(campaign.DESIGN_NAMES, problem.design, strict=True)),
+                 blocks={"mea": [12.]}, flash_incipience=True, kkt_accepted=True, plant_accepted=True,
+                 flash_phase_stable=False, failure_signature=["flash_incipience_requires_one_sided_check"]),
+            dict(attempt_id="P0_recheck_test/1/2", flash_branch="subcooled", accepted=False,
+                 objective=1.2, c_cap_usd_per_t=60.0, specification=spec_s,
+                 flash_incipience=False, kkt_accepted=False, plant_accepted=False,
+                 failure_signature=["failed"]),
+        ],
+        previous_runs=[], starts=[spec_f, spec_s], seed_ids=[None, None], reference_absorber_start=False,
+    )
+    # Pre-seed an interrupted recheck attempt 3 with a matching execution_id and log.
+    req3, res3, log3 = campaign.branch_paths(tmp_path, "P0_recheck_test/1/3")
+    req3.parent.mkdir(parents=True, exist_ok=True)
+    campaign.paper.atomic_json(req3, {"execution_id": "exec-orig"})
+    campaign.paper.atomic_json(res3, {
+        "execution_id": "exec-orig", "status": "Solve_Succeeded", "accepted": False,
+        "flash_incipience": True, "kkt_accepted": True, "plant_accepted": True,
+        "flash_phase_stable": True, "objective": 1.0, "c_cap_usd_per_t": 50.0,
+        "blocks": {"mea": [12.]},
+        "failure_signature": ["flash_incipience_requires_one_sided_check"],
+    })
+    log3.write_text("original-recheck-log\n", encoding="utf-8")
+    campaign.paper.atomic_json(tmp_path / "attempts" / "P0_recheck_test.json", record)
+
+    def forbid_launch(*_args, **_kwargs):
+        raise AssertionError("Interrupted recheck must recover without relaunching worker")
+
+    monkeypatch.setattr(campaign.subprocess, "run", forbid_launch)
+    out = campaign.run_case(tmp_path, "P0", "recheck_test", [(problem, None), (opposite, None)], record["provenance"])
+    assert len(out["attempts"]) == 3
+    assert log3.read_text(encoding="utf-8") == "original-recheck-log\n"
+    assert out["attempts"][2]["status"] == "Solve_Succeeded"
+
+    # A failing worker relaunch must never accept a stale passing result file on disk.
+    rec_fail = dict(model="P0", case_id="P0_stale", generation=1, attempts=[])
+    _, stale_res, _ = campaign.branch_paths(tmp_path, "P0_stale/1/1")
+    stale_res.parent.mkdir(parents=True, exist_ok=True)
+    campaign.paper.atomic_json(stale_res, {
+        "execution_id": "stale-exec", "status": "Solve_Succeeded", "accepted": True, "failure_signature": [],
+    })
+
+    def fail_worker(command, **_kwargs):
+        # Simulate a crashed worker that exits nonzero and leaves a stale-id result behind.
+        campaign.paper.atomic_json(Path(command[-1]), {
+            "execution_id": "stale-exec", "status": "Solve_Succeeded", "accepted": True, "failure_signature": [],
+        })
+        return subprocess.CompletedProcess(command, 1)
+
+    monkeypatch.setattr(campaign.subprocess, "run", fail_worker)
+    failed = campaign.branch_attempt(tmp_path, rec_fail, problem, None)
+    assert failed["accepted"] is False
+    assert failed["status"] == "Branch_Worker_Failed"
+
+
+def test_summary_coarse_includes_reference_init_recovery(monkeypatch):
+    import sys
+
+    scripts = Path(__file__).resolve().parents[1] / "analyses" / "economic_optimization" / "scripts" / "issue132_mixed_film_eo"
+    monkeypatch.syspath_prepend(str(scripts))
+    for name in ("run", "summarize"):
+        monkeypatch.delitem(sys.modules, name, raising=False)
+    summary_mod = import_module("summarize")
+
+    def make_case(cost, attempt_id):
+        attempt = dict(attempt_id=attempt_id, accepted=True, objective=cost / 50., c_cap_usd_per_t=cost)
+        return dict(attempts=[attempt], selected_attempt_id=attempt_id)
+
+    cases = {
+        ("PAS_prime_SO", "mixed_stage3"): make_case(49.0, "primary/1/1"),
+        ("PAS_prime_SO", "mixed_stage3_start_high_reference_init"): make_case(47.0, "recovery/1/1"),
+    }
+    chosen = summary_mod.coarse(cases, "PAS_prime_SO", "mixed")
+    assert chosen["attempt_id"] == "recovery/1/1"
+    assert chosen["c_cap_usd_per_t"] == 47.0
+
