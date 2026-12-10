@@ -206,4 +206,57 @@ assert set(paired) == {'s1', 's2'}
 assert [p['flashing'] for p in paired['s1']['flash_boundary_pairs']] == ['f1', 'f2']
 assert [p['flashing'] for p in paired['s2']['flash_boundary_pairs']] == ['f3']
 assert attempts == run.paper.read_json(out / 'raw_attempts.json')
+
+# Resume path must enforce the same execution-ID, source-stamp and exit-code gate as fresh collection.
+resume_spec = run.EconomicProblem('fixed_design')
+seed = dict(attempt_id='seed/1', blocks={}, flash_branch='flashing', specification=asdict(resume_spec))
+resume_dir = out / 'resume' / 'P0' / 'case' / 'flashing'
+resume_dir.mkdir(parents=True)
+good_req = dict(source=run.source_stamp(), execution_id='exec-good',
+                specification=run.paper._json_value(asdict(resume_spec)),
+                seed=run.paper._json_value(run.shared.seed_for(seed)), execution=dict(wall_limit_s=600.))
+good_rec = dict(**good_req['source'], execution_id='exec-good', returncode=0, status='Solve_Succeeded',
+                accepted=True, attempt_id='P0/case/flashing', flash_branch='flashing')
+run.paper.atomic_json(resume_dir / 'request.json', good_req)
+run.paper.atomic_json(resume_dir / 'attempt.json', good_rec)
+assert run.attempt(out / 'resume', 'P0', 'case', resume_spec, seed) == good_rec
+for bad in (
+    dict(good_rec, execution_id='stale', returncode=143),
+    dict(good_rec, returncode=143),
+    dict(good_rec, worker_sha256='wrong'),
+    dict(good_rec, returncode=None),
+):
+    run.paper.atomic_json(resume_dir / 'attempt.json', bad)
+    resumed = run.attempt(out / 'resume', 'P0', 'case', resume_spec, seed)
+    assert resumed['status'] == 'Uncollected_Worker_Result' and not resumed['accepted']
+
+# shallow_start returns both the 5 kPa continuation and 1 kPa independent seed when both admit.
+calls = []
+orig_attempt = run.attempt
+def fake_attempt(output, model, name, spec, seed):
+    calls.append(name)
+    return dict(attempt_id=f'{model}/{name}/flashing', kkt_accepted=True, plant_accepted=True,
+                flash_phase_stable=True, flash_branch='flashing', blocks={'rss_fraction': [0.]},
+                specification=asdict(spec))
+run.attempt = fake_attempt
+try:
+    lvc_starts = run.shallow_start(out, 'P0', 'lvc', resume_spec,
+                                   dict(design={k: v for k, v in zip(run.paper.DESIGN_NAMES, resume_spec.design)},
+                                        flash_branch='flashing'), with_rss=False)
+finally:
+    run.attempt = orig_attempt
+assert [label for label, _ in lvc_starts] == [None, 'independent']
+assert calls == ['lvc_shallow_17', 'lvc_depth_17']
+
+# Summarizer reports both the adiabatic reference and matched intercooling delta explicitly.
+sys.path.insert(0, str(run.DRIVER.parent))
+import summarize
+row = summarize.flatten('P0', 'rss_lvc_ic1_33',
+                        dict(status='Solve_Succeeded', accepted=True, c_cap_usd_per_t=47.966183,
+                             specification=dict(nodes=[33, 33], intercooler_stages=1, lvc=True)),
+                        47.922188, base_case='standard_33', matched_base=47.925063, matched_case='standard_ic1_33')
+assert row['delta_reference_case'] == 'standard_33'
+assert abs(row['delta_c_cap_usd_per_t'] - 0.043995) < 1e-9
+assert row['matched_reference_case'] == 'standard_ic1_33'
+assert abs(row['matched_delta_c_cap_usd_per_t'] - 0.041120) < 1e-9
 """, str(tmp_path)], cwd=ROOT, check=True)

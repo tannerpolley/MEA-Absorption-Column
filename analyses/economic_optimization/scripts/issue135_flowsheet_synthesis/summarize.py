@@ -12,7 +12,7 @@ PAPER = run.paper
 KKT = ("scaled_kkt_stationarity_inf", "scaled_kkt_complementarity_inf", "scaled_kkt_dual_sign_inf")
 
 
-def flatten(model, case, result, base=None):
+def flatten(model, case, result, base=None, *, base_case=None, matched_base=None, matched_case=None):
     spec = result.get("specification", {})
     obs, ledger = result.get("observables", {}), result.get("ledger", {})
     lvc = result.get("lvc_certificate", {})
@@ -32,7 +32,10 @@ def flatten(model, case, result, base=None):
             "execution_id", "git_commit", "worker_sha256", "driver_sha256",
         )},
         wall_limit_s=result.get("execution", {}).get("wall_limit_s"), elapsed_s=result.get("branch_elapsed_s"),
-        c_cap_usd_per_t=cost, delta_c_cap_usd_per_t=None if cost is None or base is None else cost - base,
+        c_cap_usd_per_t=cost, delta_reference_case=base_case,
+        delta_c_cap_usd_per_t=None if cost is None or base is None else cost - base,
+        matched_reference_case=matched_case,
+        matched_delta_c_cap_usd_per_t=None if cost is None or matched_base is None else cost - matched_base,
         **{key: result.get("design", {}).get(key) for key in PAPER.DESIGN_NAMES},
         q_reb_gj_per_t=obs.get("q_reb_gj_per_t"), capture_fraction=result.get("capture_fraction"),
         rss_fraction=obs.get("rss_fraction", spec.get("rss_fixed_fraction") or 0.) if spec else None,
@@ -98,18 +101,29 @@ def retain(campaign, output):
                 assert expected[key] == request["source"][key] == identity[key], path
             result.update(paired.get(result["attempt_id"], {}))
             results[result["attempt_id"]] = result
-        baseline = {nodes: results[attempt_id]["c_cap_usd_per_t"] for nodes in run.MESHES
-                    if (attempt_id := selected.get(f"standard_{nodes}"))}
+        baseline = {(nodes, 0): (f"standard_{nodes}", results[attempt_id]["c_cap_usd_per_t"])
+                    for nodes in run.MESHES if (attempt_id := selected.get(f"standard_{nodes}"))}
+        if (ic_id := selected.get("standard_ic1_33")):
+            baseline[(33, 1)] = ("standard_ic1_33", results[ic_id]["c_cap_usd_per_t"])
         core = [f"{label}_{mesh}" for mesh in run.MESHES for label in run.CORE]
         for case in dict.fromkeys([*core, *(k for k in selected if k != "paired_certificates")]):
             if (attempt_id := selected.get(case)) is None:
                 result = dict(status="No_certified_candidate", accepted=False)
             else:
                 result = results[attempt_id]
-            nodes = result.get("specification", {}).get("nodes", [None])[0]
-            selected_rows.append(flatten(model, case, result, baseline.get(nodes)))
+            spec = result.get("specification", {})
+            nodes, coolers = spec.get("nodes", [None])[0], spec.get("intercooler_stages", 0)
+            base_case, base_cost = baseline.get((nodes, 0), (None, None))
+            matched_case, matched_cost = baseline.get((nodes, coolers), (None, None))
+            selected_rows.append(flatten(model, case, result, base_cost, base_case=base_case,
+                                         matched_base=matched_cost, matched_case=matched_case))
         for attempt_id, result in results.items():
-            attempt_rows.append(flatten(model, attempt_id.split("/")[1], result, baseline.get(result["specification"]["nodes"][0])))
+            spec = result["specification"]
+            nodes, coolers = spec["nodes"][0], spec.get("intercooler_stages", 0)
+            base_case, base_cost = baseline.get((nodes, 0), (None, None))
+            matched_case, matched_cost = baseline.get((nodes, coolers), (None, None))
+            attempt_rows.append(flatten(model, attempt_id.split("/")[1], result, base_cost, base_case=base_case,
+                                        matched_base=matched_cost, matched_case=matched_case))
         deltas = {r["case"]: r["delta_c_cap_usd_per_t"] for r in selected_rows if r["model"] == run.mixed.DISPLAY[model]}
         checks[model] = {}
         for label in run.CORE[1:]:

@@ -49,12 +49,23 @@ def attempt(output, model, name, spec, seed):
     path = output / model / name / spec.flash_branch
     if path.exists():
         # Resume only from completed packets on the same executable and input basis.
-        record = paper.read_json(path / "attempt.json")
         request = paper.read_json(path / "request.json")
         if (request["source"] != source_stamp() or request["specification"] != paper._json_value(asdict(spec))
                 or request["seed"] != paper._json_value(shared.seed_for(seed))):
             raise ValueError(f"Incompatible retained attempt at {path}")
-        return record
+        attempt_path = path / "attempt.json"
+        record = paper.read_json(attempt_path) if attempt_path.exists() else None
+        returncode = None if record is None else record.get("returncode")
+        failure = f"Resumed worker exit {returncode}; result missing or execution/source stamp differs"
+        admitted = shared.previous.collect(request, record, returncode, failure)
+        if admitted is record:
+            return record
+        admitted.update(
+            attempt_id=f"{model}/{name}/{spec.flash_branch}", flash_branch=spec.flash_branch,
+            specification=asdict(spec), branch_elapsed_s=None if record is None else record.get("branch_elapsed_s"),
+            execution=request["execution"], seed_attempt_id=seed["attempt_id"],
+        )
+        return admitted
     return shared.attempt(output, model, name, spec, seed, driver=DRIVER)
 
 
@@ -110,11 +121,11 @@ def shallow_start(output, model, case, spec, seed, *, with_rss):
         shallow = replace(shallow, rss_fixed_fraction=float(seed["blocks"]["rss_fraction"][0]))
     low = attempt(output, model, f"{case}_shallow_17", shallow, seed)
     if not independently_admitted(low):
-        return None
+        return ()
     # Continue the same fixed controls from a 1 to a 5 kPa flash before releasing the pressure.
     depth = replace(shallow, lvc_fixed_pressure_pa=shallow.design[1] - 5e3)
     deeper = attempt(output, model, f"{case}_depth_17", depth, low)
-    return deeper if independently_admitted(deeper) else low
+    return ((None, deeper), ("independent", low)) if independently_admitted(deeper) else ((None, low),)
 
 
 def identity(model):
@@ -171,12 +182,11 @@ def study(output, model, archive):
     rss = solve_pair(output, model, selected, "rss_17", rss_spec,
                      (None, standard), ("independent", historical))
     lvc_spec = replace(spec, lvc=True)
-    seed = shallow_start(output, model, "lvc", spec, standard, with_rss=False)
-    lvc = None if seed is None else solve_pair(
-        output, model, selected, "lvc_17", lvc_spec, (None, seed),
-    )
+    lvc_starts = shallow_start(output, model, "lvc", spec, standard, with_rss=False)
+    lvc = solve_pair(output, model, selected, "lvc_17", lvc_spec, *lvc_starts) if lvc_starts else None
     combined_spec = replace(lvc_spec, rss=True)
-    rss_first = None if rss is None else shallow_start(output, model, "rss_lvc", spec, rss, with_rss=True)
+    rss_starts = () if rss is None else shallow_start(output, model, "rss_lvc", spec, rss, with_rss=True)
+    rss_first = rss_starts[0][1] if rss_starts else None
     starts = tuple((label, result) for label, result in (("from_lvc", lvc), ("from_rss", rss_first)) if result is not None)
     combined = solve_pair(output, model, selected, "rss_lvc_17", combined_spec, *starts) if starts else None
 
@@ -196,8 +206,15 @@ def study(output, model, archive):
     solve_pair(output, model, selected, "standard_ic1_33", ic_spec, (None, ic_base))
     if fine.get("rss_lvc") is not None:
         solution = fine["rss_lvc"]
-        solve_pair(output, model, selected, "rss_lvc_ic1_33",
-                   replace(ic_spec, rss=True, lvc=True, design=design_point(solution)), (None, solution))
+        ic_lvc_spec = replace(ic_spec, rss=True, lvc=True, design=design_point(solution))
+        solve_pair(output, model, selected, "rss_lvc_ic1_33", ic_lvc_spec, (None, solution))
+        sub_path = output / model / "rss_lvc_ic1_33" / "subcooled" / "attempt.json"
+        sub_seed_path = output / model / "rss_lvc_33" / "subcooled" / "attempt.json"
+        if sub_path.exists() and paper.read_json(sub_path)["status"] != "Solve_Succeeded" and sub_seed_path.exists():
+            # Retry an unconverged cross-branch subcooled solve from the matched 33-node subcooled branch.
+            sub_seed = paper.read_json(sub_seed_path)
+            attempt(output, model, "rss_lvc_ic1_33_branch_aligned",
+                    replace(ic_lvc_spec, flash_branch="subcooled", design=design_point(sub_seed)), sub_seed)
 
     if fine.get("rss") is not None and fine.get("standard") is not None:
         result, reference = fine["rss"], fine["standard"]

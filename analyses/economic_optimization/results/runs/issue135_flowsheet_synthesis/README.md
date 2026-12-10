@@ -83,10 +83,12 @@ The cost interaction is the combined cost minus each single-alternative cost plu
 
 ### Installed-cost sensitivity
 
+All repriced costs and break-even thresholds below apply at each design’s certified geometry and controls (reoptimized 0.5× and 2.0× compressor-cost cases in `summary.csv` preserved the same cost ordering against their no-LVC references).
+
 - Baseline LVC at the certified geometry and controls costs 47.935 USD/t at half the compressor installed anchor and 48.020 USD/t at twice the anchor. Break-even installed compressor cost is 50,584 USD per train.
 - Baseline RSS + LVC at the certified geometry and controls costs 47.935 USD/t at half the compressor installed anchor and 48.020 USD/t at twice the anchor. Break-even installed compressor cost is 50,584 USD per train.
-- Full-Range LVC at the certified geometry and controls costs 47.258 USD/t at half the compressor installed anchor and 47.341 USD/t at twice the anchor.
-- Full-Range RSS + LVC at the certified geometry and controls costs 47.258 USD/t at half the compressor installed anchor and 47.341 USD/t at twice the anchor.
+- Full-Range LVC at the certified geometry and controls costs 47.258 USD/t at half the compressor installed anchor and 47.341 USD/t at twice the anchor. It has no positive break-even installed compressor cost at fixed geometry and controls: setting installed compressor capital to zero still leaves it at 47.231 USD/t (+0.029 USD/t above Standard).
+- Full-Range RSS + LVC at the certified geometry and controls costs 47.258 USD/t at half the compressor installed anchor and 47.341 USD/t at twice the anchor. It has no positive break-even installed compressor cost at fixed geometry and controls: setting installed compressor capital to zero still leaves it at 47.231 USD/t (+0.029 USD/t above RSS).
 - PAS′-SO LVC at the certified geometry and controls costs 48.070 USD/t at half the compressor installed anchor and 48.154 USD/t at twice the anchor. Break-even installed compressor cost is 63,592 USD per train.
 - PAS′-SO RSS + LVC at the certified geometry and controls costs 48.069 USD/t at half the compressor installed anchor and 48.153 USD/t at twice the anchor. Break-even installed compressor cost is 65,844 USD per train.
 
@@ -102,6 +104,6 @@ The campaign uses the pinned ePC-SAFT v0.2.2 wheel and the serial thread setting
 
 Native packed-column and phase-property callbacks dominate solve time. Matched branch starts at 17 nodes warm the 33-node comparison. The alternate LVC start uses the admitted 1 kPa flash state directly. The continuation start uses the admitted 5 kPa state.
 
-Reproduce the campaign from the implementation commit with OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS set to 1 and EPCSAFT_HSL_LIBRARY set to the installed HSL library. Run the campaign driver through the repository’s pinned uv environment. The summarizer reads the completed scratch campaign. [Campaign driver](../../../scripts/issue135_flowsheet_synthesis/run.py) · [Summarizer](../../../scripts/issue135_flowsheet_synthesis/summarize.py)
+Reproduce the campaign with OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS set to 1 and EPCSAFT_HSL_LIBRARY set to the installed HSL library by running the campaign driver through the repository’s pinned uv environment; the summarizer reads the completed scratch campaign. The retained archive was produced from implementation commit `ea3f8d5c` (where the six `lvc_17_independent` 1 kPa starts and the Full-Range `rss_lvc_ic1_33_branch_aligned` subcooled restart were run under the same worker/driver stamp); the updated driver on this branch executes both the 1 kPa and 5 kPa LVC starts and the branch-aligned subcooled retry automatically in one run. [Campaign driver](../../../scripts/issue135_flowsheet_synthesis/run.py) · [Summarizer](../../../scripts/issue135_flowsheet_synthesis/summarize.py)
 
 HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/
