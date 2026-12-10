@@ -169,8 +169,8 @@ def bubble_seed(liquid, vapor, pressure, lean, *, temperature_min=TEMPERATURE_MI
     return temperature, trial(temperature)[0]
 
 
-def condenser_seed(vapor, condensate, pressure, feed):
-    """Find tie-line endpoints first, then apply the two-component lever rule."""
+def condenser_tie_line(vapor, condensate, pressure):
+    """CO₂ fractions of the vapor and liquid at the 313.15 K tie-line endpoints."""
     temperature = CONDENSER_TEMPERATURE
 
     def residual(fractions):
@@ -182,7 +182,12 @@ def condenser_seed(vapor, condensate, pressure, feed):
                         xtol=1e-13, ftol=1e-13, gtol=1e-13)
     if max(abs(sol.fun)) > 1e-10:
         raise ValueError(f"Condenser fugacity residual {sol.fun} at pressure {pressure}")
-    y, x = sol.x
+    return sol.x
+
+
+def condenser_seed(vapor, condensate, pressure, feed):
+    """Find tie-line endpoints first, then apply the two-component lever rule."""
+    y, x = condenser_tie_line(vapor, condensate, pressure)
     product, reflux = np.linalg.solve([[y, x], [1. - y, 1. - x]], feed)
     if min(product, reflux) <= 0:
         raise ValueError(f"Condenser feed {feed} is outside the two-phase tie line")

@@ -42,6 +42,22 @@ _CW_TREATMENT_USD_PER_DAY_PER_GPM = 10.2 * 550 / 4773
 _CO2_KG_MOL = 0.04401
 _DESIGN_BASIS = EconomicBasis()
 _DESIGN_BOUNDARY = CaptureIslandBoundary()
+# Common 185 kPa saturated reference, 223619.8061 kg/h captured CO₂, four trains (#133).
+COMPRESSION_TEG_REFERENCE_KG_H = 277.94089192154877
+COMPRESSION_COOLER_REFERENCE_W = 12502204.440060973
+COMPRESSION_MOTOR_EFFICIENCY = .95
+
+
+@dataclass(frozen=True)
+class CompressionObservables:
+    """Per-train solved power, positive heat duties and dryer water removal."""
+
+    shaft_work_w: Scalar
+    intercooler_reject_w: Scalar
+    aftercooler_reject_w: Scalar
+    teg_water_removed_kg_s: Scalar
+    teg_regeneration_w: Scalar
+    teg_reject_w: Scalar
 
 
 @dataclass(frozen=True)
@@ -87,6 +103,7 @@ class CostObservables:
     lean_inlet_k: Scalar
     pretreatment: PretreatmentObservables | None = None
     rich_hx_pa: Scalar | None = None
+    compression: CompressionObservables | None = None
 
 
 def _guard_approach(d: Scalar) -> Scalar:
@@ -197,7 +214,11 @@ def equipment_sizing(
         power.update(dcc_pump=n * pre.dcc_pump_power_w, wash_pump=n * 71_000 * fg_acfm / 930909)
         cw_load += n * pre.cooling_load_w
     sizes.update(dict.fromkeys(_SHARED_SERVICES, sum(power.values()) / 1000))
-    if boundary.include_compression_drying:
+    if boundary.include_compression_drying and o.compression is not None:
+        comp = o.compression
+        power["compression"] = n * comp.shaft_work_w / COMPRESSION_MOTOR_EFFICIENCY
+        cw_load += n * (comp.intercooler_reject_w + comp.aftercooler_reject_w + comp.teg_reject_w)
+    elif boundary.include_compression_drying:
         ratio = n * capture_kg_h / COMPRESSION_ADDERS["5.5"][1]
         power["compression"] = _W_PER_HP * COMPRESSION_ADDERS["5.4"][1] * ratio
         cw_load += 4 * 16_058_955 * ratio
@@ -249,8 +270,18 @@ def capture_island_cost(
     annual_capture_t = capture_kg_h / 1000 * hours
     fill = 5 * 3600 * n * observables.lean_mea_kg_s * basis.mea_usd_kg
     ledger = _equipment_ledger(sizes, n)
-    compression = (_compression_tpc(power["compression"] / _W_PER_HP, capture_kg_h)
-                   if boundary.include_compression_drying else {})
+    comp = observables.compression if boundary.include_compression_drying else None
+    if comp is not None:
+        drivers = {
+            "5.4": (n * comp.shaft_work_w / _W_PER_HP, COMPRESSION_ADDERS["5.4"][1]),
+            "5.5": (n * 3600 * comp.teg_water_removed_kg_s, COMPRESSION_TEG_REFERENCE_KG_H),
+            "5.12": (n * comp.aftercooler_reject_w, COMPRESSION_COOLER_REFERENCE_W),
+        }
+        compression = {k: COMPRESSION_ADDERS[k][0] * (size / reference) ** COMPRESSION_ADDERS[k][2]
+                       for k, (size, reference) in drivers.items()}
+    else:
+        compression = (_compression_tpc(power["compression"] / _W_PER_HP, capture_kg_h)
+                       if boundary.include_compression_drying else {})
     removal_tpc = ledger["removal_system_tpc_usd"] + fill
     tpc = removal_tpc + sum(compression.values())
     operating_labor = basis.operators_per_shift * basis.labor_usd_h * (1 + basis.labor_burden) * HOURS_PER_YEAR
@@ -273,6 +304,8 @@ def capture_island_cost(
         "cooling_water": cw_hourly,
         "mea": mea_hourly,
     }
+    if comp is not None:
+        variable_hourly["steam"] += 3.6 * basis.steam_usd_gj * n * comp.teg_regeneration_w / 1e6
     startup = HOURS_PER_YEAR * (sum(variable_hourly.values()) / 12 + (cw_chem + mea_hourly) / 6)
     toc = tpc * (1 + OTHER_OWNER_FRACTION + CHEMICAL_INVENTORY_TPC_FRACTION) + labor / 2 + materials / 12 + startup
     capital = _capital(toc, basis.fcf, basis.tasc_toc_factor)

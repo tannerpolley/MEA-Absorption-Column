@@ -2,6 +2,7 @@ import json
 import math
 from dataclasses import fields, replace
 from decimal import Decimal, localcontext
+from hashlib import sha256
 from pathlib import Path
 
 import casadi as ca
@@ -11,6 +12,7 @@ import pytest
 from mea_absorption_column.economics import (
     ACCOUNTS,
     CaptureIslandBoundary,
+    CompressionObservables,
     CostObservables,
     EconomicBasis,
     IdaesReplayInputs,
@@ -77,6 +79,26 @@ def test_idaes_b31b_replay(reference):
         assert inputs.sizes[account] == pytest.approx(result["process"]["aux_load_ccs_kw"], rel=1e-4)
 
 
+def test_complete_replay_preserves_precompression_implementation(reference):
+    def encode(value):
+        if isinstance(value, dict):
+            entries = {key: encode(item) for key, item in value.items()}
+            return sum(count for count, _ in entries.values()), {k: v for k, (_, v) in entries.items()}
+        return 1, value.hex() if isinstance(value, float) else value
+
+    inputs = IdaesReplayInputs(**reference["inputs"])
+    variants = (
+        (idaes_replay_totals(inputs), 218, "cf05400c03eeb1ccd8af056752baaea6e691cebeb43c81ae368483ddc3ebcbc8"),
+        (idaes_replay_totals(inputs, boundary=CaptureIslandBoundary(True, False, idaes_replay_mode=True)),
+         215, "85a9633964d7891625f500e5843353c01e0ede6fa860bac028390cced675fe98"),
+    )
+    for result, leaves, digest in variants:
+        count, exact = encode(result)
+        assert count == leaves
+        payload = json.dumps(exact, sort_keys=True, separators=(",", ":")).encode()
+        assert sha256(payload).hexdigest() == digest
+
+
 @pytest.mark.parametrize("wash, compression", [(True, False), (False, True), (False, False)])
 def test_optional_replay_boundary(reference, wash, compression):
     inputs = IdaesReplayInputs(**reference["inputs"])
@@ -127,7 +149,7 @@ def test_lmtd_exact_limit_and_symmetry(symbol):
 
 @pytest.mark.parametrize("include_osbl", [False, True], ids=["capture_island", "with_wash_and_compression"])
 def test_cost_gradient_matches_centered_fd(include_osbl):
-    names = [field.name for field in fields(CostObservables) if field.name != "pretreatment"]
+    names = [field.name for field in fields(CostObservables) if field.name not in ("pretreatment", "compression")]
     values = [getattr(_OBSERVABLES, name) for name in names]
     pretreatment = None
     if include_osbl:
@@ -265,3 +287,38 @@ def test_physical_wash_compression_and_cooling_boundaries():
     assert flat["annual_cost_usd"]["cooling_water"] == pytest.approx(
         4 * (19e6 + 8e6) / (996.38 * 4181.47 * 11) * 3600 * 7446 * 0.03
     )
+
+
+@pytest.mark.parametrize("flat_tariff", [None, .03])
+def test_solved_train_sizes_and_utilities_are_aggregated_once(flat_tariff):
+    from mea_absorption_column.economics.mea_costing import (
+        COMPRESSION_COOLER_REFERENCE_W, COMPRESSION_TEG_REFERENCE_KG_H,
+    )
+
+    basis = EconomicBasis(cooling_water_usd_m3=flat_tariff)
+    boundary = CaptureIslandBoundary(include_compression_drying=True)
+    comp = CompressionObservables(6e6, 7e6, COMPRESSION_COOLER_REFERENCE_W / basis.n_trains,
+                                  COMPRESSION_TEG_REFERENCE_KG_H / basis.n_trains / 3600, .1e6, .2e6)
+    o = replace(_OBSERVABLES, compression=comp)
+    original = capture_island_cost(_OBSERVABLES, *_GEOMETRY, basis=basis)
+    coupled = capture_island_cost(o, *_GEOMETRY, basis=basis, boundary=boundary)
+    n = basis.n_trains
+    assert coupled["sizes"] == original["sizes"]
+    assert coupled["compression_tpc_usd"]["5.4"] == pytest.approx(59.674e6 * (n * 6e6 / 745.70 / 22918.0318)**.41)
+    assert coupled["compression_tpc_usd"]["5.5"] == pytest.approx(.498e6)
+    assert coupled["compression_tpc_usd"]["5.12"] == pytest.approx(1.145e6)
+    assert coupled["auxiliary_power_w"]["compression"] == pytest.approx(n * 6e6 / .95)
+    heat = n * (comp.intercooler_reject_w + comp.aftercooler_reject_w + comp.teg_reject_w)
+    assert coupled["cooling_water_load_w"] - original["cooling_water_load_w"] == pytest.approx(heat)
+    hours = 8760 * basis.capacity_factor
+    assert coupled["annual_cost_usd"]["steam"] - original["annual_cost_usd"]["steam"] == pytest.approx(
+        hours * 3.6 * basis.steam_usd_gj * n * comp.teg_regeneration_w / 1e6)
+    power_difference = coupled["auxiliary_power_w"]["compression"]
+    if flat_tariff is None:
+        power_difference += coupled["auxiliary_power_w"]["cooling_water"] - original["auxiliary_power_w"]["cooling_water"]
+    else:
+        assert "cooling_water" not in coupled["auxiliary_power_w"]
+        assert coupled["annual_cost_usd"]["cooling_water"] - original["annual_cost_usd"]["cooling_water"] == pytest.approx(
+            hours * 3600 * flat_tariff * heat / (996.38 * 4181.47 * 11))
+    assert coupled["annual_cost_usd"]["electricity"] - original["annual_cost_usd"]["electricity"] == pytest.approx(
+        hours * basis.electricity_usd_mwh * power_difference / 1e6)

@@ -128,7 +128,8 @@ def hardware(result):
 
 
 def with_film_defaults(specification):
-    return {"quadrature_points": 5, "mea_diffusivity_anchors": False, **specification}
+    return {"quadrature_points": 5, "mea_diffusivity_anchors": False, "compression_model": "fixed_proxy",
+            **specification}
 
 
 def cost_basis(specification):
