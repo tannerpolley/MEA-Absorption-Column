@@ -2,15 +2,15 @@
   "encoding": "issue85-proposed-stage1-json-v1",
   "status": "input-driven MEA numerical reproduction; no second-solvent qualification",
   "engine": {
-    "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
-    "wheel_filename": "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl",
-    "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1",
+    "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+    "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+    "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f",
     "reactive_inputs_sha256": {
       "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31",
       "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
       "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607"
     },
-    "release_tag": "main-38fba6d496b64f932c3235359f86fc4ffa7393cf"
+    "release_tag": "v0.2.2"
   },
   "parameters": {
     "repository_path": "src/mea_absorption_column/data/epcsaft_datasets/MEA_greenfield_exploratory/parameters.json",

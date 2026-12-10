@@ -103,7 +103,7 @@ The non-editable Engine wheel is commit `38fba6d496b64f932c3235359f86fc4ffa7393c
 
 The initial nine-node, six-cell solution uses the retained seven-state Part A profile. Axial interpolation preserves the original height coordinate. Subsequent solves interpolate the bulk states by height and the film profiles at their physical grid faces. The [preliminary solves](attempts/) supplied the starting profiles for the final cases. The [pilot and BX continuation](qualification/) retain the earlier attempts. The direct change from Tsai/Chinen to full BX produced a scaled residual of 4.0 × 10⁶ and an 11.7 kW energy imbalance. A first step of 25% in log transfer coefficients also exceeded the film domain. Starting from the BX geometry solution, fractions of 0.10, 0.20, 0.35, 0.50, 0.65, 0.80 and 1.00 reached the full BX transfer laws and met the balance checks. The final case uses those laws at their published magnitude.
 
-To reproduce the 25 final cases and regenerate the figure and tables, run the following from the repository root. The campaign uses the retained starting profiles, two worker processes at most, and a 1,600 s wall limit per case.
+To reproduce the 25 final cases on their locked `epcsaft 0.1.2` wheel (`38fba6d496b64f932c3235359f86fc4ffa7393cf`) and regenerate the figure and tables, run the following from a checkout at historical commit `6e5a9f7a` (prior to the #119 `v0.2.2` migration) after `bash scripts/setup_environment.sh`. The campaign uses the retained starting profiles, two worker processes at most, and a 1,600 s wall limit per case.
 
 ```bash
 bash scripts/setup_environment.sh

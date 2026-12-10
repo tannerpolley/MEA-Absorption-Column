@@ -11,15 +11,22 @@ from mea_absorption_column.Thermodynamics.enrtl import CHARGES, REACTIONS, Enrtl
 from mea_absorption_column.Thermodynamics.film_phase import FilmBulk
 from mea_absorption_column.Transport.Species_Film import ELEMENTS
 from mea_absorption_column.Thermodynamics.reactive_bundle import FIT_A, ReactiveLiquid, bulk_vapor_phase
-from mea_absorption_column.Thermodynamics.solvent_inputs import SolventInputs
+from mea_absorption_column.Thermodynamics.solvent_inputs import SolventInputs, copy_declarations_for_pinned_engine
 from mea_absorption_column.Thermodynamics.vle_calorics import differential_heat
 
 DECLARATIONS = Path('analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs')
 
 
+@pytest.fixture
+def fit_a_inputs(tmp_path):
+    return copy_declarations_for_pinned_engine(
+        DECLARATIONS / "thermodynamics.json", DECLARATIONS / "3C.transport.json", tmp_path / "fit_a",
+    )
+
+
 @pytest.fixture(params=ENRTL_PRESETS.values())
-def liquid(request):
-    s = SolventInputs(DECLARATIONS/'thermodynamics.json', DECLARATIONS/'3C.transport.json')
+def liquid(request, fit_a_inputs):
+    s = SolventInputs(fit_a_inputs["thermodynamics_input"], fit_a_inputs["transport_input"])
     return EnrtlColumnPhase(request.param, s, s.paths['calorics'])
 
 
@@ -121,12 +128,12 @@ def test_liquid_energy_chain_rule(liquid):
     assert cp == pytest.approx((plus-minus)/(2*step),rel=2e-6)
 
 
-def test_enrtl_reordered_feed_and_reversed_reactions(tmp_path):
+def test_enrtl_reordered_feed_and_reversed_reactions(tmp_path, fit_a_inputs):
     import copy, json, hashlib
     from mea_absorption_column.column import _prepare_conserved_column_in_process
     from mea_absorption_column.config.column import resolve_column_config
 
-    base_solvent = SolventInputs(DECLARATIONS/'thermodynamics.json', DECLARATIONS/'3C.transport.json')
+    base_solvent = SolventInputs(fit_a_inputs["thermodynamics_input"], fit_a_inputs["transport_input"])
     reordered = copy.deepcopy(base_solvent)
     reordered.feeds = ('carbon-dioxide', 'water', 'monoethanolamine')
     reordered.reactions = {'reactions': list(reversed(base_solvent.reactions['reactions']))}
@@ -150,7 +157,7 @@ def test_enrtl_reordered_feed_and_reversed_reactions(tmp_path):
     assert p_alt.trace_hydroxide(t, c) == pytest.approx(p_ref.trace_hydroxide(t, c), rel=1e-13)
 
     # Full column preparation with explicit feed IDs in the case and reordered declaration (CO2, water, MEA).
-    thermo = json.loads((DECLARATIONS/'thermodynamics.json').read_text())
+    thermo = copy.deepcopy(base_solvent.thermo)
     thermo['liquid_feed_order'] = ['carbon-dioxide', 'water', 'monoethanolamine']
     tfile = tmp_path / 'thermodynamics.json'
     tfile.write_text(json.dumps(thermo, indent=2))
@@ -170,7 +177,11 @@ def test_enrtl_reordered_feed_and_reversed_reactions(tmp_path):
     ref_req['model'] = {'thermo_model': 'enrtl_zhang2011', 'film_model': 'enhancement_reference'}
     ref_req['initialization'] = {'values': {}}
     ref_req['numerics']['solver_settings'].update(nodes=9, liquid_density_source='correlation')
-    ref_req['dependencies']['transport_input'] = str(Path('analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/3C.transport.json'))
+    ref_req['dependencies'] = copy_declarations_for_pinned_engine(
+        DECLARATIONS / "thermodynamics.json",
+        Path("analyses/enrtl_comparison/results/runs/issue115_species_film/inputs/3C.transport.json"),
+        tmp_path / "reference",
+    )
     alt_req = copy.deepcopy(ref_req)
     alt_req['case']['physical_input_file'] = str(cfile)
     alt_req['dependencies']['thermodynamics_input'] = str(tfile)
@@ -193,6 +204,7 @@ def test_enrtl_reordered_feed_and_reversed_reactions(tmp_path):
 
 def test_recover_certify_enforces_enrtl_wheel_identity(monkeypatch, tmp_path):
     import copy, json
+    from mea_absorption_column.config.column import resolve_column_config
     monkeypatch.syspath_prepend(str(Path('analyses/enrtl_comparison/scripts/issue115_species_film').resolve()))
     from recover import certify
 
@@ -204,6 +216,17 @@ def test_recover_certify_enforces_enrtl_wheel_identity(monkeypatch, tmp_path):
     record = json.loads(json.dumps(record).replace(old_root, root))
     request = copy.deepcopy(record['config'])
     request.pop('resolved_config_sha256', None)
+    request.pop('engine', None)
+    dependencies = request['dependencies']
+    request['dependencies'] = copy_declarations_for_pinned_engine(
+        dependencies['thermodynamics_input'], dependencies['transport_input'], tmp_path / 'declarations',
+    )
+    config = resolve_column_config(request)
+    # Use the saved profile as state data for a synthetic record on the current Engine.
+    record['config'] = config.as_dict()
+    record['failure']['last_checkpoint']['engine']['actual_sha256'] = config.engine.sha256
+    source = tmp_path / 'endpoint.json'
+    source.write_text(json.dumps(record))
     bad = copy.deepcopy(record)
     bad['enrtl_wheel_sha256'] = '0' * 64
     with pytest.raises(ValueError, match='eNRTL wheel identity differs'):

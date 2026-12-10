@@ -16,6 +16,7 @@ import mea_absorption_column.column as column_runner
 import mea_absorption_column.config.column as column_config
 from mea_absorption_column.config.column import FIT_A_FILM_RATE_MULTIPLIER
 from mea_absorption_column.config.column import CapabilityRefusal, ConfigurationError, default_engine, resolve_column_config, verify_worker_identity
+from mea_absorption_column.Thermodynamics.solvent_inputs import copy_declarations_for_pinned_engine
 
 
 def test_new_preset_is_immutable_and_does_not_mutate_request():
@@ -44,14 +45,16 @@ def test_default_column_resolves_twelve_state_trapezoidal_with_native_dependenci
     assert config.engine.required is True
 
 
+FIT_A_DECLARATIONS = Path("analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs")
+
+
 @pytest.fixture
-def fit_a_column_request():
-    declarations = Path("analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/inputs")
+def fit_a_column_request(tmp_path):
     return {
-        "dependencies": {
-            "thermodynamics_input": str(declarations / "thermodynamics.json"),
-            "transport_input": str(declarations / "3C.transport.json"),
-        },
+        "dependencies": copy_declarations_for_pinned_engine(
+            FIT_A_DECLARATIONS / "thermodynamics.json", FIT_A_DECLARATIONS / "3C.transport.json",
+            tmp_path / "declarations",
+        ),
         "model": {"film_model": "finite_rate_film", "henry_basis": "epcsaft_free_co2"},
     }
 
@@ -65,7 +68,13 @@ def test_default_fit_a_initialization_preserves_config_identity(fit_a_column_req
         "initialization": {"policy": "case_declared_native_inputs"},
     }).resolved_config_sha256 == config.resolved_config_sha256
 
-    # Compare against the pre-change digest with checkout and Engine identities normalized.
+    # Return the new declaration copies to their historical paths and hashes for this fingerprint.
+    dependencies = wire["dependencies"]
+    for key, name in (("thermodynamics_input", "thermodynamics.json"), ("transport_input", "3C.transport.json")):
+        old_path = (FIT_A_DECLARATIONS / name).resolve()
+        del dependencies["input_hashes"][dependencies[key]]
+        dependencies[key] = str(old_path.relative_to(column_config._ROOT))
+        dependencies["input_hashes"][str(old_path)] = hashlib.sha256(old_path.read_bytes()).hexdigest()
     wire.pop("resolved_config_sha256")
     wire["execution"].pop("resume")
     wire["execution"].pop("retry")
@@ -1151,7 +1160,7 @@ def test_species_seed_checks_cooler_override_on_identical_grid(tmp_path):
     *((False, defect) for defect in (
         None, "hash", "relative_path", "mixed_roots", "physical_input_sha256",
         "solvent_identity", "feed_ids", "physical_input_basis", "symlink", "symlink_traversal",
-        "dangling_symlink",
+        "dangling_symlink", "engine",
     )),
     (True, None), (True, "asset_hash"), (True, "missing_assets"),
 ])
@@ -1161,12 +1170,19 @@ def test_species_seed_checkout_identity(tmp_path, built_in, defect):
         / "3C_33_species.request.json"
     )
     request = json.loads(request_path.read_text())
+    source = Path(request["initialization"]["values"]["retained_profile"])
+    request["dependencies"] = copy_declarations_for_pinned_engine(
+        request["dependencies"]["thermodynamics_input"], request["dependencies"]["transport_input"],
+        tmp_path / "declarations",
+    )
     config = resolve_column_config(request)
-    source = Path(config.initialization.as_dict()["values"]["retained_profile"])
     retained = json.loads(source.read_text())
     old_root = tmp_path / "previous_checkout"
     original_root = Path(retained["source_identity"]["repository_root"])
     retained["source_identity"]["repository_root"] = str(old_root)
+    # This synthetic restart exercises the identity gate using the retained grid and state matrix.
+    if defect != "engine":
+        retained["engine"].update(actual_sha256=config.engine.sha256, expected_commit=config.engine.commit)
     if built_in:
         request["case"] = {"physical_input_file": "analyses/bvp_solution_methods/input/case_3c.json"}
         request["dependencies"] = {
@@ -1174,7 +1190,7 @@ def test_species_seed_checkout_identity(tmp_path, built_in, defect):
         }
         config = resolve_column_config(request)
         assert config.solvent is None and not config.dependencies.input_hashes
-        retained["resolved_inputs"] = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
+    retained["resolved_inputs"] = column_runner._resolved_inputs(config, column_runner._case_frame(config)[0])
     dependencies = config.as_dict()["dependencies"]
 
     def move_path(value):
@@ -1185,6 +1201,8 @@ def test_species_seed_checkout_identity(tmp_path, built_in, defect):
     dependencies["thermal_reference"] = move_path(dependencies["thermal_reference"])
     dependencies["references"] = [move_path(path) for path in dependencies["references"]]
     if not built_in:
+        dependencies["thermodynamics_input"] = move_path(dependencies["thermodynamics_input"])
+        dependencies["transport_input"] = move_path(dependencies["transport_input"])
         dependencies["input_hashes"] = {move_path(path): digest for path, digest in dependencies["input_hashes"].items()}
         path = next(iter(dependencies["input_hashes"]))
     assets = retained["dependencies"]["assets"]
@@ -1228,10 +1246,7 @@ def test_species_seed_checkout_identity(tmp_path, built_in, defect):
         assert escaped.resolve(strict=True) == external_file
     inputs = retained["resolved_inputs"]
     if not built_in:
-        inputs["solvent_identity"] = {
-            str(old_root / Path(path).relative_to(original_root)) if Path(path).is_relative_to(original_root) else path:
-            digest for path, digest in inputs["solvent_identity"].items()
-        }
+        inputs["solvent_identity"] = {move_path(path): digest for path, digest in inputs["solvent_identity"].items()}
     if defect == "physical_input_sha256":
         inputs[defect] = "0" * 64
     elif defect == "solvent_identity":

@@ -26,6 +26,8 @@ IONS = ROOT / 'analyses/rigorous_film_inputs/transport/ionic_diffusivities.json'
 
 
 def run(a):
+    if a.seed and not a.seed.is_file():
+        raise FileNotFoundError(a.seed)
     name = 'zero_wall' if a.wall == 0 else 'wall_15_amb_298.15'
     seed_file = PART_A / (name + '.json')
     source = r2.read(seed_file)

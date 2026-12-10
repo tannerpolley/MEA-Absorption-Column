@@ -1,0 +1,202 @@
+{
+  "schema": "absorber-engine-reactions-v1",
+  "parameter_sha256": "e1d56c3941a02a606a4288a6edbbf6e0b95c02693a8922d5c3827e4d7c455a7e",
+  "provenance": {
+    "label": "PAS-prime-SO",
+    "endpoint_fingerprint": "7337316e789ca3d5ba1c7fdbdaceda0bf5eb2e952f399afc1feb0f3727cd1bd0",
+    "sources": {
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-B-point.json.gz": "51209d174d2b823d25ce7a81e9161a2106c1e979a1c988089a280de58638cedd",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-B-fit.json": "e95533cbea6d4ceb0417cbe27b90e7346b53bacbeda4941841e6f67773485565",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-A-fit.json": "05b237437f238ba34878d6e6957665d3dd1a0e180522bd7c0e6a258e03acc46a",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-A-trials.json": "20c660eea86bd7df6bc644716f0e2eb893b50caa6b16fbcc67621d04b7f9bec3",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-B-trials.json": "6cdcbe784a225d86902ee9167c522add573b9e5b56289ce06ab52b311a9900bb",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/summary.json": "3656882a67b5c40e6b4e395ab3a1fb2bdaf1f3817f65096257ebdcdfa15c4b8e",
+      "analyses/amines/results/prototype/mea-loading-error/objective-residuals.csv": "2d91e2f746f6fcdf63b591aa5626d22a4401bcba95662523523ab94d9fee865b",
+      "analyses/amines/results/prototype/mea-loading-error/pressure-scales.csv": "8f98514a9704291b6a9aeb424349369c6a056ca90749c24f6f572659c76f71fa",
+      "data/reference/MEA/observations/liquid_speciation/Wong_2016_physical_CO2_solubility_30wt.csv": "08bde214ec9d36bb3ebe72271c4171b97fa4d8af9fb6cd8f46ea68311332b93e",
+      "data/reference/MEA/physical_solubility/CO2_physical_from_N2O.csv": "711813f70cad20fb571e63e90e1d740f7d8ea3099ef3f84ee475020851697422",
+      "data/reference/MEA/observations/ionic_activity/lee_lee_1998_mea_hcl_vapor_pressure.csv": "4b7779e1137aa880d70a9609381f89a1fc519b9ac323c8df6ef3c466918ce57e",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-pressure.csv": "7715d9b6ff892147c00e24e399a35b5ad3076212b2de6456d32ee19f04700644",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-physical.csv": "04c14ae4d6d4130c9b889f95c6a059e491d432bcb43b72711d03c900564bb280",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-salt.csv": "4e80984441cb1094e3b387edfec65e238b05fb036e20f3da26405d52198a1cc9",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-fixed-pressure-Henry.csv": "77aef987ea4971785731ff7bdb615363185d948a752b67749b6bed70d64befae",
+      "analyses/paper2/packet-and-salting-out/jou_diagnostics.csv": "e8dc82eed455acecb965c9fe5a98f807dcb573b304f42edc795be97511dda098",
+      "analyses/paper2/packet-and-salting-out/jou_diagnostics.json.gz": "a73ca945ab4b5aff05abfab1de21e05059e23019425fb91186121186b6515631",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S1-pressure-continuation.csv": "a70fa77ba0ebc1724118b663867a5757cb8c93a200f0faaad40a714bad7883a6",
+      "analyses/amines/results/prototype/epcsaft-salting-out-co2-ion/S2-pressure-continuation.csv": "de4f985d4191de6ce46eb9466fb89674db264010313aff61b88835b119267c5e",
+      "analyses/mea_parameter_bundle/results/adoption-297/historical-spec/MEA.toml": "4ecc13a3240c7b3541439926e92fe7f20da7eca8c7ba77cb4d6b59bdb5f290f8",
+      "analyses/amines/results/mea/reported/phase/requests/measured.json.gz": "3c21e4629d53842e606866804e905f10fd02aa48842b56ed9105c330b2378bd7",
+      "analyses/amines/results/mea/reported/phase/requests/census.json.gz": "5ff5277e2754bfb5758048f0e68051d7074914fee099fb6f08eb11306645b626",
+      "analyses/mea_parameter_bundle/results/reduced-refit/split-registry.json": "161010ff9503a05bf8abc741d5f43cd2129206ba70848e2cd98c2243aa9da9db",
+      "analyses/mea_parameter_bundle/results/reduced-refit/split-trials.json": "f5583d73b7ba237510a1625041cc6d8ff6fda608f092adade31c2a331ad18fc9",
+      "analyses/amines/results/prototype/mea-stripper-gates/column-inputs/PAS-prime/engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+      "analyses/amines/results/prototype/mea-stripper-gates/column-inputs/PAS-prime/ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb"
+    }
+  },
+  "neutral_reference": {
+    "solute_molality_ratios": {
+      "carbon-dioxide": 0.125,
+      "monoethanolamine": 0.125,
+      "protonated-monoethanolamine": 0.625,
+      "carbamate-anion": 0.25,
+      "bicarbonate-anion": 0.125,
+      "carbonate-anion": 0.125,
+      "hydronium-cation": 0.125,
+      "hydroxide-anion": 0.125
+    },
+    "solvent": "water",
+    "standard_molality_mol_per_kg": 1.0
+  },
+  "reactions": [
+    {
+      "stoichiometry": {
+        "carbon-dioxide": 0.0,
+        "monoethanolamine": 0.0,
+        "water": -2.0,
+        "protonated-monoethanolamine": 0.0,
+        "carbamate-anion": 0.0,
+        "bicarbonate-anion": 0.0,
+        "carbonate-anion": 0.0,
+        "hydronium-cation": 1.0,
+        "hydroxide-anion": 1.0
+      },
+      "name": "R1",
+      "correlation": {
+        "a": 3.7290977365566675,
+        "b": -13445.9,
+        "c": -22.4773,
+        "d": 0.0,
+        "e": 0.0,
+        "f": 0.0,
+        "reference_temperature": 313.15,
+        "standard_state_id": "aqueous-mole-fraction-infinite-dilution-water-v1",
+        "temperature_max": 498.15,
+        "temperature_min": 273.15
+      },
+      "reference": {
+        "reference_pressure_pa": 100000.0,
+        "source_basis": "RawMoleFractionInfiniteDilution"
+      }
+    },
+    {
+      "stoichiometry": {
+        "carbon-dioxide": -1.0,
+        "monoethanolamine": 0.0,
+        "water": -2.0,
+        "protonated-monoethanolamine": 0.0,
+        "carbamate-anion": 0.0,
+        "bicarbonate-anion": 1.0,
+        "carbonate-anion": 0.0,
+        "hydronium-cation": 1.0,
+        "hydroxide-anion": 0.0
+      },
+      "name": "R2",
+      "correlation": {
+        "a": 24.109329984336796,
+        "b": -12092.1,
+        "c": -36.7816,
+        "d": 0.0,
+        "e": 0.0,
+        "f": 0.0,
+        "reference_temperature": 313.15,
+        "standard_state_id": "aqueous-molality-infinite-dilution-water-v1",
+        "temperature_max": 393.15,
+        "temperature_min": 293.15
+      },
+      "reference": {
+        "reference_pressure_pa": 100000.0,
+        "source_basis": "CommonMolalityInfiniteDilution"
+      }
+    },
+    {
+      "stoichiometry": {
+        "carbon-dioxide": 0.0,
+        "monoethanolamine": 0.0,
+        "water": -1.0,
+        "protonated-monoethanolamine": 0.0,
+        "carbamate-anion": 0.0,
+        "bicarbonate-anion": -1.0,
+        "carbonate-anion": 1.0,
+        "hydronium-cation": 1.0,
+        "hydroxide-anion": 0.0
+      },
+      "name": "R3",
+      "correlation": {
+        "a": 12.145792981306897,
+        "b": -12431.7,
+        "c": -35.4819,
+        "d": 0.0,
+        "e": 0.0,
+        "f": 0.0,
+        "reference_temperature": 313.15,
+        "standard_state_id": "aqueous-mole-fraction-infinite-dilution-water-v1",
+        "temperature_max": 498.15,
+        "temperature_min": 273.15
+      },
+      "reference": {
+        "reference_pressure_pa": 100000.0,
+        "source_basis": "RawMoleFractionInfiniteDilution"
+      }
+    },
+    {
+      "stoichiometry": {
+        "carbon-dioxide": 0.0,
+        "monoethanolamine": 1.0,
+        "water": -1.0,
+        "protonated-monoethanolamine": 0.0,
+        "carbamate-anion": -1.0,
+        "bicarbonate-anion": 1.0,
+        "carbonate-anion": 0.0,
+        "hydronium-cation": 0.0,
+        "hydroxide-anion": 0.0
+      },
+      "name": "R4",
+      "correlation": {
+        "a": 2.151,
+        "b": -1545.3,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0,
+        "f": 0.0,
+        "reference_temperature": 313.15,
+        "standard_state_id": "aqueous-molality-infinite-dilution-water-v1",
+        "temperature_max": 393.15,
+        "temperature_min": 293.15
+      },
+      "reference": {
+        "reference_pressure_pa": 100000.0,
+        "source_basis": "CommonMolalityInfiniteDilution"
+      }
+    },
+    {
+      "stoichiometry": {
+        "carbon-dioxide": 0.0,
+        "monoethanolamine": 1.0,
+        "water": -1.0,
+        "protonated-monoethanolamine": -1.0,
+        "carbamate-anion": 0.0,
+        "bicarbonate-anion": 0.0,
+        "carbonate-anion": 0.0,
+        "hydronium-cation": 1.0,
+        "hydroxide-anion": 0.0
+      },
+      "name": "R5",
+      "correlation": {
+        "a": -0.8908701724793964,
+        "b": -6166.115646379685,
+        "c": 0.0,
+        "d": -0.0009848156442735533,
+        "e": 0.0,
+        "f": 0.0,
+        "reference_temperature": 313.15,
+        "standard_state_id": "aqueous-molality-infinite-dilution-water-v1",
+        "temperature_max": 393.15,
+        "temperature_min": 293.15
+      },
+      "reference": {
+        "reference_pressure_pa": 100000.0,
+        "source_basis": "CommonMolalityInfiniteDilution"
+      }
+    }
+  ]
+}

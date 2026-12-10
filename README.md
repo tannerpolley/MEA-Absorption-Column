@@ -28,21 +28,19 @@ uv run --frozen python src/mea_absorption_column/research.py --list-options
 uv run --frozen python src/mea_absorption_column/research.py analyses/research_options/options.toml
 ```
 
-Set up a fresh checkout or worktree with one command. It tries to download the
-private Engine wheel named in `integration/epcsaft_contract.json` into the
-ignored `build/engine-wheels/<tag>/`, the path pinned in `pyproject.toml`. For a
-published release it checks the release digest and tag target. For an unpublished
-release it looks for the wheel in the main checkout and then in the
-Amine-Thermodynamics checkout under `~/Workspaces/Engineering/`. Each run
-checks the wheel's SHA-256 against the contract before syncing the environment.
+Set up a fresh checkout or worktree with one command. It downloads the Engine
+wheel from the public [ePC-SAFT v0.2.2 release](https://github.com/tannerpolley/epcsaft/releases/tag/v0.2.2)
+into the ignored `build/engine-wheels/<tag>/` directory pinned in `pyproject.toml`.
+On download, it checks the release digest and annotated tag target against
+`integration/epcsaft_contract.json`. Each run checks the wheel's SHA-256 before
+syncing the environment.
 
 ```bash
 bash scripts/setup_environment.sh
 ```
 
-Keep the wheel in that ignored directory: Engine provenance reads it. The wheel
-requires glibc 2.39 or newer and is for the owner's own use; do not add it to Git
-or redistribute it.
+Keep the wheel in that ignored directory for Engine provenance. The wheel
+requires glibc 2.39 or newer.
 
 Edit the TOML selections, case IDs, output directory and numerical settings.
 Then explicitly run a new calculation in the uv environment:
@@ -109,7 +107,8 @@ validation claim.
 - `analyses/`: study inputs, scripts, retained attempts and Quarto notebooks.
 - `tests/`: focused behavior and independent analytic checks.
 - [Scientific records](docs/scientific/README.md) collect the project context and research journal.
-- Engine governance and source live at `/home/tnnrpolley21/Workspaces/Engineering/epcsaft` (`tannerpolley/epcsaft`); pinned release wheels come from `tannerpolley/epcsaft-validation`, and new Engine requests are filed in `tannerpolley/epcsaft`. The Engine owns generic equations, equilibrium and derivatives.
+- The Engine owns generic equations, equilibrium and derivatives. Its source,
+  governance, public release wheels and issue tracker are in `tannerpolley/epcsaft`.
 - `Amine-Thermodynamics`: parameter fitting and thermodynamic parameter adoption.
 
 Use identified, non-editable Engine wheels. The pinned dependency is a convenient
@@ -119,6 +118,11 @@ selection. `scripts/check_epcsaft_integration.py --mode dev --self-only` inspect
 research dependencies without enforcing the submitted wheel hash; stable/final
 modes retain archive identity checks. Parameter bundles validate their own input
 hashes, species, charges and units. Do not import a mutable sibling source tree.
+
+The packaged PAS′-SO (S2-B) dataset is available as `PAS_PRIME_SO` in
+`Thermodynamics.reactive_bundle`. Its provenance links to the upstream
+qualification, and the column tests replay the bubble state and the 393.15 K
+reaction-domain ceiling on the pinned wheel.
 
 ## Notebook and validation workflow
 

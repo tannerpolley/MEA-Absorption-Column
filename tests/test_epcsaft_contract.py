@@ -28,7 +28,7 @@ def test_archive_modes_reject_a_different_wheel(monkeypatch, capsys, mode):
     spec.loader.exec_module(check)
     contract = check.load_contract()
     monkeypatch.setattr(check, "resolve_epcsaft", lambda _: {
-        "module_path": "unused", "version": "0.2.0.dev0", "source_kind": "local_file",
+        "module_path": "unused", "version": contract["package"]["minimum_version"], "source_kind": "local_file",
         "source_detail": "different wheel", "wheel_path": contract["final_identity"]["wheel_filename"],
         "wheel_sha256": "b011d0f9d492e9db197f67cc0ae6781ac636fa3278805ddf1d6a05ecd167074b",
     })
@@ -42,8 +42,9 @@ def test_research_mode_allows_a_distinct_immutable_wheel(monkeypatch):
     spec = importlib.util.spec_from_file_location("research_integration_check", ROOT / "scripts/check_epcsaft_integration.py")
     check = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(check)
+    minimum_version = check.load_contract()["package"]["minimum_version"]
     monkeypatch.setattr(check, "resolve_epcsaft", lambda _: {
-        "module_path": "unused", "version": "0.2.0.dev0", "source_kind": "local_file",
+        "module_path": "unused", "version": minimum_version, "source_kind": "local_file",
         "source_detail": "explicit research wheel", "wheel_path": "candidate.whl",
         "wheel_sha256": "a" * 64,
     })

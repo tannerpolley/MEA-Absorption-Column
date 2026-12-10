@@ -77,10 +77,10 @@ wheels = [
 
 [[package]]
 name = "epcsaft"
-version = "0.1.2"
-source = { path = "build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl" }
+version = "0.2.2"
+source = { path = "build/engine-wheels/v0.2.2/epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl" }
 wheels = [
-    { filename = "epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl", hash = "sha256:9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1" },
+    { filename = "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl", hash = "sha256:969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f" },
 ]
 
 [package.metadata]
@@ -223,7 +223,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "casadi", specifier = "==3.7.2" },
-    { name = "epcsaft", path = "build/engine-wheels/main-38fba6d496b64f932c3235359f86fc4ffa7393cf/epcsaft-0.1.2-cp313-cp313-manylinux_2_39_x86_64.whl" },
+    { name = "epcsaft", path = "build/engine-wheels/v0.2.2/epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl" },
     { name = "matplotlib", specifier = ">=3.8" },
     { name = "mea-enrtl", path = "build/enrtl-wheels/mea-enrtl-v0.1.0/mea_enrtl-0.1.0-py3-none-any.whl" },
     { name = "numpy", specifier = ">=1.26" },

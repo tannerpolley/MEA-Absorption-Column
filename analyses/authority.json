@@ -784,13 +784,13 @@
           "p0_parameters": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/parameters.json",
           "pas_prime_parameters": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/parameters.json",
           "frozen_b31b_replay": "tests/fixtures/idaes_b31b_cost_replay.json",
-          "engine_contract": "integration/epcsaft_contract.json",
+          "engine_contract": "analyses/economic_optimization/inputs/paper2_b31b_cost_opt/epcsaft_contract.json",
           "p0_reactions": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/engine-reactions.json",
           "p0_caloric": "analyses/species_film/results/runs/issue120_pas_prime_absorber/inputs/P0/ideal-gas-thermochemistry.json",
           "pas_prime_reactions": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/engine-reactions.json",
           "pas_prime_caloric": "src/mea_absorption_column/data/epcsaft_datasets/MEA_PAS_prime_standalone/ideal-gas-thermochemistry.json"
         },
-        "fingerprint": "cd7dced5a68fb817b0bad8798565c6c64aebbaec879d93b74eb0f25cfcbc9c59"
+        "fingerprint": "29d58d3a3b17cc1279bcae719369c1be165c0b3587176c578b452c9ca514925d"
       }
     },
     "engine_wheel_adoption": {

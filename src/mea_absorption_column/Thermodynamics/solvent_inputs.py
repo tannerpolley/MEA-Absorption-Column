@@ -49,6 +49,25 @@ def read_json(path):
     return _object(value, path)
 
 
+def copy_declarations_for_pinned_engine(thermodynamics, transport, output):
+    """Prepare new replay declarations while preserving the retained inputs and their Engine identity."""
+    thermodynamics, transport = Path(thermodynamics), Path(transport)
+    thermo, policy = read_json(thermodynamics), read_json(transport)
+    if ((transport.parent / policy['thermodynamic_input']).resolve() != thermodynamics.resolve()
+            or policy['thermodynamic_input_sha256'] != hashlib.sha256(thermodynamics.read_bytes()).hexdigest()):
+        raise SolventRefusal('Transport belongs to another thermodynamic input')
+    identity = read_json(ROOT / 'integration/epcsaft_contract.json')['final_identity']
+    for key in ('engine_commit', 'wheel_filename', 'wheel_sha256', 'release_tag'):
+        thermo['engine'][key] = identity[key]
+    output.mkdir()
+    thermo_path, transport_path = output / thermodynamics.name, output / transport.name
+    thermo_path.write_text(json.dumps(thermo, indent=2) + '\n')
+    policy.update(thermodynamic_input=thermo_path.name,
+                  thermodynamic_input_sha256=hashlib.sha256(thermo_path.read_bytes()).hexdigest())
+    transport_path.write_text(json.dumps(policy, indent=2) + '\n')
+    return {'thermodynamics_input': str(thermo_path), 'transport_input': str(transport_path)}
+
+
 def formula_masses(declaration, ids, mapping):
     formulas = _object(declaration['formulas'], 'formulas')
     masses = [math.fsum(declaration['atomic_masses_kg_mol'][e] * n
