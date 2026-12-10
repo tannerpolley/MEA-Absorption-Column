@@ -2472,6 +2472,30 @@
         "issue21_3c_species_header": {
           "path": "analyses/solver_cost/results/runs/issue21_38fba6d4_7case/candidate/3C/3C-33-1-species-1.json",
           "reader": "analyses/mdea_shahid_r2/scripts/issue102_part_b_species_film/check_mea.py (recorded reduced seed and species-film state for the fixed-state coupled-equation check)"
+        },
+        "runs_issue131_callback_throughput_README_md": {
+          "path": "analyses/solver_cost/results/runs/issue131_callback_throughput/README.md",
+          "reader": "analyses/solver_cost/results/runs/issue131_callback_throughput/README.md (issue #131 callback throughput benchmark and fixed-iterate equivalence evidence)"
+        },
+        "runs_issue131_callback_throughput_summary_json": {
+          "path": "analyses/solver_cost/results/runs/issue131_callback_throughput/summary.json",
+          "reader": "analyses/solver_cost/results/runs/issue131_callback_throughput/README.md (issue #131 callback throughput benchmark and fixed-iterate equivalence evidence)"
+        },
+        "runs_issue131_callback_throughput_verification_txt": {
+          "path": "analyses/solver_cost/results/runs/issue131_callback_throughput/verification.txt",
+          "reader": "analyses/solver_cost/results/runs/issue131_callback_throughput/README.md (issue #131 callback throughput benchmark and fixed-iterate equivalence evidence)"
+        },
+        "runs_issue131_callback_throughput_workloads_tar_xz": {
+          "path": "analyses/solver_cost/results/runs/issue131_callback_throughput/workloads.tar.xz",
+          "reader": "analyses/solver_cost/results/runs/issue131_callback_throughput/README.md (issue #131 callback throughput benchmark and fixed-iterate equivalence evidence)"
+        },
+        "runs_issue131_callback_throughput_interrupted_pair_tar_gz": {
+          "path": "analyses/solver_cost/results/runs/issue131_callback_throughput/interrupted_pair.tar.gz",
+          "reader": "analyses/solver_cost/results/runs/issue131_callback_throughput/README.md (issue #131 callback throughput benchmark and fixed-iterate equivalence evidence)"
+        },
+        "runs_issue131_callback_throughput_setup_probes_tar_gz": {
+          "path": "analyses/solver_cost/results/runs/issue131_callback_throughput/setup_probes.tar.gz",
+          "reader": "analyses/solver_cost/results/runs/issue131_callback_throughput/README.md (issue #131 callback throughput benchmark and fixed-iterate equivalence evidence)"
         }
       },
       "current": {

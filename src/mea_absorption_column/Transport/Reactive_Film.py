@@ -185,7 +185,7 @@ def onsager_mobility_expression(
 
 def equilibrium_manifold_conductance_integral(
     loading_path, liquid_inputs, loading, species_diffusivities,
-    co2_component, constraints, density_index, quadrature_points,
+    co2_component, constraints, density_index, quadrature_points, *, bulk_state=None,
 ):
     """Integrate constrained loading conductance [mol/(m s)] by trapezoids.
 
@@ -204,7 +204,12 @@ def equilibrium_manifold_conductance_integral(
     constraints = np.asarray(constraints, dtype=float)
     conductances = []
     for fraction in np.linspace(0., 1., int(quadrature_points)):
-        at_loading, tangent = loading_path(liquid_inputs, fraction * loading)
+        if fraction == 0. and bulk_state is not None:
+            at_loading = bulk_state
+            # Inline to keep the bulk tangent and its product rule without evaluating path values.
+            _, tangent = loading_path.call([liquid_inputs, ca.MX(0.)], True, False)
+        else:
+            at_loading, tangent = loading_path(liquid_inputs, fraction * loading)
         mobility = onsager_mobility_expression(at_loading[:n] / ca.sum1(at_loading[:n]),
             at_loading[density_index], pairs, additional_flux_constraints=constraints)
         conductance = ca.dot(co2, mobility @ tangent)

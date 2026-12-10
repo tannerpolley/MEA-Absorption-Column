@@ -9,6 +9,44 @@ from scipy.optimize import brentq
 
 from mea_absorption_column.column import _build_conserved_assembly, _prepare_conserved_column_in_process
 from mea_absorption_column.config.column import resolve_column_config
+from mea_absorption_column.Thermodynamics.casadi_reactive import ActionCallback
+
+
+def test_heat_resistance_keeps_caloric_actions_at_the_bulk(monkeypatch):
+    directory = Path("analyses/reactive_film_evidence/results/runs")
+    request = json.loads((directory / "engine100/enhancement_reference_request.json").read_text())
+    request["model"] = {"film_model": "finite_rate_film", "henry_basis": "n2o_analogy"}
+    request["numerics"]["solver_settings"]["liquid_heat_resistance"] = 1.
+    request["execution"]["output_dir"] = ".tmp_local/finite_rate_film_heat_test"
+    assembly = _prepare_conserved_column_in_process(resolve_column_config(request))["assembly"]
+    liquid = assembly["liquid"]
+    retained = directory / "finite_rate_film_cp1_2026-11-23_rf2_corrected/nodes.jsonl"
+    point = np.array(json.loads(retained.read_text().splitlines()[0])["state"])
+    diagnostic = assembly["diagnostics"].liquid_heat
+    assert float(diagnostic(point)[0]) != point[4]
+    enthalpy, interface = [], []
+    original = ActionCallback.evaluate
+
+    def counted(callback, inputs, extra=()):
+        if callback is liquid._molar_enthalpy:
+            enthalpy.append(float(inputs[0]))
+        if callback.phase is liquid and callback.name() == "liquid_interface_calorics":
+            interface.append((float(inputs[0]), extra))
+        return original(callback, inputs, extra)
+
+    monkeypatch.setattr(ActionCallback, "evaluate", counted)
+    node = assembly["node"]
+    inputs = ca.MX.sym("finite_heat_state", point.size)
+    output = ca.vertcat(*node(0., inputs))
+    jac = ca.Function("finite_heat_jac", [inputs], [ca.jacobian(output, inputs)], {"cse": True})
+    assert np.isfinite(np.asarray(ca.vertcat(*node(0., point)))).all()
+    assert enthalpy == [point[4]]
+    assert interface == [(point[4], ())]
+    enthalpy.clear()
+    interface.clear()
+    assert np.isfinite(np.asarray(jac(point))).all()
+    assert all(t == point[4] for t in enthalpy)
+    assert any(extra for _, extra in interface)
 
 
 @pytest.mark.parametrize("basis", ["n2o_analogy", "epcsaft_free_co2"])

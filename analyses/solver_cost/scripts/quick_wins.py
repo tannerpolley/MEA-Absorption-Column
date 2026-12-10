@@ -10,6 +10,13 @@ from benchmark import LIMIT, SCRATCH, inputs, read, run, write
 from summarize import retain_arrays
 
 
+def assembled_constraints(expressions, options):
+    """The actual constraints and exact derivative IPOPT receives."""
+    import casadi as ca
+
+    return ca.Function("replay_constraints", [expressions["x"]], [expressions["g"]]), options["jac_g"]
+
+
 def residual_and_jacobian(request):
     """Replay IPOPT's actual residual and Jacobian callbacks at one iterate."""
     from unittest.mock import patch
@@ -38,13 +45,13 @@ def residual_and_jacobian(request):
         return hashlib.sha256(b"".join(np.asarray(v, dtype=t).tobytes() for v, t in zip(items, types, strict=True))).hexdigest()
 
     def nlpsol(name, plugin, expressions, options):
-        g = ca.Function("replay_constraints", [expressions["x"]], [expressions["g"]])
+        g, jac_g = assembled_constraints(expressions, options)
 
         def evaluate(*, x0, **_):
             cache.cache_clear()
             residual = g(x0)
             after_residual = cache.cache_info()._asdict()
-            residual_jac, jacobian = options["jac_g"](x0, ca.DM.zeros(0))
+            residual_jac, jacobian = jac_g(x0, ca.DM.zeros(0))
             result.update(source=column._source_identity()["commit"], iterate_sha256=hashlib.sha256(x0.tobytes()).hexdigest(),
                           engine_sha256=checkpoint["engine"]["actual_sha256"],
                           seed_sha256=hashlib.sha256(Path(request["initialization"]["values"]["retained_profile"]).read_bytes()).hexdigest(),

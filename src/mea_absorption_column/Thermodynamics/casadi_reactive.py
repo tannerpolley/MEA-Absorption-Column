@@ -87,16 +87,19 @@ class EnginePhase:
 
     def __call__(self, inputs):
         inputs = inputs if isinstance(inputs, ca.MX) else ca.DM(inputs)
+        state = self.state_values(inputs)
+        total = ca.sum1(state[:self.amount_count]) if self.amount_count else ca.sum1(inputs[2:])
+        return ca.vertcat(state, total * self._molar_enthalpy(inputs))
+
+    def state_values(self, inputs):
+        """Amounts, fugacities and density in full phase output order."""
+        inputs = inputs if isinstance(inputs, ca.MX) else ca.DM(inputs)
         y, count = self._state(inputs), self.amount_count
-        amounts = y[:count]
-        total = ca.sum1(amounts) if count else ca.sum1(inputs[2:])
-        return ca.vertcat(amounts, ca.exp(y[count:-1]) * self._gas_constant * inputs[0],
-                          y[-1], total * self._molar_enthalpy(inputs))
+        return ca.vertcat(y[:count], ca.exp(y[count:-1]) * self._gas_constant * inputs[0], y[-1])
 
     def fugacities(self, inputs):
         """Isothermal equilibrium observables without requiring caloric availability."""
-        inputs = inputs if isinstance(inputs, ca.MX) else ca.DM(inputs)
-        return ca.exp(self._state(inputs)[self.amount_count:-1]) * self._gas_constant * inputs[0]
+        return self.state_values(inputs)[self.amount_count:-1]
 
     def _problem(self, temperature, pressure, feed):
         q = self._q
@@ -319,17 +322,18 @@ def _attach_point_context(exc, index, point):
     exc.args = (message, *exc.args[1:]) if exc.args else (message,)
 
 
-def build_loading_path_function(liquid):
+def build_loading_path_function(liquid, *, state_only=False):
     """Liquid values and loading tangent t = D ln a[v], v = u_CO2 e_CO2, at u_CO2 = F_CO2 exp(lambda).
 
     The tangent's outer derivative consumes second actions D^2 ln a[v, e]. Retain
-    the returned function to own its callback.
+    the returned function to own its callback. The default includes enthalpy.
     """
     bulk, loading = ca.MX.sym("bulk", 2 + len(liquid.feed_ids)), ca.MX.sym("loading")
     i = liquid.co2_input
     inputs = ca.vertcat(*[bulk[j] * ca.exp(loading) if j == i else bulk[j] for j in range(bulk.numel())])
     slope = ActionCallback(liquid.name + "_loading_slope", liquid, liquid.log_activities, along=(i,))
-    path = ca.Function("native_loading_path", [bulk, loading], [liquid(inputs), inputs[i] * slope(inputs)])
+    values = getattr(liquid, "state_values", liquid) if state_only else liquid
+    path = ca.Function("native_loading_path", [bulk, loading], [values(inputs), inputs[i] * slope(inputs)])
     path._thermodynamic_callbacks = (liquid, slope)
     return path
 
