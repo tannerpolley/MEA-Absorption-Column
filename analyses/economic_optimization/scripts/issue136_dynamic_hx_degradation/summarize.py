@@ -106,20 +106,34 @@ def summarize_model(campaign, model):
         results[result["attempt_id"]] = result
     verify_pairs(results, selected["paired_certificates"])
 
+    unavailable = dict(status="No_certified_candidate", accepted=False)
+
+    def selected_result(case):
+        attempt_id = selected.get(case)
+        if not isinstance(attempt_id, str):
+            return unavailable
+        parts = attempt_id.split("/")
+        if len(parts) != 3 or parts[0] != model or parts[1] not in (case, f"{case}_independent"):
+            return unavailable
+        result = results.get(attempt_id)
+        mesh = int(case.split("_")[-1])
+        if result is None or list(result.get("specification", {}).get("nodes") or ()) != [mesh, mesh]:
+            return unavailable
+        return result
+
     def row(case, result):
         root_case = case.removesuffix("_independent")
         mesh = root_case.split("_")[-1]
         reference = (f"combined_{mesh}" if root_case.startswith(tuple(run.SENSITIVITIES)) else f"standard_{mesh}")
-        baseline = results.get(selected.get(reference), {})
+        baseline = selected_result(reference)
         cost = baseline.get("c_cap_usd_per_t") if baseline.get("accepted") else None
         return flatten(model, case, result, cost, reference)
 
     core = [f"{mode}_{mesh}" for mesh in run.MESHES for mode in run.CORE]
     fixed = [f"{mode}_fixed_33" for mode in run.CORE[1:]]
     sensitivity = [f"{name}_fixed_33" for name in run.SENSITIVITIES]
-    unavailable = dict(status="No_certified_candidate", accepted=False)
     selected_rows = {
-        case: row(case, results.get(selected.get(case), unavailable))
+        case: row(case, selected_result(case))
         for case in [*core, *fixed, *sensitivity]
     }
     attempt_rows = [row(attempt_id.split("/")[1], result) for attempt_id, result in results.items()]

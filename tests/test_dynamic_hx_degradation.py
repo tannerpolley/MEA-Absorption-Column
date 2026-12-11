@@ -265,6 +265,12 @@ run.paper.atomic_json(root / 'P0' / 'selected.json', selected)
 rows = {r['case']: r for r in summarize.summarize_model(root, 'P0')[0]}
 assert rows['standard_17']['accepted'] and rows['standard_17']['delta_c_cap_usd_per_t'] == 0.
 assert rows['standard_17']['flash_boundary_one_sided_kkt']
+run.paper.atomic_json(root / 'P0' / 'selected.json', {**selected, 'combined_17': pair['subcooled'],
+                                                      'standard_33': pair['subcooled']})
+mismatched = {r['case']: r for r in summarize.summarize_model(root, 'P0')[0]}
+assert not mismatched['combined_17']['accepted'] and mismatched['combined_17']['delta_c_cap_usd_per_t'] is None
+assert not mismatched['standard_33']['accepted'] and mismatched['standard_33']['delta_c_cap_usd_per_t'] is None
+run.paper.atomic_json(root / 'P0' / 'selected.json', selected)
 flashing = paths['flashing'] / 'attempt.json'
 original = run.paper.read_json(flashing)
 for amendment in ({'flash_incipience': False},
