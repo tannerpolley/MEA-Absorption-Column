@@ -1,0 +1,405 @@
+{
+  "accepted_design_comments": [
+    7572167735,
+    7572273185,
+    7572307797
+  ],
+  "basis": {
+    "capture_fraction": 0.9,
+    "compression_model": "fixed_proxy",
+    "currency_year": 2018,
+    "film": "enhancement_reference",
+    "flood_cap": 0.8,
+    "kettle_ceiling_k": 393.149,
+    "nodes_per_bed": [
+      17,
+      33
+    ],
+    "trains": 4,
+    "unloaded_mea_mass_fraction": 0.3
+  },
+  "exchanger_geometry": {
+    "baffle_crossflow_fraction": 0.75,
+    "bypass_to_crossflow": 0.07,
+    "condenser_shell_m2": 0.64,
+    "cross_shell_m2": 0.42,
+    "cross_tube_m2": 0.24,
+    "leakage_to_crossflow": 0.1,
+    "overhead_tube_m2": 0.6,
+    "pitch_ratio": 1.33,
+    "rohsenow_csf": 0.013,
+    "rows_crossed": 85,
+    "sealing_strips_per_row": 0.1,
+    "shell_fouling_m2_k_w": 0.00017,
+    "shell_share_of_leakage": 0.5,
+    "steam_tube_m2": 0.3,
+    "trim_shell_m2": 1.1,
+    "trim_tube_m2": 0.26,
+    "tube_fouling_m2_k_w": 0.00017,
+    "tube_id_m": 0.01905,
+    "tube_od_m": 0.0254,
+    "wall_w_m_k": 16.0
+  },
+  "hsl_acknowledgment": "HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/",
+  "issue": 136,
+  "mesh_and_start_checks": {
+    "P0": {
+      "mesh": {
+        "combined": {
+          "delta_17_usd_t": 0.4834641637229282,
+          "delta_33_usd_t": 0.48578754894979426,
+          "mesh_accepted": true,
+          "mesh_change_usd_t": 0.002323385226866037
+        },
+        "degradation": {
+          "delta_17_usd_t": -2.6471587669727867,
+          "delta_33_usd_t": -2.6470326275134823,
+          "mesh_accepted": true,
+          "mesh_change_usd_t": 0.0001261394593043974
+        },
+        "dynamic_u": {
+          "delta_17_usd_t": 3.1463573415342196,
+          "delta_33_usd_t": 3.148612028983848,
+          "mesh_accepted": true,
+          "mesh_change_usd_t": 0.002254687449628534
+        }
+      },
+      "starts": {
+        "combined_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 5.734207775276445e-09
+        },
+        "combined_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 1.390034753967484e-10
+        },
+        "degradation_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 1.372654878650792e-09
+        },
+        "degradation_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 1.6845191908032575e-09
+        },
+        "dynamic_u_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 2.7037714289690484e-09
+        },
+        "dynamic_u_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 4.260414243617561e-11
+        },
+        "standard_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 4.6127013320074184e-10
+        },
+        "standard_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 5.158895532986207e-10
+        }
+      }
+    },
+    "PAS_prime": {
+      "mesh": {
+        "combined": {
+          "delta_17_usd_t": -0.07009105371623292,
+          "delta_33_usd_t": -0.06953558349269429,
+          "mesh_accepted": true,
+          "mesh_change_usd_t": 0.0005554702235386344
+        },
+        "degradation": {
+          "delta_17_usd_t": -2.6556228999076623,
+          "delta_33_usd_t": -2.655541226676732,
+          "mesh_accepted": true,
+          "mesh_change_usd_t": 8.167323093033474e-05
+        },
+        "dynamic_u": {
+          "delta_17_usd_t": 2.59953580273708,
+          "delta_33_usd_t": 2.600045784866836,
+          "mesh_accepted": true,
+          "mesh_change_usd_t": 0.0005099821297562812
+        }
+      },
+      "starts": {
+        "combined_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 5.611724418486119e-10
+        },
+        "combined_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 1.3552963196161727e-09
+        },
+        "degradation_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 6.231388738342503e-10
+        },
+        "degradation_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 8.063523182499921e-10
+        },
+        "dynamic_u_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 7.955947012305842e-11
+        },
+        "dynamic_u_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 7.595701845275471e-11
+        },
+        "standard_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 3.795292968788999e-10
+        },
+        "standard_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 1.6595578244960052e-09
+        }
+      }
+    },
+    "PAS_prime_SO": {
+      "mesh": {
+        "combined": {
+          "delta_17_usd_t": -0.18737824219478227,
+          "delta_33_usd_t": -0.18526214413369502,
+          "mesh_accepted": true,
+          "mesh_change_usd_t": 0.002116098061087257
+        },
+        "degradation": {
+          "delta_17_usd_t": -2.6603710386067903,
+          "delta_33_usd_t": -2.6602755914488725,
+          "mesh_accepted": true,
+          "mesh_change_usd_t": 9.54471579177607e-05
+        },
+        "dynamic_u": {
+          "delta_17_usd_t": 2.481850301631127,
+          "delta_33_usd_t": 2.483911068047398,
+          "mesh_accepted": true,
+          "mesh_change_usd_t": 0.002060766416271065
+        }
+      },
+      "starts": {
+        "combined_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 9.541878398522385e-11
+        },
+        "combined_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 1.5118217788767652e-09
+        },
+        "degradation_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 3.5707614642888075e-10
+        },
+        "degradation_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 1.0437872788315872e-11
+        },
+        "dynamic_u_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 2.7704061267286306e-10
+        },
+        "dynamic_u_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 1.8209931340607e-09
+        },
+        "standard_17": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 3.5271341403131373e-09
+        },
+        "standard_33": {
+          "accepted": true,
+          "certified_starts": 2,
+          "spread_usd_t": 1.3569234624810633e-10
+        }
+      }
+    }
+  },
+  "model_identity": {
+    "P0": {
+      "adoption_sha256": "e94728eec68f59194d8173813f8a8c4b91caff3acd7ac8d9ed8edb22e7ddf7b6",
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "97a8e55af684e6bcd8cec5273c68484da347d3b8821324c470cf9d74a13ac994",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "170580cddffa86c931fa897c9775eb8840d64ecbae116753f917070d6dddf24b"
+      },
+      "bundle_handoff": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "driver_sha256": "7f258e79344c0a2d7c8e83caf443139610fef882f3fff3974cfc45755f941d1d",
+      "engine_pin": {
+        "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "v0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f"
+      },
+      "git_commit": "dad195e80cb20f1b8bf52bd72a6d63964a12a4f8",
+      "hsl_library_sha256": "88932e19f923f7129bd502f24e7203c768d0e95bd9093c852554389dfe5c363f",
+      "issue135_seed_archive_sha256": "82899dcda3ca5fb01d6b99ce765c3beb6e420f786facea11e2afaf1f6ad4946a",
+      "qualification_engine": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "source_sha256": {
+        "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "fd9bb0e4c0ecc7e66e27efffb9b30c022e7a809b2344c75524e787eb3e600bba",
+        "analyses/economic_optimization/scripts/issue133_co2_compression/run.py": "2cddc1b85df1984bc2609475ab8d7c5114fda1965e8687c379460ee8f52f5149",
+        "analyses/economic_optimization/scripts/issue134_absorber_intercooling/run.py": "f6a991cb3d8b8e0868550c3b0493ab8c776c2fcc65352a134a3136160667c3fa",
+        "analyses/economic_optimization/scripts/issue135_flowsheet_synthesis/run.py": "a5fa497d50e2ea7c4d7fdd1cda75d72c9329e881f4208a6e979285562423d719",
+        "analyses/economic_optimization/scripts/issue136_dynamic_hx_degradation/run.py": "7f258e79344c0a2d7c8e83caf443139610fef882f3fff3974cfc45755f941d1d",
+        "analyses/economic_optimization/scripts/issue136_dynamic_hx_degradation/summarize.py": "3d725df2c220239bbca5a91f7f9a789c2cf44e040d6f29a3c4c00f54afe871a6",
+        "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "d03b95ab66cf90a9fac6870406e04a2dcfcc5f7fd55a61ff9fac912fe095e078",
+        "src/mea_absorption_column/Flowsheet/closed_loop.py": "dd9bdf912e002344b6d56568dc116be2f9b9d8e61f0588ba9d9da9222cb6bcb8",
+        "src/mea_absorption_column/Flowsheet/economic_opt.py": "bfa78516ddb2add52a382a4678fe5d17d3b065363fc5946ba64ce96006320d67",
+        "src/mea_absorption_column/Flowsheet/stripper.py": "fc6fc4c2e4969443a9785d44d20dea9958ae178719aa665e43c993f571ce925b",
+        "src/mea_absorption_column/Thermodynamics/casadi_reactive.py": "e71189d425ccc955093504f369c59ce162ec2cfbe30a196f8ee3af4eafee36e4",
+        "src/mea_absorption_column/economics/accounts.py": "e37aeb88f8f3982043c33d5983a17c5184b4ca21335cc12b7bb8b07a11020659",
+        "src/mea_absorption_column/economics/degradation.py": "4bb53d8ce62203d2f5142ae5960a0e0264fe1cadf98288db2029d13a82ed2c9a",
+        "src/mea_absorption_column/economics/heat_exchangers.py": "350f2ce7a7c877047eebc54d0a2f656e4e352d988f59650d733f8cefe6ccd4a6",
+        "src/mea_absorption_column/economics/mea_costing.py": "9c21902eeaff5b183fe80777662cebe2a227c9854567b372c09656ac9c0f4ad2"
+      },
+      "threads": {
+        "MKL_NUM_THREADS": 1,
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "worker_sha256": "650f4318126280b406ddfb63190a0d5f3c2803503b6a160e8f6623e3649d5906"
+    },
+    "PAS_prime": {
+      "adoption_sha256": "e94728eec68f59194d8173813f8a8c4b91caff3acd7ac8d9ed8edb22e7ddf7b6",
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "a478f8671bd04b887895927fa3e9a841c83c104a02336ad1828b04890a6874f5",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "9ce59138c4d44d01f49b112ae5fc06d6a2e0b33bfefd56a73e2ced5aba9203a5"
+      },
+      "bundle_handoff": "07f9480d638417c553d21d25f3a8f0a30626157e",
+      "casadi_version": "3.7.2",
+      "driver_sha256": "7f258e79344c0a2d7c8e83caf443139610fef882f3fff3974cfc45755f941d1d",
+      "engine_pin": {
+        "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "v0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f"
+      },
+      "git_commit": "dad195e80cb20f1b8bf52bd72a6d63964a12a4f8",
+      "hsl_library_sha256": "88932e19f923f7129bd502f24e7203c768d0e95bd9093c852554389dfe5c363f",
+      "issue135_seed_archive_sha256": "82899dcda3ca5fb01d6b99ce765c3beb6e420f786facea11e2afaf1f6ad4946a",
+      "qualification_engine": {
+        "engine_commit": "38fba6d496b64f932c3235359f86fc4ffa7393cf",
+        "wheel_sha256": "9a87674e7e384c9320a3a021fee9c92f5593311d6382e9fbf96fa248c570def1"
+      },
+      "source_sha256": {
+        "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "fd9bb0e4c0ecc7e66e27efffb9b30c022e7a809b2344c75524e787eb3e600bba",
+        "analyses/economic_optimization/scripts/issue133_co2_compression/run.py": "2cddc1b85df1984bc2609475ab8d7c5114fda1965e8687c379460ee8f52f5149",
+        "analyses/economic_optimization/scripts/issue134_absorber_intercooling/run.py": "f6a991cb3d8b8e0868550c3b0493ab8c776c2fcc65352a134a3136160667c3fa",
+        "analyses/economic_optimization/scripts/issue135_flowsheet_synthesis/run.py": "a5fa497d50e2ea7c4d7fdd1cda75d72c9329e881f4208a6e979285562423d719",
+        "analyses/economic_optimization/scripts/issue136_dynamic_hx_degradation/run.py": "7f258e79344c0a2d7c8e83caf443139610fef882f3fff3974cfc45755f941d1d",
+        "analyses/economic_optimization/scripts/issue136_dynamic_hx_degradation/summarize.py": "3d725df2c220239bbca5a91f7f9a789c2cf44e040d6f29a3c4c00f54afe871a6",
+        "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "d03b95ab66cf90a9fac6870406e04a2dcfcc5f7fd55a61ff9fac912fe095e078",
+        "src/mea_absorption_column/Flowsheet/closed_loop.py": "dd9bdf912e002344b6d56568dc116be2f9b9d8e61f0588ba9d9da9222cb6bcb8",
+        "src/mea_absorption_column/Flowsheet/economic_opt.py": "bfa78516ddb2add52a382a4678fe5d17d3b065363fc5946ba64ce96006320d67",
+        "src/mea_absorption_column/Flowsheet/stripper.py": "fc6fc4c2e4969443a9785d44d20dea9958ae178719aa665e43c993f571ce925b",
+        "src/mea_absorption_column/Thermodynamics/casadi_reactive.py": "e71189d425ccc955093504f369c59ce162ec2cfbe30a196f8ee3af4eafee36e4",
+        "src/mea_absorption_column/economics/accounts.py": "e37aeb88f8f3982043c33d5983a17c5184b4ca21335cc12b7bb8b07a11020659",
+        "src/mea_absorption_column/economics/degradation.py": "4bb53d8ce62203d2f5142ae5960a0e0264fe1cadf98288db2029d13a82ed2c9a",
+        "src/mea_absorption_column/economics/heat_exchangers.py": "350f2ce7a7c877047eebc54d0a2f656e4e352d988f59650d733f8cefe6ccd4a6",
+        "src/mea_absorption_column/economics/mea_costing.py": "9c21902eeaff5b183fe80777662cebe2a227c9854567b372c09656ac9c0f4ad2"
+      },
+      "threads": {
+        "MKL_NUM_THREADS": 1,
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "worker_sha256": "650f4318126280b406ddfb63190a0d5f3c2803503b6a160e8f6623e3649d5906"
+    },
+    "PAS_prime_SO": {
+      "adoption_sha256": "21a16fc39203cd9dd416c4bcf847c5c8cfdf863c59842ec5a36ef6fb6d30c05c",
+      "bulk_vapor_sha256": "249bcff6a3e7507837860def699a86fd108525aeff8424f053e53537cabcde07",
+      "bundle_file_sha256": {
+        "engine-reactions.json": "60dc791b48fc11102e68465a932d108f49f64c73b37d4aff7a30ab9bad39dd51",
+        "ideal-gas-thermochemistry.json": "d371e5102e6368a51e7db0def4010ac67fa26875b31ee358077ebb904de41efb",
+        "parameters.json": "e1d56c3941a02a606a4288a6edbbf6e0b95c02693a8922d5c3827e4d7c455a7e"
+      },
+      "bundle_handoff": "https://github.com/tannerpolley/Amine-Thermodynamics/issues/482",
+      "casadi_version": "3.7.2",
+      "driver_sha256": "7f258e79344c0a2d7c8e83caf443139610fef882f3fff3974cfc45755f941d1d",
+      "engine_pin": {
+        "engine_commit": "76feff4e9d94fd2d3ee0687185883fdb06f05989",
+        "reactive_inputs_sha256": {
+          "engine-reactions.json": "2ae0d64d85cb824c355b4896b80e5999bfaf310cb341cd2036e585167b1f0f60",
+          "ideal-gas-thermochemistry.json": "b0af93ab2650b7aec9c8214ca2a8c187ad7462e7681af466d17bb2d1a499e607",
+          "parameters.json": "73fd46326c31fdd7c287566b1d8c68b6092e9b12894609fb76e0b8e441304e31"
+        },
+        "release_tag": "v0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "969284473979c1d4a1c687fd6a6040737e029bd487f0d614a04306e9a37ff74f"
+      },
+      "git_commit": "dad195e80cb20f1b8bf52bd72a6d63964a12a4f8",
+      "hsl_library_sha256": "88932e19f923f7129bd502f24e7203c768d0e95bd9093c852554389dfe5c363f",
+      "issue135_seed_archive_sha256": "82899dcda3ca5fb01d6b99ce765c3beb6e420f786facea11e2afaf1f6ad4946a",
+      "qualification_engine": {
+        "commit": "a8a8c44fad7e0aa2cd385244a88186dd06c194d1",
+        "version": "0.2.2",
+        "wheel_filename": "epcsaft-0.2.2-cp313-cp313-manylinux_2_39_x86_64.whl",
+        "wheel_sha256": "9be64841c8587d7e7625a1941670afa978057e04bf1eea4c2ba33aad32afea08"
+      },
+      "source_sha256": {
+        "analyses/economic_optimization/scripts/issue132_mixed_film_eo/run.py": "fd9bb0e4c0ecc7e66e27efffb9b30c022e7a809b2344c75524e787eb3e600bba",
+        "analyses/economic_optimization/scripts/issue133_co2_compression/run.py": "2cddc1b85df1984bc2609475ab8d7c5114fda1965e8687c379460ee8f52f5149",
+        "analyses/economic_optimization/scripts/issue134_absorber_intercooling/run.py": "f6a991cb3d8b8e0868550c3b0493ab8c776c2fcc65352a134a3136160667c3fa",
+        "analyses/economic_optimization/scripts/issue135_flowsheet_synthesis/run.py": "a5fa497d50e2ea7c4d7fdd1cda75d72c9329e881f4208a6e979285562423d719",
+        "analyses/economic_optimization/scripts/issue136_dynamic_hx_degradation/run.py": "7f258e79344c0a2d7c8e83caf443139610fef882f3fff3974cfc45755f941d1d",
+        "analyses/economic_optimization/scripts/issue136_dynamic_hx_degradation/summarize.py": "3d725df2c220239bbca5a91f7f9a789c2cf44e040d6f29a3c4c00f54afe871a6",
+        "analyses/economic_optimization/scripts/paper2_b31b_cost_opt/run.py": "d03b95ab66cf90a9fac6870406e04a2dcfcc5f7fd55a61ff9fac912fe095e078",
+        "src/mea_absorption_column/Flowsheet/closed_loop.py": "dd9bdf912e002344b6d56568dc116be2f9b9d8e61f0588ba9d9da9222cb6bcb8",
+        "src/mea_absorption_column/Flowsheet/economic_opt.py": "bfa78516ddb2add52a382a4678fe5d17d3b065363fc5946ba64ce96006320d67",
+        "src/mea_absorption_column/Flowsheet/stripper.py": "fc6fc4c2e4969443a9785d44d20dea9958ae178719aa665e43c993f571ce925b",
+        "src/mea_absorption_column/Thermodynamics/casadi_reactive.py": "e71189d425ccc955093504f369c59ce162ec2cfbe30a196f8ee3af4eafee36e4",
+        "src/mea_absorption_column/economics/accounts.py": "e37aeb88f8f3982043c33d5983a17c5184b4ca21335cc12b7bb8b07a11020659",
+        "src/mea_absorption_column/economics/degradation.py": "4bb53d8ce62203d2f5142ae5960a0e0264fe1cadf98288db2029d13a82ed2c9a",
+        "src/mea_absorption_column/economics/heat_exchangers.py": "350f2ce7a7c877047eebc54d0a2f656e4e352d988f59650d733f8cefe6ccd4a6",
+        "src/mea_absorption_column/economics/mea_costing.py": "9c21902eeaff5b183fe80777662cebe2a227c9854567b372c09656ac9c0f4ad2"
+      },
+      "threads": {
+        "MKL_NUM_THREADS": 1,
+        "OMP_NUM_THREADS": 1,
+        "OPENBLAS_NUM_THREADS": 1
+      },
+      "transport_sha256": "c7696557488678e7fb59eb06dd31d6d370285f3797d21604edf000fed05f29be",
+      "worker_sha256": "650f4318126280b406ddfb63190a0d5f3c2803503b6a160e8f6623e3649d5906"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+Issue #136 Slice 1, four-train B31B.
+The campaign ran serially with OMP_NUM_THREADS, OPENBLAS_NUM_THREADS and MKL_NUM_THREADS equal to 1 and HSL MA57.
+Implementation identity dad195e80cb20f1b8bf52bd72a6d63964a12a4f8.
+The accepted issue design and revisions matched the pre-run read.
+
+Campaign and retention
+- 120 raw attempts and 48 certified selections, including 24 mesh-by-mode optima.
+- Both independently initialized starts produced certified candidates in all 24 optima.
+- IPOPT status counts {'Solve_Succeeded': 120}.
+- 48/48 subcooled attempts reached incipience and 0 had a valid paired one-sided certificate.
+- Maximum paired cost refinement was $0.00232339/t against $0.10/t.
+- Maximum certified start spread was $5.73e-09/t against $0.05/t.
+- Maximum scaled KKT and primal defects over the core optima were 1.21e-07 and 6.32e-08.
+- Maximum material and charge defects across all selections were 1.622e-11 and 2.994e-14.
+- Maximum absolute plant energy defect was 1.72e-05 W for the core optima and 0.003028 W across all selections.
+- The largest condenser zone-sum difference from the solved duty was 0 W.
+- All 606 archived files reproduced the original scratch file bytes.
+- attempts.tar.xz is 3,775,208 bytes. provenance.json is 20,051 bytes.
+- All raw attempts identify the same source commit and MA57 linear solver.
+
+Build checks
+- Default and compression-disabled IDAES replay matched all 218 and 215 scalar leaves bit for bit.
+- The condenser enthalpy regression reproduced the native total and cold-zone enthalpy drops.
+- Shah Eq. 25 and the published Taborek 30-degree pitch factor at Re = 300 matched independent scalar expressions.
+- Assembled objective, fixed area and exchanger area Jacobians agreed with finite differences at equal and crossed approaches, zero duty and regime joins.
+- The collected flash-witness regression rejects absent or stale witnesses, out-of-incipience flashing and mismatched design or state, and accepts the matching incipient pair.
+- A fresh interpreter's preflight pytest invocation passed and left neither bare campaign alias in sys.modules.
+- scripts/check.sh passed with 631 tests and staged evidence.
+- check_epcsaft_integration.py --mode final passed with pinned ePC-SAFT 0.2.2.
+- check_analysis_authority.py validate --base-ref origin/main and its staged check passed with 0 errors.
+- check_repository_sources.py passed. The economic-optimization current authority is unchanged.
+
+HSL, a collection of Fortran codes for large-scale scientific computation. https://www.hsl.rl.ac.uk/

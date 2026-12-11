@@ -8,7 +8,13 @@ from scipy.optimize import brentq, least_squares
 
 from ..column import _co2_direction_accepted, _conserved_grid
 from ..config.Constants import MWs_l
+from ..economics.heat_exchangers import FilmFluid, HXStreams, condenser_zones
+from ..Properties.Thermophysical_Properties import surface_tension
+from ..Properties.Transport_Properties import viscosity
+from ..Properties.vapor_transport import vapor_conductivity, vapor_viscosity
+from ..Thermodynamics.casadi_reactive import ActionCallback
 from ..Thermodynamics.reactive_bundle import BULK_VAPOR, engine_liquid, engine_pure_water_liquid, engine_vapor
+from ..Transport.Liquid_Heat import loaded_mea_conductivity
 from .stripper import CO2_KG_MOL, PACKING, STRIPPER_AREA, Equations, PackedColumn, Stripper, TOLERANCE, charge_defect
 from .units import (
     BLOWER_SUCTION_K, BLOWER_SUCTION_PA, COMMERCIAL_ENERGY_SCALE, COMMERCIAL_PRESSURE_SCALE,
@@ -279,7 +285,7 @@ class ClosedLoop:
     def build(self, system, loading, *, pressure=None, approach=None, absorber_geometry=None,
               stripper_geometry=None, trim_inlet_temperature=False, reboiler_temperature_max=TEMPERATURE_MAX,
               compression=None, cooler_controls=None, cooler_seed_depression=None, rss=None, lvc=None,
-              lvc_pressure=None, lvc_seed=None):
+              lvc_pressure=None, lvc_seed=None, dynamic_hx_u=False, kettle_degradation=False):
         """Assemble the recycle and return symbolic, per-train observables in SI units.
 
         Each optional geometry is (height_m, diameter_m). Pressure and approach
@@ -332,10 +338,11 @@ class ClosedLoop:
                 lvc_obs.update(observations)
                 return liquid, vapor, mixed_t
 
+        kettle = {} if dynamic_hx_u or kettle_degradation else None
         lean, tr, qr, qc, prod, p_top = self.stripper.add(
             system, rich_pair, t_rich, loading, m, pressure=pressure, height_m=hs, area_m2=area_s,
             observables=stripper_obs, flash=flash, reboiler_temperature_max=reboiler_temperature_max,
-            lean_vapor=lean_vapor)
+            lean_vapor=lean_vapor, kettle_streams=kettle)
         lean_full = liquid_flow(lean, m)
         p_rich = letdown.get("rich_hx_pa", pressure)
         lean_hot = lvc_obs.get("lvc_lean_hot_temperature_k", tr)
@@ -427,8 +434,59 @@ class ClosedLoop:
         )
         if rss is not None:
             result["rss_fraction"] = rss
+        if kettle_degradation:
+            result["kettle_co2_loading"] = kettle["liquid"][0] / m
+        if dynamic_hx_u:
+            result["hx_streams"] = self._hx_streams(
+                rich if rss is None else (1. - rss) * rich, (bottom[4] + t_rich) / 2, p_rich,
+                lean_full, (lean_hot + t_lean) / 2, pressure,
+                absorber_inlet[:3], (trim_inlet + self.tl) / 2, top[6],
+                kettle, tr, overhead, p_top, prod,
+            )
         result.update(lvc_obs)
         return result
+
+    def _hx_streams(self, rich, t_rich, p_rich, lean, t_lean, pressure, trim, t_trim, p_trim,
+                    kettle, t_kettle, overhead, p_top, product):
+        vapor = self.stripper.vapor
+
+        def capacity(phase):
+            h = phase._q.SolvedStateObservable(phase._q.SolvedStateObservableKind.SystemEnthalpy)
+            return ActionCallback(f"{phase.name}_hx_cp", phase, (h,), along=(0,))
+
+        liquid_cp, vapor_cp = self._hx_callbacks = tuple(capacity(phase) for phase in (self.liquid, vapor))
+        liquid_mw = ca.DM(self.liquid.molar_masses[:3])
+        vapor_mw = ca.DM(vapor.molar_masses)
+
+        def solvent(t, p, flow):
+            masses = flow * liquid_mw
+            mass_total = ca.sum1(masses)
+            x, w = flow / ca.sum1(flow), masses / mass_total
+            mu, _ = viscosity(t, x, w[1], w[2])
+            k = loaded_mea_conductivity(t, w[1] / (w[1] + w[2]), x[0] / x[1])
+            return FilmFluid(mass_total, liquid_cp(ca.vertcat(t, p, flow))[0] / mass_total, mu, k)
+
+        def wet_vapor(t, p, flow):
+            mass = ca.dot(flow, vapor_mw)
+            y = flow / ca.sum1(flow)
+            mu, pure = vapor_viscosity(t, y, None, None)
+            return FilmFluid(mass, vapor_cp(ca.vertcat(t, p, flow))[0] / mass,
+                             mu, vapor_conductivity(t, y, pure))
+
+        liquid = kettle["liquid"]
+        x = liquid / ca.sum1(liquid)
+        liquid_mass = liquid * liquid_mw
+        sigma = surface_tension(t_kettle, x, liquid_mass[1], liquid_mass[2])
+        state = self.liquid.state_values(ca.vertcat(t_kettle, pressure, liquid))
+        rho_l = ca.sum1(liquid_mass) / ca.sum1(state[:self.liquid.amount_count]) * state[-1]
+        boil = kettle["vapor"]
+        rho_v = ca.dot(boil, vapor_mw) / ca.sum1(boil) * vapor.state_values(ca.vertcat(t_kettle, pressure, boil))[-1]
+        return HXStreams(solvent(t_rich, p_rich, rich), solvent(t_lean, pressure, lean),
+                         solvent(t_trim, p_trim, trim), solvent(t_kettle, pressure, liquid),
+                         rho_l, rho_v, sigma, condenser_zones(
+                             overhead, CONDENSER_TEMPERATURE, p_top, product, kettle["reflux"], vapor_mw, wet_vapor,
+                             lambda t, p, flow: phase_at(vapor, t, p, flow)[-1],
+                             lambda t, p, flow: phase_at(self.stripper.condensate, t, p, flow)[-1]))
 
     def trim_inlet_temperature(self, pressure, flow, enthalpy, initial):
         # Invert native liquid enthalpy without increasing the primary NLP size.

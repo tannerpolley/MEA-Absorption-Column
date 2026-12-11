@@ -24,6 +24,7 @@ from mea_absorption_column.economics import (
     idaes_replay_totals,
     smooth_lmtd,
 )
+from mea_absorption_column.economics.mea_costing import FIXED_HX_U
 
 _GEOMETRY = (20.0, 12.0, 12.0, 4.0)
 _OBSERVABLES = CostObservables(
@@ -98,6 +99,12 @@ def test_complete_replay_preserves_historical_implementation(reference):
         assert count == leaves
         payload = json.dumps(exact, sort_keys=True, separators=(",", ":")).encode()
         assert sha256(payload).hexdigest() == digest
+
+
+def test_default_commercial_hx_and_makeup_basis():
+    ledger = capture_island_cost(_OBSERVABLES, *_GEOMETRY)
+    assert FIXED_HX_U == {"cross_hx": 1000., "reboiler": 1050., "condenser": 375., "trim_cooler": 850.}
+    assert ledger["cost_per_t"]["mea"] == pytest.approx(EconomicBasis().mea_usd_kg * 1.5)
 
 
 def test_absorber_intercooler_sizing_and_utilities():

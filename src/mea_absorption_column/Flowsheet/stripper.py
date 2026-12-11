@@ -492,7 +492,7 @@ class Stripper:
 
     def add(self, system, rich, rich_temperature, loading, mea, *, duty=None, temperature=None,
             open_loop=False, pressure=None, height_m=None, area_m2=None, observables=None, flash=None,
-            reboiler_temperature_max=TEMPERATURE_MAX, lean_vapor=None):
+            reboiler_temperature_max=TEMPERATURE_MAX, lean_vapor=None, kettle_streams=None):
         seed = self.seed
         pressure = self.pressure if pressure is None else pressure
         def flow(name):
@@ -513,6 +513,8 @@ class Stripper:
             tr = system.variable("reboiler_temperature", seed["reboiler_temperature"], temperature_scale,
                                  self.temperature_min, reboiler_temperature_max)
             qr = system.variable("reboiler_duty", seed["reboiler_duty"], self.energy_scale, lower=1e-6)
+            if kettle_streams is not None:
+                kettle_streams.update(liquid=liquid_flow(lean, mea), vapor=boil, reflux=reflux)
         bottom_vapor, bottom_temperature = boil, tr
         if lean_vapor is not None:
             flashed_lean, bottom_vapor, bottom_temperature = lean_vapor(lean, boil, tr)

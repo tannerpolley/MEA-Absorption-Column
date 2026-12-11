@@ -324,7 +324,14 @@ def test_temperature_ceiling_keeps_common_and_kettle_only_multipliers_separate()
 def campaign(monkeypatch):
     runner_dir = ROOT / "analyses/economic_optimization/scripts/paper2_b31b_cost_opt"
     monkeypatch.syspath_prepend(str(runner_dir))
-    return import_module("run"), import_module("summarize")
+    aliases = ("run", "summarize")
+    previous = {name: sys.modules[name] for name in aliases if name in sys.modules}
+    try:
+        yield tuple(import_module(name) for name in aliases)
+    finally:
+        for name in aliases:
+            sys.modules.pop(name, None)
+        sys.modules.update(previous)
 
 
 def retained_attempt(model, case, problem, cost=50., *, branch="flashing", finished_at="2026-12-08T22:20:00+00:00"):
@@ -347,6 +354,11 @@ def retained_attempt(model, case, problem, cost=50., *, branch="flashing", finis
 
 def write_attempt(run, output, record):
     run.atomic_json(output / "attempts" / f"{record['case_id']}.json", record)
+
+
+def test_default_options_preserve_admission_of_retained_preflights(campaign):
+    run, _ = campaign
+    assert run._admitted_preflights((run.RETAINED / "attempts",)).keys() == run.MODELS.keys()
 
 
 def test_campaign_requires_both_exact_preflights_even_with_an_explicit_seed(campaign, tmp_path):
